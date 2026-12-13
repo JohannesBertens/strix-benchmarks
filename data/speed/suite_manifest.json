@@ -1,0 +1,64 @@
+{
+  "entries": [
+    {
+      "workload": "prose",
+      "tier": "4k",
+      "target_tokens": 3840,
+      "reserve": 256,
+      "chat_format": "qwen4",
+      "file": "prose_4k.txt",
+      "chars": 16162,
+      "text_sha256": "15dfb74705a1451b3ca25169be5f73cd61a440e6a36ddab22826ed248b6e599a"
+    },
+    {
+      "workload": "code",
+      "tier": "4k",
+      "target_tokens": 3840,
+      "reserve": 256,
+      "chat_format": "qwen4",
+      "file": "code_4k.txt",
+      "chars": 13155,
+      "text_sha256": "95f4941c9d60a8841faaeb0ea4b86baf3881e37b3b608b22d6b703dc32b31aa3"
+    },
+    {
+      "workload": "prose",
+      "tier": "32k",
+      "target_tokens": 32512,
+      "reserve": 256,
+      "chat_format": "qwen4",
+      "file": "prose_32k.txt",
+      "chars": 136614,
+      "text_sha256": "092576492975d0a733779f107c7c9cd8b7a35da5cd362bf7ffa58b234bec222d"
+    },
+    {
+      "workload": "code",
+      "tier": "32k",
+      "target_tokens": 32512,
+      "reserve": 256,
+      "chat_format": "qwen4",
+      "file": "code_32k.txt",
+      "chars": 110360,
+      "text_sha256": "7631cdc88f76276208c3f99424bc44658e4fde6cc8df8f26d744d0ecccecb224"
+    },
+    {
+      "workload": "prose",
+      "tier": "128k",
+      "target_tokens": 130816,
+      "reserve": 256,
+      "chat_format": "qwen4",
+      "file": "prose_128k.txt",
+      "chars": 550758,
+      "text_sha256": "2cb070ef5ab51d5e96f72626afc9b7c9152bc72b9fe56f627de403d76ecd6df0"
+    },
+    {
+      "workload": "code",
+      "tier": "128k",
+      "target_tokens": 130816,
+      "reserve": 256,
+      "chat_format": "qwen4",
+      "file": "code_128k.txt",
+      "chars": 445079,
+      "text_sha256": "3437d031ed111471f60ea0dfe6f93beef364e7cc7be972a479f7a6daecc9c7af"
+    }
+  ]
+}

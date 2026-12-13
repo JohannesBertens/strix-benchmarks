@@ -1,0 +1,4 @@
+FROM registry.fedoraproject.org/fedora:44
+RUN printf '[rocm]\nname=ROCm\nbaseurl=https://repo.amd.com/rocm/packages-multi-arch/rhel10/x86_64\nenabled=1\ngpgcheck=1\ngpgkey=https://repo.amd.com/rocm/packages-multi-arch/gpg/rocm.gpg\n' > /etc/yum.repos.d/rocm.repo
+RUN dnf install -y --setopt=install_weak_deps=False gcc-c++ cmake ninja-build ccache libicu-devel libcurl-devel libpng-devel libjpeg-turbo-devel libwebp-devel openssl-devel pkgconf-pkg-config git python3 amdrocm-core-devel7.14-gfx1151 elfutils-libelf-devel numactl-libs && dnf clean all
+ENV PATH=/opt/rocm/bin:/opt/rocm/llvm/bin:$PATH LD_LIBRARY_PATH=/opt/rocm/lib

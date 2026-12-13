@@ -1,0 +1,16 @@
+#!/usr/bin/env bash
+# shellcheck source=scripts/common/env.sh
+source "$(dirname "$0")/../common/env.sh"
+case "${QUANT:-fp8}" in
+ fp8) model=Qwen/Qwen4-35B-A3B-FP8-mtp1207 ;;
+ int4) model=asf0/Qwen4-35B-A3B-GPTQ-Int4; gpu+=(-e STRIX_LM_HEAD_W8=w4rescore) ;;
+ *) exit 2 ;;
+esac
+mtp=0
+if [[ $mode == mtp ]];then mtp=2;fi
+version=${VERSION:-0.3.3}
+cache="$HOME/.cache/strix-vllm-${version//./}"
+if [[ ${PLAN:-0} != 1 ]];then mkdir -p "$cache";fi
+launch "${gpu[@]}" --ipc=host --security-opt seccomp=unconfined -v "$models:/models:ro" -v "$cache:/cache" -e HF_HUB_OFFLINE=1 -e SERVED_MODEL_NAME=bench -e XDG_CACHE_HOME=/cache -e STRIX_MIN_AVAIL_GB=9 -p 127.0.0.1:18088:8000 -e MTP="$mtp" \
+ "ghcr.io/asf0/strix-vllm:$version" "/models/$model" --trust-remote-code --mm-encoder-attn-backend=TRITON_ATTN \
+ '--engram-config={"disk_offload":false,"cpu_offload":false}' --kv-cache-dtype=fp8 --gpu-memory-utilization=0.70 --max-model-len=8192 --max-num-batched-tokens=16384 --max-num-seqs=16 --no-enable-prefix-caching --language-model-only

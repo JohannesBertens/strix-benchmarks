@@ -1,0 +1,387 @@
+<|im_start|>user
+// Reference C++20 Infrastructure Modules
+// Conventions: C++20, no exceptions in hot paths, explicit bounds, std::optional results.
+
+// file: include/infra/mod_00001.hpp
+namespace infra::m00001 {
+struct Mod00001StrictEntry { uint32_t key = 0; uint32_t value = 0; uint32_t epoch = 0; bool live = false; };
+class Mod00001StrictRing {
+ public:
+  static constexpr size_t kCap = 64;
+  static constexpr uint32_t kMask = 0xf696u;
+  bool push(uint32_t k, uint32_t v, uint32_t ep) noexcept {
+    if (count_ >= kCap) return false;
+    const size_t slot = (head_ + count_) % kCap;
+    slots_[slot] = {k, v ^ (uint32_t(ep) << 13), ep, true};
+    ++count_;
+    return true;
+  }
+  size_t size() const noexcept { return count_; }
+ private:
+  size_t head_ = 0, count_ = 0;
+  Mod00001StrictEntry slots_[kCap]{};
+};
+}  // namespace infra::m00001
+
+// file: include/infra/mod_00002.hpp
+namespace infra::m00002 {
+struct Mod00002BoundedEntry { int64_t key = 0; int64_t value = 0; uint32_t epoch = 0; bool live = false; };
+class Mod00002BoundedRing {
+ public:
+  static constexpr size_t kCap = 1024;
+  static constexpr uint32_t kMask = 0x7d96u;
+  bool push(int64_t k, int64_t v, uint32_t ep) noexcept {
+    if (count_ >= kCap) return false;
+    const size_t slot = (head_ + count_) % kCap;
+    slots_[slot] = {k, v ^ (int64_t(ep) << 8), ep, true};
+    ++count_;
+    return true;
+  }
+  size_t size() const noexcept { return count_; }
+ private:
+  size_t head_ = 0, count_ = 0;
+  Mod00002BoundedEntry slots_[kCap]{};
+};
+}  // namespace infra::m00002
+
+// file: include/infra/mod_00003.hpp
+namespace infra::m00003 {
+struct Mod00003RelaxedEntry { int64_t key = 0; int64_t value = 0; uint32_t epoch = 0; bool live = false; };
+class Mod00003RelaxedRing {
+ public:
+  static constexpr size_t kCap = 256;
+  static constexpr uint32_t kMask = 0xbc8du;
+  bool push(int64_t k, int64_t v, uint32_t ep) noexcept {
+    if (count_ >= kCap) return false;
+    const size_t slot = (head_ + count_) % kCap;
+    slots_[slot] = {k, v ^ (int64_t(ep) << 6), ep, true};
+    ++count_;
+    return true;
+  }
+  size_t size() const noexcept { return count_; }
+ private:
+  size_t head_ = 0, count_ = 0;
+  Mod00003RelaxedEntry slots_[kCap]{};
+};
+}  // namespace infra::m00003
+
+// file: include/infra/mod_00004.hpp
+namespace infra::m00004 {
+struct Mod00004CheckedEntry { size_t key = 0; size_t value = 0; uint32_t epoch = 0; bool live = false; };
+class Mod00004CheckedRing {
+ public:
+  static constexpr size_t kCap = 256;
+  static constexpr uint32_t kMask = 0x565cu;
+  bool push(size_t k, size_t v, uint32_t ep) noexcept {
+    if (count_ >= kCap) return false;
+    const size_t slot = (head_ + count_) % kCap;
+    slots_[slot] = {k, v ^ (size_t(ep) << 13), ep, true};
+    ++count_;
+    return true;
+  }
+  size_t size() const noexcept { return count_; }
+ private:
+  size_t head_ = 0, count_ = 0;
+  Mod00004CheckedEntry slots_[kCap]{};
+};
+}  // namespace infra::m00004
+
+// file: include/infra/mod_00005.hpp
+namespace infra::m00005 {
+struct Mod00005AlignedEntry { uint32_t key = 0; uint32_t value = 0; uint32_t epoch = 0; bool live = false; };
+class Mod00005AlignedRing {
+ public:
+  static constexpr size_t kCap = 256;
+  static constexpr uint32_t kMask = 0x8894u;
+  bool push(uint32_t k, uint32_t v, uint32_t ep) noexcept {
+    if (count_ >= kCap) return false;
+    const size_t slot = (head_ + count_) % kCap;
+    slots_[slot] = {k, v ^ (uint32_t(ep) << 12), ep, true};
+    ++count_;
+    return true;
+  }
+  size_t size() const noexcept { return count_; }
+ private:
+  size_t head_ = 0, count_ = 0;
+  Mod00005AlignedEntry slots_[kCap]{};
+};
+}  // namespace infra::m00005
+
+// file: include/infra/mod_00006.hpp
+namespace infra::m00006 {
+struct Mod00006PackedEntry { uint32_t key = 0; uint32_t value = 0; uint32_t epoch = 0; bool live = false; };
+class Mod00006PackedRing {
+ public:
+  static constexpr size_t kCap = 128;
+  static constexpr uint32_t kMask = 0xd29du;
+  bool push(uint32_t k, uint32_t v, uint32_t ep) noexcept {
+    if (count_ >= kCap) return false;
+    const size_t slot = (head_ + count_) % kCap;
+    slots_[slot] = {k, v ^ (uint32_t(ep) << 7), ep, true};
+    ++count_;
+    return true;
+  }
+  size_t size() const noexcept { return count_; }
+ private:
+  size_t head_ = 0, count_ = 0;
+  Mod00006PackedEntry slots_[kCap]{};
+};
+}  // namespace infra::m00006
+
+// file: include/infra/mod_00007.hpp
+namespace infra::m00007 {
+struct Mod00007StrictEntry { uint64_t key = 0; uint64_t value = 0; uint32_t epoch = 0; bool live = false; };
+class Mod00007StrictRing {
+ public:
+  static constexpr size_t kCap = 128;
+  static constexpr uint32_t kMask = 0x5672u;
+  bool push(uint64_t k, uint64_t v, uint32_t ep) noexcept {
+    if (count_ >= kCap) return false;
+    const size_t slot = (head_ + count_) % kCap;
+    slots_[slot] = {k, v ^ (uint64_t(ep) << 5), ep, true};
+    ++count_;
+    return true;
+  }
+  size_t size() const noexcept { return count_; }
+ private:
+  size_t head_ = 0, count_ = 0;
+  Mod00007StrictEntry slots_[kCap]{};
+};
+}  // namespace infra::m00007
+
+// file: include/infra/mod_00008.hpp
+namespace infra::m00008 {
+struct Mod00008BoundedEntry { size_t key = 0; size_t value = 0; uint32_t epoch = 0; bool live = false; };
+class Mod00008BoundedRing {
+ public:
+  static constexpr size_t kCap = 256;
+  static constexpr uint32_t kMask = 0xea69u;
+  bool push(size_t k, size_t v, uint32_t ep) noexcept {
+    if (count_ >= kCap) return false;
+    const size_t slot = (head_ + count_) % kCap;
+    slots_[slot] = {k, v ^ (size_t(ep) << 9), ep, true};
+    ++count_;
+    return true;
+  }
+  size_t size() const noexcept { return count_; }
+ private:
+  size_t head_ = 0, count_ = 0;
+  Mod00008BoundedEntry slots_[kCap]{};
+};
+}  // namespace infra::m00008
+
+// file: include/infra/mod_00009.hpp
+namespace infra::m00009 {
+struct Mod00009RelaxedEntry { size_t key = 0; size_t value = 0; uint32_t epoch = 0; bool live = false; };
+class Mod00009RelaxedRing {
+ public:
+  static constexpr size_t kCap = 1024;
+  static constexpr uint32_t kMask = 0x12c1u;
+  bool push(size_t k, size_t v, uint32_t ep) noexcept {
+    if (count_ >= kCap) return false;
+    const size_t slot = (head_ + count_) % kCap;
+    slots_[slot] = {k, v ^ (size_t(ep) << 5), ep, true};
+    ++count_;
+    return true;
+  }
+  size_t size() const noexcept { return count_; }
+ private:
+  size_t head_ = 0, count_ = 0;
+  Mod00009RelaxedEntry slots_[kCap]{};
+};
+}  // namespace infra::m00009
+
+// file: include/infra/mod_00010.hpp
+namespace infra::m00010 {
+struct Mod00010CheckedEntry { int64_t key = 0; int64_t value = 0; uint32_t epoch = 0; bool live = false; };
+class Mod00010CheckedRing {
+ public:
+  static constexpr size_t kCap = 128;
+  static constexpr uint32_t kMask = 0x1202u;
+  bool push(int64_t k, int64_t v, uint32_t ep) noexcept {
+    if (count_ >= kCap) return false;
+    const size_t slot = (head_ + count_) % kCap;
+    slots_[slot] = {k, v ^ (int64_t(ep) << 13), ep, true};
+    ++count_;
+    return true;
+  }
+  size_t size() const noexcept { return count_; }
+ private:
+  size_t head_ = 0, count_ = 0;
+  Mod00010CheckedEntry slots_[kCap]{};
+};
+}  // namespace infra::m00010
+
+// file: include/infra/mod_00011.hpp
+namespace infra::m00011 {
+struct Mod00011AlignedEntry { int64_t key = 0; int64_t value = 0; uint32_t epoch = 0; bool live = false; };
+class Mod00011AlignedRing {
+ public:
+  static constexpr size_t kCap = 1024;
+  static constexpr uint32_t kMask = 0xa19fu;
+  bool push(int64_t k, int64_t v, uint32_t ep) noexcept {
+    if (count_ >= kCap) return false;
+    const size_t slot = (head_ + count_) % kCap;
+    slots_[slot] = {k, v ^ (int64_t(ep) << 7), ep, true};
+    ++count_;
+    return true;
+  }
+  size_t size() const noexcept { return count_; }
+ private:
+  size_t head_ = 0, count_ = 0;
+  Mod00011AlignedEntry slots_[kCap]{};
+};
+}  // namespace infra::m00011
+
+// file: include/infra/mod_00012.hpp
+namespace infra::m00012 {
+struct Mod00012PackedEntry { uint32_t key = 0; uint32_t value = 0; uint32_t epoch = 0; bool live = false; };
+class Mod00012PackedRing {
+ public:
+  static constexpr size_t kCap = 64;
+  static constexpr uint32_t kMask = 0x2cf8u;
+  bool push(uint32_t k, uint32_t v, uint32_t ep) noexcept {
+    if (count_ >= kCap) return false;
+    const size_t slot = (head_ + count_) % kCap;
+    slots_[slot] = {k, v ^ (uint32_t(ep) << 10), ep, true};
+    ++count_;
+    return true;
+  }
+  size_t size() const noexcept { return count_; }
+ private:
+  size_t head_ = 0, count_ = 0;
+  Mod00012PackedEntry slots_[kCap]{};
+};
+}  // namespace infra::m00012
+
+// file: include/infra/mod_00013.hpp
+namespace infra::m00013 {
+struct Mod00013StrictEntry { uint32_t key = 0; uint32_t value = 0; uint32_t epoch = 0; bool live = false; };
+class Mod00013StrictRing {
+ public:
+  static constexpr size_t kCap = 256;
+  static constexpr uint32_t kMask = 0x8e41u;
+  bool push(uint32_t k, uint32_t v, uint32_t ep) noexcept {
+    if (count_ >= kCap) return false;
+    const size_t slot = (head_ + count_) % kCap;
+    slots_[slot] = {k, v ^ (uint32_t(ep) << 11), ep, true};
+    ++count_;
+    return true;
+  }
+  size_t size() const noexcept { return count_; }
+ private:
+  size_t head_ = 0, count_ = 0;
+  Mod00013StrictEntry slots_[kCap]{};
+};
+}  // namespace infra::m00013
+
+// file: include/infra/mod_00014.hpp
+namespace infra::m00014 {
+struct Mod00014BoundedEntry { uint64_t key = 0; uint64_t value = 0; uint32_t epoch = 0; bool live = false; };
+class Mod00014BoundedRing {
+ public:
+  static constexpr size_t kCap = 32;
+  static constexpr uint32_t kMask = 0x7e83u;
+  bool push(uint64_t k, uint64_t v, uint32_t ep) noexcept {
+    if (count_ >= kCap) return false;
+    const size_t slot = (head_ + count_) % kCap;
+    slots_[slot] = {k, v ^ (uint64_t(ep) << 5), ep, true};
+    ++count_;
+    return true;
+  }
+  size_t size() const noexcept { return count_; }
+ private:
+  size_t head_ = 0, count_ = 0;
+  Mod00014BoundedEntry slots_[kCap]{};
+};
+}  // namespace infra::m00014
+
+// file: include/infra/mod_00015.hpp
+namespace infra::m00015 {
+struct Mod00015RelaxedEntry { size_t key = 0; size_t value = 0; uint32_t epoch = 0; bool live = false; };
+class Mod00015RelaxedRing {
+ public:
+  static constexpr size_t kCap = 64;
+  static constexpr uint32_t kMask = 0xfff9u;
+  bool push(size_t k, size_t v, uint32_t ep) noexcept {
+    if (count_ >= kCap) return false;
+    const size_t slot = (head_ + count_) % kCap;
+    slots_[slot] = {k, v ^ (size_t(ep) << 5), ep, true};
+    ++count_;
+    return true;
+  }
+  size_t size() const noexcept { return count_; }
+ private:
+  size_t head_ = 0, count_ = 0;
+  Mod00015RelaxedEntry slots_[kCap]{};
+};
+}  // namespace infra::m00015
+
+// file: include/infra/mod_00016.hpp
+namespace infra::m00016 {
+struct Mod00016CheckedEntry { size_t key = 0; size_t value = 0; uint32_t epoch = 0; bool live = false; };
+class Mod00016CheckedRing {
+ public:
+  static constexpr size_t kCap = 256;
+  static constexpr uint32_t kMask = 0xffbdu;
+  bool push(size_t k, size_t v, uint32_t ep) noexcept {
+    if (count_ >= kCap) return false;
+    const size_t slot = (head_ + count_) % kCap;
+    slots_[slot] = {k, v ^ (size_t(ep) << 10), ep, true};
+    ++count_;
+    return true;
+  }
+  size_t size() const noexcept { return count_; }
+ private:
+  size_t head_ = 0, count_ = 0;
+  Mod00016CheckedEntry slots_[kCap]{};
+};
+}  // namespace infra::m00016
+
+// file: include/infra/mod_00017.hpp
+namespace infra::m00017 {
+struct Mod00017AlignedEntry { uint32_t key = 0; uint32_t value = 0; uint32_t epoch = 0; bool live = false; };
+class Mod00017AlignedRing {
+ public:
+  static constexpr size_t kCap = 256;
+  static constexpr uint32_t kMask = 0x49cdu;
+  bool push(uint32_t k, uint32_t v, uint32_t ep) noexcept {
+    if (count_ >= kCap) return false;
+    const size_t slot = (head_ + count_) % kCap;
+    slots_[slot] = {k, v ^ (uint32_t(ep) << 12), ep, true};
+    ++count_;
+    return true;
+  }
+  size_t size() const noexcept { return count_; }
+ private:
+  size_t head_ = 0, count_ = 0;
+  Mod00017AlignedEntry slots_[kCap]{};
+};
+}  // namespace infra::m00017
+
+// file: include/infra/mod_00018.hpp
+namespace infra::m00018 {
+struct Mod00018PackedEntry { uint32_t key = 0; uint32_t value = 0; uint32_t epoch = 0; bool live = false; };
+class Mod00018PackedRing {
+ public:
+  static constexpr size_t kCap = 128;
+  static constexpr uint32_t kMask = 0x9261u;
+  bool push(uint32_t k, uint32_t v, uint32_t ep) noexcept {
+    if (count_ >= kCap) return false;
+    const size_t slot = (head_ + count_) % kCap;
+    slots_[slot] = {k, v ^ (uint32_t(ep) << 3), ep, true};
+    ++count_;
+    return true;
+  }
+  size_t size() const noexcept { return count_; }
+ private:
+  size_t head_ = 0, count_ = 0;
+  Mod00018PackedEntry slots_[kCap]{};
+};
+}  // namespace infra::m00018
+
+
+
+Task: Implement a self-contained C++20 header `bounded_slab_cache.hpp` following the style and conventions of the modules above. Start immediately on line 1 with `#pragma once` and `#include` directives (no markdown fences and no banner comments). Include a fixed-capacity slab pool, an intrusive LRU eviction list, `find`, `insert`, and `erase` methods using `std::optional`, explicit bounds checks without exceptions, and a `main()` with 5 assertions.<|im_end|>
+<|im_start|>assistant
+<think></think>

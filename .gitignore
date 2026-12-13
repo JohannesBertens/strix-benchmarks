@@ -1,0 +1,12 @@
+.venv/
+__pycache__/
+.cache/
+.ruff_cache/
+results/.lock
+results/verify/
+results/simulation/
+results/**/work/
+results/**/package/
+results/**/rows/
+results/**/ids/
+results/**/cid

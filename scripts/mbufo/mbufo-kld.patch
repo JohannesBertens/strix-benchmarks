@@ -1,0 +1,672 @@
+diff --git a/src/cli/bench/bench.cpp b/src/cli/bench/bench.cpp
+index ca8a118..3f308f5 100644
+--- a/src/cli/bench/bench.cpp
++++ b/src/cli/bench/bench.cpp
+@@ -1,10 +1,15 @@
+ #include "src/cli/bench/bench.hpp"
+ 
+ #include <algorithm>
++#include <bit>
++#include <cctype>
+ #include <charconv>
+ #include <chrono>
+ #include <cmath>
+ #include <cstdlib>
++#include <cstring>
++#include <filesystem>
++#include <fstream>
+ #include <iomanip>
+ #include <iostream>
+ #include <limits>
+@@ -24,8 +29,8 @@
+ #include "src/core/sampling.hpp"
+ #include "src/models/deepseek_v4_flash/dspark_sampler.hpp"
+ #include "src/models/deepseek_v4_flash/engine.hpp"
+-#include "src/models/qwen38_flash_next/engine.hpp"
+ #include "src/models/gemma4/engine.hpp"
++#include "src/models/qwen38_flash_next/engine.hpp"
+ #include "src/testing/compare/logit_comparator.hpp"
+ 
+ #if defined(ENGINE_ENABLE_HIP)
+@@ -174,6 +179,36 @@ void RegisterBenchOptions(ArgParser& parser, BenchOptions& opt,
+         return true;
+       });
+ 
++  parser.AddOption("", "--tokens", "PATH",
++                   "Path to comma-separated token IDs file for --dump-logits",
++                   "Validation", &opt.tokens_path);
++  parser.AddOption(
++      "", "--tokens-manifest", "PATH",
++      "Path to manifest listing one token IDs file per line for --dump-logits",
++      "Validation", &opt.tokens_manifest_path);
++  parser.AddOption(
++      "", "--dump-logits", "DIR",
++      "Dump final-position fp32 logits per token sequence to DIR/<index>.bin",
++      "Validation", &opt.dump_logits_dir);
++  parser.AddFlag("", "--dump-sequential",
++                 "Evaluate tokens one-by-one instead of batched Sync when "
++                 "using --dump-logits",
++                 "Validation", &opt.dump_sequential);
++  parser.AddCustomOption(
++      "", "--kv-quant", "MODE",
++      "KV cache precision for Flash-Next: f16 or q8 (default: f16)", "Model",
++      [&opt](std::string_view, std::string_view value,
++             std::string* error) -> bool {
++        if (value != "f16" && value != "q8") {
++          if (error != nullptr) {
++            *error = "--kv-quant must be f16 or q8";
++          }
++          return false;
++        }
++        opt.kv_cache_quant = std::string(value);
++        return true;
++      });
++
+   const auto parse_speculative_backend =
+       [&opt, &speculative_explicit](std::string_view, std::string_view value,
+                                     std::string* error) -> bool {
+@@ -301,6 +336,166 @@ std::string MakeTestName(std::string_view prefix, std::size_t count,
+   return result;
+ }
+ 
++struct DumpLogitsHeader {
++  char magic[8];
++  std::uint32_t vocab;
++  std::uint32_t rows;
++  std::uint64_t reserved0;
++  std::uint64_t reserved1;
++};
++static_assert(sizeof(DumpLogitsHeader) == 32);
++
++bool ReadTokenIdsFile(const std::string& path, std::vector<std::int32_t>* out,
++                      std::string* error) {
++  std::ifstream input(path);
++  if (!input.is_open()) {
++    if (error != nullptr) {
++      *error = "failed to open tokens file: " + path;
++    }
++    return false;
++  }
++  std::ostringstream buffer;
++  buffer << input.rdbuf();
++  if (input.bad()) {
++    if (error != nullptr) {
++      *error = "failed to read tokens file: " + path;
++    }
++    return false;
++  }
++  const std::string text = buffer.str();
++  out->clear();
++  std::size_t pos = 0;
++  while (pos < text.size()) {
++    while (pos < text.size() &&
++           (text[pos] == ',' ||
++            std::isspace(static_cast<unsigned char>(text[pos])) != 0)) {
++      ++pos;
++    }
++    if (pos >= text.size()) {
++      break;
++    }
++    std::size_t end = pos;
++    while (end < text.size() && text[end] != ',' &&
++           std::isspace(static_cast<unsigned char>(text[end])) == 0) {
++      ++end;
++    }
++    std::int32_t token = 0;
++    const auto [ptr, ec] =
++        std::from_chars(text.data() + pos, text.data() + end, token);
++    if (ec != std::errc{} || ptr != text.data() + end || token < 0) {
++      if (error != nullptr) {
++        *error =
++            "invalid token id '" + text.substr(pos, end - pos) + "' in " + path;
++      }
++      return false;
++    }
++    out->push_back(token);
++    pos = end;
++  }
++  if (out->empty()) {
++    if (error != nullptr) {
++      *error = "tokens file is empty: " + path;
++    }
++    return false;
++  }
++  return true;
++}
++
++bool LoadDumpTokenSequences(const BenchOptions& options,
++                            std::vector<std::vector<std::int32_t>>* sequences,
++                            std::string* error) {
++  sequences->clear();
++  if (!options.tokens_path.empty()) {
++    std::vector<std::int32_t> ids;
++    if (!ReadTokenIdsFile(options.tokens_path, &ids, error)) {
++      return false;
++    }
++    sequences->push_back(std::move(ids));
++    return true;
++  }
++  std::ifstream manifest(options.tokens_manifest_path);
++  if (!manifest.is_open()) {
++    if (error != nullptr) {
++      *error =
++          "failed to open tokens manifest: " + options.tokens_manifest_path;
++    }
++    return false;
++  }
++  std::string line;
++  while (std::getline(manifest, line)) {
++    std::size_t start = 0;
++    while (start < line.size() &&
++           std::isspace(static_cast<unsigned char>(line[start])) != 0) {
++      ++start;
++    }
++    std::size_t end = line.size();
++    while (end > start &&
++           std::isspace(static_cast<unsigned char>(line[end - 1])) != 0) {
++      --end;
++    }
++    if (start == end) {
++      continue;
++    }
++    const std::string entry = line.substr(start, end - start);
++    std::vector<std::int32_t> ids;
++    if (!ReadTokenIdsFile(entry, &ids, error)) {
++      return false;
++    }
++    sequences->push_back(std::move(ids));
++  }
++  if (manifest.bad()) {
++    if (error != nullptr) {
++      *error =
++          "failed to read tokens manifest: " + options.tokens_manifest_path;
++    }
++    return false;
++  }
++  if (sequences->empty()) {
++    if (error != nullptr) {
++      *error = "tokens manifest is empty: " + options.tokens_manifest_path;
++    }
++    return false;
++  }
++  return true;
++}
++
++bool WriteMbufLogitsFile(const std::filesystem::path& path,
++                         std::span<const float> logits, std::string* error) {
++  static_assert(std::endian::native == std::endian::little,
++                "mbuflgt1 writer requires a little-endian host");
++  if (logits.size() > std::numeric_limits<std::uint32_t>::max()) {
++    if (error != nullptr) {
++      *error = "logits vocab size exceeds u32 range";
++    }
++    return false;
++  }
++  DumpLogitsHeader header{};
++  std::memcpy(header.magic, "mbuflgt1", 8);
++  header.vocab = static_cast<std::uint32_t>(logits.size());
++  header.rows = 1;
++  header.reserved0 = 0;
++  header.reserved1 = 0;
++
++  std::ofstream out(path, std::ios::binary | std::ios::trunc);
++  if (!out.is_open()) {
++    if (error != nullptr) {
++      *error = "failed to open logits output file: " + path.string();
++    }
++    return false;
++  }
++  out.write(reinterpret_cast<const char*>(&header), sizeof(header));
++  out.write(reinterpret_cast<const char*>(logits.data()),
++            static_cast<std::streamsize>(logits.size() * sizeof(float)));
++  out.flush();
++  if (!out.good()) {
++    if (error != nullptr) {
++      *error = "failed to write logits output file: " + path.string();
++    }
++    return false;
++  }
++  return true;
++}
++
+ bool ValidatePrefill(hip::QwenGpuExecutor& executor,
+                      std::size_t prompt_length) {
+   if (prompt_length == 0 || prompt_length > executor.GetMaxPromptBatch()) {
+@@ -891,13 +1086,27 @@ int RunQwen38FlashNextBenchmark(
+     return values.empty() ? std::size_t{0}
+                           : *std::max_element(values.begin(), values.end());
+   };
++  const bool dump_mode = !options.dump_logits_dir.empty();
++  std::vector<std::vector<std::int32_t>> dump_sequences;
++  std::size_t max_dump_tokens = 0;
++  if (dump_mode) {
++    std::string load_error;
++    if (!LoadDumpTokenSequences(options, &dump_sequences, &load_error)) {
++      std::cerr << "Error: " << load_error << '\n';
++      return 1;
++    }
++    for (const auto& seq : dump_sequences) {
++      max_dump_tokens = std::max(max_dump_tokens, seq.size());
++    }
++  }
+   if (std::max({max_or_zero(options.n_depths), max_or_zero(options.n_prompts),
+-                max_or_zero(options.n_gens), options.validate_prefill_tokens}) >
+-      std::numeric_limits<std::uint32_t>::max()) {
++                max_or_zero(options.n_gens), options.validate_prefill_tokens,
++                max_dump_tokens}) > std::numeric_limits<std::uint32_t>::max()) {
+     std::cerr << "Error: benchmark workload exceeds the context range\n";
+     return 1;
+   }
+-  const std::size_t required_context = FlashNextBenchContext(options);
++  const std::size_t required_context =
++      std::max(FlashNextBenchContext(options), max_dump_tokens + 1);
+   const bool mtp = options.speculative_backend == "mtp";
+   const bool dflash2 = options.speculative_backend == "dflash2";
+   if (!options.speculative_backend.empty() && !mtp && !dflash2) {
+@@ -919,7 +1128,8 @@ int RunQwen38FlashNextBenchmark(
+     return 1;
+   }
+   if ((mtp || dflash2) && options.min_draft_tokens != 1) {
+-    std::cerr << "Error: Flash-Next speculative requires --min-draft-tokens 1\n";
++    std::cerr
++        << "Error: Flash-Next speculative requires --min-draft-tokens 1\n";
+     return 1;
+   }
+   if (required_context > std::numeric_limits<std::uint32_t>::max()) {
+@@ -933,8 +1143,9 @@ int RunQwen38FlashNextBenchmark(
+       reader->GetMetadataUint32("qwen4exp.context_length").value_or(0);
+   std::optional<qfn::RopeScaling> rope_scaling;
+   std::string yarn_error;
+-  if (!ResolveFlashNextBenchYarn(options, qwen4exp_native_context,
+-                                 &rope_scaling, &yarn_error)) {
++  if (!models::qwen38_flash_next::ResolveRopeScaling(
++          static_cast<std::uint32_t>(required_context), qwen4exp_native_context,
++          options.enable_yarn, &rope_scaling, &yarn_error)) {
+     std::cerr << "Error: Flash-Next benchmark: " << yarn_error << '\n';
+     return 1;
+   }
+@@ -947,6 +1158,7 @@ int RunQwen38FlashNextBenchmark(
+           .mtp_model_path = mtp ? options.mtp_model_path : "",
+           .dflash_model_path = dflash2 ? options.dflash_model_path : "",
+           .max_draft_tokens = std::max<std::uint32_t>(1, options.draft_tokens),
++          .kv_cache_quant = options.kv_cache_quant,
+           .rope_scaling = rope_scaling,
+       },
+       &error);
+@@ -962,6 +1174,91 @@ int RunQwen38FlashNextBenchmark(
+               << " context=" << required_context << '\n';
+   }
+ 
++  if (dump_mode) {
++    std::error_code dir_ec;
++    const std::filesystem::path out_dir(options.dump_logits_dir);
++    std::filesystem::create_directories(out_dir, dir_ec);
++    if (dir_ec) {
++      std::cerr << "Error: failed to create --dump-logits directory '"
++                << options.dump_logits_dir << "': " << dir_ec.message() << '\n';
++      return 1;
++    }
++    const auto dump_start = std::chrono::steady_clock::now();
++    std::cout << "[Dump Logits]: sequences=" << dump_sequences.size()
++              << " mode="
++              << (options.dump_sequential ? "sequential" : "batched")
++              << " kv_quant=" << model->KvCacheQuant()
++              << " context=" << required_context
++              << " vocab=" << model->VocabSize()
++              << " dir=" << options.dump_logits_dir << '\n'
++              << std::flush;
++    for (std::size_t idx = 0; idx < dump_sequences.size(); ++idx) {
++      const auto row_start = std::chrono::steady_clock::now();
++      const auto& seq = dump_sequences[idx];
++      auto session = model->CreateSession(
++          mbufo::core::SessionMode::kAutoregressive,
++          static_cast<std::uint32_t>(required_context), &error);
++      if (!session) {
++        std::cerr << "Error creating Flash-Next session for sequence " << idx
++                  << ": " << error << '\n';
++        return 1;
++      }
++      if (!options.dump_sequential) {
++        if (!session->Sync(seq, &error)) {
++          std::cerr << "Error running Flash-Next Sync for sequence " << idx
++                    << ": " << error << '\n';
++          return 1;
++        }
++      } else {
++        if (!session->Sync(std::span<const std::int32_t>(seq).first(1),
++                           &error)) {
++          std::cerr << "Error running Flash-Next initial Sync for sequence "
++                    << idx << ": " << error << '\n';
++          return 1;
++        }
++        for (std::size_t pos = 1; pos < seq.size(); ++pos) {
++          if (!session->Evaluate(seq[pos], &error)) {
++            std::cerr << "Error running Flash-Next Evaluate at pos " << pos
++                      << " for sequence " << idx << ": " << error << '\n';
++            return 1;
++          }
++        }
++      }
++      const auto logits = session->Logits();
++      if (logits.empty()) {
++        std::cerr << "Error: empty logits for sequence " << idx << '\n';
++        return 1;
++      }
++      const auto out_path = out_dir / (std::to_string(idx) + ".bin");
++      if (!WriteMbufLogitsFile(out_path, logits, &error)) {
++        std::cerr << "Error: " << error << '\n';
++        return 1;
++      }
++      const auto best_it = std::max_element(logits.begin(), logits.end());
++      const auto argmax =
++          static_cast<std::int32_t>(std::distance(logits.begin(), best_it));
++      const double row_ms = std::chrono::duration<double, std::milli>(
++                                std::chrono::steady_clock::now() - row_start)
++                                .count();
++      if (options.verbose || idx < 5 || (idx + 1) % 50 == 0 ||
++          idx + 1 == dump_sequences.size()) {
++        std::cout << "[Dump Logits] index=" << idx << " tokens=" << seq.size()
++                  << " vocab=" << logits.size() << " argmax=" << argmax
++                  << " ms=" << std::fixed << std::setprecision(1) << row_ms
++                  << '\n'
++                  << std::flush;
++      }
++    }
++    const double total_s = std::chrono::duration<double>(
++                               std::chrono::steady_clock::now() - dump_start)
++                               .count();
++    std::cout << "[Dump Logits]: completed=" << dump_sequences.size()
++              << " total_s=" << std::fixed << std::setprecision(2) << total_s
++              << '\n'
++              << std::flush;
++    return 0;
++  }
++
+   // Repeat a fixed token pattern for reproducible timing. It uses far fewer
+   // distinct PLE rows than varied requests.
+   std::vector<std::int32_t> tokens;
+@@ -1241,8 +1538,37 @@ std::optional<BenchOptions> ParseBenchOptions(std::span<const char* const> args,
+     opt.n_prompts.clear();
+   }
+ 
+-  if (opt.repetitions == 0 || (opt.n_prompts.empty() && opt.n_gens.empty() &&
+-                               opt.validate_prefill_tokens == 0)) {
++  const bool dump_mode = !opt.dump_logits_dir.empty();
++  if (!dump_mode &&
++      (!opt.tokens_path.empty() || !opt.tokens_manifest_path.empty() ||
++       opt.dump_sequential)) {
++    if (error_msg != nullptr) {
++      *error_msg =
++          "--tokens, --tokens-manifest, and --dump-sequential require "
++          "--dump-logits";
++    }
++    return std::nullopt;
++  }
++  if (dump_mode) {
++    if (opt.tokens_path.empty() == opt.tokens_manifest_path.empty()) {
++      if (error_msg != nullptr) {
++        *error_msg =
++            "--dump-logits requires exactly one of --tokens or "
++            "--tokens-manifest";
++      }
++      return std::nullopt;
++    }
++    if (!opt.speculative_backend.empty()) {
++      if (error_msg != nullptr) {
++        *error_msg = "--dump-logits requires speculative decoding to be off";
++      }
++      return std::nullopt;
++    }
++  }
++
++  if (opt.repetitions == 0 ||
++      (opt.n_prompts.empty() && opt.n_gens.empty() &&
++       opt.validate_prefill_tokens == 0 && !dump_mode)) {
+     if (error_msg)
+       *error_msg =
+           "Benchmark needs positive repetitions and at least one workload";
+@@ -1288,17 +1614,15 @@ std::optional<BenchOptions> ParseBenchOptions(std::span<const char* const> args,
+   return opt;
+ }
+ 
+-
+ namespace {
+ bool IsGemma4(const core::GgufReader& reader) {
+   return reader.GetMetadataString("general.architecture") == "gemma4";
+ }
+ }  // namespace
+ 
+-int RunGemmaBenchmark(
+-    const BenchOptions& options,
+-    const std::shared_ptr<const core::GgufReader>& reader,
+-    std::chrono::steady_clock::time_point model_load_start) {
++int RunGemmaBenchmark(const BenchOptions& options,
++                      const std::shared_ptr<const core::GgufReader>& reader,
++                      std::chrono::steady_clock::time_point model_load_start) {
+   namespace gm = models::gemma4;
+   if (!options.speculative_backend.empty()) {
+     std::cerr << "Error: Gemma bench does not support --speculative\n";
+@@ -1320,10 +1644,9 @@ int RunGemmaBenchmark(
+     std::cerr << "Error: benchmark workload exceeds the context range\n";
+     return 1;
+   }
+-  const std::size_t required_context =
+-      std::max<std::size_t>(4096, max_or_zero(options.n_depths) +
+-                                      max_or_zero(options.n_prompts) +
+-                                      max_or_zero(options.n_gens));
++  const std::size_t required_context = std::max<std::size_t>(
++      4096, max_or_zero(options.n_depths) + max_or_zero(options.n_prompts) +
++                max_or_zero(options.n_gens));
+   std::string kv = "f16";
+   if (const char* kv_env = std::getenv("GEMMA4_KV_QUANT")) {
+     kv = kv_env;
+@@ -1363,10 +1686,12 @@ int RunGemmaBenchmark(
+ 
+   const auto summarize = [](const std::vector<double>& runs) {
+     double mean = 0.0;
+-    for (double v : runs) mean += v;
++    for (double v : runs)
++      mean += v;
+     mean /= static_cast<double>(runs.size());
+     double var = 0.0;
+-    for (double v : runs) var += (v - mean) * (v - mean);
++    for (double v : runs)
++      var += (v - mean) * (v - mean);
+     var /= static_cast<double>(runs.size());
+     return std::make_pair(mean, std::sqrt(var));
+   };
+@@ -1418,13 +1743,14 @@ int RunGemmaBenchmark(
+           std::cerr << "Error running prefill: " << error << '\n';
+           return 1;
+         }
+-        const double secs =
+-            std::chrono::duration<double>(std::chrono::steady_clock::now() -
+-                                          start)
+-                .count();
+-        if (repetition > 0) runs.push_back(prompt_length / secs);
++        const double secs = std::chrono::duration<double>(
++                                std::chrono::steady_clock::now() - start)
++                                .count();
++        if (repetition > 0)
++          runs.push_back(prompt_length / secs);
+       }
+-      if (runs.empty()) runs.push_back(0.0);
++      if (runs.empty())
++        runs.push_back(0.0);
+       const auto [mean, stddev] = summarize(runs);
+       std::ostringstream name;
+       name << "pp" << prompt_length;
+@@ -1458,13 +1784,14 @@ int RunGemmaBenchmark(
+           }
+           token = session->SampleGreedy();
+         }
+-        const double secs =
+-            std::chrono::duration<double>(std::chrono::steady_clock::now() -
+-                                          start)
+-                .count();
+-        if (repetition > 0) runs.push_back(generated / secs);
++        const double secs = std::chrono::duration<double>(
++                                std::chrono::steady_clock::now() - start)
++                                .count();
++        if (repetition > 0)
++          runs.push_back(generated / secs);
+       }
+-      if (runs.empty()) runs.push_back(0.0);
++      if (runs.empty())
++        runs.push_back(0.0);
+       const auto [mean, stddev] = summarize(runs);
+       std::ostringstream name;
+       name << "tg" << gen_length;
+@@ -1510,6 +1837,14 @@ int RunBench(std::span<const char* const> args) {
+     std::cerr << "Error: --enable-yarn applies only to Qwen3.8-Flash-Next\n";
+     return 1;
+   }
++  if (!opt.dump_logits_dir.empty() && !IsQwen38FlashNext(*reader)) {
++    std::cerr << "Error: --dump-logits applies only to Qwen3.8-Flash-Next\n";
++    return 1;
++  }
++  if (opt.kv_cache_quant != "f16" && !IsQwen38FlashNext(*reader)) {
++    std::cerr << "Error: --kv-quant applies only to Qwen3.8-Flash-Next\n";
++    return 1;
++  }
+   if (IsDeepSeekV4Flash(*reader)) {
+     return RunDeepSeekBenchmark(opt, reader, model_load_start);
+   }
+diff --git a/src/cli/bench/bench.hpp b/src/cli/bench/bench.hpp
+index 3f94faa..10e7ba4 100644
+--- a/src/cli/bench/bench.hpp
++++ b/src/cli/bench/bench.hpp
+@@ -22,6 +22,11 @@ struct BenchOptions {
+   std::vector<std::size_t> concurrency{1};
+   std::size_t repetitions{1};
+   std::size_t validate_prefill_tokens{0};
++  std::string tokens_path;
++  std::string tokens_manifest_path;
++  std::string dump_logits_dir;
++  bool dump_sequential{false};
++  std::string kv_cache_quant{"f16"};
+   std::string speculative_backend{""};
+   std::string mtp_model_path;
+   std::string dflash_model_path;
+diff --git a/tests/cli/bench_test.cpp b/tests/cli/bench_test.cpp
+index b07a07d..d252ab3 100644
+--- a/tests/cli/bench_test.cpp
++++ b/tests/cli/bench_test.cpp
+@@ -118,9 +118,10 @@ void TestInvalidDepth() {
+ 
+   const std::array<const char*, 4> unsupported_floor = {
+       "--speculative", "dflash2", "--min-draft-tokens", "2"};
+-  Expect(!mbufo::cli::ParseBenchOptions(unsupported_floor, &error).has_value() &&
+-             error.find("min-draft-tokens") != std::string::npos,
+-         "DFlash2 rejects an unsupported minimum draft length");
++  Expect(
++      !mbufo::cli::ParseBenchOptions(unsupported_floor, &error).has_value() &&
++          error.find("min-draft-tokens") != std::string::npos,
++      "DFlash2 rejects an unsupported minimum draft length");
+   for (const char* policy : {"fixed", "adaptive", "unknown"}) {
+     const std::array<const char*, 4> args = {"--speculative", "dflash2",
+                                              "--draft-policy", policy};
+@@ -176,7 +177,7 @@ void TestFlashNextYarnRule() {
+   std::optional<mbufo::models::qwen38_flash_next::RopeScaling> scaling;
+   std::string error;
+   Expect(!mbufo::cli::ResolveFlashNextBenchYarn(*options, 262144, &scaling,
+-                                               &error) &&
++                                                &error) &&
+              error ==
+                  "--enable-yarn has no effect: context 262048 is within "
+                  "the native 262144 tokens",
+@@ -184,7 +185,7 @@ void TestFlashNextYarnRule() {
+   options->enable_yarn = false;
+   error.clear();
+   Expect(mbufo::cli::ResolveFlashNextBenchYarn(*options, 262144, &scaling,
+-                                              &error) &&
++                                               &error) &&
+              !scaling.has_value(),
+          "a benchmark within the native context leaves YaRN off");
+ 
+@@ -194,7 +195,7 @@ void TestFlashNextYarnRule() {
+   Expect(options && mbufo::cli::FlashNextBenchContext(*options) == 264097,
+          "a deep benchmark reserves past the native context");
+   Expect(!mbufo::cli::ResolveFlashNextBenchYarn(*options, 262144, &scaling,
+-                                               &error) &&
++                                                &error) &&
+              error ==
+                  "context above the native 262144 tokens needs static YaRN, "
+                  "which applies to every request; pass --enable-yarn "
+@@ -202,7 +203,7 @@ void TestFlashNextYarnRule() {
+          "a benchmark past the native context requires --enable-yarn");
+   options->enable_yarn = true;
+   Expect(mbufo::cli::ResolveFlashNextBenchYarn(*options, 262144, &scaling,
+-                                              &error) &&
++                                               &error) &&
+              scaling && scaling->original_context == 262144 &&
+              mbufo::models::qwen38_flash_next::ScaledContextLength(
+                  *scaling, 262144) >= 264097,
+@@ -213,9 +214,56 @@ void TestFlashNextYarnRule() {
+   options = mbufo::cli::ParseBenchOptions(generation);
+   Expect(options && mbufo::cli::FlashNextBenchContext(*options) == 262513,
+          "depth + generation + 1 sizes the benchmark context too");
+-  Expect(
+-      !mbufo::cli::ResolveFlashNextBenchYarn(*options, 262144, &scaling, &error),
+-      "depth + generation past the native context requires the flag");
++  Expect(!mbufo::cli::ResolveFlashNextBenchYarn(*options, 262144, &scaling,
++                                                &error),
++         "depth + generation past the native context requires the flag");
++}
++
++void TestDumpLogitsAndKvQuantOptions() {
++  const std::array<const char*, 6> valid_tokens = {
++      "--tokens", "/tmp/ids.txt", "--dump-logits",
++      "/tmp/out", "--kv-quant",   "q8"};
++  std::string error;
++  auto options = mbufo::cli::ParseBenchOptions(valid_tokens, &error);
++  Expect(options && options->tokens_path == "/tmp/ids.txt" &&
++             options->dump_logits_dir == "/tmp/out" &&
++             options->kv_cache_quant == "q8" && !options->dump_sequential,
++         "--tokens, --dump-logits, and --kv-quant q8 parse");
++
++  const std::array<const char*, 5> valid_manifest = {
++      "--tokens-manifest", "/tmp/manifest.txt", "--dump-logits", "/tmp/out",
++      "--dump-sequential"};
++  options = mbufo::cli::ParseBenchOptions(valid_manifest, &error);
++  Expect(options && options->tokens_manifest_path == "/tmp/manifest.txt" &&
++             options->dump_logits_dir == "/tmp/out" &&
++             options->dump_sequential && options->kv_cache_quant == "f16",
++         "--tokens-manifest and --dump-sequential parse with f16 default");
++
++  const std::array<const char*, 2> dump_without_tokens = {"--dump-logits",
++                                                          "/tmp/out"};
++  Expect(!mbufo::cli::ParseBenchOptions(dump_without_tokens, &error),
++         "--dump-logits without --tokens or --tokens-manifest is rejected");
++
++  const std::array<const char*, 6> both_sources = {
++      "--tokens",   "/tmp/a.txt",    "--tokens-manifest",
++      "/tmp/m.txt", "--dump-logits", "/tmp/out"};
++  Expect(!mbufo::cli::ParseBenchOptions(both_sources, &error),
++         "passing both --tokens and --tokens-manifest is rejected");
++
++  const std::array<const char*, 2> tokens_without_dump = {"--tokens",
++                                                          "/tmp/a.txt"};
++  Expect(!mbufo::cli::ParseBenchOptions(tokens_without_dump, &error),
++         "--tokens without --dump-logits is rejected");
++
++  const std::array<const char*, 6> dump_with_spec = {
++      "--tokens", "/tmp/a.txt",    "--dump-logits",
++      "/tmp/out", "--speculative", "mtp"};
++  Expect(!mbufo::cli::ParseBenchOptions(dump_with_spec, &error),
++         "--dump-logits with speculative decoding is rejected");
++
++  const std::array<const char*, 2> bad_kv = {"--kv-quant", "int4"};
++  Expect(!mbufo::cli::ParseBenchOptions(bad_kv, &error),
++         "invalid --kv-quant is rejected");
+ }
+ 
+ }  // namespace
+@@ -228,6 +276,7 @@ int main() {
+   TestInvalidDepth();
+   TestInvalidWorkload();
+   TestFlashNextYarnRule();
++  TestDumpLogitsAndKvQuantOptions();
+   std::cout << "All benchmark CLI tests passed.\n";
+   return 0;
+ }

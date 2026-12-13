@@ -1,0 +1,57 @@
+"""Print pooled client throughput and KV occupancy bounds for complete runs."""
+
+import json
+import statistics
+import sys
+from pathlib import Path
+
+from run import WAVES
+
+
+def score(path):
+    records = [
+        json.loads(line) for line in path.read_text().splitlines() if line.strip()
+    ]
+    if len({r["wave"] for r in records}) != len(records) or not set(
+        r["wave"] for r in records
+    ) <= set(WAVES):
+        raise ValueError(
+            f"{path}: expected exactly one result per wave"
+        )  # (any subset of WAVES: G = C8)
+    for concurrency in sorted({r["concurrency"] for r in records}):
+        waves = [r for r in records if r["concurrency"] == concurrency]
+        requests = [s for r in waves for s in r["requests"]]
+        assert len(requests) == max(
+            8, concurrency
+        )  # 4 waves x 2, 2 x 4, 1 x 8, or 1 x 16
+        assert {r["wave"] for r in waves} <= set(WAVES) and len(waves) >= 1
+        for r in waves:
+            assert [s["lane"] for s in r["requests"]] == WAVES[r["wave"]]
+        for s in requests:
+            assert (
+                "error" not in s and s["start"] <= s["first"] <= s["last"] <= s["end"]
+            )
+            assert (
+                0 < s["output"] <= 512 and (s["input"] or s["expected"]) + 512 <= 5000
+            )
+        total = sum(s["output"] for s in requests)
+        yield dict(
+            engine=records[0]["engine"],
+            mode=records[0]["mode"],
+            concurrency=concurrency,
+            output=total,
+            decode=(total - len(requests)) / sum(r["decode_seconds"] for r in waves),
+            end_to_end=total / sum(r["elapsed"] for r in waves),
+            median_ttft=statistics.median(s["first"] - s["start"] for s in requests),
+            min_peak_overlap=min(r["peak_overlap"] for r in waves),
+            largest_wave_tokens=max(
+                sum((s["input"] or s["expected"]) + s["output"] for s in r["requests"])
+                for r in waves
+            ),
+        )
+
+
+if __name__ == "__main__":
+    for argument in sys.argv[1:]:
+        for row in score(Path(argument)):
+            print(json.dumps(row))

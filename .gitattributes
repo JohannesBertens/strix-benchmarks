@@ -1,0 +1,5 @@
+# Keep fixture checksums identical across checkouts.
+data/** -text
+data/tokenizer.json -diff
+*.patch -text whitespace=-blank-at-eol
+*.sh text eol=lf
