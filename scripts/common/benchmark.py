@@ -153,6 +153,22 @@ def extra(engine, mode):
     return {"cache_prompt": False}
 
 
+def cached_tokens(row):
+    info = row.get("result", row)
+    usage = info.get("usage") or {}
+    counts = (
+        row.get("cached"),
+        usage.get("cached_tokens"),
+        (usage.get("prompt_tokens_details") or {}).get("cached_tokens"),
+        (info.get("timings") or {}).get("cache_n"),
+    )
+    reported = [n for n in counts if n is not None]
+    if any(type(n) is not int or n < 0 for n in reported):
+        raise ValueError(f"invalid cached token counts: {reported}")
+    # A zero in one field must not hide a cache hit in another.
+    return max(reported, default=None)
+
+
 def speed(engine, mode, out, model):
     path = out / "speed.jsonl"
     if engine in ("loom", "fastasfuck"):
@@ -183,6 +199,10 @@ def speed(engine, mode, out, model):
     ):
         raise RuntimeError(f"missing or failed speed requests: {path}")
     for r in results:
+        r["cached"] = cached_tokens(r)
+        if r["cached"]:
+            case = r.get("case") or r.get("name")
+            raise RuntimeError(f"{case}: {r['cached']} cached tokens in cold speed test")
         if "result" in r:
             info = r["result"]
             if not info.get("decode_wall") or not info.get("usage"):

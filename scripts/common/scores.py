@@ -5,6 +5,7 @@ import statistics
 import sys
 from pathlib import Path
 
+from benchmark import cached_tokens
 from run import WAVES
 
 
@@ -35,11 +36,15 @@ def score(path):
                 0 < s["output"] <= 512 and (s["input"] or s["expected"]) + 512 <= 5000
             )
         total = sum(s["output"] for s in requests)
+        cached = [cached_tokens(s) for s in requests]
         yield dict(
             engine=records[0]["engine"],
             mode=records[0]["mode"],
             concurrency=concurrency,
             output=total,
+            cached_tokens=sum(cached) if None not in cached else None,
+            cached_requests=sum(bool(n) for n in cached),
+            cache_unreported=cached.count(None),
             decode=(total - len(requests)) / sum(r["decode_seconds"] for r in waves),
             end_to_end=total / sum(r["elapsed"] for r in waves),
             median_ttft=statistics.median(s["first"] - s["start"] for s in requests),

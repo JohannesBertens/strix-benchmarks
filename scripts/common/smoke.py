@@ -24,8 +24,10 @@ class Handler(BaseHTTPRequestHandler):
         self.send_response(200)
         self.end_headers()
         n = req["max_tokens"]
+        cached = req.get("stream") or os.getenv("TEST_RUN") == "cached"
         usage = dict(
             prompt_tokens=42,
+            prompt_tokens_details={"cached_tokens": 3 if cached else 0},
             completion_tokens=n,
             prompt_tokens_per_second=42,
             completion_tokens_per_second=10,
@@ -69,9 +71,26 @@ if __name__ == "__main__":
         proc.check_returncode()
         dest = Path(proc.stdout.splitlines()[0])
         assert len((dest / "speed/speed.jsonl").read_text().splitlines()) == 6
-        assert len((dest / "waves/scores.jsonl").read_text().splitlines()) == 4
+        scores = [
+            json.loads(line)
+            for line in (dest / "waves/scores.jsonl").read_text().splitlines()
+        ]
+        assert [s["cached_tokens"] for s in scores] == [24, 24, 24, 48]
+        assert [s["cached_requests"] for s in scores] == [8, 8, 8, 16]
+        assert all(s["cache_unreported"] == 0 for s in scores)
         stats = json.loads((dest / "kld/scores.json").read_text())["symmetric_topk"]
         assert stats[-1]["positions"] == 1179
+        cached = subprocess.run(
+            ["scripts/llama.cpp/benchmark.sh", "speed"],
+            env=dict(env, TEST_RUN="cached"),
+            cwd=root,
+            capture_output=True,
+            text=True,
+        )
+        assert cached.returncode == 1 and "3 cached tokens" in cached.stderr
+        failed = Path(cached.stdout.splitlines()[0]) / "speed"
+        assert (failed / "speed.jsonl").exists()
+        assert not (failed / "summary.json").exists()
         print(
             "Simulated launch, six prompts, eight waves, full collection and scoring passed."
         )
