@@ -1,0 +1,170 @@
+[
+  {
+    "name": "prose_4k",
+    "wall_s": 4.694514528848231,
+    "gen": "# The Slow Grammar of Storage\n\nA cluster that has been running for years develops habits the way a body develops habits. The way a hand reaches for a coffee cup before the eyes are fully open, the way a particular queue drains before another, the way heat accumulates in a corner of the rack that nobody ever quite cools evenly \u2014 these become so natural to the machine that they stop registering as anomalies and start registering as character. The engineering culture that tends such a cluster must decide, again and again, whether what looks like character is actually drift, and whether what looks like drift is actually the system finding its true shape under pressure.",
+    "finish": "length",
+    "usage": {
+      "prompt_tokens": 3709,
+      "completion_tokens": 128,
+      "total_tokens": 3837,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "completion_tokens_details": {
+        "reasoning_tokens": 0
+      }
+    },
+    "timings": {
+      "prompt_n": 3709,
+      "prompt_ms": 1586.2,
+      "prompt_per_second": 2338.293,
+      "predicted_n": 128,
+      "predicted_ms": 3103.0,
+      "predicted_per_second": 41.25
+    },
+    "cached": 0,
+    "prefill_tps": 2338.293,
+    "decode_tps": 41.25
+  },
+  {
+    "name": "code_4k",
+    "wall_s": 4.178888778667897,
+    "gen": "## Analysis\n\nThe task requires a bounded slab cache with:\n- Fixed-capacity slab pool (static array)\n- Intrusive LRU eviction (doubly-linked list via indices)\n- `find`, `insert`, `erase` returning `std::optional`\n- No exceptions, explicit bounds checks\n- Style matching the reference modules (namespace, `noexcept`, `kCap`/`kMask`, `push`-style API)\n\n## Implementation\n\n```cpp\n#pragma once\n#include <cstddef>\n#include <cstdint>\n#include <optional>\n\nnamespace infra::slab_cache {\n\n",
+    "finish": "length",
+    "usage": {
+      "prompt_tokens": 5119,
+      "completion_tokens": 128,
+      "total_tokens": 5247,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "completion_tokens_details": {
+        "reasoning_tokens": 0
+      }
+    },
+    "timings": {
+      "prompt_n": 5119,
+      "prompt_ms": 2251.5,
+      "prompt_per_second": 2273.595,
+      "predicted_n": 128,
+      "predicted_ms": 1925.4,
+      "predicted_per_second": 66.48
+    },
+    "cached": 0,
+    "prefill_tps": 2273.595,
+    "decode_tps": 66.48
+  },
+  {
+    "name": "prose_32k",
+    "wall_s": 16.4162285909988,
+    "gen": "# The Slow Erosion of Margin: How Clusters Age Beyond Their Design Envelopes\n\nEvery long-lived storage cluster begins its life inside a comfortable envelope. Engineers provision headroom for thermal dissipation, queue depths stay shallow, and the gap between median and tail latency remains narrow enough that monitoring dashboards look like calm water. But clusters do not stay young. They accumulate tenants, absorb workload shapes that no one designed for, and drift\u2014almost imperceptibly\u2014toward the edges of their physical and architectural limits. The interesting question is not whether this drift happens, but why the organization's incentives and cultural assumptions make it nearly",
+    "finish": "length",
+    "usage": {
+      "prompt_tokens": 31309,
+      "completion_tokens": 128,
+      "total_tokens": 31437,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "completion_tokens_details": {
+        "reasoning_tokens": 0
+      }
+    },
+    "timings": {
+      "prompt_n": 31309,
+      "prompt_ms": 13291.9,
+      "prompt_per_second": 2355.495,
+      "predicted_n": 128,
+      "predicted_ms": 3119.8,
+      "predicted_per_second": 41.028
+    },
+    "cached": 0,
+    "prefill_tps": 2355.495,
+    "decode_tps": 41.028
+  },
+  {
+    "name": "code_32k",
+    "wall_s": 20.316526771057397,
+    "gen": "```cpp\n#pragma once\n#include <cstddef>\n#include <cstdint>\n#include <optional>\n#include <cassert>\n#include <cstring>\n\nnamespace infra::cache {\n\nstruct SlabEntry {\n    uint64_t key   = 0;\n    uint64_t value = 0;\n    uint32_t epoch = 0;\n    uint32_t next  = 0;   // index of next in LRU list (MRU end), UINT32_MAX = sentinel\n    uint32_t prev  = 0;   // index of prev in L",
+    "finish": "length",
+    "usage": {
+      "prompt_tokens": 43481,
+      "completion_tokens": 128,
+      "total_tokens": 43609,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "completion_tokens_details": {
+        "reasoning_tokens": 0
+      }
+    },
+    "timings": {
+      "prompt_n": 43481,
+      "prompt_ms": 18596.9,
+      "prompt_per_second": 2338.078,
+      "predicted_n": 128,
+      "predicted_ms": 1715.1,
+      "predicted_per_second": 74.631
+    },
+    "cached": 0,
+    "prefill_tps": 2338.078,
+    "decode_tps": 74.631
+  },
+  {
+    "name": "prose_128k",
+    "wall_s": 59.76739817857742,
+    "gen": "# The Slow Erosion of Margin: How Clusters Age Under Their Own Weight\n\nThere is a particular kind of failure that never announces itself. It does not arrive with the drama of a crashed controller or the sudden silence of a dead disk. Instead, it creeps in through the seams between what engineers intended a system to do and what the system actually does when left alone long enough to find its own equilibrium. The field notes from any serious storage cluster tell the same story over and over, told in different units and different pods, as though the cluster itself is trying to communicate something its operators keep half-hearing.\n\nConsider the",
+    "finish": "length",
+    "usage": {
+      "prompt_tokens": 126166,
+      "completion_tokens": 128,
+      "total_tokens": 126294,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "completion_tokens_details": {
+        "reasoning_tokens": 0
+      }
+    },
+    "timings": {
+      "prompt_n": 126166,
+      "prompt_ms": 56876.5,
+      "prompt_per_second": 2218.245,
+      "predicted_n": 128,
+      "predicted_ms": 2878.3,
+      "predicted_per_second": 44.471
+    },
+    "cached": 0,
+    "prefill_tps": 2218.245,
+    "decode_tps": 44.471
+  },
+  {
+    "name": "code_128k",
+    "wall_s": 84.6866145147942,
+    "gen": "# pragma once\n\n#include <cstddef>\n#include <cstdint>\n#include <optional>\n#include <cassert>\n#include <cstring>\n\nnamespace infra::cache {\n\nstruct SlabEntry {\n    uint64_t key = 0;\n    uint64_t value = 0;\n    uint32_t epoch = 0;\n    bool live = false;\n    uint32_t lru_prev = 0;\n    uint32_t lru_next = 0;\n    uint32_t slab_idx = 0;\n};\n\nclass BoundedSlabCache",
+    "finish": "length",
+    "usage": {
+      "prompt_tokens": 175573,
+      "completion_tokens": 128,
+      "total_tokens": 175701,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "completion_tokens_details": {
+        "reasoning_tokens": 0
+      }
+    },
+    "timings": {
+      "prompt_n": 175573,
+      "prompt_ms": 82869.4,
+      "prompt_per_second": 2118.671,
+      "predicted_n": 128,
+      "predicted_ms": 1803.0,
+      "predicted_per_second": 70.993
+    },
+    "cached": 0,
+    "prefill_tps": 2118.671,
+    "decode_tps": 70.993
+  }
+]

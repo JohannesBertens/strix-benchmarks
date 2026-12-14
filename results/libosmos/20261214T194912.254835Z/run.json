@@ -1,0 +1,13 @@
+{
+  "engine": "libosmos",
+  "version": "0.29.3",
+  "mode": "mtp",
+  "attached": false,
+  "options": {
+    "MODELS": "$HOME/models",
+    "OSMOS_PACK": "$REPO/.cache/libosmos-cold-Jx55ht"
+  },
+  "phases": {
+    "speed": "complete"
+  }
+}
