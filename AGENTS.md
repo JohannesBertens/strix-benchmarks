@@ -9,6 +9,7 @@ Keep inputs fixed so measurements can be reproduced across engine versions.
 - `scripts/common/env.sh` supplies shared shell defaults. Historical launchers live in each engine’s `archive/`.
 - `data/` holds immutable fixtures, tokenizer, checksums and BF16 references.
 - `results/<engine>/<UTC timestamp>/` contains run.json and phase evidence. Never edit measurements by hand.
+- New runs are ignored by default. Maintainers should review a sanitized export and stage only selected evidence for direct publication.
 - `.cache/` holds local builds. Model weights stay outside Git.
 
 ## Working rules

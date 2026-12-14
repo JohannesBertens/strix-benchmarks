@@ -1,12 +1,40 @@
+# Python environments, bytecode and tooling
 .venv/
+venv/
 __pycache__/
-.cache/
+*.py[cod]
+.pytest_cache/
 .ruff_cache/
-results/.lock
-results/verify/
-results/simulation/
-results/**/work/
-results/**/package/
-results/**/rows/
-results/**/ids/
-results/**/cid
+.mypy_cache/
+.coverage
+htmlcov/
+
+# Host-specific configuration, credentials and editor state
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.p12
+*.pfx
+.netrc
+.DS_Store
+.idea/
+.vscode/
+*.swp
+
+# Engine builds, weights and incomplete downloads
+.cache/
+build/
+*.gguf
+*.gguf_file
+*.safetensors
+*.hgn
+*.faf
+*.part
+*.log
+
+# Raw runs may contain host paths, addresses, local configs and binary dumps.
+# Maintainers publish reviewed files explicitly. Tracked reports stay visible.
+results/*
+!results/.gitkeep
