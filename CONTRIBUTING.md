@@ -49,3 +49,5 @@ gh pr create --base main --web
 For a fork, fetch the upstream repository and use `upstream/main` in the checks. Push to your fork and select this repository’s `main` as the PR base. Give the PR a specific title and fill in the [template](.github/pull_request_template.md). Include the version, configuration, commands, expected behavior, observed behavior and any checks you could not run. Explain whether past results remain comparable.
 
 The [scope check](.github/pr_scope.py) accepts edits to existing approved files. It closes PRs with disallowed paths, mixed scopes or changes to multiple engine directories. Check the Actions log for the reason, clean up the branch, rerun the local check and reopen the PR. Reviewers inspect the actual diff for scope, reproducibility and unintended changes to measurements. Push follow-up commits to the same branch.
+
+Merging into `main` requires a current branch, a passing **PR scope** status, resolved review threads and an approving review. New commits dismiss stale approvals. Maintainers publish official results directly from a verified run. Force pushes and deletion of `main` are disabled.
