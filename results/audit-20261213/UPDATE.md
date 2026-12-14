@@ -1,6 +1,8 @@
 # Qwen4 release comparison · 14 December 2026
 
-**libosmos MTP showed the largest gain.** At 16 concurrent clients, decode went from 136.3 → 218.8 tokens/s (+60.6%). A second run reached 224.8. End-to-end throughput went from 127.9 → 188.7 tokens/s. All three runs overlapped 16 requests and returned 8,192 tokens.
+**With prompt reuse disabled, libosmos MTP gained 6.7% at 16 clients.** Decode rose from 136.2 to 145.4 tokens/s and reached 145.6 on repeat. End-to-end throughput rose from 133.0 to 142.2 tokens/s. All three C16 runs overlapped 16 requests and returned 8,192 tokens.
+
+The original 0.29.3 MTP runs reused all but one input token per request. The 0.29.0 baseline reported zero reuse. That mismatch invalidated the original 60.6% C16 gain and the apparent prefill collapse. The tables below use fresh runs of both versions with conversation caching disabled. All 132 requests reported zero cached tokens. Peak overlap reached 2, 4, 8 and 16 at the corresponding loads.
 
 This extends the [initial suite](REPORT.md) with the three releases available at the 16:01 CET recheck. Each baseline was measured earlier on the same host. The extension covers 44 primary speed cases, 36 concurrency points, eight KLD captures, 16 upstream libstrix points and two million-token lookups. Independent repeats added six speed cases and four concurrency points.
 
@@ -12,7 +14,9 @@ This extends the [initial suite](REPORT.md) with the three releases available at
 
 ## Single requests
 
-Rates are tokens/s. Each cell compares medians. Changes are medians of the per-prompt percentage changes. Every prompt length matched and each response contained 128 tokens. libstrix runs two 4k cases with an 8,192-token limit. The other engines run prose and code at 4k, 32k and 128k. [Per-prompt data](update-speed.csv)
+Rates are tokens/s. Each cell compares medians. Changes are medians of the per-prompt percentage changes. Every prompt length matched and each response contained 128 tokens. libstrix runs two 4k cases with an 8,192-token limit. The other engines run prose and code at 4k, 32k and 128k.
+
+For libosmos MTP, see the cold speed summaries for [0.29.0](../libosmos/20261214T194510.459179Z/speed/summary.json) and [0.29.3](../libosmos/20261214T194912.254835Z/speed/summary.json). The [original per-prompt CSV](update-speed.csv) retains the superseded MTP rows.
 
 | Profile | Prefill | Change | Decode | Change | Same output |
 |---|---|---|---|---|---|
@@ -22,7 +26,7 @@ Rates are tokens/s. Each cell compares medians. Changes are medians of the per-p
 | crucible-mtp | 3966.9 → 2413.1 | -38.1% | 108.5 → 99.3 | -7.0% | 0/6 |
 | crucible-mtp-fullhead | 3957.8 → 2410.8 | -38.0% | 94.6 → 89.6 | -7.2% | 0/6 |
 | libosmos-ar | 1983.7 → 2249.0 | +14.4% | 30.4 → 29.9 | -0.2% | 6/6 |
-| libosmos-mtp | 2024.8 → 1.0 | -100.0% | 55.4 → 56.7 | +2.2% | 6/6 |
+| libosmos-mtp | 2014.0 → 2305.8 | +14.4% | 55.5 → 55.5 | +0.6% | 6/6 |
 | libstrix-fp8-ar | 3559.6 → 3552.9 | +0.2% | 50.7 → 50.7 | +0.0% | 0/2 |
 | libstrix-fp8-mtp | 3418.0 → 3562.5 | +4.3% | 65.7 → 66.9 | +1.7% | 0/2 |
 | libstrix-int4-ar | 3493.2 → 3579.6 | +3.0% | 59.4 → 59.4 | -0.1% | 1/2 |
@@ -32,7 +36,9 @@ All 12 libosmos primary responses matched. Crucible changed all 24 output sequen
 
 ## Concurrent decode
 
-The C2, C4, C8 and C16 columns give updated tokens/s with change from the earlier build. The last columns compare C16 decode and end-to-end throughput. Check rows are repeats. [Overlap, response lengths and time to first token](update-waves.csv)
+The C2, C4, C8 and C16 columns give updated tokens/s with change from the earlier build. The last columns compare C16 decode and end-to-end throughput. Check rows are repeats.
+
+For libosmos MTP, see the cold concurrency scores for [0.29.0](../libosmos/20261214T193725.091549Z/waves/scores.jsonl), [0.29.3](../libosmos/20261214T194130.498193Z/waves/scores.jsonl) and the [0.29.3 repeat](../libosmos/20261214T195250.592321Z/waves/scores.jsonl). The [original concurrency CSV](update-waves.csv) retains the superseded MTP rows.
 
 | Profile | C2 | C4 | C8 | C16 | C16 decode | C16 end to end | C16 overlap |
 |---|---|---|---|---|---|---|---|
@@ -40,8 +46,8 @@ The C2, C4, C8 and C16 columns give updated tokens/s with change from the earlie
 | crucible-dflash2 | 128.1 (+24.1%) | 148.8 (+18.0%) | 154.9 (+13.7%) | 185.4 (+10.7%) | 167.5 → 185.4 | 164.6 → 181.5 | 16 → 16 |
 | crucible-mtp | 122.9 (+2.6%) | 154.9 (+2.1%) | 174.2 (-1.4%) | 217.3 (+7.7%) | 201.8 → 217.3 | 197.3 → 211.3 | 16 → 16 |
 | libosmos-ar | 48.3 (+1.9%) | 69.5 (+3.0%) | 89.9 (+5.4%) | 118.1 (+8.3%) | 109.1 → 118.1 | 103.8 → 112.2 | 16 → 16 |
-| libosmos-mtp | 87.8 (+15.5%) | 120.9 (+27.6%) | 182.2 (+45.2%) | 218.8 (+60.6%) | 136.3 → 218.8 | 127.9 → 188.7 | 16 → 16 |
-| libosmos-mtp-check | 87.0 (+14.4%) | 120.3 (+27.0%) | 182.6 (+45.5%) | 224.8 (+65.0%) | 136.3 → 224.8 | 127.9 → 191.9 | 16 → 16 |
+| libosmos-mtp | 78.5 (+12.5%) | 99.8 (+6.9%) | 131.5 (+7.3%) | 145.4 (+6.7%) | 136.2 → 145.4 | 133.0 → 142.2 | 16 → 16 |
+| libosmos-mtp-check | 78.6 (+12.6%) | 99.0 (+6.1%) | 131.3 (+7.2%) | 145.6 (+6.9%) | 136.2 → 145.6 | 133.0 → 142.4 | 16 → 16 |
 | libstrix-fp8-ar | 67.5 (-2.4%) | 94.5 (+0.4%) | 117.7 (+1.0%) | 147.9 (+2.4%) | 144.5 → 147.9 | 142.2 → 145.7 | 16 → 16 |
 | libstrix-fp8-mtp | 91.6 (+4.6%) | 121.4 (+5.1%) | 147.9 (+4.3%) | 161.9 (-6.5%) | 173.1 → 161.9 | 169.8 → 158.7 | 16 → 16 |
 | libstrix-int4-ar | 68.5 (+0.6%) | 108.4 (+4.4%) | 122.0 (-5.0%) | 159.0 (+2.0%) | 156.0 → 159.0 | 153.0 → 156.0 | 16 → 16 |
@@ -86,7 +92,7 @@ Found means the response contained the key. Exact requires the key alone. Times 
 
 The [build record](update-verified.txt) lists the Crucible archive, server, plugin and native client hashes, libosmos build hashes, and the matching local and registry libstrix image digests. Crucible ships the unified server and plugin. The native timing client was built from the same tagged source. The libstrix memory guard interrupted early FP8 attempts during compilation. The tables use successful phases only, with FP8 timing repeated after compilation.
 
-Run `.venv/bin/python results/audit-20261213/compare.py --update` from the repository root to regenerate the five CSVs using the included evidence.
+Follow the [cold libosmos instructions](../../README.md#cold-libosmos-runs) to reproduce the corrected MTP rows. The reruns used eight parallel slots for speed and 16 for waves. The initial comparison script reads the original [run list](progress). Running `.venv/bin/python results/audit-20261213/compare.py --update` from the repository root regenerates the five original CSVs, including the superseded libosmos MTP speed and concurrency rows.
 
 ### Why libosmos slows after 524,288 tokens
 

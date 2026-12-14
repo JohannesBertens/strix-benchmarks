@@ -13,7 +13,7 @@ This project measures how quickly nine active inference engines run Qwen4-35B-A3
 | How close are predictions to BF16? | Top-20 KL divergence, top-choice agreement and high-confidence disagreements | `kld/scores.txt` and `kld/coverage.json` |
 | Can it retrieve a key buried in a long prompt? | Time to first text and whether the answer contains only the requested key | `needle/needle.json` |
 
-Start with `results/<engine>/<UTC timestamp>/run.json`. Check the model, quantization, mode, slot count and completed phases before comparing runs. Higher throughput is better. Lower latency and divergence are better. The BF16 repeat measures how much the reference itself changes with microbatch size. This quality test covers the next token, so it cannot establish the correctness of a whole answer.
+Start with `results/<engine>/<UTC timestamp>/run.json`. Check the model, quantization, mode, slot count, prompt cache usage and completed phases before comparing runs. Higher throughput is better. Lower latency and divergence are better. The BF16 repeat measures how much the reference itself changes with microbatch size. This quality test covers the next token, so it cannot establish the correctness of a whole answer.
 
 The [engine profiles](#engine-profiles) describe the launchers in `scripts/`. The [data guide](#data-and-results) explains the fixed inputs in `data/` and the evidence under `results/`.
 
@@ -64,6 +64,25 @@ The default mode is `ar`. All profiles also accept `MODE=mtp`. Gufo, Crucible an
 
 Run `scripts/libosmos/build.sh` to build the pinned upstream API, worker and logit reader for gfx1151. Set `ROCM_PATH` to override `$HOME/rocm/rocm`.
 
+### Cold libosmos runs
+
+The [December MTP comparison](results/audit-20261213/UPDATE.md) disabled conversation caching on both versions. A new server can reuse prompts saved on disk. To reproduce the comparison, copy the pack’s `osmos.json` into a separate directory, keep the model and engram paths absolute, and set `"slots": {"keep": false}` in the copy. Point `OSMOS_PACK` at that directory. This leaves the original pack and saved conversations intact. `OSMOS_COLD` controls the KLD reader only.
+
+This example assumes the copy is in `.cache/libosmos-cold/`. With both builds installed and the GPU reserved, run from the repository root.
+
+```bash
+export OSMOS_PACK="$PWD/.cache/libosmos-cold"
+for phase in waves speed; do
+  MODE=mtp scripts/libosmos/archive/0.29.0/benchmark.sh "$phase"
+  MODE=mtp scripts/libosmos/benchmark.sh "$phase"
+done
+MODE=mtp scripts/libosmos/benchmark.sh waves
+```
+
+Check for `cached: 0` on all six speed rows and `cached_tokens: 0` with `cache_unreported: 0` at every concurrency level.
+
+### Offline scoring and retrieval
+
 For libosmos KLD, `scripts/libosmos/build.sh` builds a resident worker that loads the model once. Each prefix gets a new sequence with no shared KV state. The worker reads only the target position and preserves the standalone tool’s log-probability format. The runner uses the slower standalone CLI if the worker is absent or `OSMOS_COLD=1` is set. Set `OSMOS_VALIDATE=1` to compare the first and longest prefixes against the standalone CLI automatically. For a larger set of controls, set `OSMOS_CHECK_REFS` to a standalone capture’s `kld/work/ref` directory. Every matching control must be byte-identical before scoring begins. The check saves hashes in `kld/equivalence.json`.
 
 The separate `needle` phase repeats the 1,048,032-token lookup from `data/retrieval/` on Gufo, Halogen, PaoAI, FastAsFuck, libosmos, Loom or native Crucible AR. Run it explicitly, for example `MODE=mtp scripts/halogen/benchmark.sh needle`. Inspect `needle/needle.json` for both retrieval and exact-answer success.
@@ -77,7 +96,8 @@ Each `archive/` holds older release or package launchers where a prior recipe wa
 ## Data and results
 
 - `data/speed/` contains the six cold prose and code fixtures and their token IDs. Speed requests generate up to 128 tokens. The 8k libstrix profile uses only the two short prompts. Crucible CLI excludes the first token from decode. Streamed tests use observed first-text latency.
-- `data/waves/` contains four prompts and expected token counts for eight waves at 2, 4, 8 and 16 clients. Each request generates up to 512 tokens. Inspect peak overlap before comparing queued and fully parallel runs.
+- HTTP speed runs fail if any response reports cached prompt tokens. The runner preserves `speed/speed.jsonl` and records the error in `run.json`. Check the cache settings and retry only `speed`. In successful summaries, `cached` is the reported count per request. A null or missing value means cache use is unknown.
+- `data/waves/` contains four prompts and expected token counts for eight waves at 2, 4, 8 and 16 clients. Each request generates up to 512 tokens. Inspect peak overlap before comparing queued and fully parallel runs. In `waves/scores.jsonl`, each concurrency level reports the number of requests with cache hits (`cached_requests`), the number missing cache counts (`cache_unreported`) and the total reused prompt tokens (`cached_tokens`). The total is null if any request lacks a count. Waves with cache hits remain valid for comparisons with equivalent cache use.
 - `data/quality.jsonl` contains 1,180 WikiText prefixes, token IDs, and held-out text. `data/bf16/` holds the original BF16 teacher and microbatch repeat, each with up to 200 token probabilities per position. The reference has 1,179 usable positions. `data/halogen-http.jsonl` is a historical cross-check used by the native driver. The local tokenizer and SHA-256 manifest make the inputs verifiable.
 - `results/<engine>/<UTC timestamp>/` contains run.json and phase subfolders. Look for speed/summary.json, waves/scores.jsonl and kld/scores.json. The latter reports symmetric top-20 KL in nats, agreement, flips and confidence intervals. Check coverage.json before comparing partial captures. The validation requires all 1,180 responses and a distribution on every one of the 1,179 usable teacher positions. The scorer supports additional high-k estimates when available. Single-token KL measures the target distribution, including on draft-enabled configurations.
 - Halogen measures both chunk sizes 8 and 1,024. Halogen’s offline run can take about two hours. Loom exports native logits. Intermediate dumps can consume multiple GB. Git keeps raw JSONL, summaries and other evidence visible. Binary dumps, launch logs and temporary model copies are ignored. Maintainers check for local paths and private data before publishing.
