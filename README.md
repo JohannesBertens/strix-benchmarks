@@ -1,6 +1,6 @@
 # Strix benchmarks
 
-This project measures how quickly ten inference engines run Qwen4-35B-A3B on AMD Strix Halo (gfx1151) and how closely their next-token predictions match a BF16 reference. It keeps prompts, reference probabilities and measurement code together so a new release can be compared with an earlier run.
+This project measures how quickly nine active inference engines run Qwen4-35B-A3B on AMD Strix Halo (gfx1151) and how closely their next-token predictions match a BF16 reference. It keeps prompts, reference probabilities and measurement code together so a new release can be compared with an earlier run.
 
 ## What to look at
 
@@ -31,7 +31,7 @@ MODE=mtp QUANT=q4 scripts/gufo/benchmark.sh all
 
 Reserve the GPU before a real run. The scripts leave production services alone. Managed runs require port 18088 to be free and take a lock under `results/`. A different service on another port can still consume GPU memory.
 
-Every engine directory under `scripts/` has the same two entry points.
+Every active engine directory under `scripts/` has the same two entry points.
 
 - `benchmark.sh [all|speed|waves|kld]` defaults to all three phases for one configuration. It launches each server, checks the model list and worker readiness and stops the server it started. Native tests run directly. Use `--plan` to inspect the commands without starting a model.
 - `start.sh [speed|waves|kld]` starts a foreground server, defaulting to the single-request profile. In a second terminal, run `benchmark.sh speed --attached` with the same environment to use it. Attached mode leaves the server running. Stop it before changing profiles or running offline KLD. The attached Crucible speed test uses HTTP, while the managed test uses native CLI timing.
@@ -40,21 +40,19 @@ Every engine directory under `scripts/` has the same two entry points.
 MODE=mtp SLOTS=16 scripts/halogen/benchmark.sh waves
 MODE=dflash2 QUANT=q8 scripts/gufo/benchmark.sh speed
 QUANT=int4 MODE=mtp scripts/libstrix/benchmark.sh kld
-KV=q8 scripts/mbufo/benchmark.sh all
 MODE=dflash2 PRESET=vision-dflash-1m-c8 scripts/loom/benchmark.sh all
 scripts/gufo/archive/0.41.0/benchmark.sh --plan
 ```
 
 ## Engine profiles
 
-The default mode is `ar`. All profiles also accept `MODE=mtp`. Gufo, Crucible, Loom and MBufo support `MODE=dflash2`. The table lists the measured versions targeted by these recipes. Supply the matching native binaries and model files when moving to another host.
+The default mode is `ar`. All profiles also accept `MODE=mtp`. Gufo, Crucible and Loom support `MODE=dflash2`. The table lists the measured versions targeted by these recipes. Supply the matching native binaries and model files when moving to another host.
 
 | Directory | Version | Configuration and prerequisites |
 |---|---|---|
 | [gufo](scripts/gufo/) | 0.42.0 | Podman. `QUANT=q4` or `q8` under `unsloth-400b9113`, or `ud8` under `unsloth/Qwen4-35B-A3B-GGUF`. DFlash2 uses `gufo-dflash2`. |
 | [crucible](scripts/crucible/) | 0.44.19 | Run `scripts/crucible/install.sh` for checksum-verified binaries, or set `CRUCIBLE_BIN` to their directory. Set `CRUCIBLE_MODEL` for a different EXL3 package. `FULL_HEAD=1` selects the full MTP head for native speed. |
 | [halogen](scripts/halogen/) | 0.23.4 | HT4 with v2 drafter, n-gram table and tokenizer under `$HOME/halogen-models-qwen4` or `HALOGEN_MODELS`. Pull `ghcr.io/peonist-ai/halogen-flash-server:0.23.4` before offline KLD. Use `SLOTS=8` or `16` for waves. |
-| [mbufo](scripts/mbufo/) | 0.48.0 | Run `scripts/mbufo/build.sh` for the pinned CLI with logits export and its Podman image. Q4_K_XL under `unsloth/Qwen4-35B-A3B-GGUF`. Default `KV=q8` because `k8v4` regressed on this model. AR uses eight slots because 16 failed. Maximum context 262,144. |
 | [libstrix](scripts/libstrix/) | vLLM 0.3.3 | Resident PLE, FP8 KV, 8,192 context. `QUANT=fp8` uses Qwen FP8 MTP1207, `int4` uses asf0 GPTQ with W4 rescore. MTP uses depth two. |
 | [llama.cpp](scripts/llama.cpp/) | v1.1.1 | HIP `LLAMA_SERVER`, default `$HOME/llama.cpp-vanilla/build-hip/bin/llama-server`. Same GGUF choices as Gufo. |
 | [paoai](scripts/paoai/) | 2.2.0 | Pinned engine image, STRIX 1.0 weights, Q4 or Q8 GGUF with separate PLE table under `PaoAI/Qwen4-35B-A3B-PaoAI-STRIX-GGUF`. Four slots for waves. |
@@ -64,9 +62,13 @@ The default mode is `ar`. All profiles also accept `MODE=mtp`. Gufo, Crucible, L
 
 Run `scripts/libosmos/build.sh` to build the pinned upstream API, worker and logit reader for gfx1151. Set `ROCM_PATH` to override `$HOME/rocm/rocm`.
 
-The separate `needle` phase repeats the 1,048,032-token lookup from `data/retrieval/` on Gufo, Halogen, PaoAI, FastAsFuck, libosmos, Loom or native Crucible AR. MBufo uses a 253,391-token excerpt with the same key and question. Run it explicitly, for example `MODE=mtp scripts/halogen/benchmark.sh needle`. Inspect `needle/needle.json` for both retrieval and exact-answer success.
+The separate `needle` phase repeats the 1,048,032-token lookup from `data/retrieval/` on Gufo, Halogen, PaoAI, FastAsFuck, libosmos, Loom or native Crucible AR. Run it explicitly, for example `MODE=mtp scripts/halogen/benchmark.sh needle`. Inspect `needle/needle.json` for both retrieval and exact-answer success.
 
 Each `archive/` holds older release or package launchers where a prior recipe was available. They reuse the current measurement code and select historical images, model folders or binaries. Old assets must still be installed. An archived profile does not guarantee bit-for-bit reproduction of historical defaults. The archive is empty for llama.cpp.
+
+## Archived engines
+
+[MBufo](scripts/mbufo/README.md) is paused because inference slows down above 256k tokens (262,144 tokens). The active suite skips it. Prior speed, retrieval and KLD results remain available for historical comparison. The last run used a 253,391-token retrieval prompt. It did not measure throughput above the limit.
 
 ## Data and results
 
@@ -74,5 +76,5 @@ Each `archive/` holds older release or package launchers where a prior recipe wa
 - `data/waves/` contains four prompts and expected token counts for eight waves at 2, 4, 8 and 16 clients. Each request generates up to 512 tokens. Inspect peak overlap before comparing queued and fully parallel runs.
 - `data/quality.jsonl` contains 1,180 WikiText prefixes, token IDs, and held-out text. `data/bf16/` holds the original BF16 teacher and microbatch repeat, each with up to 200 token probabilities per position. The reference has 1,179 usable positions. `data/halogen-http.jsonl` is a historical cross-check used by the native driver. The local tokenizer and SHA-256 manifest make the inputs verifiable.
 - `results/<engine>/<UTC timestamp>/` contains run.json and phase subfolders. Look for speed/summary.json, waves/scores.jsonl and kld/scores.json. The latter reports symmetric top-20 KL in nats, agreement, flips and confidence intervals. Check coverage.json before comparing partial captures. The validation requires all 1,180 responses and a distribution on every one of the 1,179 usable teacher positions. The scorer supports additional high-k estimates when available. Single-token KL measures the target distribution, including on draft-enabled configurations.
-- Halogen measures both chunk sizes 8 and 1,024. Libosmos reloads the model for each prefix. Allow hours for these offline tests. MBufo and Loom export native logits. Intermediate dumps can consume multiple GB and are ignored by Git. Raw JSONL measurements and summaries can be committed.
+- Halogen measures both chunk sizes 8 and 1,024. Libosmos reloads the model for each prefix. Allow hours for these offline tests. Loom exports native logits. Intermediate dumps can consume multiple GB and are ignored by Git. Raw JSONL measurements and summaries can be committed.
 - A failed phase records its error in run.json. The runner tries the remaining phases and returns a nonzero exit status for a failed or incomplete run. The CPU-only `.venv/bin/python scripts/common/smoke.py` exercises the HTTP pipeline with a simulated server and writes only under `results/simulation/`. It requires port 18088 to be free.

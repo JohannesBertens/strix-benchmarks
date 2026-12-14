@@ -16,7 +16,7 @@ Keep inputs fixed so measurements can be reproduced across engine versions.
 - A PR may change one engine’s startup parameters OR one benchmark behavior. Never include results in a PR.
 - Preserve the original capture on failure. Diagnose from run.json and logs, then retry only the failed phase.
 - Never stop production services or reserve a live GPU without authorization. Check port 18088 and GPU availability.
-- Preserve the MBufo context ceiling of 262,144 tokens. Report actual concurrency overlap and KLD coverage.
+- Skip archived MBufo in all scheduled runs. Its slowdown above 262,144 tokens is documented in scripts/mbufo/README.md. Report actual concurrency overlap and KLD coverage.
 
 ## Check from repository root
 - `.venv/bin/python scripts/common/verify.py` checks inputs, launch plans and the BF16 repeat on CPU.

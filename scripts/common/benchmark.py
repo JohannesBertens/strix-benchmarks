@@ -22,7 +22,6 @@ VERSIONS = {
     "crucible": "0.44.19",
     "gufo": "0.42.0",
     "halogen": "0.23.4",
-    "mbufo": "0.48.0",
     "loom": "0.3.0",
     "libstrix": "0.3.3",
     "libosmos": "0.29.0",
@@ -30,7 +29,14 @@ VERSIONS = {
     "paoai": "2.2.0",
     "fastasfuck": "1.8.0",
 }
+ARCHIVED = {"mbufo": "0.48.0"}
 OFFLINE = {"libosmos", "mbufo", "loom", "halogen"}
+
+
+def launcher(engine):
+    if engine in ARCHIVED:
+        return f"scripts/{engine}/archive/{ARCHIVED[engine]}/start.sh"
+    return f"scripts/{engine}/start.sh"
 
 
 def write(path, obj):
@@ -59,7 +65,7 @@ def endpoint(engine, phase, out, attached):
         if not attached:
             unoccupied()
             proc = sp.Popen(
-                [f"scripts/{engine}/start.sh", phase],
+                [launcher(engine), phase],
                 env=dict(os.environ, OUT=str(out)),
                 stdout=log,
                 stderr=sp.STDOUT,
@@ -267,7 +273,7 @@ def offline(engine, mode, out):
                 name = f"ids/{i:04d}.txt"
                 (out / name).write_text(",".join(map(str, r["ids"])) + "\n")
                 print("/work/" + name, file=manifest)
-        run("scripts/mbufo/start.sh", "kld", env=dict(os.environ, OUT=str(out)))
+        run(launcher(engine), "kld", env=dict(os.environ, OUT=str(out)))
         run(
             PY,
             "scripts/common/kld_ref.py",
@@ -402,7 +408,8 @@ def main():
     os.chdir(ROOT)
     signal.signal(signal.SIGTERM, signal.default_int_handler)
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("engine", choices=VERSIONS)
+    profiles = VERSIONS | ARCHIVED if os.getenv("ARCHIVED_MBUFO") == "1" else VERSIONS
+    parser.add_argument("engine", choices=profiles)
     parser.add_argument(
         "phase",
         choices=["speed", "waves", "kld", "all", "needle"],
@@ -479,7 +486,7 @@ def main():
             elif phase == "kld" and engine in OFFLINE:
                 print(engine, "native KLD")
             else:
-                run(f"scripts/{engine}/start.sh", phase, env=dict(os.environ, PLAN="1"))
+                run(launcher(engine), phase, env=dict(os.environ, PLAN="1"))
         return
     with (ROOT / "results/.lock").open("a") as lock:
         fcntl.flock(lock, fcntl.LOCK_EX | fcntl.LOCK_NB)
@@ -493,7 +500,7 @@ def main():
         print(dest, flush=True)
         meta = {
             "engine": engine,
-            "version": os.getenv("VERSION", VERSIONS[engine]),
+            "version": os.getenv("VERSION", profiles[engine]),
             "mode": mode,
             "attached": args.attached,
             "options": {

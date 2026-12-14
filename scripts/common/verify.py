@@ -53,5 +53,5 @@ ref = json.loads(score_file.read_text())["symmetric_topk"][0]
 if ref["positions"] != 1179 or round(ref["mean"], 4) != 0.0397:
     sys.exit("unexpected reference score")
 print(
-    "Checksums, 1,180 prefixes, speed fixtures, ten launch plans and BF16 repeat passed."
+    f"Checksums, 1,180 prefixes, speed fixtures, {len(VERSIONS)} active launch plans and BF16 repeat passed."
 )

@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # shellcheck source=scripts/common/env.sh
-source "$(dirname "$0")/../common/env.sh"
+source "$(dirname "$0")/../../../common/env.sh"
 draft
 kv=${KV:-q8}
 case "$kv" in q8|k8v4) ;; *) exit 2;; esac

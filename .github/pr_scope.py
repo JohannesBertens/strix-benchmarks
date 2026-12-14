@@ -7,7 +7,7 @@ import subprocess
 from pathlib import Path
 
 ENGINES = set(
-    "crucible fastasfuck gufo halogen libosmos libstrix llama.cpp loom mbufo paoai".split()
+    "crucible fastasfuck gufo halogen libosmos libstrix llama.cpp loom paoai".split()
 )
 START = {"fastasfuck/qwen.conf", "paoai/entrypoint.sh", "paoai/single.sh"}
 BENCH = set(
@@ -15,7 +15,6 @@ BENCH = set(
 crucible/speed.py fastasfuck/collect.py halogen/offline.py
 libosmos/offline.py libosmos/speed.py libstrix/short.py libstrix/spec.py
 loom/bench.py loom/capture.c loom/patch.py loom/run.sh loom/prepare.py
-mbufo/mbufo-kld.patch
 """.split()
 )
 COMMON = set(
