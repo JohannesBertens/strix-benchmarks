@@ -302,7 +302,7 @@ def offline(engine, mode, out):
     elif engine == "loom":
         src = os.environ.get(
             "LOOM_MODEL",
-            Path(os.environ["MODELS"]) / "ciruai/Qwen4-35B-A3B-Ciru-MASTERCLASS-v61",
+            Path(os.environ["MODELS"]) / "ciruai/Qwen4-35B-A3B-Ciru-CROWN",
         )
         preset = os.environ.get(
             "PRESET",

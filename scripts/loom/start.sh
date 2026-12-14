@@ -1,7 +1,8 @@
 #!/usr/bin/env bash
 # shellcheck source=scripts/common/env.sh
 source "$(dirname "$0")/../common/env.sh"
-source_model=${LOOM_MODEL:-$models/ciruai/Qwen4-35B-A3B-Ciru-MASTERCLASS-v61}
+source_model=${LOOM_MODEL:-$models/ciruai/Qwen4-35B-A3B-Ciru-CROWN}
+if [[ $source_model == */Qwen4-35B-A3B-Ciru-CROWN && $mode == ar ]];then export SMALL_PREFILL=${SMALL_PREFILL:-1};fi
 preset=${PRESET:-vision-${mode%2}}
 if [[ $mode == dflash2 ]];then preset=${PRESET:-vision-dflash-1m-c8};fi
 if [[ $mode == auto ]];then preset=${PRESET:-vision-mtp};fi
