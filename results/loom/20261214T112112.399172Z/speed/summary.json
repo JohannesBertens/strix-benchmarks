@@ -1,0 +1,134 @@
+[
+  {
+    "name": "prose_4k",
+    "expected_tokens": 3669,
+    "result": {
+      "id": "loom-1",
+      "elapsed": 3.712032664101571,
+      "ttft": 2.2929843738675117,
+      "decode_wall": 1.418979741167277,
+      "finish_reason": "length",
+      "content": "The user wants an essay based on the provided field notes.\nThe essay must explain the interaction between operational incentives, workload drift, engineering culture, storage durability, and thermal margins.\nI need to use fresh analogies and avoid quoting specific numbers or using lists.\n\n**Plan:**\n1.  **Introduction:** Establish the setting of a high-performance cluster as a living organism where thermal and logical states are intertwined. Introduce the concept of \"durability\" not just as data safety, but as the system's ability to maintain its promise under stress.\n2.  **Operational Incentives (The Trap of Throughput",
+      "usage": {
+        "prompt_tokens": 3669,
+        "completion_tokens": 128,
+        "total_tokens": 3797,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        }
+      }
+    },
+    "decode_tps": 89.50092542937055,
+    "prefill_tps": 1600.0981261863558
+  },
+  {
+    "name": "code_4k",
+    "expected_tokens": 5079,
+    "result": {
+      "id": "loom-2",
+      "elapsed": 2.248373636044562,
+      "ttft": 1.3499442972242832,
+      "decode_wall": 0.8983312621712685,
+      "finish_reason": "length",
+      "content": "#pragma once\n\n#include <cstddef>\n#include <cstdint>\n#include <optional>\n\nnamespace infra::bslab {\n\nstruct SlabEntry {\n  uint64_t key = 0;\n  uint64_t value = 0;\n  uint32_t epoch = 0;\n  uint32_t next = 0;\n  uint32_t prev = 0;\n  bool live = false;\n  bool in_lru = false;\n};\n\nclass BoundedSlabCache {\n public:\n  static constexpr size_t kCap = 64;",
+      "usage": {
+        "prompt_tokens": 5079,
+        "completion_tokens": 128,
+        "total_tokens": 5207,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        }
+      }
+    },
+    "decode_tps": 141.37323874607318,
+    "prefill_tps": 3762.377462865167
+  },
+  {
+    "name": "prose_32k",
+    "expected_tokens": 31269,
+    "result": {
+      "id": "loom-3",
+      "elapsed": 9.499435083009303,
+      "ttft": 8.068787188269198,
+      "decode_wall": 1.430592315737158,
+      "finish_reason": "length",
+      "content": "# The Long Tail of a Cluster's Life\n\nThere is a particular kind of failure that never announces itself. It does not arrive as a crash or a scream in the logs. It arrives as a slow widening of the gap between what a system usually takes to answer and what it takes to answer when you are unlucky. The notes from this cluster are, in large part, records of that gap growing \u2014 measured, catalogued, and then argued with. What makes them interesting is not any single entry but the shape of the whole collection: a place where the same handful of pathologies recur across different machines, different units, different weeks,",
+      "usage": {
+        "prompt_tokens": 31269,
+        "completion_tokens": 128,
+        "total_tokens": 31397,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        }
+      }
+    },
+    "decode_tps": 88.77441784283542,
+    "prefill_tps": 3875.303595249162
+  },
+  {
+    "name": "code_32k",
+    "expected_tokens": 43441,
+    "result": {
+      "id": "loom-4",
+      "elapsed": 12.407356194686145,
+      "ttft": 11.347291155718267,
+      "decode_wall": 1.0600065211765468,
+      "finish_reason": "length",
+      "content": "#pragma once\n\n#include <cstddef>\n#include <cstdint>\n#include <optional>\n#include <utility>\n#include <cassert>\n\nnamespace infra::bslab {\n\nusing Key = std::uint64_t;\nusing Value = std::uint64_t;\n\nstruct SlabEntry {\n  Key key = 0;\n  Value value = 0;\n  std::uint32_t epoch = 0;\n  bool live = false;\n  std::size_t lru_prev = 0;\n  std::size_t lru_next = 0;\n  bool",
+      "usage": {
+        "prompt_tokens": 43441,
+        "completion_tokens": 128,
+        "total_tokens": 43569,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        }
+      }
+    },
+    "decode_tps": 119.8105836736148,
+    "prefill_tps": 3828.314564582991
+  },
+  {
+    "name": "prose_128k",
+    "expected_tokens": 126126,
+    "result": {
+      "id": "loom-5",
+      "elapsed": 36.02665345184505,
+      "ttft": 34.354029088746756,
+      "decode_wall": 1.6724981763400137,
+      "finish_reason": "length",
+      "content": "The field notes in front of me read like a physician's chart for a machine that is always slightly feverish. Page after page, the same litany: a unit in some bay, a queue that filled, a temperature that climbed, a latency that stopped describing the median and started describing the worst thing that happened. What strikes me first is not any single entry but the shape of the collection. Nobody wrote these down because the cluster was healthy. They wrote them down because something was always marginally wrong, and because writing things down was cheaper than fixing things.\n\nThat gap \u2014 between recording and remediating \u2014 is where I would",
+      "usage": {
+        "prompt_tokens": 126126,
+        "completion_tokens": 128,
+        "total_tokens": 126254,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        }
+      }
+    },
+    "decode_tps": 75.93431299155048,
+    "prefill_tps": 3671.35976028252
+  },
+  {
+    "name": "code_128k",
+    "expected_tokens": 175533,
+    "result": {
+      "id": "loom-6",
+      "elapsed": 48.733571900986135,
+      "ttft": 47.733029935043305,
+      "decode_wall": 1.0004296191036701,
+      "finish_reason": "length",
+      "content": "#pragma once\n\n#include <cstddef>\n#include <cstdint>\n#include <optional>\n#include <utility>\n#include <cassert>\n\nnamespace infra::cache {\n\nusing Key = std::uint64_t;\nusing Value = std::uint64_t;\n\nstruct SlabEntry {\n  Key key = 0;\n  Value value = 0;\n  std::size_t next = 0;\n  std::size_t prev = 0;\n  bool live = false;\n  bool in_lru = false;\n};\n\nclass BoundedSlabCache {\n public",
+      "usage": {
+        "prompt_tokens": 175533,
+        "completion_tokens": 128,
+        "total_tokens": 175661,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        }
+      }
+    },
+    "decode_tps": 126.94546180448457,
+    "prefill_tps": 3677.390692333404
+  }
+]

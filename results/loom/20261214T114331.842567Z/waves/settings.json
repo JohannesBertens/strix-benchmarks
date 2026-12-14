@@ -1,0 +1,38 @@
+{
+  "service": "vision-chat",
+  "variant": "ciruhalo-ultra-vision-mtp",
+  "programs": "vision-source",
+  "options": {
+    "sampling": {
+      "temperature": 1.0,
+      "top_p": 0.95,
+      "top_k": 20
+    }
+  },
+  "execution": {
+    "rows": 16,
+    "context_capacity": 5120,
+    "prefill_capacity": 4096,
+    "draft_depth": 3,
+    "continuation_epochs": 2,
+    "checkpoint_capacity": 8,
+    "max_tokens": 4096,
+    "prefix_cache_capacity": 0,
+    "session_cache_capacity": 0
+  },
+  "request": {
+    "messages": [
+      {
+        "role": "user",
+        "content": "What is 2+2?"
+      }
+    ],
+    "enable_thinking": false,
+    "temperature": 0,
+    "max_tokens": 64
+  },
+  "memory": {
+    "weights_bytes": 59097722048,
+    "workload": "fixed-pool 256k default (prefill_capacity=16384, rows=8, max_tokens=65536, draft_depth=3); 120W EVO-X2 Strix Halo: 77.73 tok/s B=1 short (74.35 after 32K), 233.3-239.3 tok/s C=8, 3,661.7 tok/s @ 16K prefill (3,666.8 @ 32K); 94.455% BF16 Top-1 agreement."
+  }
+}

@@ -1,0 +1,13 @@
+{
+  "engine": "mbufo",
+  "version": "0.48.0",
+  "mode": "ar",
+  "attached": false,
+  "options": {
+    "KV": "q8",
+    "MODELS": "$HOME/models"
+  },
+  "phases": {
+    "kld": "complete"
+  }
+}

@@ -1,0 +1,23 @@
+{
+  "object": "list",
+  "crucible_version": "0.44.19",
+  "data": [
+    {
+      "id": "bench",
+      "object": "model",
+      "created": 0,
+      "owned_by": "crucible",
+      "crucible_version": "0.44.19",
+      "sampling_defaults": {
+        "enable_thinking": true,
+        "temperature": 1.0,
+        "top_k": 20,
+        "top_p": 0.95,
+        "min_p": 0.0,
+        "presence_penalty": 0.0,
+        "frequency_penalty": 0.0,
+        "repetition_penalty": 1.0
+      }
+    }
+  ]
+}

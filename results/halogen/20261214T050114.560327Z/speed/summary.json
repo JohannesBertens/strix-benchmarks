@@ -1,0 +1,320 @@
+[
+  {
+    "case": "prose_4k",
+    "input_tokens": 3669,
+    "output_tokens": 128,
+    "cached": 0,
+    "prefill_tps": 4120.157,
+    "decode_tps": 93.595,
+    "draft_tokens": 119,
+    "draft_accepted": 63,
+    "finish": "length",
+    "text": "The field notes describe a cluster that behaves less like a machine and more like a body under sustained effort. The units named there \u2014 journals, reclaimers, arbiters, pacers \u2014 are not merely software components but metabolic organs, each consuming power, generating heat, and depending on a rhythm of rest and recovery to stay coherent. What emerges from reading across these incidents is not a catalog of failures but a portrait of tension: between the demand for throughput and the physical limits of silicon, between the urgency of operators and the patience that durability demands, and between the culture that rewards speed and the engineering that requires restraint.\n\nConsider thermal margins as",
+    "wall_s": 2.2946539521217346,
+    "timings": {
+      "prompt_n": 3669,
+      "predicted_n": 128,
+      "prompt_ms": 890.5,
+      "predicted_ms": 1367.6,
+      "prompt_per_second": 4120.157,
+      "predicted_per_second": 93.595,
+      "cache_n": 0,
+      "disk_restore_n": 0,
+      "disk_restore_ms": 0.0,
+      "draft_n": 119,
+      "draft_n_accepted": 63,
+      "speculation": {
+        "drafter": "mtp",
+        "rounds": 63,
+        "head": {
+          "rounds": 63,
+          "drafted": 119,
+          "accepted": 63
+        },
+        "lookup": {
+          "rounds": 0,
+          "drafted": 0,
+          "accepted": 0
+        },
+        "grammar": {
+          "rounds": 0,
+          "drafted": 0,
+          "accepted": 0
+        }
+      }
+    },
+    "usage": {
+      "prompt_tokens": 3669,
+      "completion_tokens": 128,
+      "total_tokens": 3797,
+      "completion_tokens_details": {
+        "reasoning_tokens": 0
+      }
+    }
+  },
+  {
+    "case": "code_4k",
+    "input_tokens": 5079,
+    "output_tokens": 128,
+    "cached": 0,
+    "prefill_tps": 4117.552,
+    "decode_tps": 179.801,
+    "draft_tokens": 127,
+    "draft_accepted": 102,
+    "finish": "length",
+    "text": "#pragma once\n\n#include <cstddef>\n#include <cstdint>\n#include <optional>\n\nnamespace infra::slab {\n\nstruct SlabEntry {\n  uint64_t key = 0;\n  uint64_t value = 0;\n  uint32_t epoch = 0;\n  bool live = false;\n  bool linked = false;\n  size_t prev = kNoIndex;\n  size_t next = kNoIndex;\n};\n\nclass BoundedSlabCache {\n public:\n  static constexpr size_t kCap = 64;\n  static constexpr",
+    "wall_s": 1.9569322131574154,
+    "timings": {
+      "prompt_n": 5079,
+      "predicted_n": 128,
+      "prompt_ms": 1233.5,
+      "predicted_ms": 711.9,
+      "prompt_per_second": 4117.552,
+      "predicted_per_second": 179.801,
+      "cache_n": 0,
+      "disk_restore_n": 0,
+      "disk_restore_ms": 0.0,
+      "draft_n": 127,
+      "draft_n_accepted": 102,
+      "speculation": {
+        "drafter": "mtp",
+        "rounds": 25,
+        "head": {
+          "rounds": 25,
+          "drafted": 127,
+          "accepted": 102
+        },
+        "lookup": {
+          "rounds": 0,
+          "drafted": 0,
+          "accepted": 0
+        },
+        "grammar": {
+          "rounds": 0,
+          "drafted": 0,
+          "accepted": 0
+        }
+      }
+    },
+    "usage": {
+      "prompt_tokens": 5079,
+      "completion_tokens": 128,
+      "total_tokens": 5207,
+      "completion_tokens_details": {
+        "reasoning_tokens": 0
+      }
+    }
+  },
+  {
+    "case": "prose_32k",
+    "input_tokens": 31269,
+    "output_tokens": 128,
+    "cached": 0,
+    "prefill_tps": 4085.635,
+    "decode_tps": 103.401,
+    "draft_tokens": 114,
+    "draft_accepted": 70,
+    "finish": "length",
+    "text": "The long-lived cluster is not a machine in the way a lathe or a locomotive is a machine. It is closer to a city: a set of standing commitments, a set of habits, and a set of pressures that arrive from outside the walls and get absorbed, quietly, by whoever is on shift. The field notes recorded here read, on their surface, like a ledger of small mechanical failures \u2014 a queue that starved, a governor that flinched, a pacer that lost its rhythm. But read a second time, they are something else. They are a record of how an organization's incentives, its slow acc",
+    "wall_s": 8.919801713898778,
+    "timings": {
+      "prompt_n": 31269,
+      "predicted_n": 128,
+      "prompt_ms": 7653.4,
+      "predicted_ms": 1237.9,
+      "prompt_per_second": 4085.635,
+      "predicted_per_second": 103.401,
+      "cache_n": 0,
+      "disk_restore_n": 0,
+      "disk_restore_ms": 0.0,
+      "draft_n": 114,
+      "draft_n_accepted": 70,
+      "speculation": {
+        "drafter": "mtp",
+        "rounds": 56,
+        "head": {
+          "rounds": 56,
+          "drafted": 114,
+          "accepted": 70
+        },
+        "lookup": {
+          "rounds": 0,
+          "drafted": 0,
+          "accepted": 0
+        },
+        "grammar": {
+          "rounds": 0,
+          "drafted": 0,
+          "accepted": 0
+        }
+      }
+    },
+    "usage": {
+      "prompt_tokens": 31269,
+      "completion_tokens": 128,
+      "total_tokens": 31397,
+      "completion_tokens_details": {
+        "reasoning_tokens": 0
+      }
+    }
+  },
+  {
+    "case": "code_32k",
+    "input_tokens": 43441,
+    "output_tokens": 128,
+    "cached": 0,
+    "prefill_tps": 3929.747,
+    "decode_tps": 150.429,
+    "draft_tokens": 144,
+    "draft_accepted": 99,
+    "finish": "length",
+    "text": "#pragma once\n\n#include <cstddef>\n#include <cstdint>\n#include <optional>\n\nnamespace infra::cache {\n\nstruct SlabEntry {\n  std::uint64_t key = 0;\n  std::uint64_t value = 0;\n  std::uint32_t epoch = 0;\n  bool live = false;\n  bool in_lru = false;\n  std::size_t slot = 0;\n  std::size_t prev = 0;\n  std::size_t next = 0;\n};\n\nclass BoundedSlabCache {",
+    "wall_s": 11.936220163013786,
+    "timings": {
+      "prompt_n": 43441,
+      "predicted_n": 128,
+      "prompt_ms": 11054.4,
+      "predicted_ms": 850.9,
+      "prompt_per_second": 3929.747,
+      "predicted_per_second": 150.429,
+      "cache_n": 0,
+      "disk_restore_n": 0,
+      "disk_restore_ms": 0.0,
+      "draft_n": 144,
+      "draft_n_accepted": 99,
+      "speculation": {
+        "drafter": "mtp",
+        "rounds": 28,
+        "head": {
+          "rounds": 28,
+          "drafted": 144,
+          "accepted": 99
+        },
+        "lookup": {
+          "rounds": 0,
+          "drafted": 0,
+          "accepted": 0
+        },
+        "grammar": {
+          "rounds": 0,
+          "drafted": 0,
+          "accepted": 0
+        }
+      }
+    },
+    "usage": {
+      "prompt_tokens": 43441,
+      "completion_tokens": 128,
+      "total_tokens": 43569,
+      "completion_tokens_details": {
+        "reasoning_tokens": 0
+      }
+    }
+  },
+  {
+    "case": "prose_128k",
+    "input_tokens": 126126,
+    "output_tokens": 128,
+    "cached": 0,
+    "prefill_tps": 3194.608,
+    "decode_tps": 94.991,
+    "draft_tokens": 113,
+    "draft_accepted": 65,
+    "finish": "length",
+    "text": "The long-lived cluster is not a machine so much as an argument that keeps being renegotiated. Every component in it is a small sovereign state with its own ambitions, and the storage stack is the treaty that holds them together. What makes the treaty hard to keep is not any single betrayal but the slow accumulation of small, reasonable ones \u2014 each defensible on its own terms, each invisible in isolation, and together constituting a drift that no one signed off on.\n\nConsider the incentive structure first, because it is the quietest force in the room. A storage engineer is rewarded, formally and informally, for throughput. Dashboards celebrate",
+    "wall_s": 40.920482453890145,
+    "timings": {
+      "prompt_n": 126126,
+      "predicted_n": 128,
+      "prompt_ms": 39480.9,
+      "predicted_ms": 1347.5,
+      "prompt_per_second": 3194.608,
+      "predicted_per_second": 94.991,
+      "cache_n": 0,
+      "disk_restore_n": 0,
+      "disk_restore_ms": 0.0,
+      "draft_n": 113,
+      "draft_n_accepted": 65,
+      "speculation": {
+        "drafter": "mtp",
+        "rounds": 62,
+        "head": {
+          "rounds": 62,
+          "drafted": 113,
+          "accepted": 65
+        },
+        "lookup": {
+          "rounds": 0,
+          "drafted": 0,
+          "accepted": 0
+        },
+        "grammar": {
+          "rounds": 0,
+          "drafted": 0,
+          "accepted": 0
+        }
+      }
+    },
+    "usage": {
+      "prompt_tokens": 126126,
+      "completion_tokens": 128,
+      "total_tokens": 126254,
+      "completion_tokens_details": {
+        "reasoning_tokens": 0
+      }
+    }
+  },
+  {
+    "case": "code_128k",
+    "input_tokens": 175533,
+    "output_tokens": 128,
+    "cached": 0,
+    "prefill_tps": 3129.332,
+    "decode_tps": 141.405,
+    "draft_tokens": 136,
+    "draft_accepted": 98,
+    "finish": "length",
+    "text": "#pragma once\n\n#include <cstddef>\n#include <cstdint>\n#include <optional>\n#include <utility>\n#include <cassert>\n\nnamespace infra::slab {\n\n// Fixed-capacity slab cache with intrusive LRU eviction.\n// Conventions: C++20, no exceptions in hot paths, explicit bounds checks,\n// std::optional results.\nclass BoundedSlabCache {\n public:\n  static constexpr size_t kCap = 64;\n  static constexpr uint32_t kMask = 0x9e37u;\n\n  struct Slab {\n    uint",
+    "wall_s": 57.09860000060871,
+    "timings": {
+      "prompt_n": 175533,
+      "predicted_n": 128,
+      "prompt_ms": 56092.8,
+      "predicted_ms": 905.2,
+      "prompt_per_second": 3129.332,
+      "predicted_per_second": 141.405,
+      "cache_n": 0,
+      "disk_restore_n": 0,
+      "disk_restore_ms": 0.0,
+      "draft_n": 136,
+      "draft_n_accepted": 98,
+      "speculation": {
+        "drafter": "mtp",
+        "rounds": 29,
+        "head": {
+          "rounds": 29,
+          "drafted": 136,
+          "accepted": 98
+        },
+        "lookup": {
+          "rounds": 0,
+          "drafted": 0,
+          "accepted": 0
+        },
+        "grammar": {
+          "rounds": 0,
+          "drafted": 0,
+          "accepted": 0
+        }
+      }
+    },
+    "usage": {
+      "prompt_tokens": 175533,
+      "completion_tokens": 128,
+      "total_tokens": 175661,
+      "completion_tokens_details": {
+        "reasoning_tokens": 0
+      }
+    }
+  }
+]

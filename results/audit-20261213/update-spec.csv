@@ -1,0 +1,17 @@
+engine,configuration,concurrency,old_tok_s,new_tok_s,tok_s_pct,old_ttft_ms_median,new_ttft_ms_median,old_tokens,new_tokens,baseline,current
+libstrix,libstrix-int4-ar,1,58.5,58.4,-0.17094017094017033,73.2,74.2,3858,3858,results/libstrix/20261214T042136.460530Z/waves/spec-speed.jsonl,results/libstrix/20261214T153348.238801Z/waves
+libstrix,libstrix-int4-ar,4,128.6,129.0,0.3110419906687367,104.1,104.6,3867,3864,results/libstrix/20261214T042136.460530Z/waves/spec-speed.jsonl,results/libstrix/20261214T153348.238801Z/waves
+libstrix,libstrix-int4-ar,8,177.4,177.5,0.05636978579481866,238.8,238.6,3923,3929,results/libstrix/20261214T042136.460530Z/waves/spec-speed.jsonl,results/libstrix/20261214T153348.238801Z/waves
+libstrix,libstrix-int4-ar,16,237.3,240.4,1.3063632532658964,389.9,387.1,3862,3862,results/libstrix/20261214T042136.460530Z/waves/spec-speed.jsonl,results/libstrix/20261214T153348.238801Z/waves
+libstrix,libstrix-int4-mtp,1,87.0,86.9,-0.11494252873562871,74.2,74.7,3892,3892,results/libstrix/20261214T043729.109059Z/waves/spec-speed.jsonl,results/libstrix/20261214T154945.056498Z/waves
+libstrix,libstrix-int4-mtp,4,167.2,167.6,0.23923444976077235,146.4,148.0,3830,3830,results/libstrix/20261214T043729.109059Z/waves/spec-speed.jsonl,results/libstrix/20261214T154945.056498Z/waves
+libstrix,libstrix-int4-mtp,8,228.2,219.7,-3.7248028045574033,245.3,196.1,3868,3904,results/libstrix/20261214T043729.109059Z/waves/spec-speed.jsonl,results/libstrix/20261214T154945.056498Z/waves
+libstrix,libstrix-int4-mtp,16,283.5,280.0,-1.2345679012345734,463.3,446.6,3903,3885,results/libstrix/20261214T043729.109059Z/waves/spec-speed.jsonl,results/libstrix/20261214T154945.056498Z/waves
+libstrix,libstrix-fp8-ar,1,49.7,49.7,0.0,96.9,98.4,3845,3845,results/libstrix/20261214T033759.020354Z/waves/spec-speed.jsonl,results/libstrix/20261214T160452.578559Z/waves
+libstrix,libstrix-fp8-ar,4,101.4,101.2,-0.19723865877712132,136.9,137.4,3855,3839,results/libstrix/20261214T033759.020354Z/waves/spec-speed.jsonl,results/libstrix/20261214T160452.578559Z/waves
+libstrix,libstrix-fp8-ar,8,132.5,132.6,0.07547169811319421,217.1,216.2,3923,3923,results/libstrix/20261214T033759.020354Z/waves/spec-speed.jsonl,results/libstrix/20261214T160452.578559Z/waves
+libstrix,libstrix-fp8-ar,16,176.5,176.2,-0.16997167138811387,374.0,383.8,3866,3850,results/libstrix/20261214T033759.020354Z/waves/spec-speed.jsonl,results/libstrix/20261214T160452.578559Z/waves
+libstrix,libstrix-fp8-mtp,1,70.2,70.3,0.14245014245013454,97.1,96.7,3884,3884,results/libstrix/20261214T040031.031213Z/waves/spec-speed.jsonl,results/libstrix/20261214T162756.070490Z/waves
+libstrix,libstrix-fp8-mtp,4,132.4,131.1,-0.981873111782483,183.3,183.2,3898,3864,results/libstrix/20261214T040031.031213Z/waves/spec-speed.jsonl,results/libstrix/20261214T162756.070490Z/waves
+libstrix,libstrix-fp8-mtp,8,178.6,182.5,2.183650615901467,239.9,239.2,3878,3863,results/libstrix/20261214T040031.031213Z/waves/spec-speed.jsonl,results/libstrix/20261214T162756.070490Z/waves
+libstrix,libstrix-fp8-mtp,16,239.8,237.1,-1.125938281901595,441.4,398.8,3944,3922,results/libstrix/20261214T040031.031213Z/waves/spec-speed.jsonl,results/libstrix/20261214T162756.070490Z/waves

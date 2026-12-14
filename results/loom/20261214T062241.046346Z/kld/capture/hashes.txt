@@ -1,0 +1,7 @@
+9220ffdf4b8c0c8662bcc19b86f1a689f41bd11ecd4ba1a6d0b8808a627fd9c5  $HOME/models/ciruai/Qwen4-35B-A3B-Ciru-MASTERCLASS-v60/model.json
+bd68d10d888a42f350009cb05ef89e7de0ff9437a953626c46a23f67bf14e397  $HOME/models/ciruai/Qwen4-35B-A3B-Ciru-MASTERCLASS-v60/model.json.lock
+5f7504ee21c181e1c0f48fa11724908de8e360f2f655e620d29a40a079a45b5d  $HOME/models/ciruai/Qwen4-35B-A3B-Ciru-MASTERCLASS-v60/parameter/dflash2-qwen4-q4_k.gguf
+1beaf1fe78ba5a6adfbcf3dd58e40997562f015bb1c126253d55fd11f4d186ab  $HOME/models/ciruai/Qwen4-35B-A3B-Ciru-MASTERCLASS-v60/parameter/mmproj-Qwen4-35B-A3B-BF16.gguf
+41ab691212dd891b5aa03c7edfa80b1eb6e768503f41ac2de013e4604d953e3d  $HOME/models/ciruai/Qwen4-35B-A3B-Ciru-MASTERCLASS-v60/parameter/mtp-foundry-g4.gguf
+757e4996bd9fe92720dbc8faee934af9fd48c77d7e07b27aa2bb2abaa51085c5  $HOME/models/ciruai/Qwen4-35B-A3B-Ciru-MASTERCLASS-v60/parameter/ple-00002-of-00002.gguf
+25ea7439799d3325416deb9775770fb79018dfb394a8e458f5013041d1efb524  $HOME/models/ciruai/Qwen4-35B-A3B-Ciru-MASTERCLASS-v60/parameter/winner-v5e-core-00001-of-00002.gguf

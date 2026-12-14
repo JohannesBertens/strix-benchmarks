@@ -10,7 +10,7 @@ from pathlib import Path
 out = Path(sys.argv[1])
 mode = os.environ["MODE"]
 models = Path(os.environ["MODELS"])
-binary = Path(os.getenv("CRUCIBLE_BIN", ".cache/crucible-v0.44.19")) / "crucible-qwen4"
+binary = Path(os.getenv("CRUCIBLE_BIN", ".cache/crucible-v0.44.25")) / "crucible-qwen4"
 model = Path(
     os.getenv("CRUCIBLE_MODEL", models / "heni86/Qwen4-35B-A3B-exl3-4.0bpw-hq-mtp1207")
 )

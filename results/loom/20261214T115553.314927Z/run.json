@@ -1,0 +1,14 @@
+{
+  "engine": "loom",
+  "version": "0.3.0",
+  "mode": "ar",
+  "attached": false,
+  "options": {
+    "PRESET": "chat",
+    "LOOM_MODEL": ".cache/audit/models/q4km",
+    "MODELS": "$HOME/models"
+  },
+  "phases": {
+    "kld": "complete"
+  }
+}

@@ -1,0 +1,20 @@
+{
+  "halogen-8": {
+    "expected": 1180,
+    "observed": 1180,
+    "usable": 1180,
+    "hits": 265,
+    "reference": 1179,
+    "matched": 1179,
+    "errors": 0
+  },
+  "halogen-1024": {
+    "expected": 1180,
+    "observed": 1180,
+    "usable": 1180,
+    "hits": 263,
+    "reference": 1179,
+    "matched": 1179,
+    "errors": 0
+  }
+}

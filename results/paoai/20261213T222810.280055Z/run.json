@@ -1,0 +1,15 @@
+{
+  "engine": "paoai",
+  "version": "2.2.0",
+  "mode": "ar",
+  "attached": false,
+  "options": {
+    "QUANT": "q8",
+    "MODELS": "$HOME/models"
+  },
+  "phases": {
+    "speed": "complete",
+    "waves": "complete",
+    "kld": "complete"
+  }
+}

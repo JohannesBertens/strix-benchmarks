@@ -1,0 +1,7 @@
+1abd1b61d788db18bedcfcc6600b97f2bc7c48c481ec377f506717e3ebbf6534  .cache/audit/models/master/model.json
+d9998e65f71116a402b63bad0befa26191e418ec7e6b356c074046cba8d1264d  .cache/audit/models/master/model.json.lock
+5f7504ee21c181e1c0f48fa11724908de8e360f2f655e620d29a40a079a45b5d  .cache/audit/models/master/parameter/dflash2-qwen4-q4_k.gguf
+1beaf1fe78ba5a6adfbcf3dd58e40997562f015bb1c126253d55fd11f4d186ab  .cache/audit/models/master/parameter/mmproj-Qwen4-35B-A3B-BF16.gguf
+41ab691212dd891b5aa03c7edfa80b1eb6e768503f41ac2de013e4604d953e3d  .cache/audit/models/master/parameter/mtp-foundry-g4.gguf
+757e4996bd9fe92720dbc8faee934af9fd48c77d7e07b27aa2bb2abaa51085c5  .cache/audit/models/master/parameter/ple-00002-of-00002.gguf
+25ea7439799d3325416deb9775770fb79018dfb394a8e458f5013041d1efb524  .cache/audit/models/master/parameter/winner-v5e-core-00001-of-00002.gguf

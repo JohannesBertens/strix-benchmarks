@@ -1,0 +1,206 @@
+[
+  {
+    "case": "prose_4k",
+    "input_tokens": 3669,
+    "output_tokens": 128,
+    "cached": 0,
+    "prefill_tps": 914.3287197404293,
+    "decode_tps": 38.19321435896449,
+    "draft_tokens": 183,
+    "draft_accepted": 65,
+    "finish": "length",
+    "text": "A cluster that has been running for years stops being a machine and starts being an agreement. Nobody signs it, but every component keeps renewing its part: the disk agrees to hold bits, the controller agrees to hold its temperature, the scheduler agrees to hold its promises about ordering, and the on-call engineer agrees to be reachable at three in the morning. What makes long-lived storage systems hard is not that any single promise is difficult. It is that the promises are made by different parties on different timescales, and the parties drift apart quietly, in ways that only become visible when the agreement is tested by something that does not care about any",
+    "wall_s": 7.370161239057779,
+    "timings": {
+      "cache_n": 0,
+      "prompt_n": 3669,
+      "prompt_ms": 4012.78,
+      "prompt_per_token_ms": 1.0936985554647043,
+      "prompt_per_second": 914.3287197404293,
+      "predicted_n": 128,
+      "predicted_ms": 3325.198,
+      "predicted_per_token_ms": 26.182661417322834,
+      "predicted_per_second": 38.19321435896449,
+      "draft_n": 183,
+      "draft_n_accepted": 65
+    },
+    "usage": {
+      "completion_tokens": 128,
+      "prompt_tokens": 3669,
+      "total_tokens": 3797,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      }
+    }
+  },
+  {
+    "case": "code_4k",
+    "input_tokens": 5079,
+    "output_tokens": 128,
+    "cached": 0,
+    "prefill_tps": 1051.2023942329783,
+    "decode_tps": 65.66551743393634,
+    "draft_tokens": 111,
+    "draft_accepted": 89,
+    "finish": "length",
+    "text": "#pragma once\n\n#include <cstddef>\n#include <cstdint>\n#include <optional>\n#include <utility>\n#include <cassert>\n\nnamespace infra::bslab {\n\nusing Key = std::uint64_t;\nusing Value = std::uint64_t;\n\nstruct SlabEntry {\n  Key key = 0;\n  Value value = 0;\n  std::uint32_t epoch = 0;\n  bool live = false;\n  bool in_lru = false;\n  std::size_t next = 0;\n  std::size_t prev = ",
+    "wall_s": 6.798076443839818,
+    "timings": {
+      "cache_n": 0,
+      "prompt_n": 5079,
+      "prompt_ms": 4831.61,
+      "prompt_per_token_ms": 0.9512915928332348,
+      "prompt_per_second": 1051.2023942329783,
+      "predicted_n": 128,
+      "predicted_ms": 1934.044,
+      "predicted_per_token_ms": 15.228692913385828,
+      "predicted_per_second": 65.66551743393634,
+      "draft_n": 111,
+      "draft_n_accepted": 89
+    },
+    "usage": {
+      "completion_tokens": 128,
+      "prompt_tokens": 5079,
+      "total_tokens": 5207,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      }
+    }
+  },
+  {
+    "case": "prose_32k",
+    "input_tokens": 31269,
+    "output_tokens": 128,
+    "cached": 0,
+    "prefill_tps": 812.3374493773144,
+    "decode_tps": 38.33503979599722,
+    "draft_tokens": 176,
+    "draft_accepted": 67,
+    "finish": "length",
+    "text": "The notes describe a cluster that behaves like a body under sustained effort: it has a pulse, a temperature, a metabolism, and a nervous system that occasionally misfires. What makes the record interesting is not any single episode but the way three forces keep braiding themselves together \u2014 the incentives of the people and systems operating the machines, the slow creep of the workload itself, and the engineering culture that decides what counts as a problem worth solving. Storage durability and thermal margin are the two places where all three converge, and they are the two places where the cluster is most honest.\n\nStart with incentives, because they are the quietest and most",
+    "wall_s": 41.86584887607023,
+    "timings": {
+      "cache_n": 0,
+      "prompt_n": 31269,
+      "prompt_ms": 38492.624,
+      "prompt_per_token_ms": 1.2310155105695737,
+      "prompt_per_second": 812.3374493773144,
+      "predicted_n": 128,
+      "predicted_ms": 3312.896,
+      "predicted_per_token_ms": 26.085795275590552,
+      "predicted_per_second": 38.33503979599722,
+      "draft_n": 176,
+      "draft_n_accepted": 67
+    },
+    "usage": {
+      "completion_tokens": 128,
+      "prompt_tokens": 31269,
+      "total_tokens": 31397,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      }
+    }
+  },
+  {
+    "case": "code_32k",
+    "input_tokens": 43441,
+    "output_tokens": 128,
+    "cached": 0,
+    "prefill_tps": 690.7211446117996,
+    "decode_tps": 52.96455545222138,
+    "draft_tokens": 122,
+    "draft_accepted": 86,
+    "finish": "length",
+    "text": "#pragma once\n\n#include <cstddef>\n#include <cstdint>\n#include <optional>\n#include <utility>\n#include <cassert>\n\nnamespace infra::bslab {\n\nusing SlotIndex = uint32_t;\n\nstruct SlabEntry {\n  uint64_t key = 0;\n  uint64_t value = 0;\n  uint32_t epoch = 0;\n  bool live = false;\n  SlotIndex lru_prev = 0;\n  SlotIndex lru_next = 0;\n};\n\nclass BoundedSlabCache {\n public:\n ",
+    "wall_s": 65.48515928490087,
+    "timings": {
+      "cache_n": 0,
+      "prompt_n": 43441,
+      "prompt_ms": 62892.24,
+      "prompt_per_token_ms": 1.4477622522501783,
+      "prompt_per_second": 690.7211446117996,
+      "predicted_n": 128,
+      "predicted_ms": 2397.83,
+      "predicted_per_token_ms": 18.880551181102362,
+      "predicted_per_second": 52.96455545222138,
+      "draft_n": 122,
+      "draft_n_accepted": 86
+    },
+    "usage": {
+      "completion_tokens": 128,
+      "prompt_tokens": 43441,
+      "total_tokens": 43569,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      }
+    }
+  },
+  {
+    "case": "prose_128k",
+    "input_tokens": 126126,
+    "output_tokens": 128,
+    "cached": 0,
+    "prefill_tps": 407.6705993630518,
+    "decode_tps": 25.461218954855052,
+    "draft_tokens": 183,
+    "draft_accepted": 65,
+    "finish": "length",
+    "text": "The field notes describe a cluster that behaves like a body under sustained effort: it has a resting pulse, it heats when it works, and it accumulates fatigue that no single shift can see. Read one incident at a time, each looks like a local failure with a local fix. Read them as a sequence, and a different story emerges \u2014 one about what a system is quietly rewarded for doing, and how those rewards slowly reshape the physical conditions under which durability is supposed to be guaranteed.\n\nStart with the incentive structure, because it is the least visible and the most powerful. A storage cluster is operated by people whose performance is judged on",
+    "wall_s": 314.66186253819615,
+    "timings": {
+      "cache_n": 0,
+      "prompt_n": 126126,
+      "prompt_ms": 309382.134,
+      "prompt_per_token_ms": 2.4529608011036586,
+      "prompt_per_second": 407.6705993630518,
+      "predicted_n": 128,
+      "predicted_ms": 4987.978,
+      "predicted_per_token_ms": 39.27541732283465,
+      "predicted_per_second": 25.461218954855052,
+      "draft_n": 183,
+      "draft_n_accepted": 65
+    },
+    "usage": {
+      "completion_tokens": 128,
+      "prompt_tokens": 126126,
+      "total_tokens": 126254,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      }
+    }
+  },
+  {
+    "case": "code_128k",
+    "input_tokens": 175533,
+    "output_tokens": 128,
+    "cached": 0,
+    "prefill_tps": 322.6562441811017,
+    "decode_tps": 35.587677248349586,
+    "draft_tokens": 111,
+    "draft_accepted": 90,
+    "finish": "length",
+    "text": "#pragma once\n\n#include <cstddef>\n#include <cstdint>\n#include <optional>\n#include <cassert>\n#include <utility>\n\nnamespace infra::bslab {\n\nusing Key = std::uint64_t;\nusing Value = std::uint64_t;\n\nstruct SlabEntry {\n  Key key = 0;\n  Value value = 0;\n  std::uint32_t epoch = 0;\n  bool live = false;\n  std::size_t lru_prev = 0;\n  std::size_t lru_next = 0;\n  bool",
+    "wall_s": 548.1192716900259,
+    "timings": {
+      "cache_n": 0,
+      "prompt_n": 175533,
+      "prompt_ms": 544024.804,
+      "prompt_per_token_ms": 3.0992736636415943,
+      "prompt_per_second": 322.6562441811017,
+      "predicted_n": 128,
+      "predicted_ms": 3568.651,
+      "predicted_per_token_ms": 28.099614173228346,
+      "predicted_per_second": 35.587677248349586,
+      "draft_n": 111,
+      "draft_n_accepted": 90
+    },
+    "usage": {
+      "completion_tokens": 128,
+      "prompt_tokens": 175533,
+      "total_tokens": 175661,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      }
+    }
+  }
+]

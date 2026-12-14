@@ -1,0 +1,3 @@
+engine,configuration,old_input,new_input,old_found,new_found,old_exact,new_exact,old_seconds,new_seconds,old_prefill,new_prefill,prefill_pct,baseline,current
+crucible,crucible-ar,1048032,1048032,True,True,False,False,504.633,664.064,2076.820184173449,1578.2093292212799,-24.008378710485744,results/crucible/20261214T073953.423897Z/needle/needle.json,results/crucible/20261214T170850.424860Z/needle/needle.json
+libosmos,libosmos-ar,1048055,1048055,True,True,True,True,3980.0352000000003,3913.5859,263.3280730783486,267.7991557563615,1.6979134149067932,results/libosmos/20261214T084315.276079Z/needle/needle.json,results/libosmos/20261214T174315.614106Z/needle/needle.json

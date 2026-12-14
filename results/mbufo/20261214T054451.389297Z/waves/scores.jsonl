@@ -1,0 +1,4 @@
+{"engine": "mbufo", "mode": "mtp", "concurrency": 2, "output": 4096, "decode": 79.75147667683693, "end_to_end": 73.70898139804059, "median_ttft": 1.9544674686621875, "min_peak_overlap": 2, "largest_wave_tokens": 7389}
+{"engine": "mbufo", "mode": "mtp", "concurrency": 4, "output": 4096, "decode": 102.70440223967616, "end_to_end": 97.92142278010927, "median_ttft": 5.303981129545718, "min_peak_overlap": 4, "largest_wave_tokens": 14777}
+{"engine": "mbufo", "mode": "mtp", "concurrency": 8, "output": 4096, "decode": 109.01491926518108, "end_to_end": 106.34212633144804, "median_ttft": 10.943284055683762, "min_peak_overlap": 8, "largest_wave_tokens": 29554}
+{"engine": "mbufo", "mode": "mtp", "concurrency": 16, "output": 8192, "decode": 109.11355106865504, "end_to_end": 107.79839043985932, "median_ttft": 22.612239765003324, "min_peak_overlap": 16, "largest_wave_tokens": 59114}

@@ -1,0 +1,114 @@
+{
+  "expected": 253391,
+  "text": " FROG-31415.\nA botanist walked",
+  "first_s": 101.62654454587027,
+  "timings": {
+    "prompt_n": 253391,
+    "prompt_ms": 101603.05661199994,
+    "prompt_per_token_ms": 0.40097342293925176,
+    "prompt_per_second": 2493.93087619052,
+    "predicted_n": 16,
+    "predicted_ms": 285.80655500000006,
+    "predicted_per_token_ms": 17.862909687500004,
+    "predicted_per_second": 55.98192105845857,
+    "cache_n": 0,
+    "cache_restore_ms": 0,
+    "cache_snapshot_ms": 98.954544,
+    "cache_disk_enqueue_ms": 0.0012699999999999999,
+    "draft_rounds": 0,
+    "draft_n": 0,
+    "draft_n_accepted": 0,
+    "component_cache": {
+      "schema": "component-cache-v1",
+      "reuse": "none",
+      "selection_reason": 4,
+      "deepest_live_tokens": 0,
+      "deepest_ram_tokens": 0,
+      "deepest_disk_tokens": 0,
+      "selected_tokens": 0,
+      "restored_bytes": 0,
+      "prefilled_tokens": 253391,
+      "captures": 4,
+      "captured_capacity_bytes": 3662086144,
+      "borrowed_capacity_bytes": 3402629120,
+      "copied_payload_bytes": 189904820,
+      "end_of_reply_captured": true,
+      "end_of_reply_bytes": 48333080,
+      "captured_checkpoint_ids": [
+        5,
+        5646,
+        17303,
+        23247
+      ],
+      "global_spill": {
+        "idle_bytes": 0,
+        "foreground_bytes": 0,
+        "idle_copy_ms": 0,
+        "foreground_copy_ms": 0,
+        "stream_wait_ms": 0,
+        "residual_wait_ms": 5.479739,
+        "reassignments": 2,
+        "idle_failures": 0
+      },
+      "global_ledger_bytes": 5461257907,
+      "global_ram_bytes": 5461257907,
+      "global_peak_ledger_bytes": 5461257907,
+      "global_peak_ram_bytes": 5461257907,
+      "global_persistence_pinned_bytes": 0,
+      "global_peak_persistence_pinned_bytes": 0,
+      "global_categories": {
+        "backing_free": {
+          "bytes": 1204158464,
+          "reserved_bytes": 0,
+          "peak_bytes": 2280587264
+        },
+        "backing_assigned": {
+          "bytes": 3402629120,
+          "reserved_bytes": 3402629120,
+          "peak_bytes": 3419209728
+        },
+        "backing_materialized": {
+          "bytes": 64815104,
+          "reserved_bytes": 0,
+          "peak_bytes": 64815104
+        },
+        "private_state": {
+          "bytes": 283901952,
+          "reserved_bytes": 0,
+          "peak_bytes": 283901952
+        },
+        "private_tail": {
+          "bytes": 8126464,
+          "reserved_bytes": 0,
+          "peak_bytes": 8126464
+        },
+        "metadata": {
+          "bytes": 497626803,
+          "reserved_bytes": 0,
+          "peak_bytes": 497626803
+        },
+        "transfer_staging": {
+          "bytes": 0,
+          "reserved_bytes": 0,
+          "peak_bytes": 0
+        }
+      }
+    }
+  },
+  "usage": {
+    "prompt_tokens": 253391,
+    "completion_tokens": 16,
+    "total_tokens": 253407,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "cached_tokens": 0,
+    "prompt_tokens_per_second": 2493.93087619052,
+    "completion_tokens_per_second": 55.98192105845857,
+    "draft_tokens": 0,
+    "draft_tokens_accepted": 0
+  },
+  "elapsed_s": 101.94446130096912,
+  "found": false,
+  "exact": false
+}

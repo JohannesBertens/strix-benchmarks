@@ -1,0 +1,152 @@
+[
+  {
+    "name": "prose_4k",
+    "expected_tokens": 3669,
+    "result": {
+      "id": "chatcmpl-8PTvDMV6Gn9PosUn4AKpBdb1",
+      "elapsed": 3.019881752319634,
+      "ttft": 1.1622540513053536,
+      "decode_wall": 1.8574207560159266,
+      "finish_reason": "length",
+      "content": "In the quiet, humming architecture of long-lived clusters, the interplay between operational incentives, workload drift, and engineering culture forms a complex feedback loop that dictates the survival of data. When viewing these systems not as static collections of silicon but as living organisms, one can observe how the pressure for performance often wages a slow war against the fundamental laws of thermodynamics and durability.\n\nThe primary tension arises from the nature of operational incentives. In modern infrastructure, success is frequently measured by throughput and the aggressive utilization of hardware resources. This creates a cultural imperative to \"fill the pipe,\" pushing storage devices to their maximum bandwidth capacity to justify capital expenditure.",
+      "usage": {
+        "prompt_tokens": 3698,
+        "completion_tokens": 128,
+        "total_tokens": 3826,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 0
+        }
+      }
+    },
+    "decode_tps": 68.37438398847688,
+    "prefill_tps": 3156.7969118965543
+  },
+  {
+    "name": "code_4k",
+    "expected_tokens": 5079,
+    "result": {
+      "id": "chatcmpl-inCl1cfcpzKYg7Y67eUKL117",
+      "elapsed": 2.5337251438759267,
+      "ttft": 1.5883351140655577,
+      "decode_wall": 0.9452297138050199,
+      "finish_reason": "length",
+      "content": "#pragma once\n#include <cstddef>\n#include <cstdint>\n#include <optional>\n#include <cassert>\n\nnamespace infra::cache {\n\nstruct SlabEntry {\n  uint64_t key = 0;\n  uint64_t value = 0;\n  uint32_t epoch = 0;\n  bool live = false;\n  size_t lru_prev = 0;\n  size_t lru_next = 0;\n};\n\nclass BoundedSlabCache {\n public:\n  static constexpr size_t kCap = 256;\n  static constexpr",
+      "usage": {
+        "prompt_tokens": 5108,
+        "completion_tokens": 128,
+        "total_tokens": 5236,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 0
+        }
+      }
+    },
+    "decode_tps": 134.3588739807616,
+    "prefill_tps": 3197.6879154926037
+  },
+  {
+    "name": "prose_32k",
+    "expected_tokens": 31269,
+    "result": {
+      "id": "chatcmpl-8UokRQsvPVGcQ1GzjELGAiGU",
+      "elapsed": 11.564624431077391,
+      "ttft": 9.642035407014191,
+      "decode_wall": 1.9224063390865922,
+      "finish_reason": "length",
+      "content": "# The Slow Grammar of a Cluster's Life\n\nA long-lived storage cluster is not a machine so much as an argument that keeps being made and re-made. Every write is a claim about the future: that a disk will still be readable, that a node will still be alive, that the person who configured the rack will still remember what they meant. The engineering notes that accumulate around such a system \u2014 the incident reviews, the soak runs, the postmortems with their tidy percentages \u2014 are the transcript of that argument. Read closely, they describe three forces that shape the outcome far more than any single algorithm does: the incentives people are",
+      "usage": {
+        "prompt_tokens": 31298,
+        "completion_tokens": 128,
+        "total_tokens": 31426,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 0
+        }
+      }
+    },
+    "decode_tps": 66.06303642358071,
+    "prefill_tps": 3242.987468937634
+  },
+  {
+    "name": "code_32k",
+    "expected_tokens": 43441,
+    "result": {
+      "id": "chatcmpl-jjXFBwFBkrnYjjIUau9kxWU7",
+      "elapsed": 14.402660279069096,
+      "ttft": 13.421971548814327,
+      "decode_wall": 0.9805114753544331,
+      "finish_reason": "length",
+      "content": "#pragma once\n#include <cstddef>\n#include <cstdint>\n#include <optional>\n#include <cassert>\n\nnamespace infra::cache {\n\nstruct SlabEntry {\n  uint64_t key = 0;\n  uint64_t value = 0;\n  uint32_t epoch = 0;\n  bool live = false;\n  size_t prev = 0;\n  size_t next = 0;\n};\n\nclass BoundedSlabCache {\n public:\n  static constexpr size_t kCap = 64;\n  static constexpr uint32_t k",
+      "usage": {
+        "prompt_tokens": 43470,
+        "completion_tokens": 128,
+        "total_tokens": 43598,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 0
+        }
+      }
+    },
+    "decode_tps": 129.52423627076095,
+    "prefill_tps": 3236.558790339375
+  },
+  {
+    "name": "prose_128k",
+    "expected_tokens": 126126,
+    "result": {
+      "id": "chatcmpl-pLnEA8V4Jr88Q1KL3FgM8lyh",
+      "elapsed": 43.82146907504648,
+      "ttft": 41.932883869856596,
+      "decode_wall": 1.8883847100660205,
+      "finish_reason": "length",
+      "content": "# The Long Tail of a Warm Machine: Incentives, Drift, and the Thermodynamics of Trust\n\n## I. What the Notes Actually Describe\n\nStrip away the identifiers and a single story emerges across hundreds of soak runs: a machine that is asked to be fast, is measured for being fast, and slowly learns to trade one kind of slowness for another. The units named in these notes \u2014 journal writers, reclaimers, arbiters, pacers, verifiers \u2014 are not really different things. They are the same argument being had in different rooms. Each one is a place where a cluster decides how much of its",
+      "usage": {
+        "prompt_tokens": 126155,
+        "completion_tokens": 128,
+        "total_tokens": 126283,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 0
+        }
+      }
+    },
+    "decode_tps": 67.25324523283177,
+    "prefill_tps": 3007.8064840817096
+  },
+  {
+    "name": "code_128k",
+    "expected_tokens": 175533,
+    "result": {
+      "id": "chatcmpl-3Mbu42acH4MVf74qrJX2uQ2Z",
+      "elapsed": 62.38101151864976,
+      "ttft": 60.94904863694683,
+      "decode_wall": 1.4318483448587358,
+      "finish_reason": "length",
+      "content": "#pragma once\n\n#include <cstddef>\n#include <cstdint>\n#include <optional>\n#include <cassert>\n#include <utility>\n\nnamespace infra::bslab {\n\n// BoundedSlabCache: fixed-capacity slab pool with intrusive LRU eviction.\n// Conventions: C++20, no exceptions in hot paths, explicit bounds checks,\n// std::optional results. Slabs are never heap-allocated; the pool is a\n// fixed inline array. Eviction is O(1) via an intrusive doubly-linked list\n// threaded through the slab storage itself (no extra node array).\ntemplate",
+      "usage": {
+        "prompt_tokens": 175562,
+        "completion_tokens": 128,
+        "total_tokens": 175690,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 0
+        }
+      }
+    },
+    "decode_tps": 88.69654419479016,
+    "prefill_tps": 2879.995732920978
+  }
+]

@@ -1,0 +1,4 @@
+{"engine": "gufo", "mode": "mtp", "concurrency": 2, "output": 3731, "decode": 112.88706454246724, "end_to_end": 102.07922667318525, "median_ttft": 1.3963763187639415, "min_peak_overlap": 2, "largest_wave_tokens": 7389}
+{"engine": "gufo", "mode": "mtp", "concurrency": 4, "output": 4096, "decode": 137.32808488318238, "end_to_end": 129.84159537388174, "median_ttft": 2.4057559280190617, "min_peak_overlap": 4, "largest_wave_tokens": 14777}
+{"engine": "gufo", "mode": "mtp", "concurrency": 8, "output": 3635, "decode": 146.84193400548367, "end_to_end": 142.02833714095033, "median_ttft": 4.632491128286347, "min_peak_overlap": 7, "largest_wave_tokens": 29093}
+{"engine": "gufo", "mode": "mtp", "concurrency": 16, "output": 7934, "decode": 153.25532330771688, "end_to_end": 150.8989027022053, "median_ttft": 9.643661269219592, "min_peak_overlap": 16, "largest_wave_tokens": 58856}

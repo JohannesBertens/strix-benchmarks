@@ -19,12 +19,12 @@ ROOT = Path(__file__).resolve().parents[2]
 BASE = "http://127.0.0.1:18088"
 PY = sys.executable
 VERSIONS = {
-    "crucible": "0.44.19",
+    "crucible": "0.44.25",
     "gufo": "0.42.0",
     "halogen": "0.23.4",
     "loom": "0.3.0",
-    "libstrix": "0.3.3",
-    "libosmos": "0.29.0",
+    "libstrix": "0.3.4",
+    "libosmos": "0.29.3",
     "llama.cpp": "1.1.1",
     "paoai": "2.2.0",
     "fastasfuck": "1.8.0",
@@ -223,7 +223,7 @@ def waves(engine, mode, out, model):
     with (out / "scores.jsonl").open("w") as f:
         run(PY, "scripts/common/scores.py", path, stdout=f)
 
-    if engine == "libstrix" and os.getenv("VERSION", "0.3.3") == "0.3.3":
+    if engine == "libstrix" and os.getenv("VERSION", "0.3.4") in ("0.3.3", "0.3.4"):
         with (out / "spec-speed.jsonl").open("w") as f:
             run(
                 PY,
@@ -251,9 +251,21 @@ def offline(engine, mode, out):
             f"halogen-{c}": out / f"kld-halogen-chunk{c}-raw.jsonl" for c in (8, 1024)
         }
     if engine == "libosmos":
+        args = []
+        worker = (
+            Path(os.environ.get("OSMOS_SRC", ROOT / ".cache/libosmos-0293"))
+            / "bin/kld_resident"
+        )
+        if worker.is_file() and os.environ.get("OSMOS_COLD") != "1":
+            args = ["--resident", worker]
+        if refs := os.environ.get("OSMOS_CHECK_REFS"):
+            args.extend(["--check-refs", refs])
+        elif args and os.getenv("OSMOS_VALIDATE") == "1":
+            args.append("--check-standalone")
         run(
             PY,
             "scripts/libosmos/offline.py",
+            *args,
             "--out",
             raw,
             "--work",
@@ -524,6 +536,8 @@ def main():
                     "HALOGEN_MODELS",
                     "OSMOS_PACK",
                     "OSMOS_SRC",
+                    "OSMOS_COLD",
+                    "OSMOS_VALIDATE",
                     "FAF_CONFIG",
                 )
                 if k in os.environ

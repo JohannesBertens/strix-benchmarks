@@ -1,0 +1,16 @@
+{
+  "service": "chat",
+  "variant": "gguf",
+  "programs": "source",
+  "execution": {
+    "rows": 1,
+    "context_capacity": 262144,
+    "prefill_capacity": 4096,
+    "max_tokens": 2048,
+    "draft_depth": 2,
+    "max_sessions": 32,
+    "pending_requests": 64,
+    "prefix_cache_capacity": 0,
+    "session_cache_capacity": 0
+  }
+}

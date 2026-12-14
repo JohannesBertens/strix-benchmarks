@@ -1,0 +1,41 @@
+{
+  "endpoints": {
+    "bench": {
+      "state": "ready",
+      "routable": true,
+      "checks": {
+        "health": {
+          "status": 200,
+          "error": null,
+          "ms": 3
+        },
+        "v1_models": {
+          "status": 200,
+          "error": null,
+          "ms": 1
+        },
+        "metrics": {
+          "status": 501,
+          "error": "http_501",
+          "ms": 1
+        }
+      },
+      "detail": {
+        "models": [
+          "Qwen4-35B-A3B-STRIX-Q8-1.0"
+        ],
+        "metrics": {}
+      },
+      "kind": "vllm",
+      "base": "http://127.0.0.1:18088",
+      "state_since": 1797201462.0338004
+    }
+  },
+  "generated_at": "2026-12-13T22:37:42.033Z",
+  "summary": {
+    "routable": [
+      "bench"
+    ],
+    "not_routable": []
+  }
+}

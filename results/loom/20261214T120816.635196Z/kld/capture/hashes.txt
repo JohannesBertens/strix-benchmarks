@@ -1,0 +1,5 @@
+9895366e2c0a0141f23176f35c587b02541d26db769cfdb486b0a11b27f9a800  .cache/audit/models/q6/model.json
+078773c03d4bbedf5461189204de507bb064c3b6e4cfab6b5b3a24a6d53e7b8d  .cache/audit/models/q6/parameter/Qwen4-35B-A3B-UD-Q6_K_XL-00001-of-00002.gguf
+537fac733dd303202d4d13e517fd27eb0726b4e6452a45ae6540fa5db067ba0e  .cache/audit/models/q6/parameter/Qwen4-35B-A3B-UD-Q6_K_XL-00002-of-00002.gguf
+db3ccef727493272bd338ca87a3e186caaf5fe442118de1c561f7e07ac15a70e  .cache/audit/models/q6/parameter/mmproj-BF16.gguf
+397b01d27efe1fc0f3f53bafb33f9d4f065cb1c22d7e4b5d042823e03b571f89  .cache/audit/models/q6/parameter/mtp-Qwen4-35B-A3B-Q8_0.gguf

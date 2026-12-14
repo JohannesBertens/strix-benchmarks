@@ -1,0 +1,31 @@
+{
+  "expected": 1048032,
+  "text": " ORCHID-31415\nA botanist walked along",
+  "first_s": 608.6587200998329,
+  "timings": {
+    "cache_n": 0,
+    "prompt_n": 1048032,
+    "prompt_ms": 608234.781,
+    "prompt_per_token_ms": 0.5803589785426398,
+    "prompt_per_second": 1723.0714729547835,
+    "predicted_n": 16,
+    "predicted_ms": 774.947,
+    "predicted_per_token_ms": 51.663133333333334,
+    "predicted_per_second": 19.356162421430113
+  },
+  "usage": {
+    "completion_tokens": 16,
+    "prompt_tokens": 1048032,
+    "total_tokens": 1048048,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 0
+    },
+    "reasoning": 0
+  },
+  "elapsed_s": 609.441908609122,
+  "found": true,
+  "exact": false
+}

@@ -1,0 +1,12 @@
+{
+  "object": "list",
+  "data": [
+    {
+      "id": "qwen4-35b-a3b",
+      "object": "model",
+      "created": 1797235655,
+      "owned_by": "fastasfuck",
+      "context_length": 1048576
+    }
+  ]
+}

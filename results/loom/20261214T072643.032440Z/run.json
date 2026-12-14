@@ -1,0 +1,14 @@
+{
+  "engine": "loom",
+  "version": "0.3.0",
+  "mode": "dflash2",
+  "attached": false,
+  "options": {
+    "PRESET": "vision-dflash-1m-c8",
+    "LOOM_MODEL": ".cache/audit/models/master",
+    "MODELS": "$HOME/models"
+  },
+  "phases": {
+    "needle": "complete"
+  }
+}

@@ -1,0 +1,92 @@
+{
+ "probe": {
+  "row": 0,
+  "n": 239,
+  "real_next_token": 15,
+  "vocab_compared": 248320,
+  "seconds_per_start_median": 0.22816980443894863,
+  "extra_token_invariance": {
+   "floats_differing": 0,
+   "max_abs_diff": 0.0
+  },
+  "repeatability": {
+   "floats_differing": 0,
+   "max_abs_diff": 0.0
+  },
+  "runs": [
+   {
+    "name": "extra220",
+    "extra_token": 220,
+    "seconds": 0.22834551893174648,
+    "ref": "results/libosmos/20261214T145821.302069Z/kld/work/ref/probe-i0000-extra220.ref",
+    "sha256": "250e9d15f63ac69cdc581f8e99e0b4201c8460b10ea4aa855c5318de8a8a4cac"
+   },
+   {
+    "name": "real",
+    "extra_token": 15,
+    "seconds": 0.2277181758545339,
+    "ref": "results/libosmos/20261214T145821.302069Z/kld/work/ref/w00-p00-off1000.ref",
+    "sha256": "250e9d15f63ac69cdc581f8e99e0b4201c8460b10ea4aa855c5318de8a8a4cac"
+   },
+   {
+    "name": "real-again",
+    "extra_token": 15,
+    "seconds": 0.22816980443894863,
+    "ref": "results/libosmos/20261214T145821.302069Z/kld/work/ref/probe-i0000-real-again.ref",
+    "sha256": "250e9d15f63ac69cdc581f8e99e0b4201c8460b10ea4aa855c5318de8a8a4cac"
+   }
+  ]
+ },
+ "decision": {
+  "seconds_per_start": 0.22816980443894863,
+  "load_limit_seconds": 10.0,
+  "budget_seconds": 86400.0,
+  "all_rows": true,
+  "rows_planned": 1180,
+  "rows_in_corpus": 1180,
+  "projected_seconds": 269.2403692379594
+ },
+ "rows_in_output": 1180,
+ "rows_scored_this_run": 1180,
+ "failures": [],
+ "stopped_by_signal": false,
+ "seconds_this_run": 553.4110854850151,
+ "seconds_per_start_this_run": {
+  "min": 0.2210088581778109,
+  "median": 0.40935231279581785,
+  "mean": 0.4059285979047102,
+  "max": 1.037600084207952
+ },
+ "out": "results/libosmos/20261214T145821.302069Z/kld/raw.jsonl",
+ "work": "results/libosmos/20261214T145821.302069Z/kld/work",
+ "tool_log": "results/libosmos/20261214T145821.302069Z/kld/tool.log",
+ "manifest": "results/libosmos/20261214T145821.302069Z/kld/tool.manifest.tsv",
+ "topk": 200,
+ "tokenizer": "data/tokenizer.json",
+ "invocation": {
+  "tool": "kld_resident",
+  "capacity": 1113,
+  "sequence": "fresh for each prefix",
+  "stream": true,
+  "scored_row": "n-2"
+ },
+ "rows_planned": 1180,
+ "stopped_at": null,
+ "rows_not_reached": 0,
+ "max_seconds": 936.5504615474492,
+ "runs": [
+  {
+   "rows_scored_this_run": 1180,
+   "seconds_this_run": 553.4109864681959,
+   "seconds_per_start_this_run": {
+    "min": 0.2210088581778109,
+    "median": 0.40935231279581785,
+    "mean": 0.4059285979047102,
+    "max": 1.037600084207952
+   },
+   "failures": [],
+   "rows_not_reached": 0,
+   "ctx_probe": false
+  }
+ ]
+}

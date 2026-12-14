@@ -1,0 +1,12 @@
+engine,configuration,old_input,new_input,old_found,new_found,old_exact,new_exact,old_seconds,new_seconds,old_prefill,new_prefill,prefill_pct,baseline,current
+loom,master-ar,,1048032,,True,,False,,284.740068315994,,3680.6621779585053,,,results/loom/20261214T072119.617116Z/needle/needle.json
+loom,master-dflash2,,1048032,,True,,False,,297.7979600741528,,3519.2719242906705,,,results/loom/20261214T072643.032440Z/needle/needle.json
+gufo,gufo-q4-ar,1048032,1048032,True,True,False,False,434.7035829319998,438.08606762400007,2410.9118055370213,2392.297033512382,-0.772105059251349,update-20261213/gufo-q4-ar/needle/needle.json,results/gufo/20261214T073220.712855Z/needle/needle.json
+crucible,crucible-ar,1048032,1048032,True,True,False,False,494.566,504.633,2119.0943170375645,2076.820184173449,-1.9949151165302381,update-20261213/crucible-ar/needle/needle.json,results/crucible/20261214T073953.423897Z/needle/needle.json
+halogen,halogen-mtp,1048032,1048032,True,True,False,False,393.3799,395.3083,2664.172724635905,2651.1763097309113,-0.48782178365593953,update-20261213/halogen-mtp/needle/needle.json,results/halogen/20261214T074843.842076Z/needle/needle.json
+mbufo,mbufo-q8-ar,,253391,,False,,False,,100.58961196700001,,2519.057336488472,,,results/mbufo/20261214T075621.702732Z/needle/needle.json
+mbufo,mbufo-k8v4-ar,,253391,,False,,False,,101.60305661199995,,2493.9308761905195,,,results/mbufo/20261214T075833.126110Z/needle/needle.json
+paoai,paoai-q4-ar,1048032,1048032,True,True,False,False,617.904528,619.195363,1696.1066839762661,1692.5708146816337,-0.20846974592088063,paoai-qwen4-q4-needle-20261205.jsonl,results/paoai/20261214T081352.701107Z/needle/needle.json
+paoai,paoai-q8-ar,1048032,1048032,True,True,False,False,613.099773,608.234781,1709.3987735010953,1723.0714729547833,0.7998542917919904,paoai-qwen4-q8-needle-20261205.jsonl,results/paoai/20261214T082432.855665Z/needle/needle.json
+fastasfuck,faf-ar,1048032,1048032,True,True,False,False,508.8856537719257,470.992268006783,2059.4646208472423,2225.157547564893,8.045436908233272,fastasfuck-qwen4-needle-20261206.jsonl,results/fastasfuck/20261214T083506.092059Z/needle/needle.json
+libosmos,libosmos-ar,1048055,1048055,True,True,True,True,2151.486,3980.0352000000003,487.1307552082607,263.3280730783486,-45.94304090576888,osmos-20261209/needle-ar.jsonl,results/libosmos/20261214T084315.276079Z/needle/needle.json

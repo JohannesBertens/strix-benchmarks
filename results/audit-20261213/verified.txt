@@ -1,0 +1,26 @@
+2026-12-13T22:32:17+01:00
+ghcr.io/peonist-ai/halogen-flash-server:0.23.4 sha256:2a239d9f167f7e00a8de62c1b05065e11d2b98f41277b990756482cde08136d1 sha256:2a239d9f167f7e00a8de62c1b05065e11d2b98f41277b990756482cde08136d1
+ghcr.io/gufo-org/toolboxes/gufo-runtime:0.42.0 sha256:da68a18fa6e9253d8ca1f1543c1a64fbcb3163004b234aff6e08d902399368cc sha256:da68a18fa6e9253d8ca1f1543c1a64fbcb3163004b234aff6e08d902399368cc
+ghcr.io/asf0/strix-vllm:0.3.3 sha256:3d4d7225c952bcdaafd23b37f1b78f957d7c12b93a25f8dad85cda263a9954dd sha256:c4ef3f64340c3ee9518ee168bac9ad3ec6e726e1d90ace1c42d86173bc256a0d
+{
+  "mediaType": "application/vnd.oci.image.manifest.v1+json",
+  "digest": "sha256:3d4d7225c952bcdaafd23b37f1b78f957d7c12b93a25f8dad85cda263a9954dd",
+  "size": 3160,
+  "platform": {
+    "architecture": "amd64",
+    "os": "linux"
+  }
+}
+ghcr.io/cheblan/fastasfuck:1.8.0 sha256:8f4d53f4bd09a8b0b0ba26f2a390684a4e445f51b94a6a374758efb7124ba898 sha256:8f4d53f4bd09a8b0b0ba26f2a390684a4e445f51b94a6a374758efb7124ba898
+ghcr.io/guevae2/paoai-engine:2.2.0 sha256:076762c8193fa1ef455974db2bcacbc830b7d2e216a40ea91c56d5a91211eeea sha256:076762c8193fa1ef455974db2bcacbc830b7d2e216a40ea91c56d5a91211eeea
+crucible 0.44.19
+crucible-qwen4-v0.44.19-gfx1151-rocm7.2-linux-x86_64.gz: OK
+crucible-v0.44.19-linux-x86_64.gz: OK
+libcrucible_qwen4-v0.44.19-gfx1151-rocm7.2-linux-x86_64.so.gz: OK
+osmos 0.29.0
+mbufo version 0.48.0 (f7d8404e8c5fd510f8c77795e7b4a46fc26c7490)
+v1.1.1
+1579b02545274244eb159d204218d8dfab37baf0
+version: 1.1.1-dev (build 12977, commit 1579b0254)
+built with GNU 16.2.1 for Linux x86_64
+hrx-loom 0.3.0

@@ -1,0 +1,4 @@
+{"engine": "llama.cpp", "mode": "mtp", "concurrency": 2, "output": 3436, "decode": 79.09154238557743, "end_to_end": 52.410133219488074, "median_ttft": 5.56436304259114, "min_peak_overlap": 2, "largest_wave_tokens": 7388}
+{"engine": "llama.cpp", "mode": "mtp", "concurrency": 4, "output": 3278, "decode": 76.08471432967795, "end_to_end": 57.692073134112555, "median_ttft": 10.53487695241347, "min_peak_overlap": 4, "largest_wave_tokens": 14404}
+{"engine": "llama.cpp", "mode": "mtp", "concurrency": 8, "output": 3430, "decode": 81.86899374292541, "end_to_end": 70.2106532877733, "median_ttft": 17.68046927335672, "min_peak_overlap": 8, "largest_wave_tokens": 28888}
+{"engine": "llama.cpp", "mode": "mtp", "concurrency": 16, "output": 8009, "decode": 101.56402545517845, "end_to_end": 93.38840750298748, "median_ttft": 30.15373716573231, "min_peak_overlap": 16, "largest_wave_tokens": 58931}

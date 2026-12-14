@@ -1,0 +1,134 @@
+[
+  {
+    "name": "prose_4k",
+    "expected_tokens": 3669,
+    "result": {
+      "id": "loom-1",
+      "elapsed": 2.850299668032676,
+      "ttft": 1.609841010067612,
+      "decode_wall": 1.2402598839253187,
+      "finish_reason": "length",
+      "content": "# The Long Watch: How Incentives, Drift, and Culture Shape Storage Durability and Thermal Margins\n\nA cluster that runs for years is less like a machine and more like a city. Its streets were laid by people who have since retired. Its zoning laws were written during a crisis nobody now remembers. And the traffic patterns that once flowed smoothly have, over decades of quiet accretion, bent into shapes no original architect would have sketched. Understanding how such a place behaves \u2014 and why it behaves that way \u2014 requires looking past any single incident and toward the slow forces that shape the environment in which incidents happen.\n\n",
+      "usage": {
+        "prompt_tokens": 3669,
+        "completion_tokens": 128,
+        "total_tokens": 3797,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        }
+      }
+    },
+    "decode_tps": 102.39789389789472,
+    "prefill_tps": 2279.107052842383
+  },
+  {
+    "name": "code_4k",
+    "expected_tokens": 5079,
+    "result": {
+      "id": "loom-2",
+      "elapsed": 2.0536289159208536,
+      "ttft": 1.2857438172213733,
+      "decode_wall": 0.7677401127293706,
+      "finish_reason": "length",
+      "content": "#pragma once\n\n#include <cstddef>\n#include <cstdint>\n#include <optional>\n\nnamespace infra::slab {\n\nstruct SlabEntry {\n  uint64_t key = 0;\n  uint64_t value = 0;\n  uint32_t epoch = 0;\n  bool live = false;\n  bool in_lru = false;\n  size_t prev = 0;\n  size_t next = 0;\n};\n\nclass BoundedSlabCache {\n public:\n  static constexpr size_t kCap = 64;\n  static constexpr",
+      "usage": {
+        "prompt_tokens": 5079,
+        "completion_tokens": 128,
+        "total_tokens": 5207,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        }
+      }
+    },
+    "decode_tps": 165.4205608047572,
+    "prefill_tps": 3950.2426004087265
+  },
+  {
+    "name": "prose_32k",
+    "expected_tokens": 31269,
+    "result": {
+      "id": "loom-3",
+      "elapsed": 9.047589926049113,
+      "ttft": 7.863692911807448,
+      "decode_wall": 1.1837968970648944,
+      "finish_reason": "length",
+      "content": "# The Slow Argument: Durability, Heat, and the Culture That Decides Between Them\n\nA cluster that has been running for years stops being a machine and becomes an agreement. It is an agreement between the people who wrote the code, the people who now operate it, the people who will inherit it, and the physics that never signed anything but enforces its terms anyway. Read the field notes from a long-lived storage estate and what you find underneath the telemetry is not really a story about queues or temperatures. It is a story about three forces pulling on the same rope: what the organization rewards, what the workload quietly becomes, and",
+      "usage": {
+        "prompt_tokens": 31269,
+        "completion_tokens": 128,
+        "total_tokens": 31397,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        }
+      }
+    },
+    "decode_tps": 107.28191661499008,
+    "prefill_tps": 3976.3760297721124
+  },
+  {
+    "name": "code_32k",
+    "expected_tokens": 43441,
+    "result": {
+      "id": "loom-4",
+      "elapsed": 11.80362532613799,
+      "ttft": 10.918900097254664,
+      "decode_wall": 0.8846302316524088,
+      "finish_reason": "length",
+      "content": "#pragma once\n\n#include <array>\n#include <cstddef>\n#include <cstdint>\n#include <optional>\n#include <utility>\n\nnamespace infra::bslab {\n\nusing SlabIndex = uint32_t;\nusing SlabEpoch = uint32_t;\n\nstruct BoundedSlabEntry {\n  uint64_t key = 0;\n  uint64_t value = 0;\n  SlabEpoch epoch = 0;\n  bool live = false;\n  SlabIndex prev = 0;\n  SlabIndex next = 0;\n  bool in",
+      "usage": {
+        "prompt_tokens": 43441,
+        "completion_tokens": 128,
+        "total_tokens": 43569,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        }
+      }
+    },
+    "decode_tps": 143.56280788954675,
+    "prefill_tps": 3978.5142837713443
+  },
+  {
+    "name": "prose_128k",
+    "expected_tokens": 126126,
+    "result": {
+      "id": "loom-5",
+      "elapsed": 34.12569318385795,
+      "ttft": 32.80312945879996,
+      "decode_wall": 1.322518636006862,
+      "finish_reason": "length",
+      "content": "The field notes describe a cluster that behaves less like a machine and more like a city with a bad habit of running out of road at exactly the wrong hour. What emerges across hundreds of soak runs is not a story about any single failing component but about the slow negotiation between what operators are rewarded for, what the workload quietly becomes over months, and what the hardware can physically tolerate while pretending none of this is happening.\n\nStart with incentives, because they set the terms of every other conversation. A storage cluster is judged, almost everywhere, on throughput and on the absence of visible incidents. Nobody gets promoted for a quarter in which the system was",
+      "usage": {
+        "prompt_tokens": 126126,
+        "completion_tokens": 128,
+        "total_tokens": 126254,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        }
+      }
+    },
+    "decode_tps": 96.02889255568952,
+    "prefill_tps": 3844.938031245208
+  },
+  {
+    "name": "code_128k",
+    "expected_tokens": 175533,
+    "result": {
+      "id": "loom-6",
+      "elapsed": 46.86136480187997,
+      "ttft": 46.08247084077448,
+      "decode_wall": 0.7788374130614102,
+      "finish_reason": "length",
+      "content": "#pragma once\n\n#include <cstddef>\n#include <cstdint>\n#include <optional>\n\nnamespace infra::cache {\n\nstruct SlabEntry {\n  uint64_t key = 0;\n  uint64_t value = 0;\n  uint32_t epoch = 0;\n  bool live = false;\n  size_t prev = 0;\n  size_t next = 0;\n  bool in_lru = false;\n};\n\nclass BoundedSlabCache {\n public:\n  static constexpr size_t kCap = 64;\n  static constexpr size",
+      "usage": {
+        "prompt_tokens": 175533,
+        "completion_tokens": 128,
+        "total_tokens": 175661,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        }
+      }
+    },
+    "decode_tps": 163.06355841432367,
+    "prefill_tps": 3809.105649011461
+  }
+]

@@ -1,0 +1,13 @@
+{
+  "engine": "paoai",
+  "version": "2.2.0",
+  "mode": "ar",
+  "attached": false,
+  "options": {
+    "QUANT": "q4",
+    "MODELS": "$HOME/models"
+  },
+  "phases": {
+    "needle": "complete"
+  }
+}

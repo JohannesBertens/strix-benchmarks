@@ -50,7 +50,7 @@ if engine in ("crucible", "mbufo"):
         f = work / "needle.ids"
         f.write_text(",".join(map(str, ids)) + "\n")
         exe = (
-            Path(os.environ.get("CRUCIBLE_BIN", ".cache/crucible-v0.44.19"))
+            Path(os.environ.get("CRUCIBLE_BIN", ".cache/crucible-v0.44.25"))
             / "crucible-qwen4"
         )
         ckpt = os.environ.get(

@@ -1,0 +1,134 @@
+[
+  {
+    "name": "prose_4k",
+    "expected_tokens": 3669,
+    "result": {
+      "id": "loom-1",
+      "elapsed": 3.6943753170780838,
+      "ttft": 2.1890489822253585,
+      "decode_wall": 1.5051391497254372,
+      "finish_reason": "length",
+      "content": "# The Long Watch: How Incentives, Drift, and Culture Shape Durability and Thermal Headroom\n\nA cluster that has been running for years is less like a machine and more like a city. Its streets were laid down for a traffic pattern that no longer exists. Its power grid was sized for a population that has since doubled. And the people who maintain it have inherited both the infrastructure and the assumptions of everyone who came before them. Understanding how such a place ages \u2014 and where it tends to crack \u2014 requires looking past any single incident and toward the slow pressures that make incidents possible in the first place.\n\n## The In",
+      "usage": {
+        "prompt_tokens": 3669,
+        "completion_tokens": 128,
+        "total_tokens": 3797,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        }
+      }
+    },
+    "decode_tps": 84.37758065303593,
+    "prefill_tps": 1676.0703071477838
+  },
+  {
+    "name": "code_4k",
+    "expected_tokens": 5079,
+    "result": {
+      "id": "loom-2",
+      "elapsed": 2.2165538989938796,
+      "ttft": 1.227515323087573,
+      "decode_wall": 0.9889246989041567,
+      "finish_reason": "length",
+      "content": "#pragma once\n\n#include <cstddef>\n#include <cstdint>\n#include <optional>\n#include <utility>\n#include <cassert>\n\nnamespace infra::bslab {\n\nusing Key = std::uint64_t;\nusing Value = std::uint64_t;\n\nstruct SlabEntry {\n  Key key = 0;\n  Value value = 0;\n  std::uint32_t epoch = 0;\n  bool live = false;\n  bool in_lru = false;\n  std::size_t prev = 0;\n  std::size_t next = ",
+      "usage": {
+        "prompt_tokens": 5079,
+        "completion_tokens": 128,
+        "total_tokens": 5207,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        }
+      }
+    },
+    "decode_tps": 128.42231581507747,
+    "prefill_tps": 4137.626557055741
+  },
+  {
+    "name": "prose_32k",
+    "expected_tokens": 31269,
+    "result": {
+      "id": "loom-3",
+      "elapsed": 8.76394503004849,
+      "ttft": 7.188460990786552,
+      "decode_wall": 1.5753674623556435,
+      "finish_reason": "length",
+      "content": "The field notes describe a cluster that behaves less like a machine than like a city with a bad habit of forgetting. What strikes me reading across two hundred incidents is not any single failure but the shape of the repetition: the same handful of pathologies \u2014 a slow consumer starving a queue, a burst flush outrunning the writeback path, a scan evicting the very pages the next request needed, a package cooking itself into a throttle \u2014 arriving in new neighborhoods, wearing new unit names, and being met each time with a mitigation that works, is written down, and then is not carried anywhere else. That last clause is the whole essay",
+      "usage": {
+        "prompt_tokens": 31269,
+        "completion_tokens": 128,
+        "total_tokens": 31397,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        }
+      }
+    },
+    "decode_tps": 80.61611213557578,
+    "prefill_tps": 4349.887971858992
+  },
+  {
+    "name": "code_32k",
+    "expected_tokens": 43441,
+    "result": {
+      "id": "loom-4",
+      "elapsed": 11.343927564099431,
+      "ttft": 10.345537006855011,
+      "decode_wall": 0.9983350890688598,
+      "finish_reason": "length",
+      "content": "#pragma once\n\n#include <cstddef>\n#include <cstdint>\n#include <optional>\n#include <utility>\n#include <cassert>\n\nnamespace infra::bslab {\n\nusing Key = std::uint64_t;\nusing Value = std::uint64_t;\n\nstruct SlabEntry {\n  Key key = 0;\n  Value value = 0;\n  std::uint32_t epoch = 0;\n  bool live = false;\n  std::size_t prev = 0;\n  std::size_t next = 0;\n};\n\nclass BoundedSl",
+      "usage": {
+        "prompt_tokens": 43441,
+        "completion_tokens": 128,
+        "total_tokens": 43569,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        }
+      }
+    },
+    "decode_tps": 127.21179631024691,
+    "prefill_tps": 4199.008709863562
+  },
+  {
+    "name": "prose_128k",
+    "expected_tokens": 126126,
+    "result": {
+      "id": "loom-5",
+      "elapsed": 32.347325512208045,
+      "ttft": 30.868150431197137,
+      "decode_wall": 1.4789804159663618,
+      "finish_reason": "length",
+      "content": "The field notes describe a cluster that behaves less like a machine than like a city with a long memory. Every unit in it \u2014 the journaling layer, the thermal governor, the pacer, the arbiter \u2014 is a small bureaucracy, and what makes the city interesting is not any single office but the way offices negotiate with one another over time. Read together, the records suggest that durability in a long-lived system is rarely lost in a single dramatic failure. It is usually eroded by three slow pressures that reinforce each other: the incentives that shape what operators optimize for, the workload's quiet migration away from the conditions under which the system",
+      "usage": {
+        "prompt_tokens": 126126,
+        "completion_tokens": 128,
+        "total_tokens": 126254,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        }
+      }
+    },
+    "decode_tps": 85.86996732949878,
+    "prefill_tps": 4085.95909499423
+  },
+  {
+    "name": "code_128k",
+    "expected_tokens": 175533,
+    "result": {
+      "id": "loom-6",
+      "elapsed": 44.35772481188178,
+      "ttft": 43.33196589211002,
+      "decode_wall": 1.0256523322314024,
+      "finish_reason": "length",
+      "content": "#pragma once\n\n#include <cstddef>\n#include <cstdint>\n#include <optional>\n#include <cassert>\n#include <utility>\n\nnamespace infra::bslab {\n\nusing Key = std::uint64_t;\nusing Value = std::uint64_t;\n\nstruct SlabEntry {\n  Key key = 0;\n  Value value = 0;\n  std::uint32_t epoch = 0;\n  bool live = false;\n  std::size_t prev = 0;\n  std::size_t next = 0;\n  bool in_lru =",
+      "usage": {
+        "prompt_tokens": 175533,
+        "completion_tokens": 128,
+        "total_tokens": 175661,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        }
+      }
+    },
+    "decode_tps": 123.82363497745834,
+    "prefill_tps": 4050.8893696872738
+  }
+]

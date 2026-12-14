@@ -1,0 +1,712 @@
+[
+  {
+    "case": "prose_4k",
+    "input_tokens": 3669,
+    "output_tokens": 128,
+    "cached": 0,
+    "prefill_tps": 1457.8394378245944,
+    "decode_tps": 46.36309883421503,
+    "draft_tokens": 38,
+    "draft_accepted": 14,
+    "finish": "length",
+    "text": "# The Quiet Arithmetic of Longevity: How Incentives, Drift, and Culture Shape Storage Durability\n\n## A Parable of the Two Datacenters\n\nThere are two ways to build a storage cluster that survives a decade. The first is to engineer it beautifully \u2014 redundant controllers, disciplined write ordering, generous thermal headroom \u2014 and then let human habits quietly erode every margin you bought. The second is to understand from the start that durability is not a property of hardware alone but of the social system wrapped around it: the incentives of the people who operate it, the slow creep of workload patterns nobody planned for, and the unw",
+    "wall_s": 5.289787300396711,
+    "timings": {
+      "prompt_n": 3669,
+      "prompt_ms": 2516.738061,
+      "prompt_per_token_ms": 0.6859465960752249,
+      "prompt_per_second": 1457.8394378245944,
+      "predicted_n": 128,
+      "predicted_ms": 2760.816321999999,
+      "predicted_per_token_ms": 21.568877515624994,
+      "predicted_per_second": 46.36309883421503,
+      "cache_n": 0,
+      "cache_restore_ms": 0,
+      "cache_snapshot_ms": 3.214842,
+      "cache_disk_enqueue_ms": 0.00043,
+      "draft_rounds": 113,
+      "draft_n": 38,
+      "draft_n_accepted": 14,
+      "component_cache": {
+        "schema": "component-cache-v1",
+        "reuse": "none",
+        "selection_reason": 4,
+        "deepest_live_tokens": 0,
+        "deepest_ram_tokens": 0,
+        "deepest_disk_tokens": 0,
+        "selected_tokens": 0,
+        "restored_bytes": 0,
+        "prefilled_tokens": 3669,
+        "captures": 2,
+        "captured_capacity_bytes": 165019648,
+        "borrowed_capacity_bytes": 47841280,
+        "copied_payload_bytes": 112478184,
+        "end_of_reply_captured": true,
+        "end_of_reply_bytes": 56805620,
+        "captured_checkpoint_ids": [
+          5,
+          330
+        ],
+        "global_spill": {
+          "idle_bytes": 0,
+          "foreground_bytes": 0,
+          "idle_copy_ms": 0,
+          "foreground_copy_ms": 0,
+          "stream_wait_ms": 0,
+          "residual_wait_ms": 4.41785,
+          "reassignments": 2,
+          "idle_failures": 0
+        },
+        "global_ledger_bytes": 2756714112,
+        "global_ram_bytes": 2756714112,
+        "global_peak_ledger_bytes": 2756730080,
+        "global_peak_ram_bytes": 2756730080,
+        "global_persistence_pinned_bytes": 0,
+        "global_peak_persistence_pinned_bytes": 0,
+        "global_categories": {
+          "backing_free": {
+            "bytes": 2001272832,
+            "reserved_bytes": 0,
+            "peak_bytes": 2280587264
+          },
+          "backing_assigned": {
+            "bytes": 47841280,
+            "reserved_bytes": 47841280,
+            "peak_bytes": 48758784
+          },
+          "backing_materialized": {
+            "bytes": 917504,
+            "reserved_bytes": 0,
+            "peak_bytes": 917504
+          },
+          "private_state": {
+            "bytes": 223084544,
+            "reserved_bytes": 0,
+            "peak_bytes": 223084544
+          },
+          "private_tail": {
+            "bytes": 7471104,
+            "reserved_bytes": 0,
+            "peak_bytes": 7471104
+          },
+          "metadata": {
+            "bytes": 476126848,
+            "reserved_bytes": 0,
+            "peak_bytes": 476142816
+          },
+          "transfer_staging": {
+            "bytes": 0,
+            "reserved_bytes": 0,
+            "peak_bytes": 0
+          }
+        }
+      }
+    },
+    "usage": {
+      "prompt_tokens": 3669,
+      "completion_tokens": 128,
+      "total_tokens": 3797,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "cached_tokens": 0,
+      "prompt_tokens_per_second": 1457.8394378245944,
+      "completion_tokens_per_second": 46.36309883421503,
+      "draft_tokens": 38,
+      "draft_tokens_accepted": 14
+    }
+  },
+  {
+    "case": "code_4k",
+    "input_tokens": 5079,
+    "output_tokens": 128,
+    "cached": 0,
+    "prefill_tps": 2727.9663276895026,
+    "decode_tps": 81.47595427627753,
+    "draft_tokens": 91,
+    "draft_accepted": 67,
+    "finish": "length",
+    "text": "```cpp\n#pragma once\n\n#include <cstddef>\n#include <cstdint>\n#include <optional>\n#include <cassert>\n#include <utility>\n\nnamespace bounded_slab_cache {\n\nstruct SlabEntry {\n    uint32_t key = 0;\n    int64_t value = 0;\n};\n\nclass BoundedSlabCache {\npublic:\n    static constexpr size_t kCapacity = 128;\n    static constexpr uint32_t kMask = 0x7f;\n\n    bool find(uint32_t key, SlabEntry& out) const noexcept",
+    "wall_s": 3.4457320370711386,
+    "timings": {
+      "prompt_n": 5079,
+      "prompt_ms": 1861.8265000000001,
+      "prompt_per_token_ms": 0.3665734396534751,
+      "prompt_per_second": 2727.9663276895026,
+      "predicted_n": 128,
+      "predicted_ms": 1571.0156589999997,
+      "predicted_per_token_ms": 12.273559835937498,
+      "predicted_per_second": 81.47595427627753,
+      "cache_n": 0,
+      "cache_restore_ms": 0,
+      "cache_snapshot_ms": 5.408283,
+      "cache_disk_enqueue_ms": 0.00046,
+      "draft_rounds": 60,
+      "draft_n": 91,
+      "draft_n_accepted": 67,
+      "component_cache": {
+        "schema": "component-cache-v1",
+        "reuse": "none",
+        "selection_reason": 4,
+        "deepest_live_tokens": 0,
+        "deepest_ram_tokens": 0,
+        "deepest_disk_tokens": 0,
+        "selected_tokens": 0,
+        "restored_bytes": 0,
+        "prefilled_tokens": 5079,
+        "captures": 3,
+        "captured_capacity_bytes": 242155520,
+        "borrowed_capacity_bytes": 68812800,
+        "copied_payload_bytes": 166923032,
+        "end_of_reply_captured": true,
+        "end_of_reply_bytes": 58133500,
+        "captured_checkpoint_ids": [
+          332,
+          709,
+          773
+        ],
+        "global_spill": {
+          "idle_bytes": 17006592,
+          "foreground_bytes": 14778368,
+          "idle_copy_ms": 2.09863,
+          "foreground_copy_ms": 2.108014,
+          "stream_wait_ms": 0.03605,
+          "residual_wait_ms": 9.703616,
+          "reassignments": 3,
+          "idle_failures": 0
+        },
+        "global_ledger_bytes": 3025469124,
+        "global_ram_bytes": 3025469124,
+        "global_peak_ledger_bytes": 3025509836,
+        "global_peak_ram_bytes": 3025509836,
+        "global_persistence_pinned_bytes": 0,
+        "global_peak_persistence_pinned_bytes": 0,
+        "global_categories": {
+          "backing_free": {
+            "bytes": 2027421696,
+            "reserved_bytes": 0,
+            "peak_bytes": 2280587264
+          },
+          "backing_assigned": {
+            "bytes": 68812800,
+            "reserved_bytes": 68812800,
+            "peak_bytes": 68878336
+          },
+          "backing_materialized": {
+            "bytes": 50069504,
+            "reserved_bytes": 0,
+            "peak_bytes": 50069504
+          },
+          "private_state": {
+            "bytes": 390397952,
+            "reserved_bytes": 0,
+            "peak_bytes": 390397952
+          },
+          "private_tail": {
+            "bytes": 12189696,
+            "reserved_bytes": 0,
+            "peak_bytes": 12189696
+          },
+          "metadata": {
+            "bytes": 476577476,
+            "reserved_bytes": 0,
+            "peak_bytes": 476618188
+          },
+          "transfer_staging": {
+            "bytes": 0,
+            "reserved_bytes": 0,
+            "peak_bytes": 0
+          }
+        }
+      },
+      "lookup_n": 10,
+      "lookup_n_accepted": 0
+    },
+    "usage": {
+      "prompt_tokens": 5079,
+      "completion_tokens": 128,
+      "total_tokens": 5207,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "cached_tokens": 0,
+      "prompt_tokens_per_second": 2727.9663276895026,
+      "completion_tokens_per_second": 81.47595427627753,
+      "draft_tokens": 91,
+      "draft_tokens_accepted": 67
+    }
+  },
+  {
+    "case": "prose_32k",
+    "input_tokens": 31269,
+    "output_tokens": 128,
+    "cached": 0,
+    "prefill_tps": 3000.0323386389114,
+    "decode_tps": 49.57558072290121,
+    "draft_tokens": 40,
+    "draft_accepted": 20,
+    "finish": "length",
+    "text": "The following essay is written as a continuous narrative reflection on the themes suggested by the telemetry patterns \u2014 durability, thermal headroom, and how engineering culture shapes long-lived storage systems.\n\n---\n\n## The Gardener's Ledger: Durability, Heat, and Culture in Long-Lived Clusters\n\nThere is an old saying that a ship in harbor is safe, but that is not what ships are built for. Storage clusters have the same problem inverted: they are built to be safe in production, yet safety itself becomes the enemy of progress if it calcifies into ritual. What follows is an attempt to think aloud about three forces that shape how",
+    "wall_s": 13.027713823132217,
+    "timings": {
+      "prompt_n": 31269,
+      "prompt_ms": 10422.887646000001,
+      "prompt_per_token_ms": 0.33332974018996453,
+      "prompt_per_second": 3000.0323386389114,
+      "predicted_n": 128,
+      "predicted_ms": 2581.916301,
+      "predicted_per_token_ms": 20.1712211015625,
+      "predicted_per_second": 49.57558072290121,
+      "cache_n": 0,
+      "cache_restore_ms": 0,
+      "cache_snapshot_ms": 9.699237,
+      "cache_disk_enqueue_ms": 0.00039,
+      "draft_rounds": 107,
+      "draft_n": 40,
+      "draft_n_accepted": 20,
+      "component_cache": {
+        "schema": "component-cache-v1",
+        "reuse": "none",
+        "selection_reason": 4,
+        "deepest_live_tokens": 0,
+        "deepest_ram_tokens": 0,
+        "deepest_disk_tokens": 0,
+        "selected_tokens": 0,
+        "restored_bytes": 0,
+        "prefilled_tokens": 31269,
+        "captures": 2,
+        "captured_capacity_bytes": 543686656,
+        "borrowed_capacity_bytes": 419430400,
+        "copied_payload_bytes": 111728232,
+        "end_of_reply_captured": true,
+        "end_of_reply_bytes": 56375348,
+        "captured_checkpoint_ids": [
+          806,
+          3669
+        ],
+        "global_spill": {
+          "idle_bytes": 50176000,
+          "foreground_bytes": 27484160,
+          "idle_copy_ms": 6.205437,
+          "foreground_copy_ms": 3.67016,
+          "stream_wait_ms": 0.074959,
+          "residual_wait_ms": 15.984256,
+          "reassignments": 4,
+          "idle_failures": 0
+        },
+        "global_ledger_bytes": 3162085872,
+        "global_ram_bytes": 3162085872,
+        "global_peak_ledger_bytes": 3162092960,
+        "global_peak_ram_bytes": 3162092960,
+        "global_persistence_pinned_bytes": 0,
+        "global_peak_persistence_pinned_bytes": 0,
+        "global_categories": {
+          "backing_free": {
+            "bytes": 1617887232,
+            "reserved_bytes": 0,
+            "peak_bytes": 2280587264
+          },
+          "backing_assigned": {
+            "bytes": 419430400,
+            "reserved_bytes": 419430400,
+            "peak_bytes": 427425792
+          },
+          "backing_materialized": {
+            "bytes": 126877696,
+            "reserved_bytes": 0,
+            "peak_bytes": 126877696
+          },
+          "private_state": {
+            "bytes": 501940224,
+            "reserved_bytes": 0,
+            "peak_bytes": 501940224
+          },
+          "private_tail": {
+            "bytes": 16908288,
+            "reserved_bytes": 0,
+            "peak_bytes": 16908288
+          },
+          "metadata": {
+            "bytes": 479042032,
+            "reserved_bytes": 0,
+            "peak_bytes": 479049120
+          },
+          "transfer_staging": {
+            "bytes": 0,
+            "reserved_bytes": 0,
+            "peak_bytes": 0
+          }
+        }
+      }
+    },
+    "usage": {
+      "prompt_tokens": 31269,
+      "completion_tokens": 128,
+      "total_tokens": 31397,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "cached_tokens": 0,
+      "prompt_tokens_per_second": 3000.0323386389114,
+      "completion_tokens_per_second": 49.57558072290121,
+      "draft_tokens": 40,
+      "draft_tokens_accepted": 20
+    }
+  },
+  {
+    "case": "code_32k",
+    "input_tokens": 43441,
+    "output_tokens": 128,
+    "cached": 0,
+    "prefill_tps": 2960.0847262991324,
+    "decode_tps": 72.71745632515295,
+    "draft_tokens": 66,
+    "draft_accepted": 45,
+    "finish": "length",
+    "text": "## `bounded_slab_cache.hpp`\n\n```cpp\n#pragma once\n\n#include <cstddef>\n#include <cstdint>\n#include <optional>\n#include <utility>\n\nnamespace bounded {\n\ninline constexpr std::size_t kSlabCap = 64;      // fixed slab pool capacity\ninline constexpr std::uint32_t kMask = 0x158eu;  // tag mask for the LRU key mix\n\nstruct SlabEntry {\n    std::uint64_t key = 0;\n    std::uint64_t value = 0;\n    std::uint",
+    "wall_s": 16.48612744593993,
+    "timings": {
+      "prompt_n": 43441,
+      "prompt_ms": 14675.593443000002,
+      "prompt_per_token_ms": 0.3378281679289151,
+      "prompt_per_second": 2960.0847262991324,
+      "predicted_n": 128,
+      "predicted_ms": 1760.2375889999994,
+      "predicted_per_token_ms": 13.751856164062495,
+      "predicted_per_second": 72.71745632515295,
+      "cache_n": 0,
+      "cache_restore_ms": 0,
+      "cache_snapshot_ms": 14.880875999999999,
+      "cache_disk_enqueue_ms": 0.00052,
+      "draft_rounds": 83,
+      "draft_n": 66,
+      "draft_n_accepted": 45,
+      "component_cache": {
+        "schema": "component-cache-v1",
+        "reuse": "none",
+        "selection_reason": 4,
+        "deepest_live_tokens": 0,
+        "deepest_ram_tokens": 0,
+        "deepest_disk_tokens": 0,
+        "selected_tokens": 0,
+        "restored_bytes": 0,
+        "prefilled_tokens": 43441,
+        "captures": 3,
+        "captured_capacity_bytes": 767754240,
+        "borrowed_capacity_bytes": 584581120,
+        "copied_payload_bytes": 166397928,
+        "end_of_reply_captured": true,
+        "end_of_reply_bytes": 57466468,
+        "captured_checkpoint_ids": [
+          3671,
+          5552,
+          7642
+        ],
+        "global_spill": {
+          "idle_bytes": 93167616,
+          "foreground_bytes": 264003584,
+          "idle_copy_ms": 10.503463,
+          "foreground_copy_ms": 29.986064,
+          "stream_wait_ms": 0.236293,
+          "residual_wait_ms": 47.461891,
+          "reassignments": 5,
+          "idle_failures": 0
+        },
+        "global_ledger_bytes": 4104304048,
+        "global_ram_bytes": 4104304048,
+        "global_peak_ledger_bytes": 4104500432,
+        "global_peak_ram_bytes": 4104500432,
+        "global_persistence_pinned_bytes": 0,
+        "global_peak_persistence_pinned_bytes": 0,
+        "global_categories": {
+          "backing_free": {
+            "bytes": 1789198336,
+            "reserved_bytes": 0,
+            "peak_bytes": 2280587264
+          },
+          "backing_assigned": {
+            "bytes": 584581120,
+            "reserved_bytes": 584581120,
+            "peak_bytes": 587137024
+          },
+          "backing_materialized": {
+            "bytes": 557449216,
+            "reserved_bytes": 0,
+            "peak_bytes": 557449216
+          },
+          "private_state": {
+            "bytes": 669253632,
+            "reserved_bytes": 0,
+            "peak_bytes": 669253632
+          },
+          "private_tail": {
+            "bytes": 21626880,
+            "reserved_bytes": 0,
+            "peak_bytes": 21626880
+          },
+          "metadata": {
+            "bytes": 482194864,
+            "reserved_bytes": 0,
+            "peak_bytes": 482391248
+          },
+          "transfer_staging": {
+            "bytes": 0,
+            "reserved_bytes": 0,
+            "peak_bytes": 0
+          }
+        }
+      }
+    },
+    "usage": {
+      "prompt_tokens": 43441,
+      "completion_tokens": 128,
+      "total_tokens": 43569,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "cached_tokens": 0,
+      "prompt_tokens_per_second": 2960.0847262991324,
+      "completion_tokens_per_second": 72.71745632515295,
+      "draft_tokens": 66,
+      "draft_tokens_accepted": 45
+    }
+  },
+  {
+    "case": "prose_128k",
+    "input_tokens": 126126,
+    "output_tokens": 128,
+    "cached": 0,
+    "prefill_tps": 2728.099918560574,
+    "decode_tps": 52.483262520721915,
+    "draft_tokens": 22,
+    "draft_accepted": 6,
+    "finish": "length",
+    "text": "The cluster behaves less like a machine and more like a city with an aging water system: pipes laid generations apart, pressure gauges that only half agree, and a maintenance crew whose real priorities are written into their paychecks rather than any official manual. What follows is an attempt to describe how the incentives of the people who run such places, the slow creep of what they ask of it, and the norms they inherit all shape whether data survives \u2014 not as a formula, but as weather.\n\nStart with durability, because it is the most misunderstood. People speak of persistence as if writing something down were an act of faith: once ink touches",
+    "wall_s": 48.75654042325914,
+    "timings": {
+      "prompt_n": 126126,
+      "prompt_ms": 46232.17762,
+      "prompt_per_token_ms": 0.36655548911406055,
+      "prompt_per_second": 2728.099918560574,
+      "predicted_n": 128,
+      "predicted_ms": 2438.8727729999996,
+      "predicted_per_token_ms": 19.053693539062497,
+      "predicted_per_second": 52.483262520721915,
+      "cache_n": 0,
+      "cache_restore_ms": 0,
+      "cache_snapshot_ms": 49.271792000000005,
+      "cache_disk_enqueue_ms": 0.00057,
+      "draft_rounds": 121,
+      "draft_n": 22,
+      "draft_n_accepted": 6,
+      "component_cache": {
+        "schema": "component-cache-v1",
+        "reuse": "none",
+        "selection_reason": 4,
+        "deepest_live_tokens": 0,
+        "deepest_ram_tokens": 0,
+        "deepest_disk_tokens": 0,
+        "selected_tokens": 0,
+        "restored_bytes": 0,
+        "prefilled_tokens": 126126,
+        "captures": 3,
+        "captured_capacity_bytes": 1900412928,
+        "borrowed_capacity_bytes": 1696071680,
+        "copied_payload_bytes": 166345936,
+        "end_of_reply_captured": true,
+        "end_of_reply_bytes": 57275096,
+        "captured_checkpoint_ids": [
+          7665,
+          13306,
+          19229
+        ],
+        "global_spill": {
+          "idle_bytes": 176873472,
+          "foreground_bytes": 569909248,
+          "idle_copy_ms": 19.227872,
+          "foreground_copy_ms": 63.973773,
+          "stream_wait_ms": 0.438254,
+          "residual_wait_ms": 89.873079,
+          "reassignments": 6,
+          "idle_failures": 0
+        },
+        "global_ledger_bytes": 5455551712,
+        "global_ram_bytes": 5455551712,
+        "global_peak_ledger_bytes": 5456085540,
+        "global_peak_ram_bytes": 5456085540,
+        "global_persistence_pinned_bytes": 0,
+        "global_peak_persistence_pinned_bytes": 0,
+        "global_categories": {
+          "backing_free": {
+            "bytes": 1230307328,
+            "reserved_bytes": 0,
+            "peak_bytes": 2280587264
+          },
+          "backing_assigned": {
+            "bytes": 1696071680,
+            "reserved_bytes": 1696071680,
+            "peak_bytes": 1709309952
+          },
+          "backing_materialized": {
+            "bytes": 1174339584,
+            "reserved_bytes": 0,
+            "peak_bytes": 1174339584
+          },
+          "private_state": {
+            "bytes": 836567040,
+            "reserved_bytes": 0,
+            "peak_bytes": 836567040
+          },
+          "private_tail": {
+            "bytes": 26345472,
+            "reserved_bytes": 0,
+            "peak_bytes": 26345472
+          },
+          "metadata": {
+            "bytes": 491920608,
+            "reserved_bytes": 0,
+            "peak_bytes": 492454436
+          },
+          "transfer_staging": {
+            "bytes": 0,
+            "reserved_bytes": 0,
+            "peak_bytes": 0
+          }
+        }
+      }
+    },
+    "usage": {
+      "prompt_tokens": 126126,
+      "completion_tokens": 128,
+      "total_tokens": 126254,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "cached_tokens": 0,
+      "prompt_tokens_per_second": 2728.099918560574,
+      "completion_tokens_per_second": 52.483262520721915,
+      "draft_tokens": 22,
+      "draft_tokens_accepted": 6
+    }
+  },
+  {
+    "case": "code_128k",
+    "input_tokens": 175533,
+    "output_tokens": 128,
+    "cached": 0,
+    "prefill_tps": 2555.1784990573915,
+    "decode_tps": 93.42597213326015,
+    "draft_tokens": 110,
+    "draft_accepted": 74,
+    "finish": "length",
+    "text": "```cpp\n#pragma once\n\n#include <cstddef>\n#include <cstdint>\n#include <optional>\n#include <cassert>\n\nnamespace bounded_slab_cache {\n\nstruct SlabEntry {\n    uint32_t key = 0;\n    uint64_t value = 0;\n    uint32_t epoch = 0;\n};\n\nclass BoundedSlabCache {\npublic:\n    static constexpr size_t kCapacity = 1024;\n    static constexpr uint32_t kMask = 0x7d9fu;\n\n    bool push(uint32_t key",
+    "wall_s": 70.24214426381513,
+    "timings": {
+      "prompt_n": 175533,
+      "prompt_ms": 68696.961901,
+      "prompt_per_token_ms": 0.3913620908945896,
+      "prompt_per_second": 2555.1784990573915,
+      "predicted_n": 128,
+      "predicted_ms": 1370.0686979999998,
+      "predicted_per_token_ms": 10.703661703124999,
+      "predicted_per_second": 93.42597213326015,
+      "cache_n": 0,
+      "cache_restore_ms": 0,
+      "cache_snapshot_ms": 65.856131,
+      "cache_disk_enqueue_ms": 0.00077,
+      "draft_rounds": 53,
+      "draft_n": 110,
+      "draft_n_accepted": 74,
+      "component_cache": {
+        "schema": "component-cache-v1",
+        "reuse": "none",
+        "selection_reason": 4,
+        "deepest_live_tokens": 0,
+        "deepest_ram_tokens": 0,
+        "deepest_disk_tokens": 0,
+        "selected_tokens": 0,
+        "restored_bytes": 0,
+        "prefilled_tokens": 175533,
+        "captures": 3,
+        "captured_capacity_bytes": 2576941056,
+        "borrowed_capacity_bytes": 2359951360,
+        "copied_payload_bytes": 166854600,
+        "end_of_reply_captured": true,
+        "end_of_reply_bytes": 57430612,
+        "captured_checkpoint_ids": [
+          19252,
+          27149,
+          35349
+        ],
+        "global_spill": {
+          "idle_bytes": 284549120,
+          "foreground_bytes": 1592893440,
+          "idle_copy_ms": 30.40772,
+          "foreground_copy_ms": 173.048171,
+          "stream_wait_ms": 0.997362,
+          "residual_wait_ms": 212.007161,
+          "reassignments": 7,
+          "idle_failures": 0
+        },
+        "global_ledger_bytes": 7748567308,
+        "global_ram_bytes": 7748567308,
+        "global_peak_ledger_bytes": 7749302412,
+        "global_peak_ram_bytes": 7749302412,
+        "global_persistence_pinned_bytes": 0,
+        "global_peak_persistence_pinned_bytes": 0,
+        "global_categories": {
+          "backing_free": {
+            "bytes": 933953536,
+            "reserved_bytes": 0,
+            "peak_bytes": 2280587264
+          },
+          "backing_assigned": {
+            "bytes": 2359951360,
+            "reserved_bytes": 2359951360,
+            "peak_bytes": 2379546624
+          },
+          "backing_materialized": {
+            "bytes": 2915368960,
+            "reserved_bytes": 0,
+            "peak_bytes": 2915368960
+          },
+          "private_state": {
+            "bytes": 1003880448,
+            "reserved_bytes": 0,
+            "peak_bytes": 1003880448
+          },
+          "private_tail": {
+            "bytes": 31064064,
+            "reserved_bytes": 0,
+            "peak_bytes": 31064064
+          },
+          "metadata": {
+            "bytes": 504348940,
+            "reserved_bytes": 0,
+            "peak_bytes": 505084044
+          },
+          "transfer_staging": {
+            "bytes": 0,
+            "reserved_bytes": 0,
+            "peak_bytes": 0
+          }
+        }
+      },
+      "lookup_n": 14,
+      "lookup_n_accepted": 1
+    },
+    "usage": {
+      "prompt_tokens": 175533,
+      "completion_tokens": 128,
+      "total_tokens": 175661,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "cached_tokens": 0,
+      "prompt_tokens_per_second": 2555.1784990573915,
+      "completion_tokens_per_second": 93.42597213326015,
+      "draft_tokens": 110,
+      "draft_tokens_accepted": 74
+    }
+  }
+]

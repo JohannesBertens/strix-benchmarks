@@ -1,23 +1,12 @@
 #!/usr/bin/env python3
-"""Step 2 (kld-every-engine): libosmos `q4x_kld` once a corpus row -> whole-vocabulary log-probs -> top-200 + tail JSONL.
+"""Capture one full-vocabulary next-token distribution per saved prefix.
 
-Run by run-osmos-q4x_kld.sh, which owns the pre-flight (production stopped) and the post-flight (a trap). For every
-quality.jsonl row, in file order, ONE invocation of tools/bench/q4x_kld.hip's binary - it takes one sequence:
-
-    q4x_kld n n <ids.txt>   n = len(ids) + 1,  ids.txt = row.ids + [one more token],  step = n,  CTX = n
-                            MODEL=<FP8 gguf>  ENGRAM=<BF16 table>  STREAM=1
-                            MASK=<n - 1 zeros, then a 1>  REF_OUT=<a temp osmosref>     (both environment variables)
-
-q4x_kld scores row r only where mask[r + 1] is 1: the row after ALL of row.ids - the teacher-forced position the BF16
-teacher holds (data/bf16/kld-bf16-raw.jsonl) - from the saved ids, never re-tokenized text. The extra
-token is never read by a causal row: the first row is run twice, with two different ones, and the two log-prob rows
-compared. Each osmosref is converted at once (scripts/common/kld_ref.py) and appended; the osmosref files stay under
-the run directory (1 MB a row), their sha256 in the manifest.
-
-The cost is a model load an invocation. The first row's two runs time a start: at most --load-limit seconds, every
-row is scored; slower, the first N rows in file order that fit in --budget-seconds (N reported as it is).
-
---tool / --model / --engram are a dry run's (a stand-in that writes an osmosref); the real run sets none of them.
+The resident helper loads weights once, creates a new sequence per request
+and copies the logits at index n-2. The standalone q4x_kld fallback loads
+the same model for every prefix. Both append one extra token and save an
+osmosref record for the position just before it. The initial probes verify
+causality and repeatability. Optional standalone controls must match exactly.
+The top-200 JSONL and manifest are written incrementally.
 """
 
 import argparse
@@ -25,6 +14,7 @@ import hashlib
 import json
 import math
 import os
+import select
 import signal
 import statistics
 import subprocess
@@ -36,7 +26,7 @@ REPO = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(REPO / "scripts/common"))
 import kld_ref  # noqa: E402
 
-SRC = Path(os.environ.get("OSMOS_SRC", REPO / ".cache/libosmos-0290"))
+SRC = Path(os.environ.get("OSMOS_SRC", REPO / ".cache/libosmos-0293"))
 PACK = Path(
     os.environ.get("OSMOS_PACK", Path.home() / "models/osmos/qwen4-35b-a3b-fp8")
 )
@@ -638,6 +628,117 @@ class Driver:
         return 1 if self.failures else 0
 
 
+class ResidentDriver(Driver):
+    """Reuse the loaded model while preserving the original per-prefix file format."""
+
+    def start_worker(self):
+        global CURRENT
+        self.temp_ref = self.work / "resident.ref"
+        self.worker = CURRENT = subprocess.Popen(
+            [
+                self.a.resident,
+                self.model,
+                self.engram,
+                str(self.capacity),
+                self.temp_ref,
+            ],
+            stdin=subprocess.PIPE,
+            stdout=subprocess.PIPE,
+            stderr=self.log,
+            text=True,
+            bufsize=1,
+        )
+
+    def invoke(self, i, row, extra, ref, ctx=None):
+        if ctx is not None:
+            raise ValueError("use the single-sequence tool for context probes")
+        if STOP:
+            return 143, 0, "stopped"
+        ids = [*row["ids"], extra]
+        start = time.monotonic()
+        worker = self.worker
+        print(len(ids), *ids, file=worker.stdin, flush=True)
+        if not select.select([worker.stdout], [], [], self.a.timeout)[0]:
+            raise TimeoutError(f"resident worker stalled on prefix {i}")
+        response = worker.stdout.readline().strip()
+        if response != f"row {len(ids)}":
+            raise RuntimeError(
+                f"unexpected worker response {response!r} on {i}, see tool.log"
+            )
+        self.temp_ref.replace(ref)
+        elapsed = time.monotonic() - start
+        return 0, elapsed, response
+
+    def save(self, **more):
+        more["invocation"] = dict(
+            tool=Path(self.a.resident).name,
+            capacity=self.capacity,
+            sequence="fresh for each prefix",
+            stream=True,
+            scored_row="n-2",
+        )
+        super().save(**more)
+
+    def close(self):
+        global CURRENT
+        try:
+            if hasattr(self, "worker"):
+                if self.worker.poll() is None:
+                    self.worker.stdin.close()
+                try:
+                    self.worker.wait(timeout=30)
+                except subprocess.TimeoutExpired:
+                    self.worker.kill()
+                    self.worker.wait()
+                self.worker.stdout.close()
+                CURRENT = None
+        finally:
+            super().close()
+
+    def main(self):
+        self.capacity = max(len(r["ids"]) for r in self.corpus) + 1
+        if self.a.check_standalone:
+            controls = self.work / "controls"
+            controls.mkdir(exist_ok=True)
+            longest = max(
+                range(len(self.corpus)), key=lambda i: len(self.corpus[i]["ids"])
+            )
+            for i in sorted({0, longest}):
+                row = self.corpus[i]
+                token = self.next_token(row)
+                ref = controls / self.ref_of(row).name
+                rc, seconds, _ = Driver.invoke(
+                    self, i, row, token if token is not None else DUMMY, ref
+                )
+                if rc:
+                    raise RuntimeError(f"standalone validation failed for row {i}")
+                print(f"[check] standalone row {i} took {seconds:.2f}s", flush=True)
+            self.a.check_refs = controls
+        self.start_worker()
+        if self.a.check_refs:
+            matches = {}
+            for i, row in enumerate(self.corpus):
+                ref = Path(self.a.check_refs) / self.ref_of(row).name
+                if not ref.is_file():
+                    continue
+                probe = self.work / "comparison.ref"
+                token = self.next_token(row)
+                self.invoke(i, row, token if token is not None else DUMMY, probe)
+                actual = sha256(probe)
+                if actual != sha256(ref):
+                    raise ValueError(
+                        f"resident probabilities differ from standalone capture on row {i}"
+                    )
+                matches[str(i)] = actual
+                print(f"[check] row {i} identical", flush=True)
+            if not matches:
+                raise ValueError("no standalone controls found")
+            (self.out.parent / "equivalence.json").write_text(
+                json.dumps(matches, indent=2) + "\n"
+            )
+        return super().main()
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument(
@@ -698,10 +799,27 @@ def main():
         default="0",
         help="the corpus rows (file order, comma-separated) of --ctx-probe",
     )
+    ap.add_argument("--resident", type=Path, help="path to the resident KLD worker")
+    ap.add_argument(
+        "--check-refs",
+        type=Path,
+        help="require byte-identical standalone controls before capture",
+    )
+    ap.add_argument(
+        "--check-standalone",
+        action="store_true",
+        help="verify the first and longest prefixes against the standalone tool",
+    )
     a = ap.parse_args()
+    if a.check_standalone and (not a.resident or a.check_refs):
+        ap.error("--check-standalone needs --resident and no --check-refs")
+    if a.check_refs and not a.resident:
+        ap.error("--check-refs requires --resident")
+    if a.resident and a.ctx_probe:
+        ap.error("context probes need the standalone CLI")
     signal.signal(signal.SIGTERM, on_signal)
     signal.signal(signal.SIGINT, on_signal)
-    d = Driver(a)
+    d = ResidentDriver(a) if a.resident else Driver(a)
     try:
         rc = d.main()
     except (

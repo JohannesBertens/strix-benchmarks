@@ -1,0 +1,4 @@
+{"engine": "halogen", "mode": "mtp", "concurrency": 2, "output": 4096, "decode": 151.2331846565572, "end_to_end": 135.71733012002431, "median_ttft": 1.2138836039230227, "min_peak_overlap": 2, "largest_wave_tokens": 7389}
+{"engine": "halogen", "mode": "mtp", "concurrency": 4, "output": 4096, "decode": 175.98318627937527, "end_to_end": 165.30012127540044, "median_ttft": 2.0220160947646946, "min_peak_overlap": 4, "largest_wave_tokens": 14777}
+{"engine": "halogen", "mode": "mtp", "concurrency": 8, "output": 3944, "decode": 215.30760586404378, "end_to_end": 206.86038204633167, "median_ttft": 3.6959800724871457, "min_peak_overlap": 8, "largest_wave_tokens": 29402}
+{"engine": "halogen", "mode": "mtp", "concurrency": 16, "output": 8192, "decode": 217.49101702984507, "end_to_end": 213.38529026855278, "median_ttft": 12.444199554622173, "min_peak_overlap": 8, "largest_wave_tokens": 59114}

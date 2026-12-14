@@ -1,0 +1,4 @@
+{"engine": "loom", "mode": "mtp", "concurrency": 2, "output": 3755, "decode": 164.51006884414414, "end_to_end": 133.84326011051095, "median_ttft": 1.7204694347456098, "min_peak_overlap": 2, "largest_wave_tokens": 7389}
+{"engine": "loom", "mode": "mtp", "concurrency": 4, "output": 3685, "decode": 182.14026828368864, "end_to_end": 164.3576408687039, "median_ttft": 2.78512268117629, "min_peak_overlap": 4, "largest_wave_tokens": 14777}
+{"engine": "loom", "mode": "mtp", "concurrency": 8, "output": 3608, "decode": 195.2728872004764, "end_to_end": 184.86663682238347, "median_ttft": 4.9833540914114565, "min_peak_overlap": 8, "largest_wave_tokens": 29066}
+{"engine": "loom", "mode": "mtp", "concurrency": 16, "output": 7852, "decode": 231.09312049820866, "end_to_end": 224.35214684163856, "median_ttft": 9.547259206417948, "min_peak_overlap": 16, "largest_wave_tokens": 58774}

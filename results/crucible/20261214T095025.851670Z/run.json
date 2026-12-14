@@ -1,0 +1,12 @@
+{
+  "engine": "crucible",
+  "version": "0.44.19",
+  "mode": "ar",
+  "attached": false,
+  "options": {
+    "MODELS": "$HOME/models"
+  },
+  "phases": {
+    "waves": "complete"
+  }
+}

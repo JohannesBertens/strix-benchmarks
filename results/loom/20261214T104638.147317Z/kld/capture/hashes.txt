@@ -1,0 +1,7 @@
+600834709f264ec5e38faeb2940d637c2be0e5677c1de1e5b1e230c92d8d7077  .cache/audit/models/crown/model.json
+ccf8afccf8a58b275bd68e30458a31f35d48803337c92ec711fbfaf316f218d7  .cache/audit/models/crown/model.json.lock
+5f7504ee21c181e1c0f48fa11724908de8e360f2f655e620d29a40a079a45b5d  .cache/audit/models/crown/parameter/dflash2-qwen4-q4_k.gguf
+1beaf1fe78ba5a6adfbcf3dd58e40997562f015bb1c126253d55fd11f4d186ab  .cache/audit/models/crown/parameter/mmproj-Qwen4-35B-A3B-BF16.gguf
+41ab691212dd891b5aa03c7edfa80b1eb6e768503f41ac2de013e4604d953e3d  .cache/audit/models/crown/parameter/mtp-foundry-g4.gguf
+757e4996bd9fe92720dbc8faee934af9fd48c77d7e07b27aa2bb2abaa51085c5  .cache/audit/models/crown/parameter/ple-00002-of-00002.gguf
+44b472d205498d37d8fc0747e52d23ff2bbae0ee85ae631374a817149d23b7c3  .cache/audit/models/crown/parameter/sovereign78-core-00001-of-00002.gguf

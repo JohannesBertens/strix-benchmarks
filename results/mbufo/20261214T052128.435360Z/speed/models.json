@@ -1,0 +1,48 @@
+{
+  "object": "list",
+  "data": [
+    {
+      "id": "bench",
+      "object": "model",
+      "created": 1797225706,
+      "owned_by": "mbufo",
+      "context_length": 262144,
+      "reasoning": {
+        "support": "native",
+        "can_disable": true,
+        "can_select_effort": true,
+        "supports_budget": true,
+        "efforts": [
+          "low",
+          "medium",
+          "xhigh"
+        ],
+        "default_effort": "xhigh",
+        "default_enabled": true,
+        "max_budget_tokens": null
+      },
+      "reasoning_options": [
+        {
+          "type": "effort",
+          "values": [
+            "none",
+            "low",
+            "medium",
+            "xhigh"
+          ]
+        },
+        {
+          "type": "budget_tokens",
+          "min": 1,
+          "max": null
+        }
+      ],
+      "architecture": {
+        "input_modalities": [
+          "text",
+          "image"
+        ]
+      }
+    }
+  ]
+}

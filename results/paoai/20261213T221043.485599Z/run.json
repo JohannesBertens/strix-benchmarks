@@ -1,0 +1,16 @@
+{
+  "engine": "paoai",
+  "version": "2.2.0",
+  "mode": "mtp",
+  "attached": false,
+  "options": {
+    "QUANT": "q4",
+    "MODELS": "$HOME/models"
+  },
+  "phases": {
+    "speed": "complete",
+    "waves": "complete",
+    "kld": "complete"
+  },
+  "revalidation": "All 1179 scoreable BF16 positions present. The original validator incorrectly required a distribution on the empty teacher row."
+}

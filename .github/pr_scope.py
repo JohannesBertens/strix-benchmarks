@@ -13,7 +13,7 @@ START = {"fastasfuck/qwen.conf", "paoai/entrypoint.sh", "paoai/single.sh"}
 BENCH = set(
     """
 crucible/speed.py fastasfuck/collect.py halogen/offline.py
-libosmos/offline.py libosmos/speed.py libstrix/short.py libstrix/spec.py
+libosmos/offline.py libosmos/speed.py libosmos/resident.hip libstrix/short.py libstrix/spec.py
 loom/bench.py loom/capture.c loom/patch.py loom/run.sh loom/prepare.py
 """.split()
 )

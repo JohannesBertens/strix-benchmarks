@@ -1,0 +1,15 @@
+{
+  "engine": "loom",
+  "version": "0.3.0",
+  "mode": "ar",
+  "attached": false,
+  "options": {
+    "PRESET": "vision-ar",
+    "LOOM_MODEL": ".cache/audit/models/master",
+    "MODELS": "$HOME/models",
+    "SMALL_PREFILL": "0"
+  },
+  "phases": {
+    "needle": "complete"
+  }
+}

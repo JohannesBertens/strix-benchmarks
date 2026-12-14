@@ -1,0 +1,12 @@
+{
+  "engine": "halogen",
+  "version": "0.23.4",
+  "mode": "ar",
+  "attached": false,
+  "options": {
+    "MODELS": "$HOME/models"
+  },
+  "phases": {
+    "speed": "complete"
+  }
+}

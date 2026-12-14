@@ -1,0 +1,15 @@
+{
+  "engine": "gufo",
+  "version": "0.42.0",
+  "mode": "dflash2",
+  "attached": false,
+  "options": {
+    "QUANT": "q4",
+    "MODELS": "$HOME/models"
+  },
+  "phases": {
+    "speed": "complete",
+    "waves": "complete",
+    "kld": "complete"
+  }
+}

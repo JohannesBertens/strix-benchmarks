@@ -1,0 +1,8 @@
+udnew loom-fun/Qwen4-35B-A3B-UD-Q4_K_XL-loom da3648458a5fd85b7e354a98f38bb69aec30bc90
+master ciruai/Qwen4-35B-A3B-Ciru-MASTERCLASS 9e9a7f5efa9ce588082ca18c4b5aa6e4302ddfcc
+crown ciruai/Qwen4-35B-A3B-Ciru-CROWN befa0be1de134abc1234648d04f5aafedbeb5c62
+fast ciruai/Qwen4-35B-A3B-CiruHalo-Fast102 f69e150270c8292680550d5e36182e828603d2b4
+ultra ciruai/Qwen4-35B-A3B-CiruHaloUltra 6c9c3269dc36f79496493f0ff5e8d783da2db987
+q4km loom-fun/Qwen-Qwen4-35B-A3B-loom b3db17de10560f6b5001dbe9f8297e15a4773de3
+q6 loom-fun/Qwen4-35B-A3B-UD-Q6_K_XL-loom b1efc99b5388c71e12b30bd069c2634aebba9bff
+q8 loom-fun/unsloth-Qwen4-35B-A3B-UD-Q8_K_XL-loom 153b5e39f88d33b02c5b5e202ea0849dddb5f1c1

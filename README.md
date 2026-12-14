@@ -1,5 +1,7 @@
 # Strix benchmarks
 
+Read the [benchmark report](results/audit-20261213/REPORT.md) and [release follow-up](results/audit-20261213/UPDATE.md) for the December 2026 measurements.
+
 This project measures how quickly nine active inference engines run Qwen4-35B-A3B on AMD Strix Halo (gfx1151) and how closely their next-token predictions match a BF16 reference. It keeps prompts, reference probabilities and measurement code together so a new release can be compared with an earlier run.
 
 ## What to look at
@@ -51,16 +53,18 @@ The default mode is `ar`. All profiles also accept `MODE=mtp`. Gufo, Crucible an
 | Directory | Version | Configuration and prerequisites |
 |---|---|---|
 | [gufo](scripts/gufo/) | 0.42.0 | Podman. `QUANT=q4` or `q8` under `unsloth-400b9113`, or `ud8` under `unsloth/Qwen4-35B-A3B-GGUF`. DFlash2 uses `gufo-dflash2`. |
-| [crucible](scripts/crucible/) | 0.44.19 | Run `scripts/crucible/install.sh` for checksum-verified binaries, or set `CRUCIBLE_BIN` to their directory. Set `CRUCIBLE_MODEL` for a different EXL3 package. `FULL_HEAD=1` selects the full MTP head for native speed. |
+| [crucible](scripts/crucible/) | 0.44.25 | Run `scripts/crucible/install.sh` for a checksum-verified server and the native Qwen4 CLI compiled from the matching source tag, or set `CRUCIBLE_BIN` to their directory. Set `CRUCIBLE_MODEL` for a different EXL3 package. `FULL_HEAD=1` selects the full MTP head for native speed. |
 | [halogen](scripts/halogen/) | 0.23.4 | HT4 with v2 drafter, n-gram table and tokenizer under `$HOME/halogen-models-qwen4` or `HALOGEN_MODELS`. Pull `ghcr.io/peonist-ai/halogen-flash-server:0.23.4` before offline KLD. Use `SLOTS=8` or `16` for waves. |
-| [libstrix](scripts/libstrix/) | vLLM 0.3.3 | Resident PLE, FP8 KV, 8,192 context. `QUANT=fp8` uses Qwen FP8 MTP1207, `int4` uses asf0 GPTQ with W4 rescore. MTP uses depth two. |
+| [libstrix](scripts/libstrix/) | vLLM 0.3.4 | Resident PLE, FP8 KV, 8,192 context. `QUANT=fp8` uses Qwen FP8 MTP1207, `int4` uses asf0 GPTQ with W4 rescore. MTP uses depth two. |
 | [llama.cpp](scripts/llama.cpp/) | v1.1.1 | HIP `LLAMA_SERVER`, default `$HOME/llama.cpp-vanilla/build-hip/bin/llama-server`. Same GGUF choices as Gufo. |
 | [paoai](scripts/paoai/) | 2.2.0 | Pinned engine image, STRIX 1.0 weights, Q4 or Q8 GGUF with separate PLE table under `PaoAI/Qwen4-35B-A3B-PaoAI-STRIX-GGUF`. Four slots for waves. |
 | [fastasfuck](scripts/fastasfuck/) | 1.8.0 | Strixite fork. Native q5ht4 pack under `Cheblan/faf-1207`. Eight slots. KLD sends saved token IDs and flushes slot reuse. |
-| [libosmos](scripts/libosmos/) | 0.29.0 | `OSMOS_SRC` defaults to `.cache/libosmos-0290` with bin/osmos-api, osmos-serve and q4x_kld. `OSMOS_PACK` defaults to `$MODELS/osmos/qwen4-35b-a3b-fp8` with osmos.json and both model files. |
+| [libosmos](scripts/libosmos/) | 0.29.3 | `OSMOS_SRC` defaults to `.cache/libosmos-0293` with bin/osmos-api, osmos-serve, kld_resident and q4x_kld. `OSMOS_PACK` defaults to `$MODELS/osmos/qwen4-35b-a3b-fp8` with osmos.json and both model files. |
 | [loom](scripts/loom/) | hrx-loom 0.3.0 | Install loom-serve on PATH and run `scripts/loom/install.sh` for the capture helper. Default Ciru MASTERCLASS v6.1 under `ciruai/Qwen4-35B-A3B-Ciru-MASTERCLASS-v61`. The offline reader uses Gufo 0.42.0. Select another package with `LOOM_MODEL` and `PRESET`. Hybrid packages accept MODE=auto and use `PRESET=vision-mtp`. Generated chat packages require `MODE=ar` for KLD. |
 
 Run `scripts/libosmos/build.sh` to build the pinned upstream API, worker and logit reader for gfx1151. Set `ROCM_PATH` to override `$HOME/rocm/rocm`.
+
+For libosmos KLD, `scripts/libosmos/build.sh` builds a resident worker that loads the model once. Each prefix gets a new sequence with no shared KV state. The worker reads only the target position and preserves the standalone tool’s log-probability format. The runner uses the slower standalone CLI if the worker is absent or `OSMOS_COLD=1` is set. Set `OSMOS_VALIDATE=1` to compare the first and longest prefixes against the standalone CLI automatically. For a larger set of controls, set `OSMOS_CHECK_REFS` to a standalone capture’s `kld/work/ref` directory. Every matching control must be byte-identical before scoring begins. The check saves hashes in `kld/equivalence.json`.
 
 The separate `needle` phase repeats the 1,048,032-token lookup from `data/retrieval/` on Gufo, Halogen, PaoAI, FastAsFuck, libosmos, Loom or native Crucible AR. Run it explicitly, for example `MODE=mtp scripts/halogen/benchmark.sh needle`. Inspect `needle/needle.json` for both retrieval and exact-answer success.
 
@@ -76,5 +80,5 @@ Each `archive/` holds older release or package launchers where a prior recipe wa
 - `data/waves/` contains four prompts and expected token counts for eight waves at 2, 4, 8 and 16 clients. Each request generates up to 512 tokens. Inspect peak overlap before comparing queued and fully parallel runs.
 - `data/quality.jsonl` contains 1,180 WikiText prefixes, token IDs, and held-out text. `data/bf16/` holds the original BF16 teacher and microbatch repeat, each with up to 200 token probabilities per position. The reference has 1,179 usable positions. `data/halogen-http.jsonl` is a historical cross-check used by the native driver. The local tokenizer and SHA-256 manifest make the inputs verifiable.
 - `results/<engine>/<UTC timestamp>/` contains run.json and phase subfolders. Look for speed/summary.json, waves/scores.jsonl and kld/scores.json. The latter reports symmetric top-20 KL in nats, agreement, flips and confidence intervals. Check coverage.json before comparing partial captures. The validation requires all 1,180 responses and a distribution on every one of the 1,179 usable teacher positions. The scorer supports additional high-k estimates when available. Single-token KL measures the target distribution, including on draft-enabled configurations.
-- Halogen measures both chunk sizes 8 and 1,024. Libosmos reloads the model for each prefix. Allow hours for these offline tests. Loom exports native logits. Intermediate dumps can consume multiple GB. Git keeps raw JSONL, summaries and other evidence visible. Binary dumps, launch logs and temporary model copies are ignored. Maintainers check for local paths and private data before publishing.
+- Halogen measures both chunk sizes 8 and 1,024. Halogen’s offline run can take about two hours. Loom exports native logits. Intermediate dumps can consume multiple GB. Git keeps raw JSONL, summaries and other evidence visible. Binary dumps, launch logs and temporary model copies are ignored. Maintainers check for local paths and private data before publishing.
 - A failed phase records its error in run.json. The runner tries the remaining phases and returns a nonzero exit status for a failed or incomplete run. The CPU-only `.venv/bin/python scripts/common/smoke.py` exercises the HTTP pipeline with a simulated server and writes only under `results/simulation/`. It requires port 18088 to be free.

@@ -1,0 +1,12 @@
+{
+  "engine": "fastasfuck",
+  "version": "1.8.0",
+  "mode": "ar",
+  "attached": false,
+  "options": {
+    "MODELS": "$HOME/models"
+  },
+  "phases": {
+    "kld": "complete"
+  }
+}

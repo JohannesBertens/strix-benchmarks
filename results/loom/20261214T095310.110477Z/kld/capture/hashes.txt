@@ -1,0 +1,6 @@
+7a1fc58868d8bd9a149b235a627676a72f8a8f39c71bedb81e85dfad5f5c29c7  .cache/audit/models/udnew/model.json
+5f3749e9b08b03a3de426dd5bdbc847bb156aaf9b170297aafafcb8bb6a18581  .cache/audit/models/udnew/parameter/Qwen4-35B-A3B-DFlash2-Q8_0.gguf
+df7f699db92f4950ec820c89925eb40d912ea6a4c3f0388610b37ffe8a9421e6  .cache/audit/models/udnew/parameter/Qwen4-35B-A3B-UD-Q4_K_XL-00001-of-00002.gguf
+419b93856e79a6f2338160d98d3b6b75042c57786af92c3010405b7b808dc4b4  .cache/audit/models/udnew/parameter/Qwen4-35B-A3B-UD-Q4_K_XL-00002-of-00002.gguf
+db3ccef727493272bd338ca87a3e186caaf5fe442118de1c561f7e07ac15a70e  .cache/audit/models/udnew/parameter/mmproj-BF16.gguf
+09ee7bbed8eb6e8108c4d5eadbfb34f24e899a74ebae65a6675e7b0d660d7cf6  .cache/audit/models/udnew/parameter/mtp-Qwen4-35B-A3B-Q8_0.gguf

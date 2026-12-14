@@ -1,0 +1,134 @@
+[
+  {
+    "name": "prose_4k",
+    "expected_tokens": 3669,
+    "result": {
+      "id": "loom-1",
+      "elapsed": 18.607973866164684,
+      "ttft": 15.829548981040716,
+      "decode_wall": 2.778288678266108,
+      "finish_reason": "length",
+      "content": "A cluster that has been running for years stops being a machine and starts being an argument. It is an argument that a hundred small decisions, each defensible on the day it was made, keep having about what the system is for. The field notes from any long-lived storage estate read like minutes of that argument: a unit here, a bay there, a soak run that ran long enough for something to reveal itself, and then a paragraph of remediation that sounds reasonable in isolation. What interests me is not the individual remedy but the shape of the conversation the remedies produce, and the way three forces \u2014 the incentives of the people holding the",
+      "usage": {
+        "prompt_tokens": 3669,
+        "completion_tokens": 128,
+        "total_tokens": 3797,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        }
+      }
+    },
+    "decode_tps": 45.71159253301891,
+    "prefill_tps": 231.78171433654967
+  },
+  {
+    "name": "code_4k",
+    "expected_tokens": 5079,
+    "result": {
+      "id": "loom-2",
+      "elapsed": 4.044750096742064,
+      "ttft": 1.6454978887923062,
+      "decode_wall": 2.3991117612458766,
+      "finish_reason": "length",
+      "content": "#pragma once\n\n#include <cstddef>\n#include <cstdint>\n#include <optional>\n#include <utility>\n#include <cassert>\n\nnamespace infra::bslab {\n\nusing Key = std::uint64_t;\nusing Value = std::uint64_t;\n\nstruct SlabEntry {\n  Key key = 0;\n  Value value = 0;\n  std::uint32_t epoch = 0;\n  bool live = false;\n  bool in_lru = false;\n  std::size_t next = 0;\n  std::size_t prev = ",
+      "usage": {
+        "prompt_tokens": 5079,
+        "completion_tokens": 128,
+        "total_tokens": 5207,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        }
+      }
+    },
+    "decode_tps": 52.936258348401395,
+    "prefill_tps": 3086.6037778557543
+  },
+  {
+    "name": "prose_32k",
+    "expected_tokens": 31269,
+    "result": {
+      "id": "loom-3",
+      "elapsed": 11.700157379265875,
+      "ttft": 9.277653952129185,
+      "decode_wall": 2.4224402089603245,
+      "finish_reason": "length",
+      "content": "The notes describe a cluster that behaves like a body under sustained effort: it has a pulse, a temperature, a metabolism, and a nervous system that occasionally misfires. What makes the record interesting is not any single episode but the pattern that emerges when you read the episodes as a whole. A storage system that lives for years does not fail the way a system fails in its first month. Early failures are loud and legible \u2014 a bad cable, a firmware bug, a misconfigured mount. Later failures are quieter and more interesting, because by then the machine has been shaped by the people who run it, and the workload has been shaped",
+      "usage": {
+        "prompt_tokens": 31269,
+        "completion_tokens": 128,
+        "total_tokens": 31397,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        }
+      }
+    },
+    "decode_tps": 52.42647456487957,
+    "prefill_tps": 3370.3563596294607
+  },
+  {
+    "name": "code_32k",
+    "expected_tokens": 43441,
+    "result": {
+      "id": "loom-4",
+      "elapsed": 15.401824479922652,
+      "ttft": 13.052143838722259,
+      "decode_wall": 2.349629912059754,
+      "finish_reason": "length",
+      "content": "#pragma once\n\n#include <cstddef>\n#include <cstdint>\n#include <optional>\n#include <cassert>\n\nnamespace infra::slab {\n\nusing Key = std::uint64_t;\nusing Value = std::uint64_t;\n\nstruct SlabEntry {\n  Key key = 0;\n  Value value = 0;\n  std::uint32_t epoch = 0;\n  bool live = false;\n  std::size_t prev = 0;\n  std::size_t next = 0;\n  bool in_list = false;\n};\n\nclass",
+      "usage": {
+        "prompt_tokens": 43441,
+        "completion_tokens": 128,
+        "total_tokens": 43569,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        }
+      }
+    },
+    "decode_tps": 54.05106538189587,
+    "prefill_tps": 3328.2654969769824
+  },
+  {
+    "name": "prose_128k",
+    "expected_tokens": 126126,
+    "result": {
+      "id": "loom-5",
+      "elapsed": 41.43145751208067,
+      "ttft": 38.92587000597268,
+      "decode_wall": 2.5053485333919525,
+      "finish_reason": "length",
+      "content": "The field notes describe a cluster that behaves less like a machine than like a city that keeps growing without ever being redrawn. Every unit in it is doing something locally sensible, and the interesting failures live in the seams between those local decisions. That is the first thing worth saying plainly: nothing in these records looks like negligence. What looks like negligence from the outside \u2014 a journal that suddenly takes twenty times longer to answer, a governor that lets a package climb toward its ceiling \u2014 is usually the accumulated residue of a hundred reasonable choices, each of which was defensible on the day it was made.\n\nStart with incentives, because they set the",
+      "usage": {
+        "prompt_tokens": 126126,
+        "completion_tokens": 128,
+        "total_tokens": 126254,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        }
+      }
+    },
+    "decode_tps": 50.691549821236514,
+    "prefill_tps": 3240.1587936415435
+  },
+  {
+    "name": "code_128k",
+    "expected_tokens": 175533,
+    "result": {
+      "id": "loom-6",
+      "elapsed": 57.14985348470509,
+      "ttft": 54.73110485589132,
+      "decode_wall": 2.4186313920654356,
+      "finish_reason": "length",
+      "content": "#pragma once\n\n#include <cstddef>\n#include <cstdint>\n#include <optional>\n#include <cassert>\n#include <utility>\n\nnamespace infra::bslab {\n\nusing Key = std::uint64_t;\nusing Value = std::uint64_t;\nusing Epoch = std::uint32_t;\n\nstruct SlabEntry {\n  Key key = 0;\n  Value value = 0;\n  Epoch epoch = 0;\n  bool live = false;\n  std::size_t next = 0;\n  std::size_t prev = 0;\n",
+      "usage": {
+        "prompt_tokens": 175533,
+        "completion_tokens": 128,
+        "total_tokens": 175661,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        }
+      }
+    },
+    "decode_tps": 52.50903482714907,
+    "prefill_tps": 3207.1890465610695
+  }
+]

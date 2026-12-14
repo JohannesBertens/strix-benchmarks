@@ -1,0 +1,18 @@
+{
+  "object": "list",
+  "data": [
+    {
+      "id": "bench",
+      "object": "model",
+      "created": 1797215393,
+      "owned_by": "gufo",
+      "context_length": 5120,
+      "architecture": {
+        "input_modalities": [
+          "text",
+          "image"
+        ]
+      }
+    }
+  ]
+}

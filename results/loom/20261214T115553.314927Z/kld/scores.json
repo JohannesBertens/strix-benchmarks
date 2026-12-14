@@ -1,0 +1,434 @@
+{
+  "title": "Full matched positions (every student on all its matched rows)",
+  "teacher": "data/bf16/kld-bf16-raw.jsonl",
+  "teacher_name": "bf16-canon",
+  "teacher_positions": 1179,
+  "floor": "data/bf16/kld-bf16-noisefloor-raw.jsonl",
+  "floor_name": "bf16-ub128",
+  "positions_file": null,
+  "positions_file_count": null,
+  "topk": 20,
+  "tail_bucket": false,
+  "decided_total_floor": 368,
+  "floor_positions": 1179,
+  "symmetric_topk": [
+    {
+      "positions": 1179,
+      "windows": 20,
+      "topk": 20,
+      "symmetric": true,
+      "tail_bucket": false,
+      "mean": 0.03971452759138595,
+      "median": 0.011659201784095269,
+      "p95": 0.1609221367935514,
+      "p99": 0.4937704372377103,
+      "max": 0.9817263446333969,
+      "missing": 2075,
+      "ci95": [
+        0.03346612582613588,
+        0.046398157027345927
+      ],
+      "top1": 0.8999151823579304,
+      "decided_flips": 1,
+      "decided_total": 368,
+      "decided_flip_rate": 0.002717391304347826,
+      "teacher_top1_mean_rank": 1.1416454622561494,
+      "teacher_top1_absent": 0,
+      "teacher_top1_logp_gap": 0.04605366978089794,
+      "mean_teacher_tail_mass": 0.08740125058261038,
+      "name": "bf16-ub128",
+      "raw_name": "bf16-ub128",
+      "path": "data/bf16/kld-bf16-noisefloor-raw.jsonl",
+      "max_k": 200,
+      "is_floor": true,
+      "vs_floor": {
+        "shared_positions": 1179,
+        "shared_windows": 20,
+        "floor_matched_mean": 0.03971452759138595,
+        "delta_mean": 0.0,
+        "delta_ci95": [
+          0.0,
+          0.0
+        ],
+        "ratio": 1.0
+      },
+      "highk_summary": {
+        "k": 200,
+        "mean_no_tail": 0.04460886815907993,
+        "mean_with_tail": 0.04532017720363916,
+        "ci95_with_tail": [
+          0.03814501486607698,
+          0.05294998364378676
+        ]
+      }
+    },
+    {
+      "positions": 1179,
+      "windows": 20,
+      "topk": 20,
+      "symmetric": true,
+      "tail_bucket": false,
+      "mean": 0.19757152646760232,
+      "median": 0.1029625708777179,
+      "p95": 0.6856123913521187,
+      "p99": 1.494575377667239,
+      "max": 3.181521447730175,
+      "missing": 4674,
+      "ci95": [
+        0.1783795876916469,
+        0.21735551421449859
+      ],
+      "top1": 0.7777777777777778,
+      "decided_flips": 12,
+      "decided_total": 368,
+      "decided_flip_rate": 0.03260869565217391,
+      "teacher_top1_mean_rank": 1.4642857142857142,
+      "teacher_top1_absent": 3,
+      "teacher_top1_logp_gap": 0.25440952791318105,
+      "mean_teacher_tail_mass": 0.08740125058261038,
+      "name": "loom",
+      "raw_name": "loom",
+      "path": "results/loom/20261214T115553.314927Z/kld/capture/raw.jsonl",
+      "max_k": 200,
+      "is_floor": false,
+      "vs_floor": {
+        "shared_positions": 1179,
+        "shared_windows": 20,
+        "floor_matched_mean": 0.03971452759138595,
+        "delta_mean": 0.15785699887621638,
+        "delta_ci95": [
+          0.1417208716197342,
+          0.17439638698003718
+        ],
+        "ratio": 4.974792310269239
+      },
+      "highk_summary": {
+        "k": 200,
+        "mean_no_tail": 0.22060133652965866,
+        "mean_with_tail": 0.21974549264634333,
+        "ci95_with_tail": [
+          0.19857720617628888,
+          0.2414949401931374
+        ]
+      }
+    }
+  ],
+  "native_highk": [
+    {
+      "name": "bf16-ub128",
+      "path": "data/bf16/kld-bf16-noisefloor-raw.jsonl",
+      "k": 200,
+      "is_floor": true,
+      "no_tail": {
+        "positions": 1179,
+        "windows": 20,
+        "topk": 200,
+        "symmetric": true,
+        "tail_bucket": false,
+        "mean": 0.04460886815907993,
+        "median": 0.015727485904728892,
+        "p95": 0.17689204169255762,
+        "p99": 0.49989178738598583,
+        "max": 0.9802363722018247,
+        "missing": 21022,
+        "ci95": [
+          0.037671654088542575,
+          0.05202293973629849
+        ],
+        "top1": 0.8999151823579304,
+        "decided_flips": 1,
+        "decided_total": 368,
+        "decided_flip_rate": 0.002717391304347826,
+        "teacher_top1_mean_rank": 1.1416454622561494,
+        "teacher_top1_absent": 0,
+        "teacher_top1_logp_gap": 0.04605366978089794,
+        "mean_teacher_tail_mass": 0.03212737799936595,
+        "vs_floor": {
+          "shared_positions": 1179,
+          "shared_windows": 20,
+          "floor_matched_mean": 0.04460886815907993,
+          "delta_mean": 0.0,
+          "delta_ci95": [
+            0.0,
+            0.0
+          ],
+          "ratio": 1.0
+        }
+      },
+      "with_tail": {
+        "positions": 1179,
+        "windows": 20,
+        "topk": 200,
+        "symmetric": true,
+        "tail_bucket": true,
+        "mean": 0.04532017720363916,
+        "median": 0.016578841297173606,
+        "p95": 0.19112216164626633,
+        "p99": 0.49885408572306733,
+        "max": 0.9718731233377553,
+        "missing": 21022,
+        "ci95": [
+          0.03814501486607698,
+          0.05294998364378676
+        ],
+        "top1": 0.8999151823579304,
+        "decided_flips": 1,
+        "decided_total": 368,
+        "decided_flip_rate": 0.002717391304347826,
+        "teacher_top1_mean_rank": 1.1416454622561494,
+        "teacher_top1_absent": 0,
+        "teacher_top1_logp_gap": 0.04605366978089794,
+        "mean_teacher_tail_mass": 0.03212737799936595,
+        "vs_floor": {
+          "shared_positions": 1179,
+          "shared_windows": 20,
+          "floor_matched_mean": 0.04532017720363916,
+          "delta_mean": 0.0,
+          "delta_ci95": [
+            0.0,
+            0.0
+          ],
+          "ratio": 1.0
+        }
+      }
+    },
+    {
+      "name": "loom",
+      "path": "results/loom/20261214T115553.314927Z/kld/capture/raw.jsonl",
+      "k": 200,
+      "is_floor": false,
+      "no_tail": {
+        "positions": 1179,
+        "windows": 20,
+        "topk": 200,
+        "symmetric": true,
+        "tail_bucket": false,
+        "mean": 0.22060133652965866,
+        "median": 0.1199457518872749,
+        "p95": 0.7414675375008472,
+        "p99": 1.5562451190270132,
+        "max": 4.316572420168252,
+        "missing": 48227,
+        "ci95": [
+          0.19930571241364892,
+          0.24267377117320982
+        ],
+        "top1": 0.7777777777777778,
+        "decided_flips": 12,
+        "decided_total": 368,
+        "decided_flip_rate": 0.03260869565217391,
+        "teacher_top1_mean_rank": 1.6683630195080577,
+        "teacher_top1_absent": 0,
+        "teacher_top1_logp_gap": 0.25917401644724297,
+        "mean_teacher_tail_mass": 0.03212737799936595,
+        "vs_floor": {
+          "shared_positions": 1179,
+          "shared_windows": 20,
+          "floor_matched_mean": 0.04460886815907993,
+          "delta_mean": 0.17599246837057872,
+          "delta_ci95": [
+            0.15809322984147606,
+            0.19481253748766264
+          ],
+          "ratio": 4.945235008944208
+        }
+      },
+      "with_tail": {
+        "positions": 1179,
+        "windows": 20,
+        "topk": 200,
+        "symmetric": true,
+        "tail_bucket": true,
+        "mean": 0.21974549264634333,
+        "median": 0.11595928821572003,
+        "p95": 0.7521524074020127,
+        "p99": 1.5689633568694212,
+        "max": 4.328556780865154,
+        "missing": 48227,
+        "ci95": [
+          0.19857720617628888,
+          0.2414949401931374
+        ],
+        "top1": 0.7777777777777778,
+        "decided_flips": 12,
+        "decided_total": 368,
+        "decided_flip_rate": 0.03260869565217391,
+        "teacher_top1_mean_rank": 1.6683630195080577,
+        "teacher_top1_absent": 0,
+        "teacher_top1_logp_gap": 0.25917401644724297,
+        "mean_teacher_tail_mass": 0.03212737799936595,
+        "vs_floor": {
+          "shared_positions": 1179,
+          "shared_windows": 20,
+          "floor_matched_mean": 0.04532017720363916,
+          "delta_mean": 0.17442531544270415,
+          "delta_ci95": [
+            0.15667249275851727,
+            0.1930439834320227
+          ],
+          "ratio": 4.84873418872462
+        }
+      }
+    }
+  ],
+  "common_highk_tiers": {
+    "k200": [
+      {
+        "name": "bf16-ub128",
+        "path": "data/bf16/kld-bf16-noisefloor-raw.jsonl",
+        "k": 200,
+        "is_floor": true,
+        "no_tail": {
+          "positions": 1179,
+          "windows": 20,
+          "topk": 200,
+          "symmetric": true,
+          "tail_bucket": false,
+          "mean": 0.04460886815907993,
+          "median": 0.015727485904728892,
+          "p95": 0.17689204169255762,
+          "p99": 0.49989178738598583,
+          "max": 0.9802363722018247,
+          "missing": 21022,
+          "ci95": [
+            0.037671654088542575,
+            0.05202293973629849
+          ],
+          "top1": 0.8999151823579304,
+          "decided_flips": 1,
+          "decided_total": 368,
+          "decided_flip_rate": 0.002717391304347826,
+          "teacher_top1_mean_rank": 1.1416454622561494,
+          "teacher_top1_absent": 0,
+          "teacher_top1_logp_gap": 0.04605366978089794,
+          "mean_teacher_tail_mass": 0.03212737799936595,
+          "vs_floor": {
+            "shared_positions": 1179,
+            "shared_windows": 20,
+            "floor_matched_mean": 0.04460886815907993,
+            "delta_mean": 0.0,
+            "delta_ci95": [
+              0.0,
+              0.0
+            ],
+            "ratio": 1.0
+          }
+        },
+        "with_tail": {
+          "positions": 1179,
+          "windows": 20,
+          "topk": 200,
+          "symmetric": true,
+          "tail_bucket": true,
+          "mean": 0.04532017720363916,
+          "median": 0.016578841297173606,
+          "p95": 0.19112216164626633,
+          "p99": 0.49885408572306733,
+          "max": 0.9718731233377553,
+          "missing": 21022,
+          "ci95": [
+            0.03814501486607698,
+            0.05294998364378676
+          ],
+          "top1": 0.8999151823579304,
+          "decided_flips": 1,
+          "decided_total": 368,
+          "decided_flip_rate": 0.002717391304347826,
+          "teacher_top1_mean_rank": 1.1416454622561494,
+          "teacher_top1_absent": 0,
+          "teacher_top1_logp_gap": 0.04605366978089794,
+          "mean_teacher_tail_mass": 0.03212737799936595,
+          "vs_floor": {
+            "shared_positions": 1179,
+            "shared_windows": 20,
+            "floor_matched_mean": 0.04532017720363916,
+            "delta_mean": 0.0,
+            "delta_ci95": [
+              0.0,
+              0.0
+            ],
+            "ratio": 1.0
+          }
+        }
+      },
+      {
+        "name": "loom",
+        "path": "results/loom/20261214T115553.314927Z/kld/capture/raw.jsonl",
+        "k": 200,
+        "is_floor": false,
+        "no_tail": {
+          "positions": 1179,
+          "windows": 20,
+          "topk": 200,
+          "symmetric": true,
+          "tail_bucket": false,
+          "mean": 0.22060133652965866,
+          "median": 0.1199457518872749,
+          "p95": 0.7414675375008472,
+          "p99": 1.5562451190270132,
+          "max": 4.316572420168252,
+          "missing": 48227,
+          "ci95": [
+            0.19930571241364892,
+            0.24267377117320982
+          ],
+          "top1": 0.7777777777777778,
+          "decided_flips": 12,
+          "decided_total": 368,
+          "decided_flip_rate": 0.03260869565217391,
+          "teacher_top1_mean_rank": 1.6683630195080577,
+          "teacher_top1_absent": 0,
+          "teacher_top1_logp_gap": 0.25917401644724297,
+          "mean_teacher_tail_mass": 0.03212737799936595,
+          "vs_floor": {
+            "shared_positions": 1179,
+            "shared_windows": 20,
+            "floor_matched_mean": 0.04460886815907993,
+            "delta_mean": 0.17599246837057872,
+            "delta_ci95": [
+              0.15809322984147606,
+              0.19481253748766264
+            ],
+            "ratio": 4.945235008944208
+          }
+        },
+        "with_tail": {
+          "positions": 1179,
+          "windows": 20,
+          "topk": 200,
+          "symmetric": true,
+          "tail_bucket": true,
+          "mean": 0.21974549264634333,
+          "median": 0.11595928821572003,
+          "p95": 0.7521524074020127,
+          "p99": 1.5689633568694212,
+          "max": 4.328556780865154,
+          "missing": 48227,
+          "ci95": [
+            0.19857720617628888,
+            0.2414949401931374
+          ],
+          "top1": 0.7777777777777778,
+          "decided_flips": 12,
+          "decided_total": 368,
+          "decided_flip_rate": 0.03260869565217391,
+          "teacher_top1_mean_rank": 1.6683630195080577,
+          "teacher_top1_absent": 0,
+          "teacher_top1_logp_gap": 0.25917401644724297,
+          "mean_teacher_tail_mass": 0.03212737799936595,
+          "vs_floor": {
+            "shared_positions": 1179,
+            "shared_windows": 20,
+            "floor_matched_mean": 0.04532017720363916,
+            "delta_mean": 0.17442531544270415,
+            "delta_ci95": [
+              0.15667249275851727,
+              0.1930439834320227
+            ],
+            "ratio": 4.84873418872462
+          }
+        }
+      }
+    ]
+  }
+}

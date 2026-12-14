@@ -1,0 +1,16 @@
+{
+  "expected": 1048032,
+  "text": " ORCHID-31415\nA botanist walked along",
+  "first_s": 284.740068315994,
+  "usage": {
+    "prompt_tokens": 1048032,
+    "completion_tokens": 16,
+    "total_tokens": 1048048,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    }
+  },
+  "elapsed_s": 285.78171240678057,
+  "found": true,
+  "exact": false
+}

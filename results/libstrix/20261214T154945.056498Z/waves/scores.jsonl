@@ -1,0 +1,4 @@
+{"engine": "libstrix", "mode": "mtp", "concurrency": 2, "output": 3074, "decode": 96.932174595069, "end_to_end": 81.96835914014744, "median_ttft": 1.8650180108379573, "min_peak_overlap": 2, "largest_wave_tokens": 7388}
+{"engine": "libstrix", "mode": "mtp", "concurrency": 4, "output": 3357, "decode": 132.67558306626623, "end_to_end": 113.23256251925139, "median_ttft": 3.5277286674827337, "min_peak_overlap": 4, "largest_wave_tokens": 14410}
+{"engine": "libstrix", "mode": "mtp", "concurrency": 8, "output": 2898, "decode": 142.29721611614886, "end_to_end": 129.4489656128474, "median_ttft": 7.0432741194963455, "min_peak_overlap": 8, "largest_wave_tokens": 28356}
+{"engine": "libstrix", "mode": "mtp", "concurrency": 16, "output": 7425, "decode": 192.20498360132967, "end_to_end": 188.23659728046226, "median_ttft": 10.393399923341349, "min_peak_overlap": 16, "largest_wave_tokens": 58347}

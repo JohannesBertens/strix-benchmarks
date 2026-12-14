@@ -1,0 +1,16 @@
+{
+  "engine": "loom",
+  "version": "0.3.0",
+  "mode": "ar",
+  "attached": false,
+  "options": {
+    "PRESET": "vision-mtp",
+    "LOOM_MODEL": ".cache/audit/models/udnew",
+    "MODELS": "$HOME/models"
+  },
+  "phases": {
+    "speed": "complete",
+    "waves": "complete",
+    "kld": "complete"
+  }
+}

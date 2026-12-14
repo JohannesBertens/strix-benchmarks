@@ -1,0 +1,15 @@
+{
+  "engine": "libstrix",
+  "version": "0.3.4",
+  "mode": "mtp",
+  "attached": false,
+  "options": {
+    "QUANT": "fp8",
+    "MODELS": "$HOME/models"
+  },
+  "phases": {
+    "speed": "incomplete, see separate retry",
+    "waves": "incomplete, see separate retry",
+    "kld": "complete"
+  }
+}

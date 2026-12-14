@@ -1,0 +1,31 @@
+{
+  "expected": 1048032,
+  "text": " ORCHID-31415\nReturn only the archival retrieval code",
+  "first_s": 619.6822584159672,
+  "timings": {
+    "cache_n": 0,
+    "prompt_n": 1048032,
+    "prompt_ms": 619195.363,
+    "prompt_per_token_ms": 0.5908172298174101,
+    "prompt_per_second": 1692.5708146816337,
+    "predicted_n": 16,
+    "predicted_ms": 506.486,
+    "predicted_per_token_ms": 33.76573333333333,
+    "predicted_per_second": 29.615823537077038
+  },
+  "usage": {
+    "completion_tokens": 16,
+    "prompt_tokens": 1048032,
+    "total_tokens": 1048048,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 0
+    },
+    "reasoning": 0
+  },
+  "elapsed_s": 620.2017529183067,
+  "found": true,
+  "exact": false
+}

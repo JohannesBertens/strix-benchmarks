@@ -1,0 +1,4 @@
+{"engine": "crucible", "mode": "mtp", "concurrency": 2, "output": 3294, "decode": 119.78582773701952, "end_to_end": 107.77573612016302, "median_ttft": 1.212002230109647, "min_peak_overlap": 2, "largest_wave_tokens": 7389}
+{"engine": "crucible", "mode": "mtp", "concurrency": 4, "output": 3741, "decode": 151.7035080524851, "end_to_end": 143.00424209846108, "median_ttft": 2.111282986123115, "min_peak_overlap": 4, "largest_wave_tokens": 14777}
+{"engine": "crucible", "mode": "mtp", "concurrency": 8, "output": 3747, "decode": 176.75702287888683, "end_to_end": 170.77079064136686, "median_ttft": 3.9199980963021517, "min_peak_overlap": 8, "largest_wave_tokens": 29205}
+{"engine": "crucible", "mode": "mtp", "concurrency": 16, "output": 6810, "decode": 201.78568668646412, "end_to_end": 197.33399626249633, "median_ttft": 8.115672152256593, "min_peak_overlap": 16, "largest_wave_tokens": 57732}

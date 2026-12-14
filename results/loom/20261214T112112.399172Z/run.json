@@ -1,0 +1,15 @@
+{
+  "engine": "loom",
+  "version": "0.3.0",
+  "mode": "mtp",
+  "attached": false,
+  "options": {
+    "PRESET": "chat",
+    "LOOM_MODEL": ".cache/audit/models/fast",
+    "MODELS": "$HOME/models",
+    "COMPACT": "0"
+  },
+  "phases": {
+    "speed": "complete"
+  }
+}

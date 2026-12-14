@@ -8,10 +8,10 @@ case "${QUANT:-fp8}" in
 esac
 mtp=0
 if [[ $mode == mtp ]];then mtp=2;fi
-version=${VERSION:-0.3.3}
+version=${VERSION:-0.3.4}
 cache="$HOME/.cache/strix-vllm-${version//./}"
 if [[ ${PLAN:-0} != 1 ]];then mkdir -p "$cache";fi
-if [[ $version == 0.3.3 ]];then
+if [[ $version == 0.3.3 || $version == 0.3.4 ]];then
   metrics=(--enable-per-request-metrics --enable-prompt-tokens-details)
   if [[ $mtp == 2 ]];then metrics+=(--per-request-spec-decode-metrics summary);fi
 else

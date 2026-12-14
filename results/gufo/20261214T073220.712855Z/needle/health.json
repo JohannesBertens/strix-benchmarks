@@ -1,0 +1,41 @@
+{
+  "endpoints": {
+    "bench": {
+      "state": "ready",
+      "routable": true,
+      "checks": {
+        "health": {
+          "status": 200,
+          "error": null,
+          "ms": 4
+        },
+        "v1_models": {
+          "status": 200,
+          "error": null,
+          "ms": 1
+        },
+        "metrics": {
+          "status": 200,
+          "error": null,
+          "ms": 42
+        }
+      },
+      "detail": {
+        "models": [
+          "bench"
+        ],
+        "metrics": {}
+      },
+      "kind": "vllm",
+      "base": "http://127.0.0.1:18088",
+      "state_since": 1797233553.8844292
+    }
+  },
+  "generated_at": "2026-12-14T07:32:33.884Z",
+  "summary": {
+    "routable": [
+      "bench"
+    ],
+    "not_routable": []
+  }
+}

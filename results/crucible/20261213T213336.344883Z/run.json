@@ -1,0 +1,14 @@
+{
+  "engine": "crucible",
+  "version": "0.44.19",
+  "mode": "mtp",
+  "attached": false,
+  "options": {
+    "MODELS": "$HOME/models"
+  },
+  "phases": {
+    "speed": "complete",
+    "waves": "complete",
+    "kld": "complete"
+  }
+}

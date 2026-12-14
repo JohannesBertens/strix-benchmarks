@@ -1,0 +1,11 @@
+{
+  "loom": {
+    "expected": 1180,
+    "observed": 1180,
+    "usable": 1180,
+    "hits": 261,
+    "reference": 1179,
+    "matched": 1179,
+    "errors": 0
+  }
+}

@@ -1,0 +1,32 @@
+[
+  {
+    "case": "prose_4k",
+    "usage": {
+      "prompt_tokens": 3669,
+      "total_tokens": 3797,
+      "completion_tokens": 128,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      }
+    },
+    "text": "## The Long Watch\n\nA cluster that has been running for years is not a machine so much as a settlement. It accretes. Every incident leaves a scar in the form of a patch, and every patch leaves a scar in the form of a convention, and eventually the conventions harden into something nobody designed but everybody depends on. The engineers who inherited the system did not choose it. They found it, the way a farmer finds a field that has been worked so long the soil has a texture no one can name.\n\nWhat makes long-lived storage clusters interesting is not their hardware. The hardware is ordinary, replaceable, and",
+    "ttft": 1.046561631374061,
+    "prefill_tps": 3505.765824018279,
+    "decode_tps": 61.525583842566384
+  },
+  {
+    "case": "code_4k",
+    "usage": {
+      "prompt_tokens": 5079,
+      "total_tokens": 5207,
+      "completion_tokens": 128,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      }
+    },
+    "text": "#pragma once\n#include <cstddef>\n#include <cstdint>\n#include <optional>\n\nnamespace infra::bsc {\n\nstruct BscEntry {\n  uint64_t key = 0;\n  uint64_t value = 0;\n  uint32_t epoch = 0;\n  uint32_t next = 0;\n  uint32_t prev = 0;\n  bool live = false;\n  bool in_lru = false;\n};\n\nclass BoundedSlabCache {\n public:\n  static constexpr size_t kCap = 64;",
+    "ttft": 1.6173072890378535,
+    "prefill_tps": 3140.4050636669854,
+    "decode_tps": 96.42174390266109
+  }
+]

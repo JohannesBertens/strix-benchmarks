@@ -1,0 +1,13 @@
+{
+  "engine": "libosmos",
+  "version": "0.29.3",
+  "mode": "ar",
+  "attached": false,
+  "options": {
+    "MODELS": "$HOME/models",
+    "OSMOS_PACK": "$HOME/models/osmos/qwen4-35b-a3b-fp8"
+  },
+  "phases": {
+    "waves": "complete"
+  }
+}

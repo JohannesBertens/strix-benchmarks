@@ -1,4 +1,4 @@
-"""Run upstream v0.3.3 spec_speed passes on our already-warm Podman endpoint."""
+"""Run upstream v0.3.4 spec_speed passes on our already-warm Podman endpoint."""
 
 import hashlib
 import json
@@ -7,7 +7,7 @@ import tempfile
 import urllib.request
 from pathlib import Path
 
-REVISION = "234a2c98ed1975d6ad541b7bd68d40d2ccb6bc7f"
+REVISION = "b74f33b5e105ebe91f0a8e5baffc63b29ebb1667"
 
 
 HASHES = {

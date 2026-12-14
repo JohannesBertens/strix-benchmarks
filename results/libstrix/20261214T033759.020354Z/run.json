@@ -1,0 +1,15 @@
+{
+  "engine": "libstrix",
+  "version": "0.3.3",
+  "mode": "ar",
+  "attached": false,
+  "options": {
+    "QUANT": "fp8",
+    "MODELS": "$HOME/models"
+  },
+  "phases": {
+    "speed": "complete",
+    "waves": "complete",
+    "kld": "complete"
+  }
+}

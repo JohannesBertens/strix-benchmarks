@@ -1,0 +1,41 @@
+{
+  "endpoints": {
+    "bench": {
+      "state": "ready",
+      "routable": true,
+      "checks": {
+        "health": {
+          "status": 200,
+          "error": null,
+          "ms": 4
+        },
+        "v1_models": {
+          "status": 200,
+          "error": null,
+          "ms": 1
+        },
+        "metrics": {
+          "status": 200,
+          "error": null,
+          "ms": 1
+        }
+      },
+      "detail": {
+        "models": [
+          "Qwen4-35B-A3B-Ciru-MASTERCLASS"
+        ],
+        "metrics": {}
+      },
+      "kind": "vllm",
+      "base": "http://127.0.0.1:18088",
+      "state_since": 1797228945.578724
+    }
+  },
+  "generated_at": "2026-12-14T06:15:45.578Z",
+  "summary": {
+    "routable": [
+      "bench"
+    ],
+    "not_routable": []
+  }
+}

@@ -1,0 +1,8 @@
+{
+  "crucible": {
+    "expected": 1180,
+    "observed": 1180,
+    "usable": 1180,
+    "hits": 270
+  }
+}

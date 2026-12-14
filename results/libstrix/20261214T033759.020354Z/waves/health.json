@@ -1,0 +1,45 @@
+{
+  "endpoints": {
+    "bench": {
+      "state": "ready",
+      "routable": true,
+      "checks": {
+        "health": {
+          "status": 200,
+          "error": null,
+          "ms": 4
+        },
+        "v1_models": {
+          "status": 200,
+          "error": null,
+          "ms": 1
+        },
+        "metrics": {
+          "status": 200,
+          "error": null,
+          "ms": 23
+        }
+      },
+      "detail": {
+        "models": [
+          "bench"
+        ],
+        "metrics": {
+          "vllm:num_requests_running": 0.0,
+          "vllm:num_requests_waiting": 0.0,
+          "vllm:kv_cache_usage_perc": 0.0
+        }
+      },
+      "kind": "vllm",
+      "base": "http://127.0.0.1:18088",
+      "state_since": 1797219911.5428195
+    }
+  },
+  "generated_at": "2026-12-14T03:45:11.542Z",
+  "summary": {
+    "routable": [
+      "bench"
+    ],
+    "not_routable": []
+  }
+}

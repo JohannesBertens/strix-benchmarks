@@ -1,0 +1,4 @@
+{"engine": "fastasfuck", "mode": "ar", "concurrency": 2, "output": 3701, "decode": 68.47152256404664, "end_to_end": 63.7606901390171, "median_ttft": 1.6884041274897754, "min_peak_overlap": 2, "largest_wave_tokens": 7389}
+{"engine": "fastasfuck", "mode": "ar", "concurrency": 4, "output": 3944, "decode": 87.34494611978158, "end_to_end": 83.76419050745379, "median_ttft": 4.661586974514648, "min_peak_overlap": 4, "largest_wave_tokens": 14777}
+{"engine": "fastasfuck", "mode": "ar", "concurrency": 8, "output": 4096, "decode": 120.24693690784198, "end_to_end": 113.81382753911357, "median_ttft": 5.362313542980701, "min_peak_overlap": 8, "largest_wave_tokens": 29554}
+{"engine": "fastasfuck", "mode": "ar", "concurrency": 16, "output": 8192, "decode": 112.55909078141619, "end_to_end": 111.19096952205784, "median_ttft": 24.239241209812462, "min_peak_overlap": 8, "largest_wave_tokens": 59114}

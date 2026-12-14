@@ -1,0 +1,15 @@
+{
+  "engine": "libstrix",
+  "version": "0.3.3",
+  "mode": "mtp",
+  "attached": false,
+  "options": {
+    "QUANT": "int4",
+    "MODELS": "$HOME/models"
+  },
+  "phases": {
+    "speed": "complete",
+    "waves": "complete",
+    "kld": "complete"
+  }
+}

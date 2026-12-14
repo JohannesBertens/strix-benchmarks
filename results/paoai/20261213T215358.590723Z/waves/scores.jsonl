@@ -1,0 +1,4 @@
+{"engine": "paoai", "mode": "ar", "concurrency": 2, "output": 4096, "decode": 69.13141275955432, "end_to_end": 57.16390754038303, "median_ttft": 3.2049600740429014, "min_peak_overlap": 2, "largest_wave_tokens": 7389}
+{"engine": "paoai", "mode": "ar", "concurrency": 4, "output": 4096, "decode": 101.11258981642388, "end_to_end": 75.46429418786062, "median_ttft": 6.979878914076835, "min_peak_overlap": 4, "largest_wave_tokens": 14777}
+{"engine": "paoai", "mode": "ar", "concurrency": 8, "output": 3371, "decode": 78.06023292409995, "end_to_end": 67.4905592906112, "median_ttft": 10.561897314619273, "min_peak_overlap": 4, "largest_wave_tokens": 28829}
+{"engine": "paoai", "mode": "ar", "concurrency": 16, "output": 8192, "decode": 80.76314695431253, "end_to_end": 75.82436242993995, "median_ttft": 46.26989826676436, "min_peak_overlap": 4, "largest_wave_tokens": 59114}

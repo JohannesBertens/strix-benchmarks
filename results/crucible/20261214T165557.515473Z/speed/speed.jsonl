@@ -1,0 +1,6 @@
+{"case": "code_128k", "input_tokens": 175533, "output_tokens": 128, "prefill_tps": 2369.9, "decode_tps": 143.07}
+{"case": "code_32k", "input_tokens": 43441, "output_tokens": 128, "prefill_tps": 2496.3, "decode_tps": 150.98}
+{"case": "code_4k", "input_tokens": 5079, "output_tokens": 128, "prefill_tps": 2742.4, "decode_tps": 141.01}
+{"case": "prose_128k", "input_tokens": 126126, "output_tokens": 128, "prefill_tps": 2373.3, "decode_tps": 76.81}
+{"case": "prose_32k", "input_tokens": 31269, "output_tokens": 128, "prefill_tps": 2506.2, "decode_tps": 70.34}
+{"case": "prose_4k", "input_tokens": 3669, "output_tokens": 128, "prefill_tps": 2801.3, "decode_tps": 77.43}

@@ -1,0 +1,4 @@
+{"engine": "halogen", "mode": "ar", "concurrency": 2, "output": 4096, "decode": 104.13016847920788, "end_to_end": 96.70461510349912, "median_ttft": 1.1822508708573878, "min_peak_overlap": 2, "largest_wave_tokens": 7389}
+{"engine": "halogen", "mode": "ar", "concurrency": 4, "output": 4096, "decode": 139.88334958103513, "end_to_end": 133.02957559797662, "median_ttft": 2.0290868810843676, "min_peak_overlap": 4, "largest_wave_tokens": 14777}
+{"engine": "halogen", "mode": "ar", "concurrency": 8, "output": 3944, "decode": 171.91605966072999, "end_to_end": 166.58666809469625, "median_ttft": 3.625911358045414, "min_peak_overlap": 8, "largest_wave_tokens": 29402}
+{"engine": "halogen", "mode": "ar", "concurrency": 16, "output": 8192, "decode": 176.3901779708775, "end_to_end": 173.79054873443627, "median_ttft": 15.326029242714867, "min_peak_overlap": 8, "largest_wave_tokens": 59114}

@@ -1,0 +1,15 @@
+{
+  "engine": "llama.cpp",
+  "version": "1.1.1",
+  "mode": "ar",
+  "attached": false,
+  "options": {
+    "QUANT": "q8",
+    "MODELS": "$HOME/models"
+  },
+  "phases": {
+    "speed": "complete",
+    "waves": "complete",
+    "kld": "complete"
+  }
+}

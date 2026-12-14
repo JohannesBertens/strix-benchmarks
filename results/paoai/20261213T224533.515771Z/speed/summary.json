@@ -1,0 +1,230 @@
+[
+  {
+    "case": "prose_4k",
+    "input_tokens": 3669,
+    "output_tokens": 128,
+    "cached": 0,
+    "prefill_tps": 1362.976809705554,
+    "decode_tps": 45.85984869138741,
+    "draft_tokens": 148,
+    "draft_accepted": 52,
+    "finish": "length",
+    "text": "A cluster that has been running for years stops being a machine and starts being an argument. It is an argument that a hundred small teams are having with each other, mediated by firmware, and the terms of that argument shift slowly enough that nobody present notices the change. The field notes I have been reading are snapshots of one such argument at different moments, and what strikes me is not any single incident but the shape of the whole: the same handful of failure modes recurring in different clothing, the same mitigations being rediscovered, and the same trade being paid for in a currency that no dashboard converts.\n\nStart with incentives, because incentives are",
+    "wall_s": 5.468730709049851,
+    "timings": {
+      "cache_n": 0,
+      "prompt_n": 3669,
+      "prompt_ms": 2691.902,
+      "prompt_per_token_ms": 0.7336881984191878,
+      "prompt_per_second": 1362.976809705554,
+      "predicted_n": 128,
+      "predicted_ms": 2769.307,
+      "predicted_per_token_ms": 21.805566929133857,
+      "predicted_per_second": 45.85984869138741,
+      "draft_n": 148,
+      "draft_n_accepted": 52
+    },
+    "usage": {
+      "completion_tokens": 128,
+      "prompt_tokens": 3669,
+      "total_tokens": 3797,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "completion_tokens_details": {
+        "reasoning_tokens": 0
+      },
+      "reasoning": 0
+    }
+  },
+  {
+    "case": "code_4k",
+    "input_tokens": 5079,
+    "output_tokens": 128,
+    "cached": 0,
+    "prefill_tps": 2159.518655664559,
+    "decode_tps": 68.91507058639671,
+    "draft_tokens": 101,
+    "draft_accepted": 76,
+    "finish": "length",
+    "text": "#pragma once\n\n#include <cstddef>\n#include <cstdint>\n#include <optional>\n#include <utility>\n#include <cassert>\n\nnamespace infra::slab {\n\nusing Key = std::uint64_t;\nusing Value = std::uint64_t;\n\nstruct SlabEntry {\n  Key key = 0;\n  Value value = 0;\n  std::uint32_t epoch = 0;\n  bool live = false;\n  bool in_lru = false;\n  std::size_t next = 0;\n  std::size_t prev = ",
+    "wall_s": 4.19862050563097,
+    "timings": {
+      "cache_n": 0,
+      "prompt_n": 5079,
+      "prompt_ms": 2351.913,
+      "prompt_per_token_ms": 0.463066154754873,
+      "prompt_per_second": 2159.518655664559,
+      "predicted_n": 128,
+      "predicted_ms": 1842.848,
+      "predicted_per_token_ms": 14.510614173228346,
+      "predicted_per_second": 68.91507058639671,
+      "draft_n": 101,
+      "draft_n_accepted": 76
+    },
+    "usage": {
+      "completion_tokens": 128,
+      "prompt_tokens": 5079,
+      "total_tokens": 5207,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "completion_tokens_details": {
+        "reasoning_tokens": 0
+      },
+      "reasoning": 0
+    }
+  },
+  {
+    "case": "prose_32k",
+    "input_tokens": 31269,
+    "output_tokens": 128,
+    "cached": 0,
+    "prefill_tps": 2356.3427095461907,
+    "decode_tps": 51.70999244708378,
+    "draft_tokens": 141,
+    "draft_accepted": 56,
+    "finish": "length",
+    "text": "The notes describe a cluster that behaves less like a machine than like a city that keeps growing taller on the same foundations. Every unit in it is doing something reasonable. That is the whole problem, and it is worth sitting with before any of the individual incidents make sense.\n\nStart with incentives, because incentives are what shape the shape of the load. A storage system is not operated by people who want low latency in the abstract; it is operated by people who are measured on something. If the team that owns the journal is judged on how much it can commit per second, then batching looks like virtue and small synchronous probes look like a tax",
+    "wall_s": 15.739623790606856,
+    "timings": {
+      "cache_n": 0,
+      "prompt_n": 31269,
+      "prompt_ms": 13270.141,
+      "prompt_per_token_ms": 0.42438648501710957,
+      "prompt_per_second": 2356.3427095461907,
+      "predicted_n": 128,
+      "predicted_ms": 2456.005,
+      "predicted_per_token_ms": 19.338622047244094,
+      "predicted_per_second": 51.70999244708378,
+      "draft_n": 141,
+      "draft_n_accepted": 56
+    },
+    "usage": {
+      "completion_tokens": 128,
+      "prompt_tokens": 31269,
+      "total_tokens": 31397,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "completion_tokens_details": {
+        "reasoning_tokens": 0
+      },
+      "reasoning": 0
+    }
+  },
+  {
+    "case": "code_32k",
+    "input_tokens": 43441,
+    "output_tokens": 128,
+    "cached": 0,
+    "prefill_tps": 2370.269732014001,
+    "decode_tps": 68.71164050935344,
+    "draft_tokens": 102,
+    "draft_accepted": 75,
+    "finish": "length",
+    "text": "#pragma once\n\n#include <cstddef>\n#include <cstdint>\n#include <optional>\n#include <utility>\n#include <cassert>\n\nnamespace infra::bslab {\n\nusing Key = std::uint64_t;\nusing Value = std::uint64_t;\n\nstruct SlabEntry {\n  Key key = 0;\n  Value value = 0;\n  std::uint32_t epoch = 0;\n  bool live = false;\n  std::size_t next = 0;\n  std::size_t prev = 0;\n};\n\nclass BoundedSl",
+    "wall_s": 20.189479529857635,
+    "timings": {
+      "cache_n": 0,
+      "prompt_n": 43441,
+      "prompt_ms": 18327.45,
+      "prompt_per_token_ms": 0.4218929122257775,
+      "prompt_per_second": 2370.269732014001,
+      "predicted_n": 128,
+      "predicted_ms": 1848.304,
+      "predicted_per_token_ms": 14.553574803149607,
+      "predicted_per_second": 68.71164050935344,
+      "draft_n": 102,
+      "draft_n_accepted": 75
+    },
+    "usage": {
+      "completion_tokens": 128,
+      "prompt_tokens": 43441,
+      "total_tokens": 43569,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "completion_tokens_details": {
+        "reasoning_tokens": 0
+      },
+      "reasoning": 0
+    }
+  },
+  {
+    "case": "prose_128k",
+    "input_tokens": 126126,
+    "output_tokens": 128,
+    "cached": 0,
+    "prefill_tps": 2262.3438916616274,
+    "decode_tps": 53.252088257579096,
+    "draft_tokens": 127,
+    "draft_accepted": 63,
+    "finish": "length",
+    "text": "The field notes describe a cluster that behaves like a body under sustained effort: it runs hot, it accumulates debt, and it responds to pressure the way muscle responds to load \u2014 by thickening, stiffening, and occasionally cramping. What makes the record interesting is not any single incident but the shape of the whole arc. Across hundreds of soak runs, the same handful of failure modes recur in different bodies, and the same handful of remedies recur in different places. That repetition is itself a finding. It suggests the cluster is not failing randomly; it is failing along a small number of well-worn grooves, which means the gro",
+    "wall_s": 58.18039888609201,
+    "timings": {
+      "cache_n": 0,
+      "prompt_n": 126126,
+      "prompt_ms": 55750.145,
+      "prompt_per_token_ms": 0.4420194488051631,
+      "prompt_per_second": 2262.3438916616274,
+      "predicted_n": 128,
+      "predicted_ms": 2384.883,
+      "predicted_per_token_ms": 18.778606299212598,
+      "predicted_per_second": 53.252088257579096,
+      "draft_n": 127,
+      "draft_n_accepted": 63
+    },
+    "usage": {
+      "completion_tokens": 128,
+      "prompt_tokens": 126126,
+      "total_tokens": 126254,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "completion_tokens_details": {
+        "reasoning_tokens": 0
+      },
+      "reasoning": 0
+    }
+  },
+  {
+    "case": "code_128k",
+    "input_tokens": 175533,
+    "output_tokens": 128,
+    "cached": 0,
+    "prefill_tps": 2187.6818752887852,
+    "decode_tps": 67.39914143046451,
+    "draft_tokens": 99,
+    "draft_accepted": 77,
+    "finish": "length",
+    "text": "#pragma once\n\n#include <cstddef>\n#include <cstdint>\n#include <optional>\n#include <cassert>\n#include <utility>\n\nnamespace infra::bslab {\n\nusing Key = std::uint64_t;\nusing Value = std::uint64_t;\n\nstruct SlabEntry {\n  Key key = 0;\n  Value value = 0;\n  std::uint32_t epoch = 0;\n  bool live = false;\n  std::size_t lru_prev = 0;\n  std::size_t lru_next = 0;\n  bool",
+    "wall_s": 82.16697188373655,
+    "timings": {
+      "cache_n": 0,
+      "prompt_n": 175533,
+      "prompt_ms": 80236.986,
+      "prompt_per_token_ms": 0.4571048520790963,
+      "prompt_per_second": 2187.6818752887852,
+      "predicted_n": 128,
+      "predicted_ms": 1884.297,
+      "predicted_per_token_ms": 14.836984251968504,
+      "predicted_per_second": 67.39914143046451,
+      "draft_n": 99,
+      "draft_n_accepted": 77
+    },
+    "usage": {
+      "completion_tokens": 128,
+      "prompt_tokens": 175533,
+      "total_tokens": 175661,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "completion_tokens_details": {
+        "reasoning_tokens": 0
+      },
+      "reasoning": 0
+    }
+  }
+]

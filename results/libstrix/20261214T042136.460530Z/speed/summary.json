@@ -1,0 +1,32 @@
+[
+  {
+    "case": "prose_4k",
+    "usage": {
+      "prompt_tokens": 3669,
+      "total_tokens": 3797,
+      "completion_tokens": 128,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      }
+    },
+    "text": "## The Slow Grammar of a Cluster\n\nA long-lived storage cluster is not a machine so much as a negotiation that never quite ends. It is a standing conversation between the physics of the room it sits in, the ambitions of the people who depend on it, and the accumulated decisions of engineers who are no longer there. What makes it hard to write about honestly is that almost everything interesting in that conversation happens below the threshold of notice. The cluster does not announce its compromises. It simply begins to behave slightly differently, and the difference is so small that the first person to observe it is usually someone new, arriving with fresh eyes and no investment",
+    "ttft": 1.1318916473537683,
+    "prefill_tps": 3241.4763449997154,
+    "decode_tps": 59.475755426979525
+  },
+  {
+    "case": "code_4k",
+    "usage": {
+      "prompt_tokens": 5079,
+      "total_tokens": 5207,
+      "completion_tokens": 128,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      }
+    },
+    "text": "#pragma once\n#include <cstddef>\n#include <cstdint>\n#include <optional>\n\nnamespace infra::bsc {\n\nstruct BscEntry {\n  uint64_t key = 0;\n  uint64_t value = 0;\n  uint32_t epoch = 0;\n  bool live = false;\n  uint32_t next = 0;\n  uint32_t prev = 0;\n  bool in_lru = false;\n};\n\nclass BoundedSlabCache {\n public:\n  static constexpr size_t kCap = 64;",
+    "ttft": 1.3562717917375267,
+    "prefill_tps": 3744.824622130692,
+    "decode_tps": 59.363320965958444
+  }
+]

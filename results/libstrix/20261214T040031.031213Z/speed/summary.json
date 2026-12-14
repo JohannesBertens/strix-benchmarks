@@ -1,0 +1,32 @@
+[
+  {
+    "case": "prose_4k",
+    "usage": {
+      "prompt_tokens": 3669,
+      "total_tokens": 3797,
+      "completion_tokens": 128,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      }
+    },
+    "text": "The field notes describe a cluster that behaves less like a machine and more like a body under sustained effort. The units named there \u2014 journals, governors, reclaimers, arbiters \u2014 are not really components so much as organs, each with a job to do and a way of failing when asked to do it too long. What emerges from reading them in sequence is not a list of defects but a portrait of a system whose health is negotiated continuously among three forces that rarely speak to one another: the incentives of the people who run it, the slow creep of what it is asked to carry, and the stories the organization tells itself about what",
+    "ttft": 1.0662617986090481,
+    "prefill_tps": 3440.993576611538,
+    "decode_tps": 53.768406314561695
+  },
+  {
+    "case": "code_4k",
+    "usage": {
+      "prompt_tokens": 5079,
+      "total_tokens": 5207,
+      "completion_tokens": 128,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      }
+    },
+    "text": "#pragma once\n\n#include <cstddef>\n#include <cstdint>\n#include <optional>\n#include <utility>\n\nnamespace infra::slab {\n\nstruct SlabEntry {\n  uint64_t key = 0;\n  uint64_t value = 0;\n  uint32_t epoch = 0;\n  bool live = false;\n  bool linked = false;\n  size_t lru_prev = 0;\n  size_t lru_next = 0;\n};\n\nclass BoundedSlabCache {\n public:\n  static constexpr size_t kCap = ",
+    "ttft": 1.4959805542603135,
+    "prefill_tps": 3395.0976070750517,
+    "decode_tps": 77.69166161718415
+  }
+]

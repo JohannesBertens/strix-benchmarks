@@ -1,0 +1,32 @@
+[
+  {
+    "case": "prose_4k",
+    "usage": {
+      "prompt_tokens": 3669,
+      "total_tokens": 3797,
+      "completion_tokens": 128,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      }
+    },
+    "text": "The machine that outlives its designers is a peculiar kind of organism, and the first thing to understand about it is that it accumulates habits the way a body accumulates scar tissue. A cluster that has been running for years is not merely a collection of disks and sockets doing what their specifications promised. It is a sedimentary record of every decision someone made under time pressure, every alert that was silenced because it fired too often to be trusted, every workaround that was documented in a wiki page nobody has opened since the previous decade. The engineering culture that produced that sediment is rarely visible from inside the system, and yet it shapes the system",
+    "ttft": 1.083199161104858,
+    "prefill_tps": 3387.18873845659,
+    "decode_tps": 54.54529438515683
+  },
+  {
+    "case": "code_4k",
+    "usage": {
+      "prompt_tokens": 5079,
+      "total_tokens": 5207,
+      "completion_tokens": 128,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      }
+    },
+    "text": "#pragma once\n\n#include <cstddef>\n#include <cstdint>\n#include <optional>\n#include <utility>\n#include <cassert>\n\nnamespace infra::slab {\n\nusing SlabKey = std::uint64_t;\nusing SlabValue = std::uint64_t;\nusing SlabEpoch = std::uint32_t;\n\nstruct SlabCacheEntry {\n  SlabKey key = 0;\n  SlabValue value = 0;\n  SlabEpoch epoch = 0;\n  bool live = false;\n  bool used = false;\n  std",
+    "ttft": 1.3588038431480527,
+    "prefill_tps": 3737.846360688135,
+    "decode_tps": 79.26442147907674
+  }
+]

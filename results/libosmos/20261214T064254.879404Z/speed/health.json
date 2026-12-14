@@ -1,0 +1,43 @@
+{
+  "endpoints": {
+    "bench": {
+      "state": "ready",
+      "routable": true,
+      "checks": {
+        "health": {
+          "status": 200,
+          "error": null,
+          "ms": 3
+        },
+        "v1_models": {
+          "status": 200,
+          "error": null,
+          "ms": 0
+        },
+        "metrics": {
+          "status": 200,
+          "error": null,
+          "ms": 0
+        }
+      },
+      "detail": {
+        "models": [
+          "osmos-qwen4-35b-a3b-fp8"
+        ],
+        "metrics": {
+          "vllm:num_requests_running": 0.0
+        }
+      },
+      "kind": "vllm",
+      "base": "http://127.0.0.1:18088",
+      "state_since": 1797230613.9705665
+    }
+  },
+  "generated_at": "2026-12-14T06:43:33.970Z",
+  "summary": {
+    "routable": [
+      "bench"
+    ],
+    "not_routable": []
+  }
+}

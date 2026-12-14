@@ -1,0 +1,48 @@
+{
+  "expected": 1048032,
+  "text": " ORCHID-31415\nThe archival retrieval code is OR",
+  "first_s": 396.1461731106974,
+  "timings": {
+    "prompt_n": 1048032,
+    "predicted_n": 16,
+    "prompt_ms": 395308.3,
+    "predicted_ms": 169.6,
+    "prompt_per_second": 2651.176,
+    "predicted_per_second": 94.34,
+    "cache_n": 0,
+    "disk_restore_n": 0,
+    "disk_restore_ms": 0.0,
+    "draft_n": 12,
+    "draft_n_accepted": 11,
+    "speculation": {
+      "drafter": "mtp",
+      "rounds": 4,
+      "head": {
+        "rounds": 4,
+        "drafted": 12,
+        "accepted": 11
+      },
+      "lookup": {
+        "rounds": 0,
+        "drafted": 0,
+        "accepted": 0
+      },
+      "grammar": {
+        "rounds": 0,
+        "drafted": 0,
+        "accepted": 0
+      }
+    }
+  },
+  "usage": {
+    "prompt_tokens": 1048032,
+    "completion_tokens": 16,
+    "total_tokens": 1048048,
+    "completion_tokens_details": {
+      "reasoning_tokens": 0
+    }
+  },
+  "elapsed_s": 396.3357610758394,
+  "found": true,
+  "exact": false
+}
