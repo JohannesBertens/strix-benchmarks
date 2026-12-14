@@ -1,4 +1,4 @@
-// Build against Gufo v0.41.0 src/models/loom/embed. One active row.
+// Build against Gufo v0.42.0 src/models/loom/embed. One active row.
 #include "loom_text_embed.h"
 #include <math.h>
 #include <stdio.h>

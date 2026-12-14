@@ -11,6 +11,7 @@ import socket
 import subprocess as sp
 import sys
 import time
+import urllib.error
 import urllib.request
 from pathlib import Path
 
@@ -18,15 +19,15 @@ ROOT = Path(__file__).resolve().parents[2]
 BASE = "http://127.0.0.1:18088"
 PY = sys.executable
 VERSIONS = {
-    "crucible": "0.44.12",
+    "crucible": "0.44.19",
     "gufo": "0.42.0",
     "halogen": "0.23.4",
     "mbufo": "0.48.0",
     "loom": "0.3.0",
     "libstrix": "0.3.3",
-    "libosmos": "0.28.1",
+    "libosmos": "0.29.0",
     "llama.cpp": "1.1.1",
-    "paoai": "STRIX-1.0",
+    "paoai": "2.2.0",
     "fastasfuck": "1.8.0",
 }
 OFFLINE = {"libosmos", "mbufo", "loom", "halogen"}
@@ -83,6 +84,52 @@ def endpoint(engine, phase, out, attached):
                 time.sleep(3)
                 if proc.poll() is not None:
                     raise RuntimeError("engine exited during startup")
+            # Some servers advertise their model before the worker is loaded.
+            for _ in range(360):
+                if proc and proc.poll() is not None:
+                    raise RuntimeError(f"worker failed to start: {out}/server.log")
+                try:
+                    with urllib.request.urlopen(
+                        BASE + "/health", timeout=5
+                    ) as response:
+                        if response.status == 200:
+                            break
+                except urllib.error.HTTPError as error:
+                    if error.code in (404, 405) and engine != "libosmos":
+                        break
+                except OSError:
+                    pass
+                time.sleep(2)
+            else:
+                raise TimeoutError("worker failed its readiness check")
+            health = ROOT.parent / "jreb-agents/scripts/local-health.py"
+            if proc and health.is_file() and not os.getenv("TEST_RUN"):
+                config = out / "endpoint.json"
+                write(config, {"bench": {"kind": "vllm", "base": BASE}})
+                probe = sp.run(
+                    [
+                        PY,
+                        health,
+                        "--endpoints",
+                        config,
+                        "--out",
+                        out / "health.json",
+                        "--state",
+                        out / "health-state.json",
+                        "--require",
+                        "bench",
+                        "bench",
+                    ]
+                )
+                if probe.returncode:
+                    checks = json.loads((out / "health.json").read_text())["endpoints"][
+                        "bench"
+                    ]["checks"]
+                    if (
+                        checks["health"]["status"] not in (404, 405)
+                        or checks["v1_models"]["status"] != 200
+                    ):
+                        probe.check_returncode()
             yield models["data"][0]["id"]
         finally:
             if proc and proc.poll() is None:
@@ -185,6 +232,15 @@ def waves(engine, mode, out, model):
     with (out / "scores.jsonl").open("w") as f:
         run(PY, "scripts/common/scores.py", path, stdout=f)
 
+    if engine == "libstrix" and os.getenv("VERSION", "0.3.3") == "0.3.3":
+        with (out / "spec-speed.jsonl").open("w") as f:
+            run(
+                PY,
+                "scripts/libstrix/spec.py",
+                env=dict(os.environ, STRIX_TEST_PORT="18088"),
+                stdout=f,
+            )
+
 
 def offline(engine, mode, out):
     raw = out / "raw.jsonl"
@@ -243,9 +299,14 @@ def offline(engine, mode, out):
     elif engine == "loom":
         src = os.environ.get(
             "LOOM_MODEL",
-            Path(os.environ["MODELS"]) / "ciruai/Qwen4-35B-A3B-Ciru-MASTERCLASS-v60",
+            Path(os.environ["MODELS"]) / "ciruai/Qwen4-35B-A3B-Ciru-MASTERCLASS-v61",
         )
-        preset = os.environ.get("PRESET", "vision-" + mode.removesuffix("2"))
+        preset = os.environ.get(
+            "PRESET",
+            {"auto": "vision-mtp", "dflash2": "vision-dflash-1m-c8"}.get(
+                mode, "vision-" + mode
+            ),
+        )
         run(
             PY,
             "scripts/loom/bench.py",
@@ -313,6 +374,11 @@ def score(students, out):
 
     corpus = {key(r): r for r in rows(Path("data/quality.jsonl"))}
     cmd = [PY, "scripts/common/score_kld.py", "--json-out", out / "scores.json"]
+    reference = {
+        key(r)
+        for r in rows(Path("data/bf16/kld-bf16-raw.jsonl"))
+        if len(r.get("dist") or {}) > 1 and not r.get("error")
+    }
     coverage = {}
     for name, path in students.items():
         records = rows(path)
@@ -328,13 +394,22 @@ def score(students, out):
             for r in valid
         )
         coverage[name] = dict(
-            expected=len(corpus), observed=len(records), usable=len(valid), hits=hits
+            expected=len(corpus),
+            observed=len(records),
+            usable=len(valid),
+            hits=hits,
+            reference=len(reference),
+            matched=len(reference & {key(r) for r in valid}),
+            errors=sum(bool(r.get("error")) for r in records),
         )
         cmd.extend(["--student", f"{name}={path}"])
     write(out / "coverage.json", coverage)
     with (out / "scores.txt").open("w") as f:
         run(*cmd, stdout=f)
-    if any(v["usable"] != v["expected"] for v in coverage.values()):
+    if any(
+        v["errors"] or v["observed"] != v["expected"] or v["matched"] != v["reference"]
+        for v in coverage.values()
+    ):
         raise RuntimeError("partial capture, see coverage.json and scores.txt")
 
 
@@ -344,7 +419,10 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("engine", choices=VERSIONS)
     parser.add_argument(
-        "phase", choices=["speed", "waves", "kld", "all"], default="all", nargs="?"
+        "phase",
+        choices=["speed", "waves", "kld", "all", "needle"],
+        default="all",
+        nargs="?",
     )
     parser.add_argument(
         "--attached",
@@ -369,13 +447,18 @@ def main():
     if engine == "mbufo" and os.environ.setdefault("KV", "q8") not in ("q8", "k8v4"):
         parser.error("KV must be q8 or k8v4")
     if engine == "loom":
-        os.environ.setdefault("PRESET", "vision-" + mode.removesuffix("2"))
+        os.environ.setdefault(
+            "PRESET",
+            {"auto": "vision-mtp", "dflash2": "vision-dflash-1m-c8"}.get(
+                mode, "vision-" + mode
+            ),
+        )
     if engine == "libosmos":
         os.environ.setdefault(
             "OSMOS_PACK", str(Path(os.environ["MODELS"]) / "osmos/qwen4-35b-a3b-fp8")
         )
     if mode not in (
-        ["ar", "mtp", "dflash2"]
+        ["ar", "mtp", "dflash2"] + (["auto"] if engine == "loom" else [])
         if engine in ["gufo", "crucible", "loom", "mbufo"]
         else ["ar", "mtp"]
     ):
@@ -385,9 +468,28 @@ def main():
         len(phases) > 1 or (engine in OFFLINE and args.phase == "kld")
     ):
         parser.error("--attached requires one HTTP phase")
+    if args.phase == "needle" and engine not in (
+        "gufo",
+        "halogen",
+        "crucible",
+        "mbufo",
+        "paoai",
+        "loom",
+        "libosmos",
+        "fastasfuck",
+    ):
+        parser.error("no retrieval fixture for this engine")
+    if (
+        args.phase == "needle"
+        and engine == "crucible"
+        and (mode != "ar" or args.attached)
+    ):
+        parser.error("Crucible retrieval requires native AR")
     if args.plan:
         for phase in phases:
-            if phase == "speed" and engine == "crucible" and not args.attached:
+            if phase == "needle" and engine == "crucible":
+                print("crucible-qwen4 gen --ids-file (native retrieval)")
+            elif phase == "speed" and engine == "crucible" and not args.attached:
                 print("crucible-qwen4 gen --jobs (native speed)")
             elif phase == "kld" and engine in OFFLINE:
                 print(engine, "native KLD")
@@ -442,7 +544,10 @@ def main():
             meta["phases"][phase] = "running"
             write(dest / "run.json", meta)
             try:
-                if phase == "speed" and engine == "crucible" and not args.attached:
+                if phase == "needle" and engine == "crucible":
+                    unoccupied()
+                    run(PY, "scripts/common/needle.py", engine, "bench", "{}", out)
+                elif phase == "speed" and engine == "crucible" and not args.attached:
                     unoccupied()
                     run(PY, "scripts/crucible/speed.py", out)
                 elif phase == "kld" and engine in OFFLINE:
@@ -450,7 +555,16 @@ def main():
                     students = offline(engine, mode, out)
                 else:
                     with endpoint(engine, phase, out, args.attached) as model:
-                        if phase == "kld":
+                        if phase == "needle":
+                            run(
+                                PY,
+                                "scripts/common/needle.py",
+                                engine,
+                                model,
+                                json.dumps(extra(engine, mode)),
+                                out,
+                            )
+                        elif phase == "kld":
                             students = collect(engine, mode, out, model)
                         else:
                             (speed if phase == "speed" else waves)(

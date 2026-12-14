@@ -36,7 +36,7 @@ REPO = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(REPO / "scripts/common"))
 import kld_ref  # noqa: E402
 
-SRC = Path(os.environ.get("OSMOS_SRC", Path.home() / "projects/libosmos-0281"))
+SRC = Path(os.environ.get("OSMOS_SRC", REPO / ".cache/libosmos-0290"))
 PACK = Path(
     os.environ.get("OSMOS_PACK", Path.home() / "models/osmos/qwen4-35b-a3b-fp8")
 )

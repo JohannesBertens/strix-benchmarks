@@ -8,6 +8,7 @@ mode=${MODE:-ar}
 if [[ $phase == --plan ]];then PLAN=1;phase=${2:-speed};fi
 case "$mode" in
   ar|mtp) ;;
+  auto) case "$launcher" in */loom/*) ;; *) exit 2;; esac ;;
   dflash2) case "$launcher" in */gufo/*|*/crucible/*|*/mbufo/*|*/loom/*) ;; *) exit 2;; esac ;;
   *) echo "Unsupported MODE: $mode" >&2;exit 2 ;;
 esac
@@ -15,6 +16,11 @@ ctx=262144
 slots=1
 case "$phase" in
   speed|kld) ;;
+  needle) case "$launcher" in
+      */gufo/*|*/halogen/*|*/loom/*|*/paoai/*|*/libosmos/*|*/fastasfuck/*) ctx=1048576 ;;
+      */mbufo/*) ctx=262144 ;;
+      *) exit 2 ;;
+    esac ;;
   waves) ctx=5120; slots=16 ;;
   *) echo "Use speed, waves or kld" >&2; exit 2 ;;
 esac

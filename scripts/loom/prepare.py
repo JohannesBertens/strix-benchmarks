@@ -39,6 +39,7 @@ def prepare(src, dst, preset, mode, concurrent, compact=False, small_prefill=Fal
     card = dst / "model.json"
     data = json.loads(card.read_text())
     pre = data["presets"][preset]
+    data["presets"] = {preset: pre}
     ex = pre["execution"]
     ex.update(prefix_cache_capacity=0, session_cache_capacity=0)
     if concurrent:
@@ -75,6 +76,6 @@ if __name__ == "__main__":
         mode,
         phase == "waves",
         os.getenv("COMPACT") == "1" and phase != "waves",
-        os.getenv("SMALL_PREFILL") == "1",
+        os.getenv("SMALL_PREFILL") == "1" and phase != "waves",
     )
     (Path(dst).parent / "settings.json").write_text(json.dumps(pre, indent=2))

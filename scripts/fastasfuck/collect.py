@@ -48,7 +48,7 @@ ap.add_argument("--model", default="qwen4-35b-a3b")
 ap.add_argument("--name", default="faf-180-q5ht4")
 ap.add_argument("--out", required=True)
 ap.add_argument("--topk", type=int, default=20)
-ap.add_argument("--attempts", type=int, default=3)
+ap.add_argument("--attempts", type=int, default=8)
 ap.add_argument(
     "--flush",
     action="store_true",
@@ -90,7 +90,7 @@ if part.exists():
     for l in part.open():
         if l.strip():
             r = json.loads(l)
-            if "error" not in r:
+            if "error" not in r and len(r.get("dist") or {}) > 1:
                 done[(r["w"], r["p"], r["off"])] = r
 t0 = time.monotonic()
 retried = failed = 0
@@ -109,6 +109,7 @@ with part.open("a", buffering=1) as f:
             "logprobs": a.topk,
         }
         resp, dt = None, None
+        control = None
         for attempt in range(a.attempts):
             if a.flush:  # the WikiText prompts never start with <|im_start|>, so the row below cannot share a prefix
                 fr, fdt = request(
@@ -129,7 +130,21 @@ with part.open("a", buffering=1) as f:
                 )
             resp, dt = request("/v1/completions", body)
             if "error" not in resp and (not a.flush or cached_of(resp) == 0):
-                break
+                # v1.8.0 engine.cpp stops before emitting logprobs on EOS.
+                # sampler.cpp computes the top list from unscaled logits.
+                # Change sampling only to elicit that list. Check the first
+                # five greedy distributions against the alternate sampler.
+                probs = resp["choices"][0].get("logprobs") or {}
+                top = probs.get("top_logprobs")
+                if top:
+                    if control is not None:
+                        if control != top[0]:
+                            raise ValueError("Sampling changed the raw distribution")
+                        break
+                    if i >= 5 or attempt:
+                        break
+                    control = top[0]
+                body.update(temperature=2, top_k=0, top_p=1, seed=100 + attempt)
             retried += 1
             time.sleep(2 * (attempt + 1))
         rec = {
@@ -142,7 +157,8 @@ with part.open("a", buffering=1) as f:
                 "path": "/v1/completions",
                 "prompt": "saved ids array",
                 "max_tokens": 1,
-                "temperature": 0,
+                "temperature": body["temperature"],
+                **{k: body[k] for k in ("top_p", "top_k", "seed") if k in body},
                 "logprobs": a.topk,
             },
         }
@@ -162,6 +178,10 @@ with part.open("a", buffering=1) as f:
             rec["tokens"] = lp.get("tokens")
             rec["token_logprobs"] = lp.get("token_logprobs")
             rec["usage"] = resp.get("usage")
+            if body["temperature"] and rec["dist"]:
+                rec["sampled"] = rec["gen"]
+                rec["gen"] = max(rec["dist"], key=rec["dist"].get)
+                rec["control_verified"] = control is not None
             rec["timings"] = resp.get("timings")
             rec["cached_tokens"] = cached_of(resp)
             if tok is not None:
