@@ -34,7 +34,19 @@ build/
 *.part
 *.log
 
-# Raw runs may contain host paths, addresses, local configs and binary dumps.
-# Maintainers publish reviewed files explicitly. Tracked reports stay visible.
-results/*
-!results/.gitkeep
+# Keep benchmark evidence visible. Skip local locks, test scratch space,
+# staged model copies, native dumps and launch diagnostics.
+results/.lock
+results/verify/
+results/simulation/
+results/**/work/
+results/**/package/
+results/**/rows/
+results/**/ids/
+results/**/cid
+results/**/*.bin
+results/**/*.f16
+results/**/*.f32
+results/**/*.err
+results/**/core
+results/**/core.*
