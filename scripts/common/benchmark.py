@@ -72,6 +72,7 @@ def endpoint(engine, phase, out, attached):
                 try:
                     with urllib.request.urlopen(BASE + "/v1/models", timeout=5) as r:
                         models = json.load(r)
+                        models_status = r.status
                     if models.get("data"):
                         break
                 except (OSError, ValueError):
@@ -92,9 +93,11 @@ def endpoint(engine, phase, out, attached):
                     with urllib.request.urlopen(
                         BASE + "/health", timeout=5
                     ) as response:
-                        if response.status == 200:
+                        health_status = response.status
+                        if health_status == 200:
                             break
                 except urllib.error.HTTPError as error:
+                    health_status = error.code
                     if error.code in (404, 405) and engine != "libosmos":
                         break
                 except OSError:
@@ -102,34 +105,16 @@ def endpoint(engine, phase, out, attached):
                 time.sleep(2)
             else:
                 raise TimeoutError("worker failed its readiness check")
-            health = ROOT.parent / "jreb-agents/scripts/local-health.py"
-            if proc and health.is_file() and not os.getenv("TEST_RUN"):
-                config = out / "endpoint.json"
-                write(config, {"bench": {"kind": "vllm", "base": BASE}})
-                probe = sp.run(
-                    [
-                        PY,
-                        health,
-                        "--endpoints",
-                        config,
-                        "--out",
-                        out / "health.json",
-                        "--state",
-                        out / "health-state.json",
-                        "--require",
-                        "bench",
-                        "bench",
-                    ]
-                )
-                if probe.returncode:
-                    checks = json.loads((out / "health.json").read_text())["endpoints"][
-                        "bench"
-                    ]["checks"]
-                    if (
-                        checks["health"]["status"] not in (404, 405)
-                        or checks["v1_models"]["status"] != 200
-                    ):
-                        probe.check_returncode()
+            write(
+                out / "health.json",
+                {
+                    "base": BASE,
+                    "model": models["data"][0]["id"],
+                    "models_status": models_status,
+                    "health_status": health_status,
+                    "readiness": "health" if health_status == 200 else "models-only",
+                },
+            )
             yield models["data"][0]["id"]
         finally:
             if proc and proc.poll() is None:

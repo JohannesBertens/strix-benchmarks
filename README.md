@@ -13,7 +13,7 @@ This project measures how quickly ten inference engines run Qwen4-35B-A3B on AMD
 
 Start with `results/<engine>/<UTC timestamp>/run.json`. Check the model, quantization, mode, slot count and completed phases before comparing runs. Higher throughput is better. Lower latency and divergence are better. The BF16 repeat measures how much the reference itself changes with microbatch size. This quality test covers the next token, so it cannot establish the correctness of a whole answer.
 
-The [engine profiles](#engine-profiles) describe the launchers in `scripts/`. The [data guide](#data-and-results) explains the fixed inputs in `data/` and the evidence under `results/`. The original recipes and reference inputs come from [llama-strix at 44f534b](https://github.com/JohannesBertens/llama-strix/tree/44f534be0e0fb2d604a65f1444328dff9355f75d).
+The [engine profiles](#engine-profiles) describe the launchers in `scripts/`. The [data guide](#data-and-results) explains the fixed inputs in `data/` and the evidence under `results/`.
 
 Read [CONTRIBUTING.md](CONTRIBUTING.md) before opening a PR. Contributions are limited to one engine’s startup parameters or one benchmark behavior. Maintainers publish results separately. Coding agents should start with [AGENTS.md](AGENTS.md).
 

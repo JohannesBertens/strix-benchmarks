@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Score KLD student JSONL logs against a canonical BF16 teacher and same-weights noise floor.
 
-Adapted from the December 11 BF16 reference scorer in llama-strix.
+Score candidate distributions against the saved BF16 reference.
 Extends it with explicit `--teacher`, `--floor`, repeated `--student name=path`, per-student
 matched `n` and matched-position paired deltas vs the noise floor, automatic high-k + tail
 tightening (`k=200 + tail` where available, `k=50 + tail` for k=50 logs, plus highest common
