@@ -1,7 +1,9 @@
 """Offline Qwen4 BF16 teacher. Run from repository root with a local pinned snapshot."""
 
 import argparse
-import hashlib
+from fixtures import sha, TOKENIZER, V1, V2, inputs
+from selected import project
+from score import read
 import json
 import platform
 import subprocess
@@ -13,13 +15,6 @@ import tokenizers
 from transformers import Qwen4MoeForConditionalGeneration
 
 HERE = Path(__file__).resolve().parent
-TOKENIZER = Path("data/tokenizer.json")
-V1 = Path("data/quality.jsonl")
-
-
-def sha(path):
-    with path.open("rb") as f:
-        return hashlib.file_digest(f, "sha256").hexdigest()
 
 
 def verify_model(root):
@@ -28,21 +23,6 @@ def verify_model(root):
         if sha(root / name) != digest:
             raise ValueError(f"checkpoint mismatch: {name}")
     return pin
-
-
-def inputs():
-    expected = {
-        Path(name): digest
-        for digest, name in (
-            line.split(maxsplit=1)
-            for line in Path("data/SHA256SUMS").read_text().splitlines()
-        )
-    }
-    for path in (TOKENIZER, V1):
-        if sha(path) != expected[path]:
-            raise ValueError(f"input mismatch: {path}")
-    with V1.open() as f:
-        return list(map(json.loads, f))
 
 
 @torch.inference_mode()
@@ -83,7 +63,9 @@ def legacy_row(doc, lp, tok):
 
 
 def capture(a):
-    docs = inputs()
+    fixture = V2 if a.v2 else V1
+    docs = inputs(fixture)
+    teacher = read(a.teacher, docs, True) if a.teacher else None
     tok = tokenizers.Tokenizer.from_file(str(TOKENIZER))
     if a.limit:
         docs = docs[: a.limit]
@@ -93,7 +75,8 @@ def capture(a):
     manifest = dict(
         checkpoint=pin,
         tokenizer=sha(TOKENIZER),
-        fixture=sha(V1),
+        fixture=sha(fixture),
+        teacher=sha(a.teacher) if a.teacher else None,
         generator=sha(Path(__file__)),
         commit=subprocess.check_output(["git", "rev-parse", "HEAD"], text=True).strip(),
         torch=torch.__version__,
@@ -105,7 +88,9 @@ def capture(a):
         hardware=torch.cuda.get_device_name(device)
         if device.type == "cuda"
         else platform.machine(),
-        settings={k: v for k, v in vars(a).items() if k not in ("model", "out")},
+        settings={
+            k: v for k, v in vars(a).items() if k not in ("model", "out", "teacher")
+        },
         dtype="bfloat16",
         kv_dtype="bfloat16",
         log_softmax="float32",
@@ -145,9 +130,13 @@ def capture(a):
     count = 0
     with raw.open("x", buffering=1) as f:
         for doc in docs:
-            positions = [len(doc["ids"])]
+            positions = doc["positions"] if a.v2 else [len(doc["ids"])]
             for pos, lp in forward(model, doc["ids"], positions, a.batch, a.chunk):
-                row = legacy_row(doc, lp, tok)
+                if a.v2:
+                    ref = teacher[doc["w"], pos] if teacher else None
+                    row = project(doc, pos, lp, manifest["fixture"], ref)
+                else:
+                    row = legacy_row(doc, lp, tok)
                 print(json.dumps(row, allow_nan=False), file=f)
                 count += 1
     manifest.update(status="complete", positions=count, raw=sha(raw))
@@ -163,7 +152,17 @@ if __name__ == "__main__":
     p.add_argument("--batch", type=int, default=1)
     p.add_argument("--chunk", type=int, default=0)
     p.add_argument("--limit", type=int, default=0)
+    p.add_argument(
+        "--v2", action="store_true", help="teacher-force the token-first windows"
+    )
+    p.add_argument(
+        "--teacher",
+        type=Path,
+        help="select IDs from a complete v2 teacher for controls",
+    )
     a = p.parse_args()
+    if a.teacher and not a.v2:
+        p.error("--teacher requires --v2")
     if a.batch < 1 or min(a.chunk, a.limit) < 0:
         p.error("expected positive batch and nonnegative chunk/limit")
     capture(a)

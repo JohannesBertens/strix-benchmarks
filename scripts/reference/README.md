@@ -110,3 +110,17 @@ rejects missing positions, and bootstraps 20 windows with replacement 10,000
 times with seed 0. Pair differences use the same windows. NLL uses the true
 held-out token even if outside the selected IDs. A flip is counted when the
 teacher's top-two log probability gap is at least two nats.
+
+## Teacher-forced Transformers capture
+
+```bash
+python "$ref/generate.py" "$MODEL" "$base/v2" --v2
+teacher="$base/v2/raw.jsonl"
+python "$ref/generate.py" "$MODEL" "$base/v2-repeat" --v2 --teacher "$teacher"
+python "$ref/score.py" "$teacher" repeat="$base/v2-repeat/raw.jsonl"
+```
+
+Repeat the batch, chunk and attention controls with `--v2 --teacher "$teacher"`.
+The same causal pass scores all selected positions of a window. Only the
+canonical teacher selects its own top IDs. Controls project onto those IDs.
+The tail is reduced directly in log space to retain tiny residual masses.
