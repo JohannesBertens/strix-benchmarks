@@ -36,7 +36,7 @@ Reserve the GPU before a real run. The scripts leave production services alone. 
 Every active engine directory under `scripts/` has the same two entry points.
 
 - `benchmark.sh [all|speed|waves|kld]` defaults to all three phases for one configuration. It launches each server, checks the model list and worker readiness and stops the server it started. Native tests run directly. Use `--plan` to inspect the commands without starting a model.
-- `start.sh [speed|waves|kld]` starts a foreground server, defaulting to the single-request profile. In a second terminal, run `benchmark.sh speed --attached` with the same environment to use it. Attached mode leaves the server running. Stop it before changing profiles or running offline KLD. The attached Crucible speed test uses HTTP, while the managed test uses native CLI timing.
+- `start.sh [speed|waves|kld]` starts a foreground server, defaulting to the single-request profile. In a second terminal, run `benchmark.sh speed --attached` with the same environment to use it. Attached mode leaves the server running. Stop it before changing profiles or running offline KLD. Attached speed tests run one warmed suite and are excluded from repeated comparisons.
 
 ```bash
 MODE=mtp SLOTS=16 scripts/halogen/benchmark.sh waves
@@ -46,6 +46,22 @@ MODE=dflash2 PRESET=vision-dflash-1m-c8 scripts/loom/benchmark.sh all
 scripts/gufo/archive/0.41.0/benchmark.sh --plan
 ```
 
+## Measuring speed
+
+A managed speed test launches a fresh server three times. After each readiness check, the client sends one fixed warm-up request with a 16-token limit, then measures each fixture once. Warm-up evidence goes to `speed/warmup.jsonl`. Each launch has its own `speed/run-N/` directory. All measured responses go to `speed/speed.jsonl` with a repeat number. Waves, KLD and retrieval keep their existing schedules.
+
+All speed tests use HTTP streaming. Client prefill divides the reported prompt token count by elapsed time from request start to first text. Decode divides the reported completion count minus one by elapsed time from first to last text. Streaming can group multiple tokens in one chunk. These rates include transport effects and should be compared only with runs using this protocol.
+
+`speed/summary.json` reports per-fixture median rates, observed min–max ranges, sample counts and whether generated text matched across repeats. Compare two completed managed runs with the same configuration using the engine wrapper, for example
+
+```bash
+scripts/gufo/benchmark.sh --compare-speed "$OLD_RUN_DIR" "$NEW_RUN_DIR"
+```
+
+The comparison reports percentage changes between matched medians and flags overlapping ranges. Three samples give a descriptive spread. They cannot establish statistical significance. Check model, quantization, version, drafting settings and power state before interpreting changes.
+
+`run.json` includes the initial and final power profile, CPU policy and power limits where readable. `telemetry.jsonl` records available AMD temperatures, clocks and power readings about once per second throughout the run. The summary includes sensor ranges and sample count. Missing sensors are omitted and unavailable settings are null. The runner never changes power settings.
+
 ## Engine profiles
 
 The default mode is `ar`. All profiles also accept `MODE=mtp`. Gufo, Crucible and Loom support `MODE=dflash2`. The table lists the measured versions targeted by these recipes. Supply the matching native binaries and model files when moving to another host.
@@ -53,8 +69,8 @@ The default mode is `ar`. All profiles also accept `MODE=mtp`. Gufo, Crucible an
 | Directory | Version | Configuration and prerequisites |
 |---|---|---|
 | [gufo](scripts/gufo/) | 0.42.0 | Podman. `QUANT=q4` or `q8` under `unsloth-400b9113`, or `ud8` under `unsloth/Qwen4-35B-A3B-GGUF`. DFlash2 uses `gufo-dflash2`. |
-| [crucible](scripts/crucible/) | 0.44.25 | Run `scripts/crucible/install.sh` for a checksum-verified server and the native Qwen4 CLI compiled from the matching source tag, or set `CRUCIBLE_BIN` to their directory. Set `CRUCIBLE_MODEL` for a different EXL3 package. `FULL_HEAD=1` selects the full MTP head for native speed. |
-| [halogen](scripts/halogen/) | 0.23.4 | HT4 with v2 drafter, n-gram table and tokenizer under `$HOME/halogen-models-qwen4` or `HALOGEN_MODELS`. Pull `ghcr.io/peonist-ai/halogen-flash-server:0.23.4` before offline KLD. Use `SLOTS=8` or `16` for waves. |
+| [crucible](scripts/crucible/) | 0.44.25 | Run `scripts/crucible/install.sh` for a checksum-verified server and the native Qwen4 CLI compiled from the matching source tag, or set `CRUCIBLE_BIN` to their directory. Set `CRUCIBLE_MODEL` for a different EXL3 package. Speed uses the HTTP server. `FULL_HEAD=1` selects the full MTP head for speed. |
+| [halogen](scripts/halogen/) | 0.23.4 | MTP uses the image’s default prompt lookup. Earlier measurements with `HALOGEN_PLD=0` used different drafting settings. HT4 with v2 drafter, n-gram table and tokenizer under `$HOME/halogen-models-qwen4` or `HALOGEN_MODELS`. Pull `ghcr.io/peonist-ai/halogen-flash-server:0.23.4` before offline KLD. Use `SLOTS=8` or `16` for waves. |
 | [libstrix](scripts/libstrix/) | vLLM 0.3.4 | Resident PLE, FP8 KV, 8,192 context. `QUANT=fp8` uses Qwen FP8 MTP1207, `int4` uses asf0 GPTQ with W4 rescore. MTP uses depth two. |
 | [llama.cpp](scripts/llama.cpp/) | v1.1.1 | HIP `LLAMA_SERVER`, default `$HOME/llama.cpp-vanilla/build-hip/bin/llama-server`. Same GGUF choices as Gufo. |
 | [paoai](scripts/paoai/) | 2.2.0 | Pinned engine image, STRIX 1.0 weights, Q4 or Q8 GGUF with separate PLE table under `PaoAI/Qwen4-35B-A3B-PaoAI-STRIX-GGUF`. Four slots for waves. |
@@ -95,8 +111,8 @@ Each `archive/` holds older release or package launchers where a prior recipe wa
 
 ## Data and results
 
-- `data/speed/` contains the six cold prose and code fixtures and their token IDs. Speed requests generate up to 128 tokens. The 8k libstrix profile uses only the two short prompts. Crucible CLI excludes the first token from decode. Streamed tests use observed first-text latency.
-- HTTP speed runs fail if any response reports cached prompt tokens. The runner preserves `speed/speed.jsonl` and records the error in `run.json`. Check the cache settings and retry only `speed`. In successful summaries, `cached` is the reported count per request. A null or missing value means cache use is unknown.
+- `data/speed/` contains the six cold prose and code fixtures and their token IDs. Speed requests generate up to 128 tokens. The 8k libstrix profile uses only the two short prompts.
+- HTTP speed runs fail if any response reports cached prompt tokens. The runner preserves `speed/speed.jsonl` and records the error in `run.json`. Check the cache settings and retry only `speed`. In successful summaries, `cached: 0` means every repeat reported zero cache hits. A null or missing value means at least one repeat did not report cache use.
 - `data/waves/` contains four prompts and expected token counts for eight waves at 2, 4, 8 and 16 clients. Each request generates up to 512 tokens. Inspect peak overlap before comparing queued and fully parallel runs. In `waves/scores.jsonl`, each concurrency level reports the number of requests with cache hits (`cached_requests`), the number missing cache counts (`cache_unreported`) and the total reused prompt tokens (`cached_tokens`). The total is null if any request lacks a count. Waves with cache hits remain valid for comparisons with equivalent cache use.
 - `data/quality.jsonl` contains 1,180 WikiText prefixes, token IDs, and held-out text. `data/bf16/` holds the original BF16 teacher and microbatch repeat, each with up to 200 token probabilities per position. The reference has 1,179 usable positions. `data/halogen-http.jsonl` is a historical cross-check used by the native driver. The local tokenizer and SHA-256 manifest make the inputs verifiable.
 - `results/<engine>/<UTC timestamp>/` contains run.json and phase subfolders. Look for speed/summary.json, waves/scores.jsonl and kld/scores.json. The latter reports symmetric top-20 KL in nats, agreement, flips and confidence intervals. Check coverage.json before comparing partial captures. The validation requires all 1,180 responses and a distribution on every one of the 1,179 usable teacher positions. The scorer supports additional high-k estimates when available. Single-token KL measures the target distribution, including on draft-enabled configurations.
