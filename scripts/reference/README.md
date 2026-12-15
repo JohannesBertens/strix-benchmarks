@@ -2,6 +2,30 @@
 
 The opt-in [v2 teacher](../../data/bf16-v2/teacher.jsonl.gz) is a gzip copy of the complete Transformers capture. Its [manifest](../../data/bf16-v2/manifest.json) records the model revision, shard hashes, generator commit, runtime and uncompressed SHA-256. Use `data/bf16-v2/teacher.jsonl.gz` directly as the teacher argument to score.py or native.py. The regular engine launchers retain v1.
 
+## How stable is v2?
+
+The December 15 Strix Halo capture used batch one, an unchunked forward
+pass and eager attention. The fresh-process repeat reproduced every byte
+of the teacher JSONL. Its SHA-256 is recorded in the teacher manifest.
+The [control runner](https://github.com/JohannesBertens/strix-benchmarks/commit/83aeffe82ae0002dc370ef4a8628fb0800767a09)
+then reused the weights, changing one setting per run. All comparisons
+cover 10,240 positions across the same 20 windows.
+
+| BF16 control | Mean KL in nats | Top-1 agreement | Flips among 4,415 confident predictions |
+|---|---:|---:|---:|
+| Identical repeat | 0.00000 | 100.00% | 0 |
+| Batch two | 0.02109 | 94.24% | 3 |
+| Prefill chunks of 128 IDs | 0.02157 | 94.09% | 4 |
+| SDPA attention | 0.01950 | 94.18% | 3 |
+
+All three changed configurations miss the provisional 0.005 KL and 98%
+agreement targets. Treat v2 as experimental. Preserve the reference settings
+when comparing releases. Window bootstrap intervals measure sampling
+variation and leave implementation sensitivity unaccounted for. For close
+rankings, repeat the comparison with an alternative teacher, gathering the
+student probabilities again on that teacher's chosen IDs. Subtracting a
+constant from KL cannot correct this sensitivity.
+
 ## Historical v1 capture, 11 December 2026
 
 The [capture notes](https://github.com/JohannesBertens/llama-strix/blob/47c8adf6c876ac6506d87c7be89b8fd015b32425/results.md#december-11-canonical-bf16-kld-reference-and-noise-floor-on-big-ai)
