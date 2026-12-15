@@ -21,14 +21,25 @@ RUNS = {
 
 def audit(teacher, repeat):
     tok = Tokenizer.from_file("data/tokenizer.json")
+    lengths = {}
     groups = {}
     with open("data/quality.jsonl") as stream:
         for r in map(json.loads, stream):
             ids = tok.encode(r["prompt"] + r["actual"], add_special_tokens=False).ids
+            lengths[r["w"], r["p"], r["off"]] = len(r["ids"])
             groups[r["w"], r["p"], r["off"]] = ids[: len(r["ids"])] != r["ids"]
     keys = set(legacy.load_rows(legacy.TEACHER_DEFAULT)[1])
 
     def matched(path):
+        seen = set()
+        with Path(path).open() as stream:
+            for r in map(json.loads, stream):
+                key = r["w"], r["p"], r["off"]
+                if key in seen or key not in lengths:
+                    raise ValueError(f"{path}: unexpected or repeated {key}")
+                seen.add(key)
+                if "usage" in r and r["usage"]["prompt_tokens"] != lengths[key]:
+                    raise ValueError(f"{path}: prompt length mismatch {key}")
         rows = legacy.load_rows(path, keys)[1]
         if rows.keys() != keys:
             raise ValueError(f"{path}: expected all {len(keys)} historical positions")
