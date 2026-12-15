@@ -124,3 +124,19 @@ Repeat the batch, chunk and attention controls with `--v2 --teacher "$teacher"`.
 The same causal pass scores all selected positions of a window. Only the
 canonical teacher selects its own top IDs. Controls project onto those IDs.
 The tail is reduced directly in log space to retain tiny residual masses.
+
+## Native v2 capture
+
+On an idle, reserved host with the Halogen prerequisites from the root README,
+use `python "$ref/native.py" "$teacher" "$base/halogen" --halogen --chunk 1024`.
+This reuses the pinned Halogen ppl driver, one pass per full window, retaining
+local binary rows under work/. It acquires the benchmark lock and checks
+port 18088. Check GPU availability separately. Inspect the work log on failure.
+
+For an external causal logits exporter, use `--dumps DIR` instead of
+`--halogen`. Supply window-W.ids.json (exact JSON array consumed by the
+engine) and window-W.bin (little-endian float32, no header, one row of
+248320 logits per input ID except the final one). Row zero predicts the
+second ID. Preserve the engine version and launch settings with the dumps.
+Use the separate reference environment for projection. Only publish scores
+after checking the exporter against single-prefix controls.

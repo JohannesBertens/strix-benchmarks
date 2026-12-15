@@ -1,0 +1,126 @@
+"""Gather selected-ID distributions from causal F32 logits, including Halogen ppl."""
+
+import argparse
+import fcntl
+import json
+import sys
+from contextlib import closing
+from pathlib import Path
+from types import SimpleNamespace
+
+import torch
+
+from fixtures import V1, V2, TOKENIZER, inputs, sha
+from score import VOCAB, read
+from selected import project
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+from halogen import offline
+from common.benchmark import unoccupied
+
+
+def project_dump(path, doc, teacher, fixture, first):
+    n = len(doc["ids"]) - 1 - first
+    if path.stat().st_size != 4 * VOCAB * n or sys.byteorder != "little":
+        raise ValueError(f"{path}: expected {n} little-endian F32 rows")
+    logits = torch.from_file(str(path), size=n * VOCAB, dtype=torch.float32).view(
+        n, VOCAB
+    )
+    for pos in doc["positions"]:
+        lp = logits[pos - 1 - first].log_softmax(0)
+        yield project(doc, pos, lp, fixture, teacher[doc["w"], pos])
+
+
+def halogen(out):
+    work = out.resolve() / "work"
+    return offline.Driver(
+        SimpleNamespace(
+            out_dir=work,
+            work=work,
+            run_json=work / "run.json",
+            manifest=work / "manifest.tsv",
+            tool_log=work / "tool.log",
+            tokenizer=TOKENIZER,
+            corpus=V1,
+            stand_in=None,
+            timeout=2400,
+        )
+    )
+
+
+def capture(a):
+    docs = inputs(V2)
+    teacher = read(a.teacher, docs, True)
+    fixture = sha(V2)
+    a.out.mkdir(parents=True, exist_ok=False)
+    raw = a.out / "raw.jsonl"
+    meta = dict(
+        fixture=fixture,
+        teacher=sha(a.teacher),
+        engine="halogen" if a.halogen else "external",
+        status="started",
+        windows=[],
+    )
+
+    def save():
+        (a.out / "manifest.json").write_text(json.dumps(meta, indent=2) + "\n")
+
+    save()
+    with raw.open("x", buffering=1) as stream:
+
+        def collect(doc, path, first):
+            for row in project_dump(path, doc, teacher, fixture, first):
+                print(json.dumps(row, allow_nan=False), file=stream)
+            meta["windows"].append(
+                dict(w=doc["w"], sha256=sha(path), first_logit=first)
+            )
+            save()
+
+        if a.halogen:
+            with (
+                Path("results/.lock").open("a") as lock,
+                closing(halogen(a.out)) as driver,
+            ):
+                fcntl.flock(lock, fcntl.LOCK_EX | fcntl.LOCK_NB)
+                unoccupied()
+                driver.prepare()
+                meta.update(image=driver.state["image"], chunk=a.chunk)
+                save()
+                for doc in docs:
+                    tag = f"window-{doc['w']}"
+                    first = doc["positions"][0] - 1
+                    rc, *_ = driver.ppl(
+                        tag, doc["ids"], a.chunk, first, len(doc["ids"]) - 1
+                    )
+                    if rc:
+                        raise RuntimeError(
+                            f"{tag}: Halogen exited {rc}, see work/tool.log"
+                        )
+                    collect(doc, driver.work / "runs" / tag / "ROWS.bin", first)
+        else:
+            for doc in docs:
+                prefix = a.dumps / f"window-{doc['w']}"
+                if (
+                    json.loads(prefix.with_suffix(".ids.json").read_text())
+                    != doc["ids"]
+                ):
+                    raise ValueError(f"{prefix}: input mismatch")
+                collect(doc, prefix.with_suffix(".bin"), 0)
+    read(raw, docs)
+    meta.update(
+        status="complete",
+        positions=sum(len(doc["positions"]) for doc in docs),
+        raw=sha(raw),
+    )
+    save()
+
+
+if __name__ == "__main__":
+    p = argparse.ArgumentParser(description=__doc__)
+    p.add_argument("teacher", type=Path)
+    p.add_argument("out", type=Path)
+    source = p.add_mutually_exclusive_group(required=True)
+    source.add_argument("--halogen", action="store_true")
+    source.add_argument("--dumps", type=Path)
+    p.add_argument("--chunk", type=int, choices=[8, 1024], default=1024)
+    capture(p.parse_args())
