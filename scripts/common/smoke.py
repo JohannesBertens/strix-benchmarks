@@ -5,9 +5,11 @@ import json
 import os
 import subprocess
 import sys
+import threading
 import time
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
+from tempfile import TemporaryDirectory
 
 
 class Handler(BaseHTTPRequestHandler):
@@ -21,20 +23,27 @@ class Handler(BaseHTTPRequestHandler):
 
     def do_POST(self):
         req = json.loads(self.rfile.read(int(self.headers["Content-Length"])))
+        if hasattr(self.server, "requests"):
+            self.server.requests.append((self.path, req))
         self.send_response(200)
         self.end_headers()
         n = req["max_tokens"]
-        cached = req.get("stream") or os.getenv("TEST_RUN") == "cached"
-        usage = dict(
-            prompt_tokens=42,
-            prompt_tokens_details={"cached_tokens": 3 if cached else 0},
-            completion_tokens=n,
-            prompt_tokens_per_second=42,
-            completion_tokens_per_second=10,
-        )
+        cached = n == 512 or os.getenv("TEST_RUN") == "cached"
+        usage = {
+            "prompt_tokens": 42,
+            "prompt_tokens_details": {"cached_tokens": 3 if cached else 0},
+            "completion_tokens": n,
+            "prompt_tokens_per_second": 42,
+            "completion_tokens_per_second": 10,
+        }
         if req.get("stream"):
             for _ in range(2):
-                event = {"choices": [{"text": "ok"}], "usage": usage}
+                choice = (
+                    {"delta": {"content": "ok"}}
+                    if "messages" in req
+                    else {"text": "ok"}
+                )
+                event = {"choices": [choice], "usage": usage}
                 self.wfile.write(b"data: " + json.dumps(event).encode() + b"\n\n")
                 time.sleep(0.01)
             self.wfile.write(b"data: [DONE]\n")
@@ -47,12 +56,67 @@ class Handler(BaseHTTPRequestHandler):
             )
 
 
+def check_clients(root):
+    # Exercise every HTTP adapter without invoking an engine launcher.
+    from benchmark import VERSIONS, extra, rows
+
+    with (
+        ThreadingHTTPServer(("127.0.0.1", 0), Handler) as server,
+        TemporaryDirectory() as work,
+    ):
+        thread = threading.Thread(target=server.serve_forever)
+        thread.start()
+        try:
+            for engine in VERSIONS:
+                server.requests = []
+                dest = Path(work) / engine
+                dest.mkdir()
+                subprocess.run(
+                    [
+                        sys.executable,
+                        "scripts/common/bench-speed.py",
+                        dest,
+                        "--engine",
+                        engine,
+                        "--repeat",
+                        "1",
+                        "--base",
+                        f"http://127.0.0.1:{server.server_port}",
+                        "--extra-json",
+                        json.dumps(extra(engine, "mtp")),
+                    ],
+                    cwd=root,
+                    check=True,
+                )
+                assert len(rows(dest / "warmup.jsonl")) == 1
+                samples = rows(dest / "speed.jsonl")
+                assert len(samples) == (2 if engine == "libstrix" else 6)
+                assert all(row["text"] == "okok" for row in samples)
+                assert [req["max_tokens"] for _, req in server.requests] == [16] + [
+                    128
+                ] * len(samples)
+                chat = engine in ("libosmos", "loom", "fastasfuck")
+                route = "/v1/chat/completions" if chat else "/v1/completions"
+                for path, req in server.requests:
+                    assert path == route and req["stream"]
+                    assert ("messages" in req) == chat
+                    assert req["stream_options"]["include_usage"]
+                    if engine == "crucible":
+                        assert req["spec"] == 7 and "cache_persist" not in req
+                    if engine == "libosmos":
+                        assert req["chat_template_kwargs"]["enable_thinking"] is False
+        finally:
+            server.shutdown()
+            thread.join()
+
+
 if __name__ == "__main__":
     if "-m" in sys.argv:
         ThreadingHTTPServer.request_queue_size = 32
         ThreadingHTTPServer(("127.0.0.1", 18088), Handler).serve_forever()
     else:
         root = Path(__file__).resolve().parents[2]
+        check_clients(root)
         env = dict(
             os.environ,
             LLAMA_SERVER=str(Path(__file__).resolve()),
@@ -62,6 +126,7 @@ if __name__ == "__main__":
         )
         proc = subprocess.run(
             ["scripts/llama.cpp/benchmark.sh"],
+            check=False,
             env=env,
             cwd=root,
             stdout=subprocess.PIPE,
@@ -70,7 +135,41 @@ if __name__ == "__main__":
         print(proc.stdout)
         proc.check_returncode()
         dest = Path(proc.stdout.splitlines()[0])
-        assert len((dest / "speed/speed.jsonl").read_text().splitlines()) == 6
+        raw = [
+            json.loads(line)
+            for line in (dest / "speed/speed.jsonl").read_text().splitlines()
+        ]
+        assert [r["repeat"] for r in raw] == [1] * 6 + [2] * 6 + [3] * 6
+        assert len((dest / "speed/warmup.jsonl").read_text().splitlines()) == 3
+        assert all(
+            r["decode_tps"] == 127 / r["decode_wall"]
+            and r["prefill_tps"] == 42 / r["ttft"]
+            for r in raw
+        )
+        summary = json.loads((dest / "speed/summary.json").read_text())
+        assert len(summary) == 6
+        for row in summary:
+            assert row["runs"] == 3 and row["timing"] == "client" and row["cached"] == 0
+            for key in ("prefill_tps", "decode_tps"):
+                lo, mid, hi = sorted(r[key] for r in raw if r["case"] == row["case"])
+                assert row[key] == mid and row[key + "_range"] == [lo, hi]
+        telemetry = json.loads((dest / "run.json").read_text())["telemetry"]
+        assert "start" in telemetry and "end" in telemetry
+        assert (
+            telemetry["samples"]
+            == len((dest / "telemetry.jsonl").read_text().splitlines())
+            >= 2
+        )
+        changes = subprocess.check_output(
+            ["scripts/llama.cpp/benchmark.sh", "--compare-speed", dest, dest],
+            cwd=root,
+            text=True,
+        )
+        assert len(changes.splitlines()) == 6
+        assert all(
+            json.loads(line)["decode_tps"] == {"change_pct": 0, "ranges_overlap": True}
+            for line in changes.splitlines()
+        )
         scores = [
             json.loads(line)
             for line in (dest / "waves/scores.jsonl").read_text().splitlines()
@@ -82,6 +181,7 @@ if __name__ == "__main__":
         assert stats[-1]["positions"] == 1179
         cached = subprocess.run(
             ["scripts/llama.cpp/benchmark.sh", "speed"],
+            check=False,
             env=dict(env, TEST_RUN="cached"),
             cwd=root,
             capture_output=True,
@@ -92,5 +192,5 @@ if __name__ == "__main__":
         assert (failed / "speed.jsonl").exists()
         assert not (failed / "summary.json").exists()
         print(
-            "Simulated launch, six prompts, eight waves, full collection and scoring passed."
+            "Simulated launch, three warmed speed suites, eight waves, full collection and scoring passed."
         )

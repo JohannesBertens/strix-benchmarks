@@ -1,86 +1,31 @@
-"""Run the six saved ID files with native Crucible timing, first token excluded."""
+"""Compatibility entry point for managed Crucible HTTP speed runs."""
 
-import json
+import fcntl
 import os
-import re
-import subprocess
 import sys
 from pathlib import Path
 
-out = Path(sys.argv[1])
-mode = os.environ["MODE"]
-models = Path(os.environ["MODELS"])
-binary = Path(os.getenv("CRUCIBLE_BIN", ".cache/crucible-v0.44.25")) / "crucible-qwen4"
-model = Path(
-    os.getenv("CRUCIBLE_MODEL", models / "heni86/Qwen4-35B-A3B-exl3-4.0bpw-hq-mtp1207")
-)
-jobs = out / "jobs.jsonl"
-names = ("code_128k", "code_32k", "code_4k", "prose_128k", "prose_32k", "prose_4k")
-with jobs.open("x") as f:
-    for name in names:
-        args = [
-            "--ids-file",
-            str(Path("data/speed", name + ".ids").resolve()),
-            "--ctx",
-            "262144",
-            "--prefill",
-            "4096",
-            "--n",
-            "128",
-            "--temperature",
-            "0",
-            "--presence-penalty",
-            "0",
-            "--spec",
-            "0" if mode == "ar" else "7",
-            "--lookup",
-            "0",
-        ]
-        if mode == "dflash2":
-            args += [
-                "--draft-head",
-                "full",
-                "--dflash",
-                str(models / "RadixArk/Qwen4-35B-A3B-Dflash2"),
-            ]
-        elif mode == "mtp" and os.getenv("FULL_HEAD") == "1":
-            args += ["--draft-head", "full"]
-        print(
-            json.dumps(
-                dict(
-                    args=args,
-                    stdout=str(out / (name + ".out")),
-                    stderr=str(out / (name + ".err")),
-                )
-            ),
-            file=f,
-        )
-with (out / "server.log").open("w") as log:
-    subprocess.run(
-        [binary, "gen", model, "--jobs", jobs],
-        env=dict(os.environ, CRUCIBLE_PLE_HOST="1"),
-        stdout=log,
-        stderr=subprocess.STDOUT,
-        check=True,
-    )
-results = []
-with (out / "speed.jsonl").open("x") as log:
-    for name in names:
-        text = (out / (name + ".out")).read_text()
-        match = re.search(
-            r"prefill (\d+) tok in .*?\(([\d.]+) tok/s\), decode (\d+) tok in .*?\(([\d.]+) tok/s\)",
-            text,
-        )
-        if not match:
-            raise ValueError(f"{name}: no native timing")
-        n, pp, generated, decode = match.groups()
-        record = dict(
-            case=name,
-            input_tokens=int(n),
-            output_tokens=int(generated) + 1,
-            prefill_tps=float(pp),
-            decode_tps=float(decode),
-        )
-        results.append(record)
-        print(json.dumps(record), file=log)
-(out / "summary.json").write_text(json.dumps(results, indent=2) + "\n")
+if __name__ == "__main__":
+    if len(sys.argv) != 2:
+        raise SystemExit("usage: speed.py OUTPUT_DIRECTORY")
+    sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "common"))
+    from benchmark import ROOT, VERSIONS, speed, telemetry, write
+
+    out = Path(sys.argv[1]).resolve()
+    out.mkdir(exist_ok=True)
+    if any(out.iterdir()):
+        raise SystemExit("choose an empty output directory")
+    os.chdir(ROOT)
+    mode = os.environ.setdefault("MODE", "ar")
+    meta = {
+        "engine": "crucible",
+        "version": os.getenv("VERSION", VERSIONS["crucible"]),
+        "mode": mode,
+    }
+    with (ROOT / "results/.lock").open("a") as lock:
+        fcntl.flock(lock, fcntl.LOCK_EX | fcntl.LOCK_NB)
+        try:
+            with telemetry(out, meta):
+                speed("crucible", mode, out, attached=False)
+        finally:
+            write(out / "run.json", meta)

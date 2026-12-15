@@ -8,8 +8,10 @@ import json
 import os
 import signal
 import socket
+import statistics
 import subprocess as sp
 import sys
+import threading
 import time
 import urllib.error
 import urllib.request
@@ -128,6 +130,7 @@ def endpoint(engine, phase, out, attached):
                 if cid.exists() and cid.read_text().strip():
                     sp.run(
                         ["podman", "stop", "-t", "15", cid.read_text().strip()],
+                        check=False,
                         stdout=log,
                         stderr=log,
                     )
@@ -169,52 +172,198 @@ def cached_tokens(row):
     return max(reported, default=None)
 
 
-def speed(engine, mode, out, model):
+SPEED_REPEATS = 3
+
+
+def speed(engine, mode, out, attached):
+    repeats = 1 if attached else SPEED_REPEATS
     path = out / "speed.jsonl"
-    if engine in ("loom", "fastasfuck"):
-        run(
-            PY,
-            "scripts/common/chat.py",
-            "suite",
-            path,
-            env=dict(os.environ, BASE=BASE, MODEL=model),
+    groups = {}
+    for index in range(1, repeats + 1):
+        trial = out / f"run-{index}"
+        trial.mkdir()
+        with endpoint(engine, "speed", trial, attached) as model:
+            run(
+                PY,
+                "scripts/common/bench-speed.py",
+                out,
+                "--model",
+                model,
+                "--engine",
+                engine,
+                "--base",
+                BASE,
+                "--repeat",
+                str(index),
+                "--extra-json",
+                json.dumps(extra(engine, mode)),
+            )
+        results = [r for r in rows(path) if r["repeat"] == index]
+        names = [r["case"] for r in results]
+        if (
+            len(set(names)) != len(names)
+            or len(names) != (2 if engine == "libstrix" else 6)
+            or (groups and names != list(groups))
+        ):
+            raise RuntimeError(f"missing or mismatched speed requests: {path}")
+        for r in results:
+            count = cached_tokens(r)
+            if count:
+                raise RuntimeError(
+                    f"{r['case']}: {count} cached tokens in cold speed test"
+                )
+            groups.setdefault(r["case"], []).append(r)
+
+    summary = []
+    for case, samples in groups.items():
+        counts = [cached_tokens(r) for r in samples]
+        item = {
+            "case": case,
+            "timing": "client",
+            "runs": repeats,
+            "cached": 0 if all(n == 0 for n in counts) else None,
+            "text_match": len({r["text"] for r in samples}) == 1,
+        }
+        for key in ("prefill_tps", "decode_tps"):
+            values = [r[key] for r in samples]
+            item[key] = statistics.median(values)
+            item[key + "_range"] = [min(values), max(values)]
+        summary.append(item)
+    write(out / "summary.json", summary)
+
+
+def compare_speed(engine, paths):
+    previous = None
+    tables = []
+    for path in paths:
+        meta = json.loads((path / "run.json").read_text())
+        if meta["engine"] != engine or meta["phases"].get("speed") != "complete":
+            raise ValueError(f"expected a completed {engine} speed run in {path}")
+        config = (
+            meta["mode"],
+            meta["options"].get("QUANT"),
+            meta["options"].get("PRESET"),
+            meta["options"].get("FULL_HEAD"),
         )
-    elif engine == "libosmos":
-        run(PY, "scripts/libosmos/speed.py", "suite", path)
-    elif engine == "libstrix":
-        run(PY, "scripts/libstrix/short.py", model, path)
-    else:
-        run(
-            PY,
-            "scripts/common/bench-speed.py",
-            path,
-            "--model",
-            model,
-            "--extra-json",
-            json.dumps(extra(engine, mode)),
+        if previous is not None and config != previous:
+            raise ValueError("speed configurations differ")
+        previous = config
+        table = json.loads((path / "speed/summary.json").read_text())
+        if not table or any(
+            r.get("timing") != "client" or r.get("runs", 0) < 3 for r in table
+        ):
+            raise ValueError("comparison requires repeated client-timed measurements")
+        tables.append({r["case"]: r for r in table})
+    old, new = tables
+    if old.keys() != new.keys():
+        raise ValueError("speed fixtures differ")
+    for case, baseline in old.items():
+        change = {"case": case}
+        for key in ("prefill_tps", "decode_tps"):
+            lo, hi = baseline[key + "_range"]
+            low, high = new[case][key + "_range"]
+            change[key] = {
+                "change_pct": 100 * (new[case][key] / baseline[key] - 1),
+                "ranges_overlap": low <= hi and lo <= high,
+            }
+        print(json.dumps(change))
+
+
+def read_sensor(path):
+    try:
+        return path.read_text().strip()
+    except OSError:
+        return None
+
+
+def power_state():
+    cpu = Path("/sys/devices/system/cpu/cpufreq/policy0")
+    profile = read_sensor(Path("/sys/firmware/acpi/platform_profile"))
+    with contextlib.suppress(OSError, sp.SubprocessError):
+        profile = (
+            sp.check_output(
+                ["powerprofilesctl", "get"], text=True, timeout=2, stderr=sp.DEVNULL
+            ).strip()
+            or profile
         )
-    results = rows(path)
-    if len(results) != (2 if engine == "libstrix" else 6) or any(
-        r.get("error") for r in results
+    limits = {}
+    for pattern in (
+        "class/hwmon/hwmon*/power*_cap",
+        "class/powercap/*/constraint_*_power_limit_uw",
     ):
-        raise RuntimeError(f"missing or failed speed requests: {path}")
-    for r in results:
-        r["cached"] = cached_tokens(r)
-        if r["cached"]:
-            case = r.get("case") or r.get("name")
-            raise RuntimeError(f"{case}: {r['cached']} cached tokens in cold speed test")
-        if "result" in r:
-            info = r["result"]
-            if not info.get("decode_wall") or not info.get("usage"):
-                raise RuntimeError("incomplete stream")
-            r["decode_tps"] = (info["usage"]["completion_tokens"] - 1) / info[
-                "decode_wall"
-            ]
-            r["prefill_tps"] = r["expected_tokens"] / info["ttft"]
-        if "timings" in r and r.get("timings"):
-            r.setdefault("prefill_tps", r["timings"].get("prompt_per_second"))
-            r.setdefault("decode_tps", r["timings"].get("predicted_per_second"))
-    write(out / "summary.json", results)
+        for path in Path("/sys").glob(pattern):
+            value = read_sensor(path)
+            if value and value.isdigit():
+                limits[f"{path.parent.name}/{path.name}"] = int(value) / 1e6
+    return {
+        "profile": profile,
+        "governor": read_sensor(cpu / "scaling_governor"),
+        "energy_preference": read_sensor(cpu / "energy_performance_preference"),
+        "power_limits_w": limits or None,
+    }
+
+
+@contextlib.contextmanager
+def telemetry(dest, meta):
+    sensors = {}
+    for chip in Path("/sys/class/hwmon").glob("hwmon*"):
+        name = read_sensor(chip / "name")
+        if name not in ("amdgpu", "k10temp", "zenpower"):
+            continue
+        for pattern, unit, scale in (
+            ("temp*_input", "C", 1000),
+            ("freq*_input", "MHz", 1e6),
+            ("power*_input", "W", 1e6),
+            ("power*_average", "W", 1e6),
+        ):
+            for path in chip.glob(pattern):
+                label = read_sensor(chip / (path.name.split("_")[0] + "_label")) or ""
+                sensors[f"{name}.{chip.name}.{path.name}.{label}.{unit}"] = path, scale
+    state = meta["telemetry"] = {
+        "start": power_state(),
+        "interval_s": 1,
+        "samples": 0,
+        "kernel": os.uname().release,
+        "amdgpu_version": read_sensor(Path("/sys/module/amdgpu/version")),
+    }
+    ranges = {}
+    stop = threading.Event()
+    with (dest / "telemetry.jsonl").open("x", buffering=1) as log:
+
+        def sample():
+            values = {}
+            for key, (path, scale) in sensors.items():
+                with contextlib.suppress(ValueError):
+                    value = int(read_sensor(path) or "") / scale
+                    values[key] = value
+                    lo, hi = ranges.get(key, [value, value])
+                    ranges[key] = [min(lo, value), max(hi, value)]
+            print(
+                json.dumps(
+                    {
+                        "time_utc": datetime.datetime.now(datetime.UTC).isoformat(),
+                        "values": values,
+                    }
+                ),
+                file=log,
+            )
+            state["samples"] += 1
+
+        def monitor():
+            while not stop.wait(1):
+                sample()
+
+        sample()
+        worker = threading.Thread(target=monitor)
+        worker.start()
+        try:
+            yield
+        finally:
+            stop.set()
+            worker.join()
+            sample()
+            state["ranges"] = ranges
+            state["end"] = power_state()
 
 
 def waves(engine, mode, out, model):
@@ -416,15 +565,15 @@ def score(students, out):
             and corpus[key(r)]["actual"].strip().startswith(token)
             for r in valid
         )
-        coverage[name] = dict(
-            expected=len(corpus),
-            observed=len(records),
-            usable=len(valid),
-            hits=hits,
-            reference=len(reference),
-            matched=len(reference & {key(r) for r in valid}),
-            errors=sum(bool(r.get("error")) for r in records),
-        )
+        coverage[name] = {
+            "expected": len(corpus),
+            "observed": len(records),
+            "usable": len(valid),
+            "hits": hits,
+            "reference": len(reference),
+            "matched": len(reference & {key(r) for r in valid}),
+            "errors": sum(bool(r.get("error")) for r in records),
+        }
         cmd.extend(["--student", f"{name}={path}"])
     write(out / "coverage.json", coverage)
     with (out / "scores.txt").open("w") as f:
@@ -456,7 +605,20 @@ def main():
     parser.add_argument(
         "--plan", action="store_true", help="show launches without starting a server"
     )
+    parser.add_argument(
+        "--compare-speed",
+        nargs=2,
+        type=Path,
+        metavar=("OLD", "NEW"),
+        help="compare two completed run directories without launching",
+    )
     args = parser.parse_args()
+    if args.compare_speed:
+        try:
+            compare_speed(args.engine, args.compare_speed)
+        except (ValueError, KeyError, OSError) as error:
+            parser.error(str(error))
+        return
     engine = args.engine
     mode = os.environ.setdefault("MODE", "ar")
     os.environ.setdefault("MODELS", str(Path.home() / "models"))
@@ -513,8 +675,16 @@ def main():
         for phase in phases:
             if phase == "needle" and engine == "crucible":
                 print("crucible-qwen4 gen --ids-file (native retrieval)")
-            elif phase == "speed" and engine == "crucible" and not args.attached:
-                print("crucible-qwen4 gen --jobs (native speed)")
+            elif phase == "speed":
+                print(
+                    "Client timing, one warm-up per suite,",
+                    "1 attached suite"
+                    if args.attached
+                    else f"{SPEED_REPEATS} independent launches",
+                    flush=True,
+                )
+                if not args.attached:
+                    run(launcher(engine), phase, env=dict(os.environ, PLAN="1"))
             elif phase == "kld" and engine in OFFLINE:
                 print(engine, "native KLD")
             else:
@@ -526,7 +696,7 @@ def main():
             ROOT
             / "results"
             / ("simulation" if os.getenv("TEST_RUN") else engine)
-            / datetime.datetime.now(datetime.timezone.utc).strftime("%Y%m%dT%H%M%S.%fZ")
+            / datetime.datetime.now(datetime.UTC).strftime("%Y%m%dT%H%M%S.%fZ")
         )
         dest.mkdir(parents=True)
         print(dest, flush=True)
@@ -563,47 +733,67 @@ def main():
                 if k in os.environ
             },
             "phases": {},
+            "speed_protocol": {
+                "timing": "client",
+                "repeats": 1 if args.attached else SPEED_REPEATS,
+                "warmup_requests_per_suite": 1,
+            }
+            if "speed" in phases
+            else None,
         }
-        for phase in phases:
-            out = dest / phase
-            out.mkdir()
-            meta["phases"][phase] = "running"
-            write(dest / "run.json", meta)
-            try:
-                if phase == "needle" and engine == "crucible":
-                    unoccupied()
-                    run(PY, "scripts/common/needle.py", engine, "bench", "{}", out)
-                elif phase == "speed" and engine == "crucible" and not args.attached:
-                    unoccupied()
-                    run(PY, "scripts/crucible/speed.py", out)
-                elif phase == "kld" and engine in OFFLINE:
-                    unoccupied()
-                    students = offline(engine, mode, out)
-                else:
-                    with endpoint(engine, phase, out, args.attached) as model:
-                        if phase == "needle":
+        try:
+            with telemetry(dest, meta):
+                for phase in phases:
+                    out = dest / phase
+                    out.mkdir()
+                    meta["phases"][phase] = "running"
+                    write(dest / "run.json", meta)
+                    try:
+                        if phase == "needle" and engine == "crucible":
+                            unoccupied()
                             run(
                                 PY,
                                 "scripts/common/needle.py",
                                 engine,
-                                model,
-                                json.dumps(extra(engine, mode)),
+                                "bench",
+                                "{}",
                                 out,
                             )
-                        elif phase == "kld":
-                            students = collect(engine, mode, out, model)
+                        elif phase == "speed":
+                            speed(engine, mode, out, args.attached)
+                        elif phase == "kld" and engine in OFFLINE:
+                            unoccupied()
+                            students = offline(engine, mode, out)
                         else:
-                            (speed if phase == "speed" else waves)(
-                                engine, mode, out, model
-                            )
-                if phase == "kld":
-                    score(students, out)
-                meta["phases"][phase] = "complete"
-            except (OSError, RuntimeError, ValueError, sp.CalledProcessError) as e:
-                meta["phases"][phase] = str(e)
-                print(phase, e, file=sys.stderr)
-            finally:
-                write(dest / "run.json", meta)
+                            with endpoint(engine, phase, out, args.attached) as model:
+                                if phase == "needle":
+                                    run(
+                                        PY,
+                                        "scripts/common/needle.py",
+                                        engine,
+                                        model,
+                                        json.dumps(extra(engine, mode)),
+                                        out,
+                                    )
+                                elif phase == "kld":
+                                    students = collect(engine, mode, out, model)
+                                else:
+                                    waves(engine, mode, out, model)
+                        if phase == "kld":
+                            score(students, out)
+                        meta["phases"][phase] = "complete"
+                    except (
+                        OSError,
+                        RuntimeError,
+                        ValueError,
+                        sp.CalledProcessError,
+                    ) as e:
+                        meta["phases"][phase] = str(e)
+                        print(phase, e, file=sys.stderr)
+                    finally:
+                        write(dest / "run.json", meta)
+        finally:
+            write(dest / "run.json", meta)
         if any(s != "complete" for s in meta["phases"].values()):
             sys.exit(1)
 
