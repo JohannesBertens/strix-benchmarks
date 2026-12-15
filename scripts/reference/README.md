@@ -1,5 +1,7 @@
 # Quality reference
 
+The opt-in [v2 teacher](../../data/bf16-v2/teacher.jsonl.gz) is a gzip copy of the complete Transformers capture. Its [manifest](../../data/bf16-v2/manifest.json) records the model revision, shard hashes, generator commit, runtime and uncompressed SHA-256. Use `data/bf16-v2/teacher.jsonl.gz` directly as the teacher argument to score.py or native.py. The regular engine launchers retain v1.
+
 ## Historical v1 capture, 11 December 2026
 
 The [capture notes](https://github.com/JohannesBertens/llama-strix/blob/47c8adf6c876ac6506d87c7be89b8fd015b32425/results.md#december-11-canonical-bf16-kld-reference-and-noise-floor-on-big-ai)

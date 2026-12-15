@@ -55,3 +55,4 @@ if ref["positions"] != 1179 or round(ref["mean"], 4) != 0.0397:
 print(
     f"Checksums, 1,180 prefixes, speed fixtures, {len(VERSIONS)} active launch plans and BF16 repeat passed."
 )
+subprocess.run([sys.executable, "scripts/reference/verify.py"], check=True)
