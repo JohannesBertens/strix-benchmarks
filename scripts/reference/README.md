@@ -31,3 +31,14 @@ direction, substitutes the student's last retained log probability for
 missing entries and omits the tail. Historical “floor” fields measure
 configuration sensitivity. They cannot establish identical-run variability
 or isolate weight precision from shared implementation effects.
+
+Run `.venv/bin/python scripts/reference/audit.py` from the repository root.
+It compares the same 1,179 keys on the December 14 AR captures, splitting each
+by whether the original prefix IDs survive encoding the entire window.
+895 change (repeat mean 0.04930), 284 survive (0.00952). A word continuation
+can occur in either group. This association alone does not establish cause.
+
+The paired FP8 minus Q4 difference uses the 20 source windows as bootstrap
+units. Inspect the Q8 and INT4 controls, checkpoint lineage, KV precision
+and kernel settings before attributing an inversion to weights or teacher.
+The diagnostic never selects a teacher based on engine ordering.
