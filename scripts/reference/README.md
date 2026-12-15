@@ -183,3 +183,10 @@ scripts/reference/rocm.sh "$run/repeat" --v2 --teacher "/evidence/$run/v2/raw.js
 root=results/reference/$run
 .venv/bin/python scripts/reference/score.py "$root/v2/raw.jsonl" repeat="$root/repeat/raw.jsonl"
 ```
+
+To save repeated checkpoint loads, add `--controls` to a separate repeat
+invocation with output named `repeat`. It also creates sibling directories
+`batch`, `chunk` and `sdpa` in that order. The latter three reuse resident
+weights, reset the seed and start every window with a fresh cache. If a
+control fails, preserve its directory and rerun only that variant with
+the corresponding explicit flag and a fresh output path.

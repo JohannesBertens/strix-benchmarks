@@ -108,7 +108,7 @@ def cpu_model():
     return platform.machine()
 
 
-def capture(a):
+def capture(a, controls=False):
     fixture = V2 if a.v2 else V1
     docs = inputs(fixture)
     teacher = read(a.teacher, docs, True) if a.teacher else None
@@ -149,10 +149,7 @@ def capture(a):
         "status": "started",
     }
 
-    def save():
-        (a.out / "manifest.json").write_text(json.dumps(manifest, indent=2) + "\n")
-
-    save()
+    (a.out / "manifest.json").write_text(json.dumps(manifest, indent=2) + "\n")
     torch.manual_seed(0)
     model, loading = Qwen4MoeForConditionalGeneration.from_pretrained(
         a.model,
@@ -187,14 +184,44 @@ def capture(a):
         attention=model.config.text_config._attn_implementation,
         state_dtype=model.config.text_config.mamba_ssm_dtype,
     )
+    write_rows(a.out, model, docs, teacher, tok, manifest)
+    if controls:
+        for label, change in [
+            ("batch", {"batch": 2}),
+            ("chunk", {"chunk": 128}),
+            ("sdpa", {"attention": "sdpa"}),
+        ]:
+            out = a.out.parent / label
+            out.mkdir(exist_ok=False)
+            settings = manifest["settings"] | change
+            if label == "sdpa":
+                model.set_attn_implementation("sdpa")
+            torch.manual_seed(0)
+            control = manifest | {
+                "settings": settings,
+                "attention": model.config.text_config._attn_implementation,
+                "resident_after_repeat": True,
+            }
+            write_rows(out, model, docs, teacher, tok, control)
+
+
+def write_rows(out, model, docs, teacher, tok, metadata):
+    manifest = metadata.copy()
+    settings = manifest["settings"]
+
+    def save():
+        (out / "manifest.json").write_text(json.dumps(manifest, indent=2) + "\n")
+
     save()
-    raw = a.out / "raw.jsonl"
+    raw = out / "raw.jsonl"
     count = 0
     with raw.open("x", buffering=1) as f:
         for doc in docs:
-            positions = doc["positions"] if a.v2 else [len(doc["ids"])]
-            for pos, lp in forward(model, doc["ids"], positions, a.batch, a.chunk):
-                if a.v2:
+            positions = doc["positions"] if settings["v2"] else [len(doc["ids"])]
+            for pos, lp in forward(
+                model, doc["ids"], positions, settings["batch"], settings["chunk"]
+            ):
+                if settings["v2"]:
                     ref = teacher[doc["w"], pos] if teacher else None
                     row = project(doc, pos, lp, manifest["fixture"], ref)
                 else:
@@ -227,9 +254,25 @@ if __name__ == "__main__":
         action="store_true",
         help="back the CPU n-gram table with a temporary file",
     )
+    p.add_argument(
+        "--controls",
+        action="store_true",
+        help="follow a repeat with resident batch, chunk and SDPA controls",
+    )
     a = p.parse_args()
+    controls = vars(a).pop("controls")
+    if controls and (
+        a.batch != 1
+        or a.chunk
+        or a.attention != "eager"
+        or a.out.name != "repeat"
+        or (a.v2 and not a.teacher)
+    ):
+        p.error(
+            "--controls requires a default repeat directory named repeat and a teacher for v2"
+        )
     if a.teacher and not a.v2:
         p.error("--teacher requires --v2")
     if a.batch < 1 or min(a.chunk, a.limit) < 0:
         p.error("expected positive batch and nonnegative chunk/limit")
-    capture(a)
+    capture(a, controls)
