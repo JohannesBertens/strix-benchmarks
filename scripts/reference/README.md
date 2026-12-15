@@ -144,3 +144,10 @@ after checking the exporter against single-prefix controls.
 Run `python scripts/reference/test_quality.py` in the reference environment
 for the small random Qwen4 CPU alignment test, native dump indexing, partition
 arithmetic and coverage rejection tests. These tests produce no benchmark data.
+
+For CPU runs on memory-constrained Linux hosts add `--device cpu --mmap-ple`.
+This copies the already assembled BF16 n-gram embedding into a temporary
+file in the output directory, checks exact equality, and keeps the mapping
+after unlinking it. Allow another 41 GB of local disk during capture. The
+kernel can reclaim unused pages. Set a memory limit appropriate to the
+host and keep the thread count constant across controls.

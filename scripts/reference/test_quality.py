@@ -8,7 +8,7 @@ from pathlib import Path
 
 import torch
 from fixtures import V2, build, inputs, sha
-from generate import forward
+from generate import forward, map_ple
 from native import project_dump
 from score import VOCAB, kl, read, score
 from selected import project
@@ -23,6 +23,15 @@ class Quality(unittest.TestCase):
         cls.digest = sha(V2)
         cls.lp = torch.zeros(VOCAB).log_softmax(0)
         cls.teacher = project(cls.doc, 1, cls.lp, cls.digest)
+
+    def test_mapped_ple(self):
+        module = torch.nn.Module()
+        module.ple = torch.nn.Module()
+        module.ple.ngram_embedding = torch.nn.Embedding(256, 128, dtype=torch.bfloat16)
+        original = module.ple.ngram_embedding.weight.detach().clone()
+        with tempfile.TemporaryDirectory() as d:
+            map_ple(module, d)
+        self.assertTrue(torch.equal(original, module.ple.ngram_embedding.weight))
 
     def test_windows(self):
         docs = inputs(V2)

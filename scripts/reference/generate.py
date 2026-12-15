@@ -4,6 +4,7 @@ import argparse
 import json
 import platform
 import subprocess
+import tempfile
 from pathlib import Path
 
 import tokenizers
@@ -66,6 +67,38 @@ def legacy_row(doc, lp, tok):
     }
 
 
+def map_ple(model, directory):
+    """Move the concatenated CPU PLE table to reclaimable file-backed pages."""
+    name, weight = next(
+        (k, w)
+        for k, w in model.named_parameters()
+        if k.endswith(".ngram_embedding.weight")
+    )
+    if (
+        weight.device.type != "cpu"
+        or weight.dtype != torch.bfloat16
+        or not weight.is_contiguous()
+    ):
+        raise ValueError(f"{name}: expected contiguous BF16 CPU embedding")
+    with tempfile.NamedTemporaryFile(dir=directory) as f, torch.no_grad():
+        mapped = torch.from_file(
+            f.name, shared=True, size=weight.numel(), dtype=weight.dtype
+        ).view_as(weight)
+        mapped.copy_(weight)
+        if not torch.equal(mapped, weight):
+            raise ValueError("mapped embedding mismatch")
+        weight.set_(mapped)
+
+
+def cpu_model():
+    path = Path("/proc/cpuinfo")
+    if path.exists():
+        for line in path.read_text().splitlines():
+            if line.startswith("model name"):
+                return line.partition(":")[2].strip()
+    return platform.machine()
+
+
 def capture(a):
     fixture = V2 if a.v2 else V1
     docs = inputs(fixture)
@@ -93,7 +126,8 @@ def capture(a):
         "cuda": torch.version.cuda,
         "hardware": torch.cuda.get_device_name(device)
         if device.type == "cuda"
-        else platform.machine(),
+        else cpu_model(),
+        "threads": torch.get_num_threads(),
         "settings": {
             k: v for k, v in vars(a).items() if k not in ("model", "out", "teacher")
         },
@@ -126,12 +160,16 @@ def capture(a):
     ):
         raise ValueError(f"incomplete model: {loading}")
     model.eval()
+    if a.mmap_ple:
+        map_ple(model, a.out)
     manifest.update(
         unused=sorted(loading["unexpected_keys"]),
         model_class=type(model).__name__,
+        experts=model.config.text_config._experts_implementation,
         attention=model.config.text_config._attn_implementation,
         state_dtype=model.config.text_config.mamba_ssm_dtype,
     )
+    save()
     raw = a.out / "raw.jsonl"
     count = 0
     with raw.open("x", buffering=1) as f:
@@ -166,7 +204,14 @@ if __name__ == "__main__":
         type=Path,
         help="select IDs from a complete v2 teacher for controls",
     )
+    p.add_argument(
+        "--mmap-ple",
+        action="store_true",
+        help="back the CPU n-gram table with a temporary file",
+    )
     a = p.parse_args()
+    if a.mmap_ple and a.device != "cpu":
+        p.error("--mmap-ple requires --device cpu")
     if a.teacher and not a.v2:
         p.error("--teacher requires --v2")
     if a.batch < 1 or min(a.chunk, a.limit) < 0:
