@@ -151,3 +151,14 @@ file in the output directory, checks exact equality, and keeps the mapping
 after unlinking it. Allow another 41 GB of local disk during capture. The
 kernel can reclaim unused pages. Set a memory limit appropriate to the
 host and keep the thread count constant across controls.
+
+For a GPU with sufficient space for the compute weights only, combine
+`--device cuda --mmap-ple` (also applies to ROCm). Transformers loads on
+CPU first, then moves everything except the mapped lookup table to the
+accelerator. Qwen's own embedding implementation transfers lookup IDs and
+outputs. External Hub kernels are disabled. The CPU requirements pin torch
+2.15.0. The gfx1151 environment uses the torch 2.14.0+rocm10.1.0 build from
+`ghcr.io/asf0/strix-vllm:0.3.4` with the same Transformers, tokenizers and
+accelerate pins. For an isolated container without .git, set KLD_COMMIT to
+the mounted checkout's commit and KLD_IMAGE to the container digest. Compare
+controls within one runtime. The CPU and GPU environments differ.

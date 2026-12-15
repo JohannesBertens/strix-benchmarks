@@ -2,6 +2,7 @@
 
 import argparse
 import json
+import os
 import platform
 import subprocess
 import tempfile
@@ -67,7 +68,7 @@ def legacy_row(doc, lp, tok):
     }
 
 
-def map_ple(model, directory):
+def map_ple(model, directory, device="cpu"):
     """Move the concatenated CPU PLE table to reclaimable file-backed pages."""
     name, weight = next(
         (k, w)
@@ -88,6 +89,14 @@ def map_ple(model, directory):
         if not torch.equal(mapped, weight):
             raise ValueError("mapped embedding mismatch")
         weight.set_(mapped)
+    if torch.device(device).type != "cpu":
+        # Qwen4 explicitly transfers n-gram indices and lookup outputs across devices.
+        table = model.get_submodule(name.removesuffix(".weight"))
+        table.weight = None
+        try:
+            model.to(device)
+        finally:
+            table.weight = weight
 
 
 def cpu_model():
@@ -115,9 +124,8 @@ def capture(a):
         "fixture": sha(fixture),
         "teacher": sha(a.teacher) if a.teacher else None,
         "generator": sha(Path(__file__)),
-        "commit": subprocess.check_output(
-            ["git", "rev-parse", "HEAD"], text=True
-        ).strip(),
+        "commit": os.environ.get("KLD_COMMIT")
+        or subprocess.check_output(["git", "rev-parse", "HEAD"], text=True).strip(),
         "torch": torch.__version__,
         "transformers": transformers.__version__,
         "tokenizers": tokenizers.__version__,
@@ -135,6 +143,8 @@ def capture(a):
         "kv_dtype": "bfloat16",
         "log_softmax": "float32",
         "use_cache": True,
+        "use_kernels": False,
+        "image": os.environ.get("KLD_IMAGE"),
         "seed": 0,
         "status": "started",
     }
@@ -148,8 +158,9 @@ def capture(a):
         a.model,
         local_files_only=True,
         use_safetensors=True,
+        use_kernels=False,
         dtype=torch.bfloat16,
-        device_map=str(device),
+        device_map="cpu" if a.mmap_ple else str(device),
         attn_implementation=a.attention,
         output_loading_info=True,
     )
@@ -161,11 +172,18 @@ def capture(a):
         raise ValueError(f"incomplete model: {loading}")
     model.eval()
     if a.mmap_ple:
-        map_ple(model, a.out)
+        map_ple(model, a.out, device)
     manifest.update(
         unused=sorted(loading["unexpected_keys"]),
         model_class=type(model).__name__,
         experts=model.config.text_config._experts_implementation,
+        embedding_device=str(
+            next(
+                w.device
+                for k, w in model.named_parameters()
+                if k.endswith(".ngram_embedding.weight")
+            )
+        ),
         attention=model.config.text_config._attn_implementation,
         state_dtype=model.config.text_config.mamba_ssm_dtype,
     )
@@ -210,8 +228,6 @@ if __name__ == "__main__":
         help="back the CPU n-gram table with a temporary file",
     )
     a = p.parse_args()
-    if a.mmap_ple and a.device != "cpu":
-        p.error("--mmap-ple requires --device cpu")
     if a.teacher and not a.v2:
         p.error("--teacher requires --v2")
     if a.batch < 1 or min(a.chunk, a.limit) < 0:
