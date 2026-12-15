@@ -73,3 +73,9 @@ starts with fresh cache state. Use `--limit 8` for preflight only. The
 canonical and identical repeat need separate processes. Check backend support
 before interpreting SDPA. Output stays separate from v1 and incomplete runs
 retain a started manifest and any captured rows.
+
+Run `python "$ref/validate.py" "$base"` for the matched v1 repeat matrix.
+Provisional review thresholds are mean divergence ≤0.0001 and agreement ≥99.9%
+for the identical repeat, ≤0.005 and ≥98% for changed execution settings.
+Investigate misses. The historical llama.cpp BF16 control includes conversion
+and hardware differences. Its comparison has no pass threshold.
