@@ -3,6 +3,7 @@
 import argparse
 import fcntl
 import json
+import struct
 import sys
 from contextlib import closing
 from pathlib import Path
@@ -26,7 +27,7 @@ def project_dump(path, doc, teacher, fixture, first):
         n, VOCAB
     )
     for pos in doc["positions"]:
-        lp = logits[pos - 1 - first].log_softmax(0)
+        lp = logits[pos - 1 - first].double().log_softmax(0)
         yield project(doc, pos, lp, fixture, teacher[doc["w"], pos])
 
 
@@ -56,7 +57,8 @@ def capture(a):
     meta = {
         "fixture": fixture,
         "teacher": sha(a.teacher),
-        "engine": "halogen" if a.halogen else "external",
+        "engine": "halogen" if a.halogen or a.reproject else "external",
+        "log_softmax": "float64",
         "status": "started",
         "windows": [],
     }
@@ -75,7 +77,34 @@ def capture(a):
             )
             save()
 
-        if a.halogen:
+        if a.reproject:
+            source = a.reproject / "manifest.json"
+            original = json.loads(source.read_text())
+            if (
+                original["engine"] != "halogen"
+                or original["fixture"] != fixture
+                or len(original["windows"]) != len(docs)
+            ):
+                raise ValueError("expected a full Halogen dump of the same fixture")
+            meta.update(
+                image=original["image"],
+                chunk=original["chunk"],
+                source_manifest=sha(source),
+            )
+            for doc, info in zip(docs, original["windows"], strict=True):
+                tag = f"window-{doc['w']}"
+                work = a.reproject / "work"
+                path = work / "runs" / tag / "ROWS.bin"
+                ids = (work / "in" / f"{tag}.ids.bin").read_bytes()
+                if (
+                    ids != struct.pack(f"<{len(doc['ids'])}i", *doc["ids"])
+                    or info["w"] != doc["w"]
+                    or info["first_logit"] != doc["positions"][0] - 1
+                    or sha(path) != info["sha256"]
+                ):
+                    raise ValueError(f"{tag}: original dump or ID mismatch")
+                collect(doc, path, info["first_logit"])
+        elif a.halogen:
             with (
                 Path("results/.lock").open("a") as lock,
                 closing(halogen(a.out)) as driver,
@@ -121,5 +150,8 @@ if __name__ == "__main__":
     source = p.add_mutually_exclusive_group(required=True)
     source.add_argument("--halogen", action="store_true")
     source.add_argument("--dumps", type=Path)
+    source.add_argument(
+        "--reproject", type=Path, help="verify and reuse saved Halogen rows"
+    )
     p.add_argument("--chunk", type=int, choices=[8, 1024], default=1024)
     capture(p.parse_args())

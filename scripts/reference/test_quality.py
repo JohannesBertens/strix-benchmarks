@@ -81,7 +81,7 @@ class Quality(unittest.TestCase):
             refs = {(1, p): self.teacher for p in (1, 3)}
             rows = list(project_dump(path, self.doc, refs, self.digest, 0))
             self.assertEqual([r["top1"] for r in rows], [1, VOCAB - 1])
-            self.assertEqual(rows[1]["target_lp"], 0)
+            self.assertAlmostEqual(rows[1]["target_lp"], 0, places=7)
             for records in [
                 rows[:1],
                 rows + rows,

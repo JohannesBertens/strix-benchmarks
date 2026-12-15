@@ -190,3 +190,8 @@ invocation with output named `repeat`. It also creates sibling directories
 weights, reset the seed and start every window with a fresh cache. If a
 control fails, preserve its directory and rerun only that variant with
 the corresponding explicit flag and a fresh output path.
+
+Native F32 dumps are normalized in FP64 on CPU. To retry projection alone,
+keep the failed directory and use a new output with
+`--reproject PATH_TO_ORIGINAL_HALOGEN_CAPTURE`. This checks the recorded
+window IDs, row offsets and binary digests before recomputing probabilities.
