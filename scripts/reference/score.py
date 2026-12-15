@@ -1,6 +1,8 @@
 """Score complete v2 captures on the teacher's 200 IDs and their complement."""
 
 import argparse
+import gzip
+import hashlib
 import json
 import math
 import random
@@ -43,11 +45,20 @@ def kl(t, s):
     return max(0.0, math.fsum(math.exp(a) * (a - b) for a, b in zip(p, q, strict=True)))
 
 
+def capture_stream(path):
+    return gzip.open(path, "rb") if path.suffix == ".gz" else path.open("rb")
+
+
+def capture_digest(path):
+    with capture_stream(path) as stream:
+        return hashlib.file_digest(stream, "sha256").hexdigest()
+
+
 def read(path, docs, teacher=False):
     expected = {(d["w"], p): d["ids"][p] for d in docs for p in d["positions"]}
     fixture = sha(V2)
     rows = {}
-    with path.open() as stream:
+    with capture_stream(path) as stream:
         for line in stream:
             r = json.loads(line)
             key = r["w"], r["position"]
@@ -130,7 +141,7 @@ def compare(teacher, students):
     return {
         "metric": "v2 KL(teacher || student), 200 IDs + tail, nats",
         "fixture": sha(V2),
-        "teacher": sha(teacher),
+        "teacher": capture_digest(teacher),
         "scores": scores,
         "paired": paired,
     }

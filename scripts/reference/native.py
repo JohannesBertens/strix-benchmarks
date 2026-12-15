@@ -11,7 +11,7 @@ from types import SimpleNamespace
 
 import torch
 from fixtures import TOKENIZER, V1, V2, inputs, sha
-from score import VOCAB, read
+from score import VOCAB, capture_digest, read
 from selected import project
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
@@ -56,7 +56,7 @@ def capture(a):
     raw = a.out / "raw.jsonl"
     meta = {
         "fixture": fixture,
-        "teacher": sha(a.teacher),
+        "teacher": capture_digest(a.teacher),
         "engine": "halogen" if a.halogen or a.reproject else "external",
         "log_softmax": "float64",
         "status": "started",

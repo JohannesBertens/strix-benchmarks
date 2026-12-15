@@ -12,7 +12,7 @@ import tokenizers
 import torch
 import transformers
 from fixtures import TOKENIZER, V1, V2, inputs, sha
-from score import read
+from score import capture_digest, read
 from selected import project
 from transformers import Qwen4MoeForConditionalGeneration
 
@@ -122,7 +122,7 @@ def capture(a, controls=False):
         "checkpoint": pin,
         "tokenizer": sha(TOKENIZER),
         "fixture": sha(fixture),
-        "teacher": sha(a.teacher) if a.teacher else None,
+        "teacher": capture_digest(a.teacher) if a.teacher else None,
         "generator": sha(Path(__file__)),
         "commit": os.environ.get("KLD_COMMIT")
         or subprocess.check_output(["git", "rev-parse", "HEAD"], text=True).strip(),
