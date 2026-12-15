@@ -1,0 +1,169 @@
+"""Offline Qwen4 BF16 teacher. Run from repository root with a local pinned snapshot."""
+
+import argparse
+import hashlib
+import json
+import platform
+import subprocess
+from pathlib import Path
+
+import torch
+import transformers
+import tokenizers
+from transformers import Qwen4MoeForConditionalGeneration
+
+HERE = Path(__file__).resolve().parent
+TOKENIZER = Path("data/tokenizer.json")
+V1 = Path("data/quality.jsonl")
+
+
+def sha(path):
+    with path.open("rb") as f:
+        return hashlib.file_digest(f, "sha256").hexdigest()
+
+
+def verify_model(root):
+    pin = json.loads((HERE / "checkpoint.json").read_text())
+    for name, digest in pin["files"].items():
+        if sha(root / name) != digest:
+            raise ValueError(f"checkpoint mismatch: {name}")
+    return pin
+
+
+def inputs():
+    expected = {
+        Path(name): digest
+        for digest, name in (
+            line.split(maxsplit=1)
+            for line in Path("data/SHA256SUMS").read_text().splitlines()
+        )
+    }
+    for path in (TOKENIZER, V1):
+        if sha(path) != expected[path]:
+            raise ValueError(f"input mismatch: {path}")
+    with V1.open() as f:
+        return list(map(json.loads, f))
+
+
+@torch.inference_mode()
+def forward(model, ids, positions, batch, chunk):
+    """Select rows predicting positions. Replicate identical input to vary batch without padding."""
+    cache = None
+    stop = max(positions)
+    step = chunk or stop
+    for start in range(0, stop, step):
+        end = min(start + step, stop)
+        wanted = [p for p in positions if start < p <= end]
+        x = torch.tensor([ids[start:end]] * batch, device=model.device)
+        keep = (
+            torch.tensor([p - 1 - start for p in wanted], device=x.device)
+            if wanted
+            else 1
+        )
+        out = model(input_ids=x, logits_to_keep=keep, use_cache=True, cache=cache)
+        cache = out.cache
+        if cache is None and end < stop:
+            raise ValueError("chunk requires a cache")
+        if wanted:
+            if out.logits.shape[1] != len(wanted):
+                raise ValueError("unexpected number of logits")
+            for pos, row in zip(wanted, out.logits[0], strict=True):
+                yield pos, row.float().log_softmax(-1)
+        del out
+
+
+def legacy_row(doc, lp, tok):
+    dist = {}
+    values, ids = lp.topk(200)
+    for i, v in zip(ids.tolist(), values.tolist(), strict=True):
+        dist.setdefault(tok.decode([i]), v)
+    return dict(
+        w=doc["w"], p=doc["p"], off=doc["off"], name="transformers-bf16", dist=dist
+    )
+
+
+def capture(a):
+    docs = inputs()
+    tok = tokenizers.Tokenizer.from_file(str(TOKENIZER))
+    if a.limit:
+        docs = docs[: a.limit]
+    pin = verify_model(a.model)
+    a.out.mkdir(parents=True, exist_ok=False)
+    device = torch.device(a.device)
+    manifest = dict(
+        checkpoint=pin,
+        tokenizer=sha(TOKENIZER),
+        fixture=sha(V1),
+        generator=sha(Path(__file__)),
+        commit=subprocess.check_output(["git", "rev-parse", "HEAD"], text=True).strip(),
+        torch=torch.__version__,
+        transformers=transformers.__version__,
+        tokenizers=tokenizers.__version__,
+        python=platform.python_version(),
+        rocm=torch.version.hip,
+        cuda=torch.version.cuda,
+        hardware=torch.cuda.get_device_name(device)
+        if device.type == "cuda"
+        else platform.machine(),
+        settings={k: v for k, v in vars(a).items() if k not in ("model", "out")},
+        dtype="bfloat16",
+        kv_dtype="bfloat16",
+        log_softmax="float32",
+        use_cache=True,
+        seed=0,
+        status="started",
+    )
+
+    def save():
+        (a.out / "manifest.json").write_text(json.dumps(manifest, indent=2) + "\n")
+
+    save()
+    torch.manual_seed(0)
+    model, loading = Qwen4MoeForConditionalGeneration.from_pretrained(
+        a.model,
+        local_files_only=True,
+        use_safetensors=True,
+        dtype=torch.bfloat16,
+        device_map=str(device),
+        attn_implementation=a.attention,
+        output_loading_info=True,
+    )
+    if (
+        loading["missing_keys"]
+        or loading["mismatched_keys"]
+        or loading.get("error_msgs")
+    ):
+        raise ValueError(f"incomplete model: {loading}")
+    model.eval()
+    manifest.update(
+        unused=sorted(loading["unexpected_keys"]),
+        model_class=type(model).__name__,
+        attention=model.config.text_config._attn_implementation,
+        state_dtype=model.config.text_config.mamba_ssm_dtype,
+    )
+    raw = a.out / "raw.jsonl"
+    count = 0
+    with raw.open("x", buffering=1) as f:
+        for doc in docs:
+            positions = [len(doc["ids"])]
+            for pos, lp in forward(model, doc["ids"], positions, a.batch, a.chunk):
+                row = legacy_row(doc, lp, tok)
+                print(json.dumps(row, allow_nan=False), file=f)
+                count += 1
+    manifest.update(status="complete", positions=count, raw=sha(raw))
+    save()
+
+
+if __name__ == "__main__":
+    p = argparse.ArgumentParser(description=__doc__)
+    p.add_argument("model", type=Path)
+    p.add_argument("out", type=Path)
+    p.add_argument("--device", choices=["cuda", "cpu"], default="cuda")
+    p.add_argument("--attention", choices=["eager", "sdpa"], default="eager")
+    p.add_argument("--batch", type=int, default=1)
+    p.add_argument("--chunk", type=int, default=0)
+    p.add_argument("--limit", type=int, default=0)
+    a = p.parse_args()
+    if a.batch < 1 or min(a.chunk, a.limit) < 0:
+        p.error("expected positive batch and nonnegative chunk/limit")
+    capture(a)

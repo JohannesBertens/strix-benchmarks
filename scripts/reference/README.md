@@ -42,3 +42,34 @@ The paired FP8 minus Q4 difference uses the 20 source windows as bootstrap
 units. Inspect the Q8 and INT4 controls, checkpoint lineage, KV precision
 and kernel settings before attributing an inversion to weights or teacher.
 The diagnostic never selects a teacher based on engine ordering.
+
+## Transformers bridge on historical IDs
+
+Use Python 3.12 in a separate environment with the appropriate torch build
+and `pip install -r scripts/reference/requirements.txt`. The pinned
+[Qwen snapshot](https://huggingface.co/Qwen/Qwen4-35B-A3B/tree/c93e56b88723044caa5fb44d752795e41f7a0cc8)
+needs approximately 114 GB on disk and sufficient device memory for all
+weights plus activations. Its tokenizer-compat/tokenizer.json matches
+data/tokenizer.json. The generator verifies all 33 shards, the index,
+configuration and fixed inputs. It uses the installed Qwen4 implementation
+without remote code, no chat template, inference mode, BF16 and FP32 log-softmax.
+
+On a reserved, idle accelerator, set MODEL to the local snapshot directory.
+Use a fresh output directory for each capture. Run from repository root.
+
+```bash
+ref=scripts/reference
+base=results/reference/$(date -u +%Y%m%dT%H%M%SZ)
+python "$ref/generate.py" "$MODEL" "$base/canonical"
+python "$ref/generate.py" "$MODEL" "$base/repeat"
+python "$ref/generate.py" "$MODEL" "$base/batch" --batch 2
+python "$ref/generate.py" "$MODEL" "$base/chunk" --chunk 128
+python "$ref/generate.py" "$MODEL" "$base/sdpa" --attention sdpa
+python "$ref/audit.py" --teacher "$base/canonical/raw.jsonl" --repeat "$base/repeat/raw.jsonl"
+```
+
+Batch controls replicate each input and score the first lane. Each document
+starts with fresh cache state. Use `--limit 8` for preflight only. The
+canonical and identical repeat need separate processes. Check backend support
+before interpreting SDPA. Output stays separate from v1 and incomplete runs
+retain a started manifest and any captured rows.
