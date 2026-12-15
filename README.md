@@ -62,6 +62,8 @@ The comparison reports percentage changes between matched medians and flags over
 
 `run.json` includes the initial and final power profile, CPU policy and power limits where readable. `telemetry.jsonl` records available AMD temperatures, clocks and power readings about once per second throughout the run. The summary includes sensor ranges and sample count. Missing sensors are omitted and unavailable settings are null. The runner never changes power settings.
 
+On Strix Halo, a loaded `ryzen_smu` driver with a readable `/sys/kernel/ryzen_smu_drv/pm_table` allows the runner to record STAPM, fast PPT, slow PPT and APU slow PPT in `power_limits_w`, plus `core_temp_limit_c`. The reader supports PM table version `0x64020c` (3,664 bytes), using the [RyzenAdj v0.19.0 field offsets](https://github.com/FlyGoat/RyzenAdj/blob/v0.19.0/lib/api.c). The benchmark needs no sudo privileges. If the driver is absent after a reboot or the table layout is unknown, the runner still checks standard Linux power limits.
+
 ## Engine profiles
 
 The default mode is `ar`. All profiles also accept `MODE=mtp`. Gufo, Crucible and Loom support `MODE=dflash2`. The table lists the measured versions targeted by these recipes. Supply the matching native binaries and model files when moving to another host.

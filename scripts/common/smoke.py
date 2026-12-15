@@ -3,6 +3,7 @@
 
 import json
 import os
+import struct
 import subprocess
 import sys
 import threading
@@ -54,6 +55,36 @@ class Handler(BaseHTTPRequestHandler):
                     {"choices": [{"text": "0", "logprobs": lp}], "usage": usage}
                 ).encode()
             )
+
+
+def check_smu_limits():
+    from benchmark import smu_limits
+
+    with TemporaryDirectory() as work:
+        root = Path(work)
+        assert smu_limits(root) == ({}, None)
+        version = root / "pm_table_version"
+        table = root / "pm_table"
+        data = bytearray(0xE50)
+        struct.pack_into("<8f", data, 0, 115, 11, 155, 12, 135, 13, 65, 14)
+        struct.pack_into("<f", data, 0x58, 97)
+        table.write_bytes(data)
+        version.write_bytes(struct.pack("<I", 0x64010C))
+        assert smu_limits(root) == ({}, None)
+        version.write_bytes(struct.pack("<I", 0x64020C))
+        limits, temp = smu_limits(root)
+        assert limits == {
+            "stapm": 115,
+            "fast_ppt": 155,
+            "slow_ppt": 135,
+            "apu_slow_ppt": 65,
+        }
+        assert temp == 97
+        struct.pack_into("<f", data, 0x18, float("nan"))
+        table.write_bytes(data)
+        assert smu_limits(root)[0]["apu_slow_ppt"] is None
+        table.write_bytes(data[:-1])
+        assert smu_limits(root) == ({}, None)
 
 
 def check_clients(root):
@@ -116,6 +147,7 @@ if __name__ == "__main__":
         ThreadingHTTPServer(("127.0.0.1", 18088), Handler).serve_forever()
     else:
         root = Path(__file__).resolve().parents[2]
+        check_smu_limits()
         check_clients(root)
         env = dict(
             os.environ,

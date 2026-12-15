@@ -5,10 +5,12 @@ import contextlib
 import datetime
 import fcntl
 import json
+import math
 import os
 import signal
 import socket
 import statistics
+import struct
 import subprocess as sp
 import sys
 import threading
@@ -276,6 +278,27 @@ def read_sensor(path):
         return None
 
 
+def smu_limits(root=Path("/sys/kernel/ryzen_smu_drv")):
+    """Read only the Strix Halo layout verified against RyzenAdj v0.19.0 lib/api.c."""
+    try:
+        version = (root / "pm_table_version").read_bytes()
+        if version != struct.pack("<I", 0x64020C):
+            return {}, None
+        data = (root / "pm_table").read_bytes()
+    except OSError:
+        return {}, None
+    if len(data) != 0xE50:
+        return {}, None
+
+    def limit(offset):
+        value = struct.unpack_from("<f", data, offset)[0]
+        return value if math.isfinite(value) and value > 0 else None
+
+    # Each limit is followed by a live reading, which is not a configured cap.
+    offsets = {"stapm": 0x00, "fast_ppt": 0x08, "slow_ppt": 0x10, "apu_slow_ppt": 0x18}
+    return {key: limit(offset) for key, offset in offsets.items()}, limit(0x58)
+
+
 def power_state():
     cpu = Path("/sys/devices/system/cpu/cpufreq/policy0")
     profile = read_sensor(Path("/sys/firmware/acpi/platform_profile"))
@@ -286,7 +309,8 @@ def power_state():
             ).strip()
             or profile
         )
-    limits = {}
+    limits, core_limit = smu_limits()
+    smu_table = "0x64020c" if limits else None
     for pattern in (
         "class/hwmon/hwmon*/power*_cap",
         "class/powercap/*/constraint_*_power_limit_uw",
@@ -300,6 +324,8 @@ def power_state():
         "governor": read_sensor(cpu / "scaling_governor"),
         "energy_preference": read_sensor(cpu / "energy_performance_preference"),
         "power_limits_w": limits or None,
+        "ryzen_smu_pm_table": smu_table,
+        "core_temp_limit_c": core_limit,
     }
 
 
