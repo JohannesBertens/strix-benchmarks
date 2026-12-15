@@ -92,3 +92,21 @@ logit row p−1. Never append generated text or tokenize a suffix separately.
 ```bash
 .venv/bin/python scripts/reference/fixtures.py | cmp - data/quality-v2.jsonl
 ```
+
+## Selected-ID scoring
+
+`python scripts/reference/score.py teacher/raw.jsonl repeat=repeat/raw.jsonl q4=q4/raw.jsonl fp8=fp8/raw.jsonl`
+
+Each JSONL record contains the fixture SHA-256, w, position, target, target_lp,
+full-vocabulary top1 ID, 200 teacher IDs in descending teacher probability
+order and lp (201 natural log probabilities). Entry 201 is the probability
+of all other IDs combined, computed from the full distribution. Target and
+argmax are separate diagnostics. A student's own top 200 cannot substitute
+for the selected IDs. Engines with only top-k HTTP output remain v1 only.
+
+Scores use KL(teacher || student) on this partition. It loses distinctions
+within the tail. The scorer removes only floating-point normalization drift,
+rejects missing positions, and bootstraps 20 windows with replacement 10,000
+times with seed 0. Pair differences use the same windows. NLL uses the true
+held-out token even if outside the selected IDs. A flip is counted when the
+teacher's top-two log probability gap is at least two nats.
