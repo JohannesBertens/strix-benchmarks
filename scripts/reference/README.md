@@ -79,3 +79,16 @@ Provisional review thresholds are mean divergence ≤0.0001 and agreement ≥99.
 for the identical repeat, ≤0.005 and ≥98% for changed execution settings.
 Investigate misses. The historical llama.cpp BF16 control includes conversion
 and hardware differences. Its comparison has no pass threshold.
+
+## Token-first v2 fixture
+
+`data/quality-v2.jsonl` has 20 original windows. Each row stores the full
+token array and 512 distinct zero-based target positions spaced uniformly
+by integer division from 256 through the final ID. This retains at least
+256 context tokens, spans every window and weights windows equally.
+At position p, feed ids[:p] and score ids[p]. A causal forward pass uses
+logit row p−1. Never append generated text or tokenize a suffix separately.
+
+```bash
+.venv/bin/python scripts/reference/fixtures.py | cmp - data/quality-v2.jsonl
+```
