@@ -9,14 +9,13 @@ from pathlib import Path
 from types import SimpleNamespace
 
 import torch
-
-from fixtures import V1, V2, TOKENIZER, inputs, sha
+from fixtures import TOKENIZER, V1, V2, inputs, sha
 from score import VOCAB, read
 from selected import project
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
-from halogen import offline
 from common.benchmark import unoccupied
+from halogen import offline
 
 
 def project_dump(path, doc, teacher, fixture, first):
@@ -54,13 +53,13 @@ def capture(a):
     fixture = sha(V2)
     a.out.mkdir(parents=True, exist_ok=False)
     raw = a.out / "raw.jsonl"
-    meta = dict(
-        fixture=fixture,
-        teacher=sha(a.teacher),
-        engine="halogen" if a.halogen else "external",
-        status="started",
-        windows=[],
-    )
+    meta = {
+        "fixture": fixture,
+        "teacher": sha(a.teacher),
+        "engine": "halogen" if a.halogen else "external",
+        "status": "started",
+        "windows": [],
+    }
 
     def save():
         (a.out / "manifest.json").write_text(json.dumps(meta, indent=2) + "\n")
@@ -72,7 +71,7 @@ def capture(a):
             for row in project_dump(path, doc, teacher, fixture, first):
                 print(json.dumps(row, allow_nan=False), file=stream)
             meta["windows"].append(
-                dict(w=doc["w"], sha256=sha(path), first_logit=first)
+                {"w": doc["w"], "sha256": sha(path), "first_logit": first}
             )
             save()
 

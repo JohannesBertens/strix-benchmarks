@@ -1,17 +1,17 @@
 """Offline Qwen4 BF16 teacher. Run from repository root with a local pinned snapshot."""
 
 import argparse
-from fixtures import sha, TOKENIZER, V1, V2, inputs
-from selected import project
-from score import read
 import json
 import platform
 import subprocess
 from pathlib import Path
 
+import tokenizers
 import torch
 import transformers
-import tokenizers
+from fixtures import TOKENIZER, V1, V2, inputs, sha
+from score import read
+from selected import project
 from transformers import Qwen4MoeForConditionalGeneration
 
 HERE = Path(__file__).resolve().parent
@@ -57,9 +57,13 @@ def legacy_row(doc, lp, tok):
     values, ids = lp.topk(200)
     for i, v in zip(ids.tolist(), values.tolist(), strict=True):
         dist.setdefault(tok.decode([i]), v)
-    return dict(
-        w=doc["w"], p=doc["p"], off=doc["off"], name="transformers-bf16", dist=dist
-    )
+    return {
+        "w": doc["w"],
+        "p": doc["p"],
+        "off": doc["off"],
+        "name": "transformers-bf16",
+        "dist": dist,
+    }
 
 
 def capture(a):
@@ -72,32 +76,34 @@ def capture(a):
     pin = verify_model(a.model)
     a.out.mkdir(parents=True, exist_ok=False)
     device = torch.device(a.device)
-    manifest = dict(
-        checkpoint=pin,
-        tokenizer=sha(TOKENIZER),
-        fixture=sha(fixture),
-        teacher=sha(a.teacher) if a.teacher else None,
-        generator=sha(Path(__file__)),
-        commit=subprocess.check_output(["git", "rev-parse", "HEAD"], text=True).strip(),
-        torch=torch.__version__,
-        transformers=transformers.__version__,
-        tokenizers=tokenizers.__version__,
-        python=platform.python_version(),
-        rocm=torch.version.hip,
-        cuda=torch.version.cuda,
-        hardware=torch.cuda.get_device_name(device)
+    manifest = {
+        "checkpoint": pin,
+        "tokenizer": sha(TOKENIZER),
+        "fixture": sha(fixture),
+        "teacher": sha(a.teacher) if a.teacher else None,
+        "generator": sha(Path(__file__)),
+        "commit": subprocess.check_output(
+            ["git", "rev-parse", "HEAD"], text=True
+        ).strip(),
+        "torch": torch.__version__,
+        "transformers": transformers.__version__,
+        "tokenizers": tokenizers.__version__,
+        "python": platform.python_version(),
+        "rocm": torch.version.hip,
+        "cuda": torch.version.cuda,
+        "hardware": torch.cuda.get_device_name(device)
         if device.type == "cuda"
         else platform.machine(),
-        settings={
+        "settings": {
             k: v for k, v in vars(a).items() if k not in ("model", "out", "teacher")
         },
-        dtype="bfloat16",
-        kv_dtype="bfloat16",
-        log_softmax="float32",
-        use_cache=True,
-        seed=0,
-        status="started",
-    )
+        "dtype": "bfloat16",
+        "kv_dtype": "bfloat16",
+        "log_softmax": "float32",
+        "use_cache": True,
+        "seed": 0,
+        "status": "started",
+    }
 
     def save():
         (a.out / "manifest.json").write_text(json.dumps(manifest, indent=2) + "\n")

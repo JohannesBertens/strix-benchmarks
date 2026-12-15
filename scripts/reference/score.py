@@ -73,7 +73,7 @@ def summarize(windows):
     boot = sorted(
         sum(rng.choices(means, k=len(means))) / len(means) for _ in range(10000)
     )
-    return dict(mean=mean(means), ci95=[boot[249], boot[9749]])
+    return {"mean": mean(means), "ci95": [boot[249], boot[9749]]}
 
 
 def score(teacher, student):
@@ -127,13 +127,13 @@ def compare(teacher, students):
                     for w, v in s["per_window"].items()
                 }
             )
-    return dict(
-        metric="v2 KL(teacher || student), 200 IDs + tail, nats",
-        fixture=sha(V2),
-        teacher=sha(teacher),
-        scores=scores,
-        paired=paired,
-    )
+    return {
+        "metric": "v2 KL(teacher || student), 200 IDs + tail, nats",
+        "fixture": sha(V2),
+        "teacher": sha(teacher),
+        "scores": scores,
+        "paired": paired,
+    }
 
 
 if __name__ == "__main__":

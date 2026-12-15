@@ -3,6 +3,7 @@
 import hashlib
 import json
 from pathlib import Path
+
 from tokenizers import Tokenizer
 
 V2 = Path("data/quality-v2.jsonl")
@@ -42,7 +43,7 @@ def build():
         if len(ids) < 768:
             raise ValueError("window too short")
         positions = [256 + i * (len(ids) - 257) // 511 for i in range(512)]
-        yield dict(w=w, ids=ids, positions=positions)
+        yield {"w": w, "ids": ids, "positions": positions}
 
 
 if __name__ == "__main__":

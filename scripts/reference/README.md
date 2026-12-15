@@ -140,3 +140,7 @@ engine) and window-W.bin (little-endian float32, no header, one row of
 second ID. Preserve the engine version and launch settings with the dumps.
 Use the separate reference environment for projection. Only publish scores
 after checking the exporter against single-prefix controls.
+
+Run `python scripts/reference/test_quality.py` in the reference environment
+for the small random Qwen4 CPU alignment test, native dump indexing, partition
+arithmetic and coverage rejection tests. These tests produce no benchmark data.

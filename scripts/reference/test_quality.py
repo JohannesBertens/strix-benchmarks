@@ -1,0 +1,146 @@
+"""Offline v2 regression tests. No production weights or server needed."""
+
+import json
+import math
+import tempfile
+import unittest
+from pathlib import Path
+
+import torch
+from fixtures import V2, build, inputs, sha
+from generate import forward
+from native import project_dump
+from score import VOCAB, kl, read, score
+from selected import project
+from transformers import Qwen4MoeConfig, Qwen4MoeForConditionalGeneration
+
+
+class Quality(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        torch.set_num_threads(2)
+        cls.doc = {"w": 1, "positions": [1, 3], "ids": [2, 1, 7, VOCAB - 1]}
+        cls.digest = sha(V2)
+        cls.lp = torch.zeros(VOCAB).log_softmax(0)
+        cls.teacher = project(cls.doc, 1, cls.lp, cls.digest)
+
+    def test_windows(self):
+        docs = inputs(V2)
+        self.assertEqual(list(build()), docs)
+        self.assertEqual(len(docs), 20)
+        for doc in docs:
+            positions = doc["positions"]
+            self.assertEqual(len(set(positions)), 512)
+            self.assertEqual(positions, sorted(positions))
+            self.assertEqual((positions[0], positions[-1]), (256, len(doc["ids"]) - 1))
+
+    def test_partition(self):
+        t = self.teacher
+        self.assertEqual(t["ids"], list(range(200)))
+        self.assertEqual(kl(t, t), 0)
+        s = torch.zeros(VOCAB)
+        s[-1] = math.log(VOCAB)
+        row = project(self.doc, 1, s.log_softmax(0), self.digest, t)
+        self.assertEqual(row["top1"], VOCAB - 1)
+        p = 200 / VOCAB
+        q = 200 / (2 * VOCAB - 1)
+        self.assertAlmostEqual(
+            kl(t, row),
+            p * math.log(p / q) + (1 - p) * math.log((1 - p) / (1 - q)),
+            places=7,
+        )
+        # When the student's top 200 exclude all selected IDs, still gather their real values.
+        s[-200:] = 50
+        row = project(self.doc, 1, s.log_softmax(0), self.digest, t)
+        self.assertLess(row["lp"][0], -50)
+        for bad in [
+            {"ids": t["ids"][::-1]},
+            {"lp": t["lp"][:-1]},
+            {"lp": [float("nan")] * 201},
+        ]:
+            with self.assertRaises(ValueError):
+                kl(t, row | bad)
+
+    def test_dump_and_coverage(self):
+        with tempfile.TemporaryDirectory() as d:
+            path = Path(d) / "rows.bin"
+            logits = torch.zeros((3, VOCAB))
+            logits[0, 1] = 30
+            logits[1, 2] = 30
+            logits[2, -1] = 30
+            logits.numpy().tofile(path)
+            refs = {(1, p): self.teacher for p in (1, 3)}
+            rows = list(project_dump(path, self.doc, refs, self.digest, 0))
+            self.assertEqual([r["top1"] for r in rows], [1, VOCAB - 1])
+            self.assertEqual(rows[1]["target_lp"], 0)
+            for records in [
+                rows[:1],
+                rows + rows,
+                [rows[0] | {"target": 2}, rows[1]],
+                rows,
+            ]:
+                path.write_text("".join(json.dumps(r) + "\n" for r in records))
+                if records == rows:
+                    loaded = read(path, [self.doc])
+                    self.assertEqual(score(refs, loaded)["positions"], 2)
+                else:
+                    with self.assertRaises(ValueError):
+                        read(path, [self.doc])
+
+    def test_causal_alignment(self):
+        torch.manual_seed(0)
+        text = {
+            "vocab_size": 512,
+            "bos_token_id": 1,
+            "eos_token_id": 2,
+            "hidden_size": 64,
+            "num_hidden_layers": 2,
+            "layer_types": ["linear_attention", "full_attention"],
+            "num_attention_heads": 2,
+            "num_key_value_heads": 1,
+            "num_experts": 2,
+            "num_experts_per_tok": 1,
+            "moe_intermediate_size": 32,
+            "shared_expert_intermediate_size": 32,
+            "hc_lowrank": 16,
+            "linear_num_key_heads": 1,
+            "linear_num_value_heads": 2,
+            "linear_key_head_dim": 32,
+            "linear_value_head_dim": 32,
+            "head_dim": 256,
+            "rope_parameters": {
+                "mrope_interleaved": True,
+                "mrope_section": [11, 11, 10],
+                "partial_rotary_factor": 0.25,
+                "rope_theta": 10000000.0,
+                "rope_type": "default",
+            },
+        }
+        vision = {
+            "hidden_size": 64,
+            "out_hidden_size": 64,
+            "num_heads": 2,
+            "depth": 1,
+            "intermediate_size": 64,
+        }
+        config = Qwen4MoeConfig(
+            text_config=text, vision_config=vision, attn_implementation="eager"
+        )
+        model = Qwen4MoeForConditionalGeneration(config).eval()
+        ids = list(range(4, 24))
+        positions = [8, 9, 15, 19]
+        with torch.inference_mode():
+            full = (
+                model(input_ids=torch.tensor([ids]), use_cache=False)
+                .logits[0]
+                .log_softmax(-1)
+            )
+            for batch, chunk in [(1, 0), (2, 0), (1, 8)]:
+                rows = list(forward(model, ids, positions, batch, chunk))
+                self.assertEqual([p for p, _ in rows], positions)
+                for p, lp in rows:
+                    torch.testing.assert_close(lp, full[p - 1], rtol=1e-4, atol=1e-4)
+
+
+if __name__ == "__main__":
+    unittest.main()
