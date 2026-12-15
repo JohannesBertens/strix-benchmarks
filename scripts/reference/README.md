@@ -162,3 +162,24 @@ outputs. External Hub kernels are disabled. The CPU requirements pin torch
 accelerate pins. For an isolated container without .git, set KLD_COMMIT to
 the mounted checkout's commit and KLD_IMAGE to the container digest. Compare
 controls within one runtime. The CPU and GPU environments differ.
+
+### Reproduce the Strix Halo environment
+
+Install uv and Python 3.14, prepare the root .venv, pull the libstrix 0.3.4
+image, and reserve the GPU. The wrapper checks its digest, takes the lock,
+checks port 18088, and installs the pinned Python overlay outside the image.
+The model directory is mounted read-only. The Python process inside the
+container has no network access.
+
+```bash
+export MODEL="$HOME/models/Qwen/Qwen4-35B-A3B-c93e56b8"
+.venv/bin/hf download Qwen/Qwen4-35B-A3B \
+  --revision c93e56b88723044caa5fb44d752795e41f7a0cc8 \
+  --include 'model-*.safetensors' --include 'model.safetensors.index.json' \
+  --include 'config.json' --local-dir "$MODEL"
+run=$(date -u +%Y%m%dT%H%M%SZ)
+scripts/reference/rocm.sh "$run/v2" --v2
+scripts/reference/rocm.sh "$run/repeat" --v2 --teacher "/evidence/$run/v2/raw.jsonl"
+root=results/reference/$run
+.venv/bin/python scripts/reference/score.py "$root/v2/raw.jsonl" repeat="$root/repeat/raw.jsonl"
+```
