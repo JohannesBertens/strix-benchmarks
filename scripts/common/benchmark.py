@@ -25,7 +25,7 @@ PY = sys.executable
 VERSIONS = {
     "crucible": "0.44.25",
     "gufo": "0.42.0",
-    "halogen": "0.23.4",
+    "halogen": "0.23.5",
     "loom": "0.3.0",
     "libstrix": "0.3.4",
     "libosmos": "0.29.3",

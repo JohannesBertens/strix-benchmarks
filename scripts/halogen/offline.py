@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Step 3 (kld-every-engine): Halogen 0.23.4's `halogen-tools-qwen4a3 ppl`, once a corpus row and twice (chunk 8, then
+"""Step 3 (kld-every-engine): Halogen 0.23.5's `halogen-tools-qwen4a3 ppl`, once a corpus row and twice (chunk 8, then
 chunk 1024) -> the whole-vocabulary fp32 logits of the position after ALL of the row's ids -> top-200 + tail JSONL.
 
 Run by run-halogen-ppl.sh, which owns the pre-flight (production stopped) and the post-flight (a trap). A ppl run
@@ -10,7 +10,7 @@ it), so the file is the row's ids + [one extra token] and the row is the last on
 n of the row's ids (learn() shows that no row reads the extra token):
 
     podman run --rm --name hal-kld-ppl <the script's flags, mounts and env; no port> --entrypoint halogen-tools-qwen4a3
-        ghcr.io/peonist-ai/halogen-flash-server:0.23.4 ppl /models/qwen4-35b-a3b-ht4.hgn --ids IDS.bin --chunk 8|1024
+        ghcr.io/peonist-ai/halogen-flash-server:0.23.5 ppl /models/qwen4-35b-a3b-ht4.hgn --ids IDS.bin --chunk 8|1024
         --rows-out ROWS.bin --rows (n - 1)-n [--seq n + 1] --json
 
 The row is log-softmaxed in float64 (scripts/common/kld_ref.py) and appended. learn() runs first: a 64-token file, row 0's
@@ -40,7 +40,7 @@ sys.path.insert(0, str(REPO / "scripts/common"))
 import kld_ref  # noqa: E402
 
 IMAGE = os.environ.get(
-    "HALOGEN_IMAGE", "ghcr.io/peonist-ai/halogen-flash-server:0.23.4"
+    "HALOGEN_IMAGE", "ghcr.io/peonist-ai/halogen-flash-server:0.23.5"
 )
 TOOLS = "halogen-tools-qwen4a3"
 CONTAINER = f"strix-hal-ppl-{os.getpid()}"
