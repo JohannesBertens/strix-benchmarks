@@ -638,6 +638,19 @@ def score(students, out):
         raise RuntimeError("partial capture, see coverage.json and scores.txt")
 
 
+def retrieval(engine, model, mode, out, multi):
+    for size in ["256", "512", "1024"] if multi == "all" else [multi]:
+        run(
+            PY,
+            "scripts/common/needle.py",
+            engine,
+            model,
+            json.dumps(extra(engine, mode)),
+            out,
+            *([size] if size else []),
+        )
+
+
 def main():
     os.chdir(ROOT)
     signal.signal(signal.SIGTERM, signal.default_int_handler)
@@ -665,7 +678,16 @@ def main():
         metavar=("OLD", "NEW"),
         help="compare two completed run directories without launching",
     )
+    parser.add_argument(
+        "--multi",
+        nargs="?",
+        const="all",
+        choices=("all", "256", "512", "1024"),
+        help="three keys at 256K, 512K and 1M in the needle phase",
+    )
     args = parser.parse_args()
+    if args.multi and (args.phase != "needle" or args.engine == "mbufo"):
+        parser.error("--multi requires an active engine's needle phase")
     if args.compare_speed:
         try:
             compare_speed(args.engine, args.compare_speed)
@@ -746,6 +768,16 @@ def main():
     ):
         parser.error("Crucible retrieval requires native AR")
     if args.plan:
+        if args.multi:
+            print(
+                "Three keys at 10%, 50%, 90% in "
+                + (
+                    "256K, 512K and 1M contexts"
+                    if args.multi == "all"
+                    else args.multi + "K context"
+                ),
+                flush=True,
+            )
         for phase in phases:
             if phase == "kld":
                 print(f"{engine} KLD {protocol}", flush=True)
@@ -818,6 +850,7 @@ def main():
                 if k in os.environ
             },
             "phases": {},
+            "multi_needle": args.multi,
             "kld_version": protocol if "kld" in phases else None,
             "speed_protocol": {
                 "timing": "client",
@@ -837,14 +870,7 @@ def main():
                     try:
                         if phase == "needle" and engine == "crucible":
                             unoccupied()
-                            run(
-                                PY,
-                                "scripts/common/needle.py",
-                                engine,
-                                "bench",
-                                "{}",
-                                out,
-                            )
+                            retrieval(engine, "bench", mode, out, args.multi)
                         elif phase == "speed":
                             speed(engine, mode, out, args.attached)
                         elif phase == "kld" and v2:
@@ -874,14 +900,7 @@ def main():
                         else:
                             with endpoint(engine, phase, out, args.attached) as model:
                                 if phase == "needle":
-                                    run(
-                                        PY,
-                                        "scripts/common/needle.py",
-                                        engine,
-                                        model,
-                                        json.dumps(extra(engine, mode)),
-                                        out,
-                                    )
+                                    retrieval(engine, model, mode, out, args.multi)
                                 elif phase == "kld":
                                     students = collect(engine, mode, out, model)
                                 else:

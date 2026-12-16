@@ -322,3 +322,16 @@ teacher's BF16 execution, KV, eager attention, batch and input schedule
 are reused. Native FP8 activation quantization and serving kernels are
 outside this control. A difference from a server can also reflect a different
 checkpoint. Compare tensor contents before drawing conclusions about kernels.
+
+### Multi-key retrieval
+
+`MODE=ar scripts/libstrix/benchmark.sh needle --multi` runs three independent
+prompts on one server at 256, 512 and 1024 Ki tokens, reserving 1024 tokens
+for overhead. Use `--multi 512` to retry just that size. Each seed-zero
+prompt places distinct eight-digit codes near 10%, 50% and 90% of a
+repeated filler text. The question requests the middle, last and first
+codes in that order. The size changes both the initial text and the codes.
+Each `multi-*k` directory records prompt digest, actual token offsets,
+reply, individual hits, all-key recall, order and exact format after trimming
+outer whitespace. This is a retrieval diagnostic with one trial per size.
+The default single-key fixture and its historical scores stay separate.

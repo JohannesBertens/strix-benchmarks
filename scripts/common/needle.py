@@ -11,14 +11,24 @@ import time
 import urllib.request
 from pathlib import Path
 
+from multi_needle import assess, build
 from tokenizers import Tokenizer
 
-fixture = Path("data/retrieval")
-meta = json.loads((fixture / "needle.json").read_text())
-text = gzip.decompress((fixture / "needle.txt.gz").read_bytes()).decode()
-assert hashlib.sha256(text.encode()).hexdigest() == meta["sha256"]
-engine, model, extra, folder = sys.argv[1:]
+engine, model, extra, folder = sys.argv[1:5]
 out = Path(folder)
+limit = 16
+if len(sys.argv) > 5:
+    size = int(sys.argv[5])
+    out = out / f"multi-{size}k"
+    out.mkdir()
+    text, meta = build(Tokenizer.from_file("data/tokenizer.json"), size)
+    (out / "fixture.json").write_text(json.dumps(meta, indent=2) + "\n")
+    limit = 48
+else:
+    fixture = Path("data/retrieval")
+    meta = json.loads((fixture / "needle.json").read_text())
+    text = gzip.decompress((fixture / "needle.txt.gz").read_bytes()).decode()
+    assert hashlib.sha256(text.encode()).hexdigest() == meta["sha256"]
 path = out / "needle.json"
 if engine in ("crucible", "mbufo"):
     tok = Tokenizer.from_file("data/tokenizer.json")
@@ -73,7 +83,7 @@ if engine in ("crucible", "mbufo"):
                     "--prefill",
                     "4096",
                     "--n",
-                    "16",
+                    str(limit),
                     "--spec",
                     "0",
                     "--lookup",
@@ -101,8 +111,7 @@ if engine in ("crucible", "mbufo"):
                     "expected": len(ids),
                     "text": answer,
                     "prefill_s": float(seconds),
-                    "found": meta["key"] in answer,
-                    "exact": meta["key"] == answer.strip(),
+                    **assess(meta, answer),
                 },
                 indent=2,
             )
@@ -112,7 +121,7 @@ body = dict(
     model=model,
     prompt=text,
     temperature=0,
-    max_tokens=16,
+    max_tokens=limit,
     stream=True,
     stream_options={"include_usage": True},
     **json.loads(extra),
@@ -164,8 +173,7 @@ with urllib.request.urlopen(req, timeout=14400) as response:
                 record.setdefault("first_s", time.monotonic() - start)
                 record["text"] += c["text"]
 record["elapsed_s"] = time.monotonic() - start
-record["found"] = meta["key"] in record["text"]
-record["exact"] = meta["key"] == record["text"].strip()
+record.update(assess(meta, record["text"]))
 Path(path).write_text(json.dumps(record, indent=2) + "\n")
 print(record)
 observed = record.get("usage", {}).get("prompt_tokens") or record.get(
