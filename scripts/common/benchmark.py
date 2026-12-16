@@ -714,8 +714,12 @@ def main():
         parser.error("KLD_VERSION must be v1 or v2")
     if v2 and not supports_v2:
         parser.error("no v2 exporter for this engine version")
+    if args.attached and v2:
+        parser.error(
+            "v2 requires managed capture. Use KLD_VERSION=v1 for legacy HTTP scoring"
+        )
     if args.attached and (
-        v2 or len(phases) > 1 or (engine in OFFLINE and args.phase == "kld")
+        len(phases) > 1 or (engine in OFFLINE and args.phase == "kld")
     ):
         parser.error("--attached requires one HTTP phase")
     if args.phase == "needle" and engine not in (
@@ -743,7 +747,11 @@ def main():
                 if v2:
                     print("Full logits, 20 windows, 10240 positions, Transformers BF16")
                     if engine == "libstrix":
-                        run(launcher(engine), phase, env=dict(os.environ, PLAN="1"))
+                        run(
+                            launcher(engine),
+                            phase,
+                            env=dict(os.environ, PLAN="1", MODE="ar"),
+                        )
                     continue
             if phase == "needle" and engine == "crucible":
                 print("crucible-qwen4 gen --ids-file (native retrieval)")
@@ -855,7 +863,11 @@ def main():
                                 out,
                                 str(lock.fileno()),
                                 pass_fds=(lock.fileno(),),
-                                env=dict(os.environ, OMP_NUM_THREADS="4"),
+                                env=dict(
+                                    os.environ,
+                                    OMP_NUM_THREADS="4",
+                                    MODE=mode if engine == "loom" else "ar",
+                                ),
                             )
                         elif phase == "kld" and engine in OFFLINE:
                             unoccupied()

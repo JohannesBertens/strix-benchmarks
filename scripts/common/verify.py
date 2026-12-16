@@ -8,7 +8,7 @@ import subprocess
 import sys
 from pathlib import Path
 
-from benchmark import ROOT, VERSIONS, rows
+from benchmark import ROOT, V2_ENGINES, VERSIONS, rows
 from tokenizers import Tokenizer
 
 os.chdir(ROOT)
@@ -37,12 +37,36 @@ for txt in Path("data/speed").glob("*.txt"):
         sys.exit(f"libstrix speed context too small for {txt}")
     if tokenizer.encode(txt.read_text(), add_special_tokens=False).ids != ids:
         sys.exit(f"speed token mismatch: {txt}")
+env = {
+    k: v
+    for k, v in os.environ.items()
+    if k not in ("KLD_VERSION", "KV", "VERSION", "QUANT", "MODE")
+}
 for engine in VERSIONS:
-    subprocess.run(
-        [f"scripts/{engine}/benchmark.sh", "--plan"],
-        check=True,
-        stdout=subprocess.DEVNULL,
+    plan = subprocess.check_output(
+        [f"scripts/{engine}/benchmark.sh", "--plan"], env=env, text=True
     )
+    protocol = "v2" if engine in V2_ENGINES else "v1"
+    if f"{engine} KLD {protocol}" not in plan:
+        sys.exit(f"wrong KLD protocol for {engine}")
+    if (
+        engine == "libstrix"
+        and "--kv-cache-dtype=auto" not in plan.split("libstrix KLD v2")[1]
+    ):
+        sys.exit("expected model dtype KV for libstrix quality")
+for engine, version, ok in [
+    ("gufo", "v1", True),
+    ("paoai", "v2", False),
+    ("libstrix", "invalid", False),
+]:
+    result = subprocess.run(
+        [f"scripts/{engine}/benchmark.sh", "kld", "--plan"],
+        env=dict(env, KLD_VERSION=version),
+        capture_output=True,
+        text=True,
+    )
+    if (result.returncode == 0) != ok or (ok and "KLD v1" not in result.stdout):
+        sys.exit(f"unexpected {engine} protocol override {version}")
 out = ROOT / "results/verify"
 out.mkdir(exist_ok=True)
 score_file = out / "scores.json"
