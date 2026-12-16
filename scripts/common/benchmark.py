@@ -711,6 +711,7 @@ def main():
         "paoai",
         "loom",
         "libosmos",
+        "libstrix",
         "fastasfuck",
     ):
         parser.error("no retrieval fixture for this engine")

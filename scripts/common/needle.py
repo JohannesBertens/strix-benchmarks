@@ -117,6 +117,9 @@ body = dict(
     stream_options={"include_usage": True},
     **json.loads(extra),
 )
+if engine == "libstrix":
+    body.pop("cache_prompt", None)
+    body["add_special_tokens"] = False
 chat = engine in ("loom", "libosmos")
 if chat:
     body.pop("prompt")
@@ -173,4 +176,6 @@ assert observed and (
     observed == meta["tokens"]
     or (engine == "libosmos" and meta["tokens"] <= observed <= 1048560)
 )
+if engine == "libstrix" and record["usage"]["prompt_tokens_details"]["cached_tokens"] != 0:
+    raise ValueError("unexpected retrieval cache hit")
 assert record["text"]
