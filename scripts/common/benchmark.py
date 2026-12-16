@@ -33,7 +33,7 @@ VERSIONS = {
     "paoai": "2.2.0",
     "fastasfuck": "1.8.0",
 }
-V2_ENGINES = {"halogen"}
+V2_ENGINES = {"halogen", "libstrix"}
 ARCHIVED = {"mbufo": "0.48.0"}
 OFFLINE = {"libosmos", "mbufo", "loom", "halogen"}
 
@@ -658,7 +658,7 @@ def main():
         )
         if os.environ.setdefault("QUANT", choices[0]) not in choices:
             parser.error(f"choose QUANT from {choices}")
-    if engine == "libstrix" and os.environ.setdefault("KV", "fp8") not in (
+    if engine == "libstrix" and os.getenv("KV", "fp8") not in (
         "fp8",
         "auto",
     ):
@@ -781,6 +781,12 @@ def main():
                 if k in os.environ
             },
             "phases": {},
+            "kv_by_phase": {
+                phase: os.getenv("KV", "auto" if phase == "kld" else "fp8")
+                for phase in phases
+            }
+            if engine == "libstrix"
+            else None,
             "kld_version": protocol if "kld" in phases else None,
             "speed_protocol": {
                 "timing": "client",

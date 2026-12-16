@@ -6,7 +6,14 @@ case "${QUANT:-fp8}" in
  int4) model=asf0/Qwen4-35B-A3B-GPTQ-Int4; gpu+=(-e STRIX_LM_HEAD_W8=w4rescore) ;;
  *) exit 2 ;;
 esac
-kv=${KV:-fp8}
+if [[ $phase == kld ]]; then
+  kv=${KV:-auto}
+  if [[ -n ${STRIX_V2_WORK:-} ]]; then
+    gpu+=(-v "$STRIX_V2_WORK:/work" -v "$STRIX_V2_WORK/prompt_logprob.py:/opt/venv/lib/python3.14/site-packages/vllm/v1/worker/gpu/sample/prompt_logprob.py:ro")
+  fi
+else
+  kv=${KV:-fp8}
+fi
 case "$kv" in
   fp8|auto) ;;
   *) echo "KV must be fp8 or auto" >&2; exit 2 ;;
