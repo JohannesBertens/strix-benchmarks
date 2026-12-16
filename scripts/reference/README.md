@@ -283,3 +283,19 @@ Native F32 dumps are normalized in FP64 on CPU. To retry projection alone,
 keep the failed directory and use a new output with
 `--reproject PATH_TO_ORIGINAL_HALOGEN_CAPTURE`. This checks the recorded
 window IDs, row offsets and binary digests before recomputing probabilities.
+
+### Independent repeats
+
+Run the same launch in fresh processes. Supply at least two distinct complete
+v2 captures from the same engine, weights, mode, KV and chunk settings.
+
+```sh
+.venv/bin/python scripts/reference/repeat.py RUN1/kld/raw.jsonl RUN2/kld/raw.jsonl RUN3/kld/raw.jsonl
+```
+
+Check configuration and process independence in the run manifests. The tool
+validates rows, measures KL to the teacher for each run, and averages the
+two KL directions for every pair on the teacher's 200 IDs plus tail. It
+counts changes of the full-vocabulary argmax separately, including changes
+where the teacher's margin was at least two nats. Intervals resample windows,
+so they describe sampling uncertainty across text, not variation across runs.

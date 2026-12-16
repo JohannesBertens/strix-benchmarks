@@ -11,6 +11,7 @@ import torch
 from fixtures import V2, build, inputs, sha
 from generate import forward, map_ple
 from native import project_dump
+from repeat import pair
 from score import VOCAB, kl, read, score
 from selected import project
 from student import exporter_for, prefix_rows
@@ -25,6 +26,22 @@ class Quality(unittest.TestCase):
         cls.digest = sha(V2)
         cls.lp = torch.zeros(VOCAB).log_softmax(0)
         cls.teacher = project(cls.doc, 1, cls.lp, cls.digest)
+
+    def test_repeat(self):
+        key = (1, 1)
+        t = {key: self.teacher}
+        a = project(self.doc, 1, self.lp, self.digest, self.teacher)
+        x = self.lp.double().clone()
+        x[7] += 3
+        b = project(self.doc, 1, x.log_softmax(0), self.digest, self.teacher)
+        self.assertEqual(pair(t, t, t)["mean"], 0)
+        result = pair({key: a}, {key: b}, t)
+        self.assertEqual(result, pair({key: b}, {key: a}, t))
+        self.assertGreater(result["mean"], 0)
+        self.assertEqual(result["changed_top1"], 1)
+        self.assertEqual(result["changed_on_confident_teacher"], 0)
+        with self.assertRaises(ValueError):
+            pair(t, {key: dict(b, ids=b["ids"][::-1])}, t)
 
     def test_managed_exporters(self):
         for engine in ("libosmos", "libstrix", "gufo", "llama.cpp", "loom", "crucible"):
