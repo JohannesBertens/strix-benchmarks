@@ -1,5 +1,5 @@
 diff --git a/src/bin/qwen4_hip.rs b/src/bin/qwen4_hip.rs
-index ff1a4ec..7ec700f 100644
+index ff1a4ec..07e0d3b 100644
 --- a/src/bin/qwen4_hip.rs
 +++ b/src/bin/qwen4_hip.rs
 @@ -731,6 +731,8 @@ fn serve_http(
@@ -29,14 +29,30 @@ index ff1a4ec..7ec700f 100644
                  prompt.to_string()
              } else {
                  format!("<|im_start|>user\n{prompt}<|im_end|>\n<|im_start|>assistant\n<think>\n\n</think>\n\n")
-@@ -2035,6 +2037,27 @@ fn main() {
+@@ -1912,7 +1914,13 @@ fn serve_http(
+                         }
+                     }
+                 } else if engine.slot.pos + 1 <= engine.slot.max_seq {
+-                    let next_tok = unsafe { engine.step_token(req.cur) };
++                    // Single-token NVFP4 kernels cannot read G3/G4 expert weights.
++                    // Use the causal mixed-format kernel, committing exactly one row.
++                    assert!(engine.slot.pos + 4 <= engine.slot.max_seq);
++                    let cand = [req.cur, 0, 0, 0];
++                    let next_tok = unsafe { step_tokens_m4(engine, ws, &cand, None)[0] };
++                    unsafe { commit_m4(engine, ws, 1); }
++                    unsafe { engine.ple.as_mut().unwrap().rollback_and_replay(&engine.stream, 1, &cand); }
+                     if next_tok == EOS_IM_END || next_tok == EOS_EOT {
+                         finished = true;
+                     } else {
+@@ -2035,6 +2043,35 @@ fn main() {
              Err(e) => eprintln!("[qwen4-hip] PLE load warning: {e}"),
          }
      }
 +    assert!(engine.ple.is_some(), "Qwen4 PLE required for benchmarks");
 +    if let Ok(base) = std::env::var("BENCH_ROWS") {
 +        let windows = std::fs::read_to_string(format!("{base}/windows.txt")).unwrap();
-+        let mut logits = vec![0f32; 248320];
++        let mut logits = vec![0f32; 16 * 248320];
++        let mut ws = FastWorkspace::alloc(&engine.module);
 +        for line in windows.lines() {
 +            let mut fields = line.split_whitespace().map(|s| s.parse::<u32>().unwrap());
 +            let w = fields.next().unwrap();
@@ -44,11 +60,18 @@ index ff1a4ec..7ec700f 100644
 +            let mut out = std::fs::File::create_new(format!("{base}/window-{w}.bin")).unwrap();
 +            engine.slot.reset();
 +            engine.ple.as_mut().unwrap().reset();
-+            for &id in &ids[..ids.len()-1] {
-+                let top = unsafe { engine.step_token(id) };
-+                engine.scratch.logits.copy_to_host(&mut logits);
-+                assert!(logits.iter().all(|v| v.is_finite() && *v <= logits[top as usize]));
-+                let bytes = unsafe { std::slice::from_raw_parts(logits.as_ptr().cast::<u8>(), logits.len()*4) };
++            for rows in ids[..ids.len()-1].chunks(4) {
++                let mut cand = [0; 4];
++                cand[..rows.len()].copy_from_slice(rows);
++                let top = unsafe { step_tokens_m4(&mut engine, &mut ws, &cand, None) };
++                ws.logits_m4.copy_to_host(&mut logits);
++                let used = &logits[..248320 * rows.len()];
++                for (row, &id) in used.chunks_exact(248320).zip(top.iter()) {
++                    assert!(row.iter().all(|v| v.is_finite() && *v <= row[id as usize]));
++                }
++                unsafe { commit_m4(&mut engine, &mut ws, rows.len()); }
++                unsafe { engine.ple.as_mut().unwrap().rollback_and_replay(&engine.stream, rows.len(), &cand); }
++                let bytes = unsafe { std::slice::from_raw_parts(used.as_ptr().cast::<u8>(), used.len()*4) };
 +                out.write_all(bytes).unwrap();
 +            }
 +        }
@@ -57,6 +80,24 @@ index ff1a4ec..7ec700f 100644
      let mut ws = FastWorkspace::alloc(&engine.module);
  
      let mut mtp: Option<MtpHip> = if use_spec && !mtp_path.is_empty() && Path::new(&mtp_path).exists() {
+diff --git a/src/hip/fast_ops.rs b/src/hip/fast_ops.rs
+index ffc6d7d..6f25293 100644
+--- a/src/hip/fast_ops.rs
++++ b/src/hip/fast_ops.rs
+@@ -1446,7 +1446,12 @@ unsafe fn enqueue_m4_body(engine: &Qwen4HipEngine, ws: &FastWorkspace, dflash_ct
+     ];
+     ws.fk.hc_up_mix_m.launch((8, 4, 1), (256, 1, 1), 0, &engine.stream, &mut a_um);
+ 
+-    if let MatWeight::G4 { mut w, mut scales } = engine.lm_head {
++    // Export with the existing full matrix-vector and argmax fallback.
++    let fused_head = match engine.lm_head {
++        MatWeight::G4 { w, scales } if std::env::var_os("BENCH_ROWS").is_none() => Some((w, scales)),
++        _ => None,
++    };
++    if let Some((mut w, mut scales)) = fused_head {
+         let mut px = ws.block_in.as_ptr();
+         let mut ph = ws.fk.h256_f16.as_ptr();
+         let mut nblk: c_int = (4 * (HIDDEN / 256)) as c_int;
 diff --git a/src/hip/openai.rs b/src/hip/openai.rs
 index 9966627..8691dda 100644
 --- a/src/hip/openai.rs
