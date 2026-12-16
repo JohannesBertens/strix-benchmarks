@@ -29,6 +29,8 @@ sed -i -n '/^add_library(gufo_rust STATIC/,$p' "$rust"
 sed -i '/^add_dependencies(gufo_rust/,$d; s|^  IMPORTED_LOCATION .*|  IMPORTED_LOCATION "/k/target/release/libgufo_rust.a"|; /IMPORTED_LOCATION_/d' "$rust"
 echo 'target_link_libraries(gufo_rust INTERFACE dl m pthread)' >> "$rust"
 sed -i '/add_dependencies(gufo_npu gufo_npu_xrt)/d' src/platform/npu/CMakeLists.txt
+cp -L "${OPUS_LIB:-/usr/lib64/libopus.so.0}" libopus.so.0
+echo "target_link_libraries(gufo PRIVATE /k/libopus.so.0)" >> CMakeLists.txt
 podman run --rm --network none --security-opt label=disable -v "$work:/k" -w /k \
   --entrypoint bash "${GUFO_BUILD_IMAGE:-localhost/mbufo-build:1213}" -ec '
   cmake -S . -B /k/out -G Ninja -DCMAKE_BUILD_TYPE=Release -DCMAKE_EXE_LINKER_FLAGS=-no-pie \
@@ -39,3 +41,4 @@ podman run --rm --network none --security-opt label=disable -v "$work:/k" -w /k 
   ninja -C out -j4 gufo qwen4_35b_a3b_gpu_probe'
 install -m 755 out/tests/families/qwen/qwen4exp/qwen4_35b_a3b_gpu_probe "$root/probe"
 install -m 755 out/gufo "$root/gufo"
+install -m 644 libopus.so.0 "$root/libopus.so.0"
