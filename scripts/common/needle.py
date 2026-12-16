@@ -118,7 +118,6 @@ body = dict(
     **json.loads(extra),
 )
 if engine == "libstrix":
-    body.pop("cache_prompt", None)
     body["add_special_tokens"] = False
 chat = engine in ("loom", "libosmos")
 if chat:

@@ -6,13 +6,11 @@ case "${QUANT:-fp8}" in
  int4) model=asf0/Qwen4-35B-A3B-GPTQ-Int4; gpu+=(-e STRIX_LM_HEAD_W8=w4rescore) ;;
  *) exit 2 ;;
 esac
-if [[ $phase == kld ]]; then
-  kv=${KV:-auto}
-  if [[ -n ${STRIX_V2_WORK:-} ]]; then
-    gpu+=(-v "$STRIX_V2_WORK:/work" -v "$STRIX_V2_WORK/prompt_logprob.py:/opt/venv/lib/python3.14/site-packages/vllm/v1/worker/gpu/sample/prompt_logprob.py:ro")
-  fi
-else
-  kv=${KV:-fp8}
+version=${VERSION:-0.3.4}
+kv=${KV:-auto}
+if [[ $version != 0.3.4 ]]; then kv=${KV:-fp8}; fi
+if [[ $phase == kld && -n ${STRIX_V2_WORK:-} ]]; then
+  gpu+=(-v "$STRIX_V2_WORK:/work" -v "$STRIX_V2_WORK/prompt_logprob.py:/opt/venv/lib/python3.14/site-packages/vllm/v1/worker/gpu/sample/prompt_logprob.py:ro")
 fi
 case "$kv" in
   fp8|auto) ;;
@@ -30,7 +28,6 @@ if [[ $phase == needle ]]; then
 fi
 mtp=0
 if [[ $mode == mtp ]];then mtp=2;fi
-version=${VERSION:-0.3.4}
 cache="$HOME/.cache/strix-vllm-${version//./}"
 if [[ ${PLAN:-0} != 1 ]];then mkdir -p "$cache";fi
 if [[ $version == 0.3.3 || $version == 0.3.4 ]];then

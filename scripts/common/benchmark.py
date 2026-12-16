@@ -156,6 +156,8 @@ def endpoint(engine, phase, out, attached):
 
 
 def extra(engine, mode):
+    if engine == "libstrix":
+        return {}
     if engine == "crucible":
         return {"spec": 0 if mode == "ar" else 7, "presence_penalty": 0}
     if engine == "halogen" and mode == "ar":
@@ -681,11 +683,14 @@ def main():
         )
         if os.environ.setdefault("QUANT", choices[0]) not in choices:
             parser.error(f"choose QUANT from {choices}")
-    if engine == "libstrix" and os.getenv("KV", "fp8") not in (
-        "fp8",
-        "auto",
-    ):
-        parser.error("KV must be fp8 or auto")
+    if engine == "libstrix":
+        default_kv = (
+            "auto"
+            if os.getenv("VERSION", profiles[engine]) == profiles[engine]
+            else "fp8"
+        )
+        if os.environ.setdefault("KV", default_kv) not in ("fp8", "auto"):
+            parser.error("KV must be fp8 or auto")
     if engine == "mbufo" and os.environ.setdefault("KV", "q8") not in ("q8", "k8v4"):
         parser.error("KV must be q8 or k8v4")
     if engine == "loom":
@@ -813,12 +818,6 @@ def main():
                 if k in os.environ
             },
             "phases": {},
-            "kv_by_phase": {
-                phase: os.getenv("KV", "auto" if phase == "kld" else "fp8")
-                for phase in phases
-            }
-            if engine == "libstrix"
-            else None,
             "kld_version": protocol if "kld" in phases else None,
             "speed_protocol": {
                 "timing": "client",

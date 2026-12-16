@@ -49,11 +49,16 @@ for engine in VERSIONS:
     protocol = "v2" if engine in V2_ENGINES else "v1"
     if f"{engine} KLD {protocol}" not in plan:
         sys.exit(f"wrong KLD protocol for {engine}")
-    if (
-        engine == "libstrix"
-        and "--kv-cache-dtype=auto" not in plan.split("libstrix KLD v2")[1]
-    ):
-        sys.exit("expected model dtype KV for libstrix quality")
+    if engine == "libstrix" and plan.count("--kv-cache-dtype=auto") != 3:
+        sys.exit("expected model dtype KV across libstrix phases")
+for kv in ("fp8", "auto"):
+    plan = subprocess.check_output(
+        ["scripts/libstrix/benchmark.sh", "needle", "--plan"],
+        env=dict(env, KV=kv),
+        text=True,
+    )
+    if f"--kv-cache-dtype={kv}" not in plan or "--max-model-len=1048576" not in plan:
+        sys.exit(f"unexpected libstrix retrieval profile for {kv}")
 for engine, version, ok in [
     ("gufo", "v1", True),
     ("paoai", "v2", False),
