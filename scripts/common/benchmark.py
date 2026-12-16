@@ -219,6 +219,21 @@ def speed(engine, mode, out, attached):
             raise RuntimeError(f"missing or mismatched speed requests: {path}")
         for r in results:
             count = cached_tokens(r)
+            if engine == "libstrix":
+                ids = (
+                    Path("data/speed", r["case"] + ".ids")
+                    .read_text()
+                    .strip()
+                    .strip(",")
+                )
+                expected = ids.count(",") + 1
+                if r["input_tokens"] != expected or r["output_tokens"] != 128:
+                    raise RuntimeError(f"{r['case']}: incomplete prompt or decode")
+                if (
+                    os.getenv("VERSION", VERSIONS[engine]) == VERSIONS[engine]
+                    and count is None
+                ):
+                    raise RuntimeError(f"{r['case']}: missing cache usage")
             if count:
                 raise RuntimeError(
                     f"{r['case']}: {count} cached tokens in cold speed test"
