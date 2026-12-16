@@ -23,6 +23,7 @@ ROOT = Path(__file__).resolve().parents[2]
 BASE = "http://127.0.0.1:18088"
 PY = sys.executable
 VERSIONS = {
+    "brane": "e0174b09",
     "superroc": "0.26.0",
     "hon6": "7c144af9",
     "gfx1151": "59b7165+4bf73a8a",
@@ -38,6 +39,7 @@ VERSIONS = {
     "fastasfuck": "1.8.0",
 }
 V2_ENGINES = {
+    "brane",
     "hon6",
     "gfx1151",
     "strix-llama",

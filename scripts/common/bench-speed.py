@@ -22,7 +22,7 @@ def request(args, prompt, limit):
         "stream": True,
         "stream_options": {"include_usage": True},
     }
-    if args.engine in ("loom", "fastasfuck", "libosmos"):
+    if args.engine in ("loom", "fastasfuck", "brane", "libosmos"):
         route = "/v1/chat/completions"
         body.update(messages=[{"role": "user", "content": prompt}], top_p=1)
         if args.engine != "libosmos":
