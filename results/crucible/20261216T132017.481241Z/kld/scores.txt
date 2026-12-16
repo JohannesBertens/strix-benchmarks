@@ -1,0 +1,1 @@
+v2 crucible KL 0.047888, top-1 91.01%, 10240 positions over 20 windows
