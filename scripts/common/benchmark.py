@@ -30,7 +30,7 @@ VERSIONS = {
     "libstrix": "0.3.4",
     "libosmos": "0.30.3",
     "llama.cpp": "1.2.0",
-    "paoai": "2.2.0",
+    "paoai": "2.3.0",
     "fastasfuck": "1.8.0",
 }
 V2_ENGINES = {

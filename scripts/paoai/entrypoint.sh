@@ -23,6 +23,8 @@ for arg in "${ENGINE_35B_ARGS[@]}"; do
       if [[ "$mode" == ar ]]; then skip=1; continue; fi ;;
     --parallel) skip=1; continue ;;
     @MODEL@) arg="$model" ;;
+    @KV@) arg=f16 ;;
+    @LZM@) arg=on-direct ;;
     @PLE@) arg="$ple" ;;
     @CTX@) arg="$context" ;;
     @ALIAS@) arg="$alias_name" ;;
@@ -33,7 +35,7 @@ for arg in "${ENGINE_35B_ARGS[@]}"; do
   args+=("$arg")
 done
 args+=(--parallel 4 --kv-unified --kv-unified-per-slot 5000 --no-cache-idle-slots --metrics)
-if [[ "$mode" == ar ]]; then args+=(--spec-type none); fi
+if [[ "$mode" == ar ]]; then args+=(--spec-type none); else args+=(--spec-type draft-mtp --spec-draft-n-max 2 --spec-draft-mtp-vocab 65536 --spec-draft-sampling probabilistic); fi
 printf 'benchmark mode=%s tier=%s context=%s copy-lookup=off\n' "$mode" "$tier" "$context"
 printf 'engine argv:'
 printf ' %q' "$ENGINE_35B_BIN" "${args[@]}"
