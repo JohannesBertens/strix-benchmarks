@@ -31,6 +31,24 @@ edit(
         )
     ],
 )
+# Ciru Super computes sampling extrema during projection. Export the
+# already computed logits without replacing the sampler's fused partials.
+sample = "kernel.launch @flash_next_sample[%count]"
+export = (
+    "@flash_next_sample_extrema[%count](%epoch, %logits, %partials) : [index](buffer, buffer, buffer)",
+    "@flash_next_sample_extrema[%count](%epoch, %logits, %partials, %outputs) : [index](buffer, buffer, buffer, buffer)",
+)
+if (
+    "@flash_next_project_logits_extrema[%count]"
+    in (dst / "program/head.loom").read_text()
+):
+    export = (
+        sample,
+        """%export_scratch = buffer.alloca<global> align(256) %partial_bytes : buffer
+  kernel.launch @flash_next_sample_extrema[%count](%epoch, %logits, %export_scratch, %outputs) : [index](buffer, buffer, buffer, buffer)
+  """
+        + sample,
+    )
 edit(
     "head.loom",
     [
@@ -38,10 +56,7 @@ edit(
             "} launch(%epoch: buffer, %logits: buffer, %partials: buffer) {",
             "} launch(%epoch: buffer, %logits: buffer, %partials: buffer, %export: buffer) {",
         ),
-        (
-            "@flash_next_sample_extrema[%count](%epoch, %logits, %partials) : [index](buffer, buffer, buffer)",
-            "@flash_next_sample_extrema[%count](%epoch, %logits, %partials, %outputs) : [index](buffer, buffer, buffer, buffer)",
-        ),
+        export,
         (
             "      %id = index.cast %candidate : index to i32\n      %key = func.call @sampling_key",
             """      scf.if %live {
