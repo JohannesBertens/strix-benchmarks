@@ -19,8 +19,10 @@ from transformers import Qwen4MoeForConditionalGeneration
 HERE = Path(__file__).resolve().parent
 
 
-def verify_model(root):
-    pin = json.loads((HERE / "checkpoint.json").read_text())
+def verify_model(root, fp8=False):
+    pin = json.loads(
+        (HERE / ("fp8-checkpoint.json" if fp8 else "checkpoint.json")).read_text()
+    )
     for name, digest in pin["files"].items():
         if sha(root / name) != digest:
             raise ValueError(f"checkpoint mismatch: {name}")
@@ -115,7 +117,7 @@ def capture(a, controls=False):
     tok = tokenizers.Tokenizer.from_file(str(TOKENIZER))
     if a.limit:
         docs = docs[: a.limit]
-    pin = verify_model(a.model)
+    pin = verify_model(a.model, a.fp8)
     a.out.mkdir(parents=True, exist_ok=False)
     device = torch.device(a.device)
     manifest = {
@@ -151,8 +153,20 @@ def capture(a, controls=False):
 
     (a.out / "manifest.json").write_text(json.dumps(manifest, indent=2) + "\n")
     torch.manual_seed(0)
-    model, loading = Qwen4MoeForConditionalGeneration.from_pretrained(
-        a.model,
+    if a.fp8:
+        from fp8 import convert
+
+        with tempfile.TemporaryDirectory(dir=a.out) as temp:
+            manifest["reconstruction"] = convert(a.model, Path(temp))
+            model, loading = load(Path(temp), a, device)
+    else:
+        model, loading = load(a.model, a, device)
+    return finish(a, controls, model, loading, device, manifest, docs, teacher, tok)
+
+
+def load(path, a, device):
+    return Qwen4MoeForConditionalGeneration.from_pretrained(
+        path,
         local_files_only=True,
         use_safetensors=True,
         use_kernels=False,
@@ -161,6 +175,9 @@ def capture(a, controls=False):
         attn_implementation=a.attention,
         output_loading_info=True,
     )
+
+
+def finish(a, controls, model, loading, device, manifest, docs, teacher, tok):
     if (
         loading["missing_keys"]
         or loading["mismatched_keys"]
@@ -259,7 +276,12 @@ if __name__ == "__main__":
         action="store_true",
         help="follow a repeat with resident batch, chunk and SDPA controls",
     )
+    p.add_argument(
+        "--fp8", action="store_true", help="run the official FP8 weight control in BF16"
+    )
     a = p.parse_args()
+    if a.fp8 and not (a.v2 and a.teacher):
+        p.error("--fp8 requires --v2 and --teacher")
     controls = vars(a).pop("controls")
     if controls and (
         a.batch != 1

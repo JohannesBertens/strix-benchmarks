@@ -299,3 +299,26 @@ two KL directions for every pair on the teacher's 200 IDs plus tail. It
 counts changes of the full-vocabulary argmax separately, including changes
 where the teacher's margin was at least two nats. Intervals resample windows,
 so they describe sampling uncertainty across text, not variation across runs.
+
+### Official FP8 weight control
+
+Use the original Qwen snapshot pinned in `fp8-checkpoint.json`, with its
+config, index and 33 safetensors files. This run checks every digest. Budget
+about 160 GiB of temporary disk for the converted model and mapped embedding.
+
+```sh
+run=$(date -u +%Y%m%dT%H%M%SZ)
+MODEL=$HOME/models/Qwen/Qwen4-35B-A3B-FP8-96ea0a85-original \
+  scripts/reference/rocm.sh "$run/transformers-fp8" --v2 --fp8 \
+  --teacher /work/data/bf16-v2/teacher.jsonl.gz
+.venv/bin/python scripts/reference/score.py data/bf16-v2/teacher.jsonl.gz \
+  fp8="results/reference/$run/transformers-fp8/raw.jsonl"
+```
+
+This isolates weight quantization. Transformers dequantizes expert matrices
+with their 128×128 block scales, and the PLE table uses its scalar scale.
+The converter restores the BF16 checkpoint's fused expert layout. The
+teacher's BF16 execution, KV, eager attention, batch and input schedule
+are reused. Native FP8 activation quantization and serving kernels are
+outside this control. A difference from a server can also reflect a different
+checkpoint. Compare tensor contents before drawing conclusions about kernels.
