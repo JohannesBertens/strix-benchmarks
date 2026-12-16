@@ -1,0 +1,11 @@
+#!/usr/bin/env bash
+source "$(dirname "$0")/../common/env.sh"
+weights
+bin=.cache/zs-abyss-engine-d573be60/target/release/abyss
+export ABYSS_QWEN4_PREFILL_CHUNK=1024
+if [[ -n ${BENCH_ROWS:-} ]]; then
+ launch "$bin" --engine qwen4 --model "$models/$file" --ctx-size 4096 --no-mtp --ppl "$BENCH_ROWS/windows.txt"
+fi
+spec=--no-mtp
+if [[ $mode == mtp ]];then spec=--mtp;fi
+launch "$bin" serve 127.0.0.1:18088 --engine qwen4 --model "$models/$file" --ctx-size "$ctx" --alias bench "$spec" --max-seqs "$slots"

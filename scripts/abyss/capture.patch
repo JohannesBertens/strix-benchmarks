@@ -1,0 +1,41 @@
+diff --git a/src/bin/abyss.rs b/src/bin/abyss.rs
+index aad8365..8392a57 100644
+--- a/src/bin/abyss.rs
++++ b/src/bin/abyss.rs
+@@ -761,6 +761,17 @@ fn main() {
+                 eprintln!("error reading --ppl file '{}': {}", ppl_path.display(), e);
+                 std::process::exit(1);
+             });
++            if let Ok(base) = std::env::var("BENCH_ROWS") {
++                for line in text.lines() {
++                    let mut fields = line.split_whitespace().map(|s| s.parse::<u32>().unwrap());
++                    let w = fields.next().unwrap();
++                    let ids: Vec<_> = fields.collect();
++                    std::env::set_var("BENCH_LOGITS", format!("{base}/window-{w}.bin"));
++                    let result = engine.eval_perplexity_tokens(&ids, ids.len(), ids.len(), 1).unwrap();
++                    assert_eq!(result.tokens_scored,ids.len()-1);
++                }
++                return;
++            }
+             if let Err(err) = engine.eval_perplexity(&text, eval_ctx, ppl_chunks) {
+                 eprintln!("error computing perplexity: {}", err);
+                 std::process::exit(1);
+diff --git a/src/qwen4_engine/target.rs b/src/qwen4_engine/target.rs
+index 34c38e7..19ef13a 100644
+--- a/src/qwen4_engine/target.rs
++++ b/src/qwen4_engine/target.rs
+@@ -7947,6 +7947,14 @@ impl Qwen4TargetExecutor {
+             stream.sync()?;
+ 
+             let host_logits = self.pinned_logits.as_slice();
++            if let Ok(path) = std::env::var("BENCH_LOGITS") {
++                use std::io::Write;
++                assert_eq!(self.vocab, 248320);
++                let mut out = std::fs::OpenOptions::new().append(true).create(true).open(path).unwrap();
++                let rows = &host_logits[..batch*self.vocab];
++                let bytes = unsafe { std::slice::from_raw_parts(rows.as_ptr().cast::<u8>(), rows.len()*4) };
++                out.write_all(bytes).unwrap();
++            }
+             for b in 0..batch {
+                 let target_tok = tokens[i + b + 1] as usize;
+                 let row = &host_logits[b * self.vocab..(b + 1) * self.vocab];
