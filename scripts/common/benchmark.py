@@ -29,7 +29,7 @@ VERSIONS = {
     "loom": "0.3.0",
     "libstrix": "0.3.4",
     "libosmos": "0.30.3",
-    "llama.cpp": "1.1.1",
+    "llama.cpp": "1.2.0",
     "paoai": "2.2.0",
     "fastasfuck": "1.8.0",
 }
