@@ -1,0 +1,42 @@
+{
+  "gufo": [
+    "results/reference/20261216T064754Z/gufo-q4/projected/raw.jsonl",
+    "results/gufo/20261216T120853.790490Z/kld/raw.jsonl",
+    "results/gufo/20261216T154121.449536Z/kld/raw.jsonl"
+  ],
+  "halogen": [
+    "results/reference/20261215T223117Z/halogen-f64/raw.jsonl",
+    "results/halogen/20261216T121016.902309Z/kld/raw.jsonl",
+    "results/halogen/20261216T154251.110229Z/kld/raw.jsonl"
+  ],
+  "libstrix": [
+    "results/reference/20261216T082023Z/bf16kv/projected/raw.jsonl",
+    "results/libstrix/20261216T121226.702968Z/kld/raw.jsonl",
+    "results/libstrix/20261216T153620.290247Z/kld/raw.jsonl"
+  ],
+  "libosmos": [
+    "results/libosmos/20261216T120651.168814Z/kld/raw.jsonl",
+    "results/libosmos/20261216T154447.616217Z/kld/raw.jsonl",
+    "results/libosmos/20261216T154610.684822Z/kld/raw.jsonl"
+  ],
+  "llama.cpp": [
+    "results/llama.cpp/20261216T122013.189484Z/kld/raw.jsonl",
+    "results/llama.cpp/20261216T154720.977765Z/kld/raw.jsonl",
+    "results/llama.cpp/20261216T154906.933885Z/kld/raw.jsonl"
+  ],
+  "loom": [
+    "results/loom/20261216T140347.196420Z/kld/raw.jsonl",
+    "results/loom/20261216T174433.514428Z/kld/raw.jsonl",
+    "results/loom/20261216T182817.342000Z/kld/raw.jsonl"
+  ],
+  "crucible": [
+    "results/crucible/20261216T132017.481241Z/kld/raw.jsonl",
+    "results/crucible/20261216T162004.851831Z/kld/raw.jsonl",
+    "results/crucible/20261216T170224.874870Z/kld/raw.jsonl"
+  ],
+  "restored-libstrix": [
+    "results/libstrix/20261216T152605.196323Z/kld/raw.jsonl",
+    "results/libstrix/20261216T191140.110864Z/kld/raw.jsonl",
+    "results/libstrix/20261216T191537.957168Z/kld/raw.jsonl"
+  ]
+}

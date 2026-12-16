@@ -65,3 +65,39 @@ UD8 lowered KL by 0.00279 (0.00093 to 0.00466) while target NLL rose.
 The UD8 implementations' paired difference includes zero. Intervals use
 10,000 paired window resamples without multiple-comparison adjustment.
 Avoid ranking near ties or extrapolating these windows to task accuracy.
+
+## Repeatability at fixed settings
+
+All eight profiles produced three byte-identical projected captures per
+profile. Every pair had zero bidirectional KL and zero top-1 changes
+over all 10,240 positions. [Source files in run order](repeat-sources.json)
+are verified against the recorded SHA-256 digests.
+
+- [Crucible](crucible-repeat.json), [Loom](loom-repeat.json), [Gufo Q4](gufo-repeat.json) and [llama.cpp Q4](llama.cpp-repeat.json)
+- [Halogen 1024](halogen-repeat.json) and [libosmos](libosmos-repeat.json)
+- Libstrix FP8 with BF16 KV on the [original](libstrix-repeat.json) and [restored](restored-libstrix-repeat.json) repacks
+
+This tests fresh processes at the same settings. It does not measure
+sensitivity to microbatch size, attention kernels, chunking or changes
+to the precision of the KV cache. The hashes cover projected captures,
+so differences within the unobserved tail could remain.
+
+## Multi-key retrieval
+
+Both [original](../../libstrix/20261216T155021.583181Z/needle/)
+and [restored](../../libstrix/20261216T191944.721854Z/needle/)
+FP8 profiles used BF16 KV, AR and zero cached tokens. Each retrieved
+all nine keys. Each reply continued beyond the requested numbers,
+so neither achieved an exact-format pass. The first three numbers were
+sometimes followed by repetitions. The strict order check scores the
+entire sequence of eight-digit numbers, including duplicates.
+
+| Prompt IDs | Original, first three in order | Restored, first three in order | Strict order, original / restored |
+|---:|---|---|---|
+| 261,120 | Yes | No | No / No |
+| 523,264 | Yes | Yes | Yes / Yes |
+| 1,047,552 | Yes | Yes | No / No |
+
+Each length used one deterministic repeated-filler prompt with keys at
+roughly 10%, 50% and 90% depth. This tests retrieval and formatting.
+One trial per length is insufficient to rank models by retrieval ability.
