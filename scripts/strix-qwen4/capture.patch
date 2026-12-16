@@ -1,0 +1,75 @@
+diff --git a/src/main.cpp b/src/main.cpp
+index 4c6ce2e..9b4604c 100644
+--- a/src/main.cpp
++++ b/src/main.cpp
+@@ -127,6 +127,22 @@ int main(int argc, char** argv) {
+         return 1;
+     }
+ 
++    if (const char *base = std::getenv("BENCH_ROWS")) {
++        std::ifstream in(std::string(base) + "/windows.txt");
++        std::string line;
++        while (std::getline(in, line)) {
++            std::istringstream row(line);
++            int w, id;
++            if (!(row >> w)) return 3;
++            std::vector<int32_t> ids;
++            while (row >> id) ids.push_back(id);
++            if (!row.eof() || ids.size() < 2) return 4;
++            const auto path = std::string(base) + "/window-" + std::to_string(w) + ".bin";
++            setenv("BENCH_LOGITS", path.c_str(), 1);
++            if (engine.eval_perplexity(ids, 6).n_tokens != int(ids.size()) - 1) return 5;
++        }
++        return in.eof() ? 0 : 6;
++    }
+     if (serve_mode) {
+         return strix::run_http_server(engine, srv_opts);
+     }
+diff --git a/src/model/qwen4_engine.hip b/src/model/qwen4_engine.hip
+index b366a3c..6f6e188 100644
+--- a/src/model/qwen4_engine.hip
++++ b/src/model/qwen4_engine.hip
+@@ -1,3 +1,4 @@
++#include <fstream>
+ #include "model/qwen4_engine.h"
+ #include "core/repacker.h"
+ #include "core/iq4.h"
+@@ -2512,6 +2513,13 @@ Qwen4Engine::PplResult Qwen4Engine::eval_perplexity(const std::vector<int32_t>&
+         int32_t len = std::min(chunk_m, N - 1 - off);
+         forward_backbone(tokens.data() + off, len, off, true, false, true, nullptr, nullptr);
+         HIP_CHECK(hipMemcpy(host_logits.data(), buf_logits_, (size_t)len * V * sizeof(float), hipMemcpyDeviceToHost));
++        if (const char *path = std::getenv("BENCH_LOGITS")) {
++            if (V != 248320) std::abort();
++            std::ofstream out(path, std::ios::binary | std::ios::app);
++            out.write(reinterpret_cast<const char*>(host_logits.data()), (size_t)len * V * sizeof(float));
++            out.close();
++            if (!out) std::abort();
++        }
+         for (int32_t m = 0; m < len; ++m) {
+             int32_t target = tokens[off + m + 1];
+             const float* row = host_logits.data() + (size_t)m * V;
+diff --git a/src/server/http_server.cpp b/src/server/http_server.cpp
+index fc2f1b7..49651c0 100644
+--- a/src/server/http_server.cpp
++++ b/src/server/http_server.cpp
+@@ -588,6 +588,11 @@ static std::vector<int32_t> build_qwen4_prompt_ids(
+     std::vector<CheckpointHint>& out_hints)
+ {
+     out_hints.clear();
++    if (std::getenv("BENCH_RAW")) {
++        const auto *messages=req_json.get("messages");
++        if (!messages || messages->arr.size()!=1) return {};
++        return tok.encode(render_msg_content(messages->arr.front().get("content")), true);
++    }
+     // 1. Resolve reasoning_effort / enable_thinking / preserve_thinking
+     const JsonValue* ctk = req_json.get("chat_template_kwargs");
+     auto find_kw = [&](const char* key) -> const JsonValue* {
+@@ -1319,7 +1324,7 @@ static void handle_chat_completions(
+ 
+     auto generated = engine.generate_sampled(
+         prompt_ids, max_tokens, sp, stats, on_token,
+-        /*reuse_prefix=*/true, &cp_hints, should_cancel);
++        /*reuse_prefix=*/false, &cp_hints, should_cancel);
+     (void)generated;
+ 
+     // Flush any remaining buffered bytes

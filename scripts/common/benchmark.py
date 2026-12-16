@@ -23,6 +23,7 @@ ROOT = Path(__file__).resolve().parents[2]
 BASE = "http://127.0.0.1:18088"
 PY = sys.executable
 VERSIONS = {
+    "strix-qwen4": "96959d64",
     "brane": "e0174b09",
     "superroc": "0.26.0",
     "hon6": "7c144af9",
@@ -39,6 +40,7 @@ VERSIONS = {
     "fastasfuck": "1.8.0",
 }
 V2_ENGINES = {
+    "strix-qwen4",
     "brane",
     "hon6",
     "gfx1151",
@@ -712,6 +714,7 @@ def main():
         "llama.cpp",
         "paoai",
         "libstrix",
+        "strix-qwen4",
         "hon6",
         "gfx1151",
         "strix-llama",
