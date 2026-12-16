@@ -33,7 +33,7 @@ VERSIONS = {
     "paoai": "2.2.0",
     "fastasfuck": "1.8.0",
 }
-V2_ENGINES = {"halogen", "libstrix"}
+V2_ENGINES = {"gufo", "halogen", "libstrix"}
 ARCHIVED = {"mbufo": "0.48.0"}
 OFFLINE = {"libosmos", "mbufo", "loom", "halogen"}
 
