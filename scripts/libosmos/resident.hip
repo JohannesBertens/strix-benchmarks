@@ -5,6 +5,8 @@
 #include <cstdint>
 #include <cstdio>
 #include <cstdlib>
+#include <cstring>
+#include <string>
 #include <vector>
 #include "bench_common.h"
 extern "C" {
@@ -16,7 +18,9 @@ extern "C" {
 }
 
 int main(int argc, char **argv) {
-  if (argc != 5 || !gpu_sleep_on_waits()) return 2;
+  const bool full = argc == 6 && std::strcmp(argv[5], "--full") == 0;
+  if ((!full && argc != 5) || !gpu_sleep_on_waits()) return 2;
+  unsigned window = 0;
   const unsigned capacity = std::strtoul(argv[3], nullptr, 10);
   if (capacity < 2 || capacity > 32768) return 2;
   char err[OSMOS_ERR] = {};
@@ -47,6 +51,21 @@ int main(int argc, char **argv) {
       if (std::scanf("%d", &id) != 1 || id < 0 || uint32_t(id) >= vocab) return 2;
     auto *seq = q4x_seq_create(fw, err);
     if (!seq || !q4x_batch(fw, seq, ids.data(), n, 0, err)) return fail("prefill");
+    if (full) {
+      // Preserve all causal logits. Projection and FP64 normalization run on CPU.
+      const std::string path = std::string(argv[4]) + "/window-" + std::to_string(window++) + ".bin";
+      FILE *out = std::fopen(path.c_str(), "wbx");
+      if (!out) return fail("open dump");
+      for (uint32_t pos = 0; pos + 1 < n; ++pos) {
+        const float *row = q4x_logits(fw) + size_t(pos) * vocab;
+        if (hipMemcpy(logits.data(), row, sizeof(float) * vocab, hipMemcpyDeviceToHost) != hipSuccess ||
+            std::fwrite(logits.data(), sizeof(float), vocab, out) != vocab)
+          return fail("dump logits");
+      }
+      if (std::fclose(out)) return fail("close dump");
+      q4x_seq_destroy(seq);
+      continue;
+    }
     // The penultimate row predicts the appended token. Read only that row.
     const float *row = q4x_logits(fw) + size_t(n - 2) * vocab;
     auto rc = hipMemcpy(logits.data(), row, sizeof(float) * vocab, hipMemcpyDeviceToHost);
