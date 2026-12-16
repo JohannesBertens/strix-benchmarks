@@ -30,7 +30,7 @@ def verify_model(root, fp8=False):
 
 
 @torch.inference_mode()
-def forward(model, ids, positions, batch, chunk):
+def forward(model, ids, positions, batch, chunk, *, memory_limit=None):
     """Select rows predicting positions. Replicate identical input to vary batch without padding."""
     cache = None
     stop = max(positions)
@@ -54,6 +54,17 @@ def forward(model, ids, positions, batch, chunk):
             for pos, row in zip(wanted, out.logits[0], strict=True):
                 yield pos, row.float().log_softmax(-1)
         del out
+        if memory_limit is not None:
+            # KV growth changes allocation sizes on every step. Return stale
+            # blocks to the shared host before they displace live CPU pages.
+            reserved = torch.cuda.memory_reserved(x.device)
+            if reserved > memory_limit * 0.9:
+                torch.cuda.empty_cache()
+            if end % 4096 == 0 or end == stop:
+                print(
+                    f"{end}/{stop} IDs, allocated={torch.cuda.memory_allocated(x.device)} reserved={torch.cuda.memory_reserved(x.device)}",
+                    flush=True,
+                )
 
 
 def legacy_row(doc, lp, tok):
@@ -156,6 +167,12 @@ def capture(a, controls=False):
         "status": "started",
     }
 
+    if a.long and device.type == "cuda":
+        total = torch.cuda.get_device_properties(device).total_memory
+        limit = min(88 * 1024**3, int(0.9 * total))
+        torch.cuda.set_per_process_memory_fraction(limit / total, device)
+        manifest["allocator_limit_bytes"] = limit
+
     (a.out / "manifest.json").write_text(json.dumps(manifest, indent=2) + "\n")
     torch.manual_seed(0)
     if a.fp8:
@@ -241,7 +258,12 @@ def write_rows(out, model, docs, teacher, tok, metadata):
         for doc in docs:
             positions = doc["positions"] if settings["v2"] else [len(doc["ids"])]
             for pos, lp in forward(
-                model, doc["ids"], positions, settings["batch"], settings["chunk"]
+                model,
+                doc["ids"],
+                positions,
+                settings["batch"],
+                settings["chunk"],
+                memory_limit=manifest.get("allocator_limit_bytes"),
             ):
                 if settings["v2"]:
                     ref = teacher[doc["w"], pos] if teacher else None

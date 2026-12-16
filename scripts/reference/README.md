@@ -380,3 +380,10 @@ MODE=ar QUANT=fp8-ple-control KV=auto scripts/libstrix/benchmark.sh kld
 
 For the cache comparison rerun with `KV=fp8`. Use the same AR mode and
 engine build for both checkpoint variants.
+
+On Strix Halo the GPU and CPU share physical memory. Long CUDA/ROCm
+captures cap the PyTorch allocator at the smaller of 88 GiB and 90% of
+device memory, release unused blocks above 90% of this cap and log memory
+every 4096 IDs. This leaves space for the host and mapped PLE lookups.
+A process killed before completing all six windows leaves a partial capture.
+The long scorer rejects it. Retry in a fresh directory.
