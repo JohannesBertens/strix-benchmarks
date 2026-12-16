@@ -5,7 +5,7 @@ import fcntl
 import json
 import struct
 import sys
-from contextlib import closing
+from contextlib import closing, nullcontext
 from pathlib import Path
 from types import SimpleNamespace
 
@@ -48,7 +48,7 @@ def halogen(out):
     )
 
 
-def capture(a):
+def capture(a, lock_fd=None):
     docs = inputs(V2)
     teacher = read(a.teacher, docs, True)
     fixture = sha(V2)
@@ -106,7 +106,11 @@ def capture(a):
                 collect(doc, path, info["first_logit"])
         elif a.halogen:
             with (
-                Path("results/.lock").open("a") as lock,
+                (
+                    Path("results/.lock").open("a")
+                    if lock_fd is None
+                    else nullcontext(lock_fd)
+                ) as lock,
                 closing(halogen(a.out)) as driver,
             ):
                 fcntl.flock(lock, fcntl.LOCK_EX | fcntl.LOCK_NB)

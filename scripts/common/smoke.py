@@ -155,6 +155,7 @@ if __name__ == "__main__":
             MODE="ar",
             QUANT="q4",
             TEST_RUN="1",
+            KLD_VERSION="v1",
         )
         proc = subprocess.run(
             ["scripts/llama.cpp/benchmark.sh"],

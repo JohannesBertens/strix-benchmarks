@@ -33,6 +33,7 @@ VERSIONS = {
     "paoai": "2.2.0",
     "fastasfuck": "1.8.0",
 }
+V2_ENGINES = {"halogen"}
 ARCHIVED = {"mbufo": "0.48.0"}
 OFFLINE = {"libosmos", "mbufo", "loom", "halogen"}
 
@@ -657,7 +658,10 @@ def main():
         )
         if os.environ.setdefault("QUANT", choices[0]) not in choices:
             parser.error(f"choose QUANT from {choices}")
-    if engine == "libstrix" and os.environ.setdefault("KV", "fp8") not in ("fp8", "auto"):
+    if engine == "libstrix" and os.environ.setdefault("KV", "fp8") not in (
+        "fp8",
+        "auto",
+    ):
         parser.error("KV must be fp8 or auto")
     if engine == "mbufo" and os.environ.setdefault("KV", "q8") not in ("q8", "k8v4"):
         parser.error("KV must be q8 or k8v4")
@@ -679,8 +683,16 @@ def main():
     ):
         parser.error("unsupported MODE")
     phases = ["speed", "waves", "kld"] if args.phase == "all" else [args.phase]
+    current = os.getenv("VERSION", profiles[engine]) == profiles[engine]
+    supports_v2 = current and engine in V2_ENGINES
+    protocol = os.getenv("KLD_VERSION", "v2" if supports_v2 else "v1")
+    v2 = "kld" in phases and protocol == "v2"
+    if "kld" in phases and protocol not in ("v1", "v2"):
+        parser.error("KLD_VERSION must be v1 or v2")
+    if v2 and not supports_v2:
+        parser.error("no v2 exporter for this engine version")
     if args.attached and (
-        len(phases) > 1 or (engine in OFFLINE and args.phase == "kld")
+        v2 or len(phases) > 1 or (engine in OFFLINE and args.phase == "kld")
     ):
         parser.error("--attached requires one HTTP phase")
     if args.phase == "needle" and engine not in (
@@ -702,6 +714,13 @@ def main():
         parser.error("Crucible retrieval requires native AR")
     if args.plan:
         for phase in phases:
+            if phase == "kld":
+                print(f"{engine} KLD {protocol}", flush=True)
+                if v2:
+                    print("Full logits, 20 windows, 10240 positions, Transformers BF16")
+                    if engine == "libstrix":
+                        run(launcher(engine), phase, env=dict(os.environ, PLAN="1"))
+                    continue
             if phase == "needle" and engine == "crucible":
                 print("crucible-qwen4 gen --ids-file (native retrieval)")
             elif phase == "speed":
@@ -762,6 +781,7 @@ def main():
                 if k in os.environ
             },
             "phases": {},
+            "kld_version": protocol if "kld" in phases else None,
             "speed_protocol": {
                 "timing": "client",
                 "repeats": 1 if args.attached else SPEED_REPEATS,
@@ -790,6 +810,23 @@ def main():
                             )
                         elif phase == "speed":
                             speed(engine, mode, out, args.attached)
+                        elif phase == "kld" and v2:
+                            python = os.getenv(
+                                "KLD_PYTHON", ".cache/kld-env/bin/python"
+                            )
+                            if not Path(python).is_file():
+                                raise RuntimeError(
+                                    "Set KLD_PYTHON to the reference interpreter. See scripts/reference/README.md"
+                                )
+                            run(
+                                python,
+                                "scripts/reference/student.py",
+                                engine,
+                                out,
+                                str(lock.fileno()),
+                                pass_fds=(lock.fileno(),),
+                                env=dict(os.environ, OMP_NUM_THREADS="4"),
+                            )
                         elif phase == "kld" and engine in OFFLINE:
                             unoccupied()
                             students = offline(engine, mode, out)
@@ -808,7 +845,7 @@ def main():
                                     students = collect(engine, mode, out, model)
                                 else:
                                     waves(engine, mode, out, model)
-                        if phase == "kld":
+                        if phase == "kld" and not v2:
                             score(students, out)
                         meta["phases"][phase] = "complete"
                     except (
