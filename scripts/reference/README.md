@@ -5,10 +5,10 @@ The [v2 teacher](../../data/bf16-v2/teacher.jsonl.gz) is a gzip copy of the comp
 ## Managed engine runs
 
 Use the repository's normal `benchmark.sh kld` or `benchmark.sh all` entry points.
-The current full-logit adapters default to v2. FastAsFuck exposes
-only top-k through the benchmark adapters and stays on v1. Older version pins
+The current full-logit adapters default to v2. FastAsFuck and Super Roc expose
+only top-k through the benchmark adapters and use v1. Older version pins
 also default to v1. An unsupported explicit `KLD_VERSION=v2` fails before launch.
-To repeat an older ranking, set `KLD_VERSION=v1` for every engine and match
+To repeat an older ranking, set `KLD_VERSION=v1` on engines with a legacy collector and match
 the historical launch settings, including `KV=fp8` on libstrix. Only v1 HTTP
 collectors support attached KLD.
 
@@ -40,6 +40,9 @@ do not assess draft acceptance or free-running answer quality.
 | Gufo | Build the 0.42.0 probe below. It runs the native target prefill in a new session per window, with the same GGUF selection as the launcher. |
 | libosmos | Rebuild with `scripts/libosmos/build.sh` to enable `--full`. The resident helper keeps weights loaded and creates a new sequence for every window. Cold and equivalence controls apply to v1. |
 | llama.cpp | Supply the matching C++ headers and shared libraries for `LLAMA_SERVER`. The helper compiles with C++17 against the library in the server directory. Set `LLAMA_SRC` when the build lives outside the source tree. |
+| Hon6, Strix-llama, gfx1151 | Build each fork separately. The shared llama.cpp collector compiles against the selected fork's headers and shared library. |
+| Snailbrainx Gufo | Build the patched server and native Gufo probe together. |
+| Brane, Strix-Qwen4, Abyss, ugollm | Native v2 only. Each window starts at position zero. Brane and ugollm replay individual observed IDs. Strix-Qwen4 and Abyss export prefill logits from their perplexity paths. See the [build steps](../../ENGINE-SURVEY.md). |
 | PaoAI | Run `scripts/paoai/build-v2.sh`. The pinned 2.3.0 image supplies the GPU runtime and libllama. The 35B source tag supplies headers for a causal reader with explicit token positions, separate PLE and F16 KV on STRIX 1.0. |
 | Crucible | The pinned Qwen4 CLI exports one next-token logit vector per prefix. Each group of up to 256 jobs shares one load. |
 | Loom | Run `scripts/loom/install.sh` for the single-row helper. It consumes one exact prefix per position and checks the greedy selection. The CROWN package omits unused padding IDs. Every selected ID and target must exist in the native vocabulary. |
