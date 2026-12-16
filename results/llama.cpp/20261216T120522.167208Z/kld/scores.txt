@@ -1,0 +1,1 @@
+v2 llama.cpp KL 0.434761, top-1 76.03%, 10240 positions over 20 windows

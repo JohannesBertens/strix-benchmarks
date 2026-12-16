@@ -1,0 +1,70 @@
+{
+  "engine": "libosmos",
+  "version": "0.29.3",
+  "mode": "ar",
+  "attached": false,
+  "options": {
+    "MODELS": "$HOME/models",
+    "OSMOS_PACK": "$HOME/models/osmos/qwen4-35b-a3b-fp8"
+  },
+  "phases": {
+    "kld": "complete"
+  },
+  "kv_by_phase": null,
+  "kld_version": "v2",
+  "speed_protocol": null,
+  "telemetry": {
+    "start": {
+      "profile": null,
+      "governor": "powersave",
+      "energy_preference": "balance_performance",
+      "power_limits_w": {
+        "stapm": 120.0,
+        "fast_ppt": 160.0,
+        "slow_ppt": 140.0,
+        "apu_slow_ppt": 70.0
+      },
+      "ryzen_smu_pm_table": "0x64020c",
+      "core_temp_limit_c": 98.0
+    },
+    "interval_s": 1,
+    "samples": 123,
+    "kernel": "7.2.10-200.fc44.x86_64",
+    "amdgpu_version": null,
+    "ranges": {
+      "k10temp.hwmon4.temp1_input.Tctl.C": [
+        40.875,
+        85.75
+      ],
+      "amdgpu.hwmon3.temp1_input.edge.C": [
+        38.0,
+        61.0
+      ],
+      "amdgpu.hwmon3.freq1_input.sclk.MHz": [
+        600.0,
+        2055.0
+      ],
+      "amdgpu.hwmon3.power1_input.PPT.W": [
+        11.305,
+        90.751
+      ],
+      "amdgpu.hwmon3.power1_average.PPT.W": [
+        11.305,
+        90.751
+      ]
+    },
+    "end": {
+      "profile": null,
+      "governor": "powersave",
+      "energy_preference": "balance_performance",
+      "power_limits_w": {
+        "stapm": 120.0,
+        "fast_ppt": 160.0,
+        "slow_ppt": 140.0,
+        "apu_slow_ppt": 70.0
+      },
+      "ryzen_smu_pm_table": "0x64020c",
+      "core_temp_limit_c": 98.0
+    }
+  }
+}
