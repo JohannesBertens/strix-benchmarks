@@ -204,7 +204,7 @@ def speed(engine, mode, out, attached):
         names = [r["case"] for r in results]
         if (
             len(set(names)) != len(names)
-            or len(names) != (2 if engine == "libstrix" else 6)
+            or len(names) != 6
             or (groups and names != list(groups))
         ):
             raise RuntimeError(f"missing or mismatched speed requests: {path}")
@@ -246,6 +246,7 @@ def compare_speed(engine, paths):
             meta["options"].get("QUANT"),
             meta["options"].get("PRESET"),
             meta["options"].get("FULL_HEAD"),
+            meta["options"].get("KV", "fp8") if engine == "libstrix" else None,
         )
         if previous is not None and config != previous:
             raise ValueError("speed configurations differ")
@@ -656,6 +657,8 @@ def main():
         )
         if os.environ.setdefault("QUANT", choices[0]) not in choices:
             parser.error(f"choose QUANT from {choices}")
+    if engine == "libstrix" and os.environ.setdefault("KV", "fp8") not in ("fp8", "auto"):
+        parser.error("KV must be fp8 or auto")
     if engine == "mbufo" and os.environ.setdefault("KV", "q8") not in ("q8", "k8v4"):
         parser.error("KV must be q8 or k8v4")
     if engine == "loom":

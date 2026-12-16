@@ -13,6 +13,7 @@ if __name__ == "__main__":
         sys.executable,
         str(client),
         sys.argv[2],
+        "--short",
         "--engine",
         "libstrix",
         "--model",

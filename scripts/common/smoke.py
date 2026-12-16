@@ -121,7 +121,7 @@ def check_clients(root):
                 )
                 assert len(rows(dest / "warmup.jsonl")) == 1
                 samples = rows(dest / "speed.jsonl")
-                assert len(samples) == (2 if engine == "libstrix" else 6)
+                assert len(samples) == 6
                 assert all(row["text"] == "okok" for row in samples)
                 assert [req["max_tokens"] for _, req in server.requests] == [16] + [
                     128

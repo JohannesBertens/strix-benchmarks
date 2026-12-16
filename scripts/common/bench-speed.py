@@ -125,6 +125,7 @@ def main():
     parser.add_argument("--engine", default="raw")
     parser.add_argument("--extra-json", type=json.loads, default="{}")
     parser.add_argument("--repeat", type=int)
+    parser.add_argument("--short", action="store_true", help="only run the 4k cases")
     args = parser.parse_args()
     # Older standalone clients take a JSONL filename and use an attached server.
     standalone = args.repeat is None
@@ -136,7 +137,7 @@ def main():
     )
     if standalone and (measured.exists() or warmup.exists()):
         raise FileExistsError("choose a fresh speed capture path")
-    cases = CASES[:2] if args.engine == "libstrix" else CASES
+    cases = CASES[:2] if args.short else CASES
     for name in ("warmup", *cases):
         warm = name == "warmup"
         prompt = WARMUP if warm else Path("data/speed", name + ".txt").read_text()
