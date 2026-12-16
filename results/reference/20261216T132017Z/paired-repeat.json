@@ -1,0 +1,91 @@
+{
+  "teacher": "e2f09c7605861f8c391937ba2fde0e0bd70e11d46fd45bb3af2f6deb9e7446c4",
+  "student": "8a34cbc0d12d9a9e7999872566cbf7c238cb167c386e909990ed831c2d2114ed",
+  "fixture": "92cc790aa265ba5ab423f2491d590337f314c00b7961a7acfe28c7455feca807",
+  "results": [
+    {
+      "kind": "prose",
+      "prefix": 4096,
+      "mean": 0.0025637536252396103,
+      "positions": 128,
+      "top1": 0.9921875,
+      "decided_total": 63,
+      "decided_flips": 0,
+      "nll": 1.4836669105752947,
+      "median": 0.000987529061348767,
+      "p95": 0.007632138948820789,
+      "p99": 0.03762911961526723,
+      "maximum": 0.04583120085027105
+    },
+    {
+      "kind": "code",
+      "prefix": 4096,
+      "mean": 0.0,
+      "positions": 128,
+      "top1": 1.0,
+      "decided_total": 106,
+      "decided_flips": 0,
+      "nll": 0.20919710662394841,
+      "median": 0.0,
+      "p95": 0.0,
+      "p99": 0.0,
+      "maximum": 0.0
+    },
+    {
+      "kind": "prose",
+      "prefix": 32768,
+      "mean": 0.004551347931046642,
+      "positions": 128,
+      "top1": 0.984375,
+      "decided_total": 66,
+      "decided_flips": 0,
+      "nll": 1.5146732419008835,
+      "median": 0.0012754416021673732,
+      "p95": 0.018701851935711333,
+      "p99": 0.043528885016453675,
+      "maximum": 0.1275291634282489
+    },
+    {
+      "kind": "code",
+      "prefix": 32768,
+      "mean": 0.0012193225165709237,
+      "positions": 128,
+      "top1": 1.0,
+      "decided_total": 107,
+      "decided_flips": 0,
+      "nll": 0.19941945492041668,
+      "median": 6.226359316055324e-05,
+      "p95": 0.008013434518222414,
+      "p99": 0.01673418200325083,
+      "maximum": 0.0196432355741425
+    },
+    {
+      "kind": "prose",
+      "prefix": 131072,
+      "mean": 0.014246894560076141,
+      "positions": 128,
+      "top1": 0.9609375,
+      "decided_total": 64,
+      "decided_flips": 0,
+      "nll": 1.476419644358515,
+      "median": 0.003687569765686416,
+      "p95": 0.06254525548796522,
+      "p99": 0.13762777617063762,
+      "maximum": 0.19925193067814762
+    },
+    {
+      "kind": "code",
+      "prefix": 131072,
+      "mean": 0.0,
+      "positions": 128,
+      "top1": 1.0,
+      "decided_total": 104,
+      "decided_flips": 0,
+      "nll": 0.19117992912930504,
+      "median": 0.0,
+      "p95": 0.0,
+      "p99": 0.0,
+      "maximum": 0.0
+    }
+  ]
+}

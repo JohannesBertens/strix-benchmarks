@@ -112,3 +112,24 @@ The [fresh BF16 repeat](long-repeat-scores.json) changed 9 of 768 top
 choices. [An earlier interrupted run](long-bf16/failure.md) had only
 256 rows and was never scored as a complete capture. Both complete
 teacher runs used the 88 GiB allocator cap and chunk size 256.
+
+## Long-context follow-up with held-out text
+
+Each prefix has 128 teacher-forced predictions on prose and 128 on code.
+The [BF16 teacher](paired-teacher/manifest.json) and [fresh repeat](paired-repeat.json)
+use 256-token chunks. [Halogen 0.23.4](paired-halogen.json) uses 1,024.
+KL is in nats on the teacher's selected IDs plus pooled residual mass.
+Top-1 counts use the independently recorded winning IDs.
+
+| Prefix IDs | Text | BF16 repeat KL | Repeat matches | Halogen KL | Halogen matches |
+|---:|---|---:|---:|---:|---:|
+| 4,096 | prose | 0.002564 | 127/128 | 0.053833 | 116/128 |
+| 4,096 | code | 0.000000 | 128/128 | 0.012402 | 123/128 |
+| 32,768 | prose | 0.004551 | 126/128 | 0.063415 | 118/128 |
+| 32,768 | code | 0.001219 | 128/128 | 0.019307 | 121/128 |
+| 131,072 | prose | 0.014247 | 123/128 | 0.056464 | 119/128 |
+| 131,072 | code | 0.000000 | 128/128 | 0.020605 | 124/128 |
+
+The BF16 repeat changed 8 of 768 top choices and 0 of 510 decided choices.
+Halogen changed 47 of 768 top choices and 1 of 510 decided choices.
+All eight BF16 changes occurred in prose. Each cell covers one continuation, so these results describe sensitivity on these inputs. Use independent documents before drawing conclusions about context length or ranking engines.
