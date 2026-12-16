@@ -1,0 +1,22 @@
+{
+  "expected": 261120,
+  "text": "\n 21961772 14498125 92105853\n 21961772 14498125 ",
+  "first_s": 95.34057554928586,
+  "usage": {
+    "prompt_tokens": 261120,
+    "total_tokens": 261168,
+    "completion_tokens": 48,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    }
+  },
+  "elapsed_s": 96.72086481703445,
+  "found": true,
+  "exact": false,
+  "per_key": {
+    "amber": true,
+    "indigo": true,
+    "silver": true
+  },
+  "ordered": false
+}

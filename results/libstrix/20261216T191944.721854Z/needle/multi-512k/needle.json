@@ -1,0 +1,22 @@
+{
+  "expected": 523264,
+  "text": " 27658428 50130487 38095266\nI need to verify the ordering and values. The user asks for indigo, silver, amber codes",
+  "first_s": 224.36339186504483,
+  "usage": {
+    "prompt_tokens": 523264,
+    "total_tokens": 523312,
+    "completion_tokens": 48,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    }
+  },
+  "elapsed_s": 226.0118126468733,
+  "found": true,
+  "exact": false,
+  "per_key": {
+    "amber": true,
+    "indigo": true,
+    "silver": true
+  },
+  "ordered": true
+}
