@@ -3,6 +3,7 @@
 import os
 import subprocess
 from pathlib import Path
+
 from common.benchmark import write
 from fixtures import sha
 
@@ -18,7 +19,7 @@ def dump(work, docs):
         work,
         "--full",
     ]
-    write(work / "capture.json", dict(worker=sha(worker), capacity=int(args[3])))
+    write(work / "capture.json", {"worker": sha(worker), "capacity": int(args[3])})
     with (work / "ids.txt").open("x+") as stream, (work / "tool.log").open("x") as log:
         for doc in docs:
             ids = doc["ids"]

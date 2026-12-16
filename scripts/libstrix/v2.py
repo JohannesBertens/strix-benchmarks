@@ -64,7 +64,7 @@ def instrument(work):
         raise ValueError("unrecognized vLLM prompt scorer")
     patch = work / "prompt_logprob.py"
     patch.write_text(text.replace(ANCHOR, HOOK + ANCHOR))
-    write(work / "hook.json", dict(original=DIGEST, instrumented=sha(patch)))
+    write(work / "hook.json", {"original": DIGEST, "instrumented": sha(patch)})
 
 
 def dump(work, docs):
@@ -73,14 +73,14 @@ def dump(work, docs):
     with endpoint("libstrix", "kld", work, False) as model:
         for doc in docs:
             w = doc["w"]
-            body = dict(
-                model=model,
-                prompt=doc["ids"],
-                temperature=0,
-                max_tokens=1,
-                prompt_logprobs=1,
-                add_special_tokens=False,
-            )
+            body = {
+                "model": model,
+                "prompt": doc["ids"],
+                "temperature": 0,
+                "max_tokens": 1,
+                "prompt_logprobs": 1,
+                "add_special_tokens": False,
+            }
             req = urllib.request.Request(
                 BASE + "/v1/completions",
                 json.dumps(body).encode(),

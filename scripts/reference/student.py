@@ -1,6 +1,7 @@
 """Managed v2 capture. The common runner passes its open benchmark lock."""
 
 import fcntl
+import importlib.util
 import json
 import os
 import struct
@@ -13,42 +14,60 @@ from fixtures import V2, inputs, sha
 from native import capture
 from score import VOCAB, compare, read
 from selected import project
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+from common.benchmark import V2_ENGINES, unoccupied, write
 from reference.verify import verify
-from common.benchmark import unoccupied, write
 
 TEACHER = Path("data/bf16-v2/teacher.jsonl.gz")
 
 
-def prefix_rows(engine, work, docs, dest):
+def prefix_logits(path, loom):
+    """Read the exact model vocabulary. Loom may omit unused padding IDs."""
+    size = path.stat().st_size
+    header = 32 if loom else 0
+    width = (size - header) // 4
+    if width not in (248077, VOCAB) or size != header + 4 * width:
+        raise ValueError(f"{path}: unexpected logit width")
+    if loom:
+        with path.open("rb") as f:
+            if f.read(header) != struct.pack("<8sII16x", b"mbuflgt1", width, 1):
+                raise ValueError(f"{path}: invalid Loom header")
+    return torch.from_file(str(path), size=size // 4, dtype=torch.float32)[
+        header // 4 :
+    ]
+
+
+def prefix_rows(engine, work, docs, dest, teacher):
     """Loom and Crucible expose one distribution per independent prefix."""
-    teacher = read(TEACHER, docs, True)
     fixture = sha(V2)
     index = 0
     with dest.open("x", buffering=1) as stream:
         for doc in docs:
             for pos in doc["positions"]:
                 path = work / "rows" / f"{index}.bin"
-                size = path.stat().st_size
-                header = 32 if engine == "loom" else 0
-                width = (size - header) // 4
-                if width not in (248077, VOCAB) or size != header + 4 * width:
-                    raise ValueError(f"{path}: unexpected logit width")
-                if header:
-                    with path.open("rb") as f:
-                        if f.read(header) != struct.pack(
-                            "<8sII16x", b"mbuflgt1", width, 1
-                        ):
-                            raise ValueError(f"{path}: invalid Loom header")
-                logits = torch.from_file(str(path), size=size // 4)[header // 4 :]
+                logits = prefix_logits(path, engine == "loom")
                 t = teacher[doc["w"], pos]
-                if max(*t["ids"], doc["ids"][pos]) >= width:
+                if max(*t["ids"], doc["ids"][pos]) >= len(logits):
                     raise ValueError(f"{path}: teacher ID outside vocabulary")
-                # Some engines omit the unused padding at the end of the vocabulary.
                 lp = logits.double().log_softmax(0)
-                lp = torch.nn.functional.pad(lp, (0, VOCAB - width), value=-torch.inf)
+                lp = torch.nn.functional.pad(
+                    lp, (0, VOCAB - len(logits)), value=-torch.inf
+                )
                 row = project(doc, pos, lp, fixture, t)
                 print(json.dumps(row, allow_nan=False), file=stream)
                 index += 1
+
+
+def exporter_for(engine):
+    if engine not in V2_ENGINES or engine == "halogen":
+        raise ValueError(f"no external exporter for {engine}")
+    spec = importlib.util.spec_from_file_location(
+        "exporter", Path("scripts") / engine / "v2.py"
+    )
+    exporter = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(exporter)
+    return exporter
 
 
 def main(engine, out, lock):
@@ -58,21 +77,18 @@ def main(engine, out, lock):
     unoccupied()
     verify()
     docs = inputs(V2)
+    expected = sum(len(doc["positions"]) for doc in docs)
+    write(
+        out / "coverage.json", {engine: {"expected": expected, "status": "incomplete"}}
+    )
     work = out / "work"
     raw = out / "raw.jsonl"
     if engine != "halogen":
         work.mkdir()
-        # Load the engine-specific exporter only for this run.
-        import importlib.util
-
-        spec = importlib.util.spec_from_file_location(
-            "exporter", Path("scripts") / engine / "v2.py"
-        )
-        exporter = importlib.util.module_from_spec(spec)
-        spec.loader.exec_module(exporter)
+        exporter = exporter_for(engine)
         exporter.dump(work, docs)
     if engine in ("loom", "crucible"):
-        prefix_rows(engine, work, docs, raw)
+        prefix_rows(engine, work, docs, raw, read(TEACHER, docs, True))
     else:
         capture(
             SimpleNamespace(
@@ -94,16 +110,25 @@ def main(engine, out, lock):
     write(
         out / "coverage.json",
         {
-            engine: dict(
-                expected=10240,
-                observed=n,
-                usable=n,
-                matched=n,
-                reference=10240,
-                errors=0,
-            )
+            engine: {
+                "expected": expected,
+                "observed": n,
+                "usable": n,
+                "matched": n,
+                "reference": expected,
+                "errors": 0,
+            }
         },
     )
+    result["capture"] = {
+        "engine": engine,
+        "method": "independent prefixes"
+        if engine in ("loom", "crucible")
+        else "causal windows",
+        "model": "target",
+        "mode": os.environ["MODE"] if engine in ("loom", "libstrix") else "ar",
+        "student_sha256": sha(raw),
+    }
     write(out / "scores.json", result)
     summary = f"v2 {engine} KL {score['mean']:.6f}, top-1 {score['top1']:.2%}, {n} positions over {score['windows']} windows"
     (out / "scores.txt").write_text(summary + "\n")

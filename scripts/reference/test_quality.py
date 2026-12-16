@@ -2,6 +2,7 @@
 
 import json
 import math
+import struct
 import tempfile
 import unittest
 from pathlib import Path
@@ -12,6 +13,7 @@ from generate import forward, map_ple
 from native import project_dump
 from score import VOCAB, kl, read, score
 from selected import project
+from student import exporter_for, prefix_rows
 from transformers import Qwen4MoeConfig, Qwen4MoeForConditionalGeneration
 
 
@@ -23,6 +25,39 @@ class Quality(unittest.TestCase):
         cls.digest = sha(V2)
         cls.lp = torch.zeros(VOCAB).log_softmax(0)
         cls.teacher = project(cls.doc, 1, cls.lp, cls.digest)
+
+    def test_managed_exporters(self):
+        for engine in ("libosmos", "libstrix", "gufo", "llama.cpp", "loom", "crucible"):
+            self.assertTrue(callable(exporter_for(engine).dump))
+        with self.assertRaises(ValueError):
+            exporter_for("paoai")
+
+    def test_independent_prefixes(self):
+        doc = {"w": 1, "positions": [1, 3], "ids": [2, 1, 7, 9]}
+        teacher = {
+            (1, p): project(doc, p, self.lp, self.digest) for p in doc["positions"]
+        }
+        for engine, width in [("loom", 248077), ("crucible", VOCAB)]:
+            with tempfile.TemporaryDirectory() as d:
+                work = Path(d)
+                (work / "rows").mkdir()
+                for i, target in enumerate([1, 9]):
+                    x = torch.zeros(width)
+                    x[target] = 2
+                    with (work / "rows" / f"{i}.bin").open("xb") as f:
+                        if engine == "loom":
+                            f.write(struct.pack("<8sII16x", b"mbuflgt1", width, 1))
+                        x.numpy().tofile(f)
+                raw = work / "raw.jsonl"
+                prefix_rows(engine, work, [doc], raw, teacher)
+                rows = read(raw, [doc])
+                self.assertEqual([r["top1"] for r in rows.values()], [1, 9])
+                self.assertAlmostEqual(
+                    rows[1, 1]["target_lp"], 2 - math.log(width - 1 + math.exp(2))
+                )
+                (work / "rows/0.bin").write_bytes(b"bad")
+                with self.assertRaises(ValueError):
+                    prefix_rows(engine, work, [doc], work / "bad", teacher)
 
     def test_mapped_ple(self):
         module = torch.nn.Module()

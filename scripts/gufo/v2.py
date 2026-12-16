@@ -4,6 +4,7 @@ import os
 import struct
 import subprocess
 from pathlib import Path
+
 from common.benchmark import write
 from fixtures import sha
 
@@ -41,13 +42,13 @@ def dump(work, docs):
     ]
     write(
         work / "capture.json",
-        dict(
-            probe=sha(probe),
-            image=image,
-            args=args,
-            mode="ar",
-            inputs=sha(work / "inputs.bin"),
-        ),
+        {
+            "probe": sha(probe),
+            "image": image,
+            "args": args,
+            "mode": "ar",
+            "inputs": sha(work / "inputs.bin"),
+        },
     )
     with (work / "tool.log").open("w") as log:
         subprocess.run(

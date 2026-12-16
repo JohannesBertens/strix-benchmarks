@@ -40,11 +40,11 @@ def dump(work, docs):
                     ]
                     print(
                         json.dumps(
-                            dict(
-                                args=args,
-                                stdout=str(rows / f"{index}.out"),
-                                stderr=str(rows / f"{index}.err"),
-                            )
+                            {
+                                "args": args,
+                                "stdout": str(rows / f"{index}.out"),
+                                "stderr": str(rows / f"{index}.err"),
+                            }
                         ),
                         file=stream,
                     )

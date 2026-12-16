@@ -4,6 +4,7 @@ import os
 import shlex
 import subprocess
 from pathlib import Path
+
 from common.benchmark import write
 from fixtures import sha
 
@@ -41,11 +42,11 @@ def dump(work, docs):
     build(server, helper)
     write(
         work / "capture.json",
-        dict(
-            model=Path(model).name,
-            library=sha(server.parent / "libllama.so"),
-            binary=sha(helper),
-        ),
+        {
+            "model": Path(model).name,
+            "library": sha(server.parent / "libllama.so"),
+            "binary": sha(helper),
+        },
     )
     with (work / "ids.txt").open("x+") as stream, (work / "tool.log").open("x") as log:
         for doc in docs:
