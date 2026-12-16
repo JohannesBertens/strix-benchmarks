@@ -10,10 +10,10 @@ This project measures how quickly nine active inference engines run Qwen4-35B-A3
 |---|---|---|
 | How fast is one request? | Prompt processing and generation in tokens per second for prose and code | `speed/summary.json` |
 | How well does the server handle simultaneous requests? | Aggregate decode, end-to-end throughput, time to first token and observed overlap | `waves/scores.jsonl` |
-| How close are predictions to BF16? | Top-20 KL divergence, top-choice agreement and high-confidence disagreements | `kld/scores.txt` and `kld/coverage.json` |
+| How close are predictions to BF16? | Protocol-specific KL divergence, top-choice agreement and high-confidence disagreements | `kld/scores.txt` and `kld/coverage.json` |
 | Can it retrieve a key buried in a long prompt? | Time to first text and whether the answer contains only the requested key | `needle/needle.json` |
 
-Start with `results/<engine>/<UTC timestamp>/run.json`. Check the model, quantization, mode, slot count, prompt cache usage and completed phases before comparing runs. Higher throughput is better. Lower latency and divergence are better. The BF16 repeat measures how much the reference itself changes with microbatch size. This quality test covers the next token, so it cannot establish the correctness of a whole answer.
+Start with `results/<engine>/<UTC timestamp>/run.json`. Check the model, quantization, mode, slot count, prompt cache usage and completed phases before comparing runs. Higher throughput is better. Lower latency and divergence are better. Check the KLD version before comparing scores. The v2 BF16 controls measure identical-run repeatability and sensitivity to execution changes. This quality test covers the next token, so it cannot establish the correctness of a whole answer.
 
 The [engine profiles](#engine-profiles) describe the launchers in `scripts/`. The [data guide](#data-and-results) explains the fixed inputs in `data/` and the evidence under `results/`.
 
@@ -28,8 +28,10 @@ python3 -m venv .venv
 .venv/bin/python -m pip install -r requirements.txt
 .venv/bin/python scripts/common/verify.py
 scripts/gufo/benchmark.sh --plan
-MODE=mtp QUANT=q4 scripts/gufo/benchmark.sh all
+MODE=mtp QUANT=q4 scripts/gufo/benchmark.sh speed
 ```
+
+Before running `all` or `kld`, follow the [quality setup by engine](scripts/reference/README.md#managed-engine-runs). Full-logit adapters require the separate reference Python environment and their native capture tools.
 
 Reserve the GPU before a real run. The scripts leave production services alone. Managed runs require port 18088 to be free and take a lock under `results/`. A different service on another port can still consume GPU memory.
 
@@ -101,9 +103,9 @@ Check for `cached: 0` on all six speed rows and `cached_tokens: 0` with `cache_u
 
 ### Offline scoring and retrieval
 
-For libosmos KLD, `scripts/libosmos/build.sh` builds a resident worker that loads the model once. Each prefix gets a new sequence with no shared KV state. The worker reads only the target position and preserves the standalone tool’s log-probability format. The runner uses the slower standalone CLI if the worker is absent or `OSMOS_COLD=1` is set. Set `OSMOS_VALIDATE=1` to compare the first and longest prefixes against the standalone CLI automatically. For a larger set of controls, set `OSMOS_CHECK_REFS` to a standalone capture’s `kld/work/ref` directory. Every matching control must be byte-identical before scoring begins. The check saves hashes in `kld/equivalence.json`.
+For legacy libosmos KLD (`KLD_VERSION=v1`), `scripts/libosmos/build.sh` builds a resident worker that loads the model once. Each prefix gets a new sequence with no shared KV state. The worker reads only the target position and preserves the standalone tool’s log-probability format. The runner uses the slower standalone CLI if the worker is absent or `OSMOS_COLD=1` is set. Set `OSMOS_VALIDATE=1` to compare the first and longest prefixes against the standalone CLI automatically. For a larger set of controls, set `OSMOS_CHECK_REFS` to a standalone capture’s `kld/work/ref` directory. Every matching control must be byte-identical before scoring begins. The check saves hashes in `kld/equivalence.json`.
 
-The separate `needle` phase repeats the 1,048,032-token lookup from `data/retrieval/` on Gufo, Halogen, PaoAI, FastAsFuck, libosmos, Loom or native Crucible AR. Run it explicitly, for example `MODE=mtp scripts/halogen/benchmark.sh needle`. Inspect `needle/needle.json` for both retrieval and exact-answer success.
+The separate `needle` phase repeats the 1,048,032-token lookup from `data/retrieval/` on Gufo, Halogen, PaoAI, FastAsFuck, libosmos, libstrix, Loom or native Crucible AR. Run it explicitly, for example `MODE=mtp scripts/halogen/benchmark.sh needle`. Inspect `needle/needle.json` for both retrieval and exact-answer success.
 
 Each `archive/` holds older release or package launchers where a prior recipe was available. They reuse the current measurement code and select historical images, model folders or binaries. Old assets must still be installed. An archived profile does not guarantee bit-for-bit reproduction of historical defaults. The archive is empty for llama.cpp.
 
@@ -113,11 +115,11 @@ Each `archive/` holds older release or package launchers where a prior recipe wa
 
 ## Data and results
 
-- `data/speed/` contains the six cold prose and code fixtures and their token IDs. Speed requests generate up to 128 tokens. The 8k libstrix profile uses only the two short prompts.
+- `data/speed/` contains the six cold prose and code fixtures and their token IDs. Speed requests generate up to 128 tokens. All active engines run the six fixtures. Tier labels are approximate. The longest code prompt contains 175,533 Qwen tokens.
 - HTTP speed runs fail if any response reports cached prompt tokens. The runner preserves `speed/speed.jsonl` and records the error in `run.json`. Check the cache settings and retry only `speed`. In successful summaries, `cached: 0` means every repeat reported zero cache hits. A null or missing value means at least one repeat did not report cache use.
 - `data/waves/` contains four prompts and expected token counts for eight waves at 2, 4, 8 and 16 clients. Each request generates up to 512 tokens. Inspect peak overlap before comparing queued and fully parallel runs. In `waves/scores.jsonl`, each concurrency level reports the number of requests with cache hits (`cached_requests`), the number missing cache counts (`cache_unreported`) and the total reused prompt tokens (`cached_tokens`). The total is null if any request lacks a count. Waves with cache hits remain valid for comparisons with equivalent cache use.
-- [KLD v2](scripts/reference/README.md) is opt-in. The [Transformers BF16 teacher](data/bf16-v2/manifest.json) covers 10,240 teacher-forced targets from 20 tokenized windows. It uses a shared partition of 200 token IDs and the residual probability. Existing engine launchers and historical rankings use v1. Compare scores only within a version.
+- [KLD v2](scripts/reference/README.md) is the default for current Crucible, Gufo, Halogen, libosmos, libstrix, llama.cpp and Loom. The [Transformers BF16 teacher](data/bf16-v2/manifest.json) covers 10,240 teacher-forced targets from 20 tokenized windows. It uses a shared partition of 200 token IDs and the residual probability. PaoAI and FastAsFuck retain v1. Use `KLD_VERSION=v1` for a common historical comparison. Keep the two protocols in separate rankings.
 - `data/quality.jsonl` contains 1,180 WikiText prefixes, token IDs, and held-out text. `data/bf16/` holds the [llama.cpp b13193 BF16 teacher and microbatch repeat](scripts/reference/README.md), each with up to 200 token probabilities per position. The reference has 1,179 usable positions. `data/halogen-http.jsonl` is a historical cross-check used by the native driver. The local tokenizer and SHA-256 manifest make the inputs verifiable.
-- `results/<engine>/<UTC timestamp>/` contains run.json and phase subfolders. Look for speed/summary.json, waves/scores.jsonl and kld/scores.json. The latter reports a directional top-20 KL approximation in nats, agreement, flips and confidence intervals. Check coverage.json before comparing partial captures. The validation requires all 1,180 responses and a distribution on every one of the 1,179 usable teacher positions. The scorer supports additional high-k estimates when available. Single-token KL measures the target distribution, including on draft-enabled configurations.
-- Halogen measures both chunk sizes 8 and 1,024. Halogen’s offline run can take about two hours. Loom exports native logits. Intermediate dumps can consume multiple GB. Git keeps raw JSONL, summaries and other evidence visible. Binary dumps, launch logs and temporary model copies are ignored. Maintainers check for local paths and private data before publishing.
+- `results/<engine>/<UTC timestamp>/` contains run.json and phase subfolders. Look for speed/summary.json, waves/scores.jsonl and kld/scores.json. For v2 the score includes teacher-to-student KL, top-1 agreement, confident flips, target NLL and per-window values. For v1 it reports a directional top-20 KL approximation in nats, agreement, flips and confidence intervals. Check coverage.json before comparing partial captures. The v1 validation requires all 1,180 responses and a distribution on every one of the 1,179 usable teacher positions. The scorer supports additional high-k estimates when available. Single-token KL measures the target distribution, including on draft-enabled configurations.
+- Halogen uses chunk 1,024 for v2 and measures both 8 and 1,024 for v1. Halogen’s offline run can take about two hours. Loom exports native logits. Intermediate dumps can consume multiple GB. Git keeps raw JSONL, summaries and other evidence visible. Binary dumps, launch logs and temporary model copies are ignored. Maintainers check for local paths and private data before publishing.
 - A failed phase records its error in run.json. The runner tries the remaining phases and returns a nonzero exit status for a failed or incomplete run. The CPU-only `.venv/bin/python scripts/common/smoke.py` exercises the HTTP pipeline with a simulated server and writes only under `results/simulation/`. It requires port 18088 to be free.

@@ -1,6 +1,68 @@
 # Quality reference
 
-The opt-in [v2 teacher](../../data/bf16-v2/teacher.jsonl.gz) is a gzip copy of the complete Transformers capture. Its [manifest](../../data/bf16-v2/manifest.json) records the model revision, shard hashes, generator commit, runtime and uncompressed SHA-256. Use `data/bf16-v2/teacher.jsonl.gz` directly as the teacher argument to score.py or native.py. The regular engine launchers retain v1.
+The [v2 teacher](../../data/bf16-v2/teacher.jsonl.gz) is a gzip copy of the complete Transformers capture. Its [manifest](../../data/bf16-v2/manifest.json) records the model revision, shard hashes, generator commit, runtime and uncompressed SHA-256. Use `data/bf16-v2/teacher.jsonl.gz` directly as the teacher argument to score.py or native.py.
+
+## Managed engine runs
+
+Use the repository's normal `benchmark.sh kld` or `benchmark.sh all` entry points.
+The current full-logit adapters default to v2. PaoAI and FastAsFuck expose
+only top-k through the benchmark adapters and stay on v1. Older version pins
+also default to v1. An unsupported explicit `KLD_VERSION=v2` fails before launch.
+To repeat an older ranking, set `KLD_VERSION=v1` for every engine and match
+the historical launch settings, including `KV=fp8` on libstrix. Only v1 HTTP
+collectors support attached KLD.
+
+Install the reference environment once. The root virtual environment still
+runs the common driver. Set `KLD_PYTHON` to an absolute interpreter path if
+the reference environment is elsewhere.
+
+```bash
+uv venv --python 3.12 .cache/kld-env
+uv pip install --python .cache/kld-env/bin/python -r scripts/reference/requirements.txt
+.cache/kld-env/bin/python scripts/reference/test_quality.py
+MODE=ar scripts/libstrix/benchmark.sh kld --plan
+MODE=ar scripts/libstrix/benchmark.sh kld
+```
+
+Allow about 20 GB per capture for local logits. Use a fresh run directory
+for each experiment. The driver holds the benchmark lock through export,
+projection and scoring. It verifies the frozen teacher before export, scores
+all 10,240 positions or fails, and records the protocol in `run.json`.
+Inspect `kld/coverage.json`, `kld/scores.json` and `kld/raw.jsonl`. Keep
+`work/` private. Native target-model passes run in AR, even for a speed
+configuration using drafting. Loom retains its package preset. These scores
+do not assess draft acceptance or free-running answer quality.
+
+| Engine | v2 export and prerequisites |
+|---|---|
+| libstrix | The pinned 0.3.4 image provides the prompt scorer. The adapter verifies its source hash and mounts a temporary copy that also saves the logits. Each request must have the exact IDs and zero reused tokens. All top choices and target log probabilities are cross-checked against the HTTP response. |
+| Halogen | One native ppl pass per window at chunk 1,024. The original v1 chunk comparison remains available. |
+| Gufo | Build the 0.42.0 probe below. It runs the native target prefill in a new session per window, with the same GGUF selection as the launcher. |
+| libosmos | Rebuild with `scripts/libosmos/build.sh` to enable `--full`. The resident helper keeps weights loaded and creates a new sequence for every window. Cold and equivalence controls apply to v1. |
+| llama.cpp | Supply the matching C++ headers and shared libraries for `LLAMA_SERVER`. The helper compiles with C++17 against the library in the server directory. Set `LLAMA_SRC` when the build lives outside the source tree. |
+| Crucible | The pinned Qwen4 CLI exports one next-token logit vector per prefix. Each group of up to 256 jobs shares one load. |
+| Loom | Run `scripts/loom/install.sh` for the single-row helper. It consumes one exact prefix per position and checks the greedy selection. The CROWN package omits unused padding IDs. Every selected ID and target must exist in the native vocabulary. |
+
+Crucible and Loom need 10,240 independent prefills. Their KLD runs can take
+considerably longer than the 20 full-window passes used elsewhere.
+Use the same teacher digest and compare like execution settings. The
+repeatability limits below still apply.
+
+### Gufo probe setup
+
+The pinned Gufo checkout can be shared with Loom. Set `GUFO_SRC` to use
+another checkout containing commit `4c07096a292d2ae55860fab8996bac94c3f8f513`.
+The build exports a separate source tree, uses the host Cargo toolchain
+and compiles the HIP probe in the existing Fedora ROCm build image. The
+image contains build tools only. No archived inference engine runs.
+Set `GUFO_BUILD_IMAGE` at build and measurement time to override the tag.
+
+```bash
+git clone --depth 1 --branch v0.42.0 https://github.com/gufo-org/gufo .cache/gufo-0.42.0
+podman build -t localhost/mbufo-build:1213 scripts/mbufo/archive/0.48.0
+scripts/gufo/build-v2.sh
+QUANT=q4 scripts/gufo/benchmark.sh kld
+```
 
 ## How stable is v2?
 
