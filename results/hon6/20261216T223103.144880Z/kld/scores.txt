@@ -1,0 +1,1 @@
+v2 hon6 KL 0.051580, top-1 91.18%, 10240 positions over 20 windows
