@@ -1,0 +1,91 @@
+{
+  "teacher": "46805b77bbd61a22140fe77a9db14874ce1dc32c2c65c87c21b47999b16b8b6b",
+  "student": "0cdb23886db552de11a451c1057fd0b4ebb6f6651d4f2276bb4422b9b00dd117",
+  "fixture": "e12626e78d2dca42ed1debdd64e41a7de8407f2871da07c386a88af402620a92",
+  "results": [
+    {
+      "kind": "prose",
+      "prefix": 4096,
+      "mean": 0.00438528032901007,
+      "positions": 128,
+      "top1": 0.96875,
+      "decided_total": 68,
+      "decided_flips": 0,
+      "nll": 1.827196027454533,
+      "median": 0.0004429069906529891,
+      "p95": 0.018956129064088244,
+      "p99": 0.03120025063246833,
+      "maximum": 0.07049655098853524
+    },
+    {
+      "kind": "code",
+      "prefix": 4096,
+      "mean": 0.0,
+      "positions": 128,
+      "top1": 1.0,
+      "decided_total": 53,
+      "decided_flips": 0,
+      "nll": 1.8462941099874002,
+      "median": 0.0,
+      "p95": 0.0,
+      "p99": 0.0,
+      "maximum": 0.0
+    },
+    {
+      "kind": "prose",
+      "prefix": 32768,
+      "mean": 0.0,
+      "positions": 128,
+      "top1": 1.0,
+      "decided_total": 69,
+      "decided_flips": 0,
+      "nll": 1.8604353902940012,
+      "median": 0.0,
+      "p95": 0.0,
+      "p99": 0.0,
+      "maximum": 0.0
+    },
+    {
+      "kind": "code",
+      "prefix": 32768,
+      "mean": 0.00028781310095359107,
+      "positions": 128,
+      "top1": 0.9921875,
+      "decided_total": 58,
+      "decided_flips": 0,
+      "nll": 1.8260480140571973,
+      "median": 3.889770260484395e-05,
+      "p95": 0.0016141503513555824,
+      "p99": 0.001898134619965686,
+      "maximum": 0.003009760677042139
+    },
+    {
+      "kind": "prose",
+      "prefix": 131072,
+      "mean": 0.00014844280152488776,
+      "positions": 128,
+      "top1": 0.9921875,
+      "decided_total": 122,
+      "decided_flips": 0,
+      "nll": 0.14876668132177095,
+      "median": 1.0565028903114046e-07,
+      "p95": 0.0004135692118970555,
+      "p99": 0.002391642406448406,
+      "maximum": 0.00970348006385693
+    },
+    {
+      "kind": "code",
+      "prefix": 131072,
+      "mean": 0.002160692969704318,
+      "positions": 128,
+      "top1": 0.9765625,
+      "decided_total": 59,
+      "decided_flips": 0,
+      "nll": 1.9061199518487597,
+      "median": 0.0004636649745817078,
+      "p95": 0.00537337459958041,
+      "p99": 0.017629380973642726,
+      "maximum": 0.11855080873057677
+    }
+  ]
+}

@@ -101,3 +101,14 @@ entire sequence of eight-digit numbers, including duplicates.
 Each length used one deterministic repeated-filler prompt with keys at
 roughly 10%, 50% and 90% depth. This tests retrieval and formatting.
 One trial per length is insufficient to rank models by retrieval ability.
+
+## Superseded long-context pilot
+
+The [pilot](long-scores.json) used the final 128 IDs of each speed
+fixture body. These included the benchmark instructions. In 128K prose,
+an earlier 128-ID segment matched 107 positions, including a repeated
+essay instruction. Exclude these pilot scores from engine comparisons.
+The [fresh BF16 repeat](long-repeat-scores.json) changed 9 of 768 top
+choices. [An earlier interrupted run](long-bf16/failure.md) had only
+256 rows and was never scored as a complete capture. Both complete
+teacher runs used the 88 GiB allocator cap and chunk size 256.
