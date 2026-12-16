@@ -75,7 +75,7 @@ The default mode is `ar`. All profiles also accept `MODE=mtp`. Gufo, Crucible an
 | [gufo](scripts/gufo/) | 0.42.0 | Podman. `QUANT=q4` or `q8` under `unsloth-400b9113`, or `ud8` under `unsloth/Qwen4-35B-A3B-GGUF`. DFlash2 uses `gufo-dflash2`. |
 | [crucible](scripts/crucible/) | 0.44.25 | Run `scripts/crucible/install.sh` for a checksum-verified server and the native Qwen4 CLI compiled from the matching source tag, or set `CRUCIBLE_BIN` to their directory. Set `CRUCIBLE_MODEL` for a different EXL3 package. Speed uses the HTTP server. `FULL_HEAD=1` selects the full MTP head for speed. |
 | [halogen](scripts/halogen/) | 0.23.4 | MTP uses the image’s default prompt lookup. Earlier measurements with `HALOGEN_PLD=0` used different drafting settings. HT4 with v2 drafter, n-gram table and tokenizer under `$HOME/halogen-models-qwen4` or `HALOGEN_MODELS`. Pull `ghcr.io/peonist-ai/halogen-flash-server:0.23.4` before offline KLD. Use `SLOTS=8` or `16` for waves. |
-| [libstrix](scripts/libstrix/) | vLLM 0.3.4 | Resident PLE, FP8 KV, 8,192 context. `QUANT=fp8` uses Qwen FP8 MTP1207, `int4` uses asf0 GPTQ with W4 rescore. MTP uses depth two. |
+| [libstrix](scripts/libstrix/) | vLLM 0.3.4 | Resident PLE. `KV=auto` uses model-dtype KV (BF16 on Qwen FP8). Set `KV=fp8` for the FP8 cache control. Context is 262,144 for speed, 8,192 for waves and KLD, and 1,048,576 for retrieval. `QUANT=fp8` uses Qwen FP8 MTP1207, `int4` uses asf0 GPTQ with W4 rescore. MTP uses depth two. |
 | [llama.cpp](scripts/llama.cpp/) | v1.1.1 | HIP `LLAMA_SERVER`, default `$HOME/llama.cpp-vanilla/build-hip/bin/llama-server`. Same GGUF choices as Gufo. |
 | [paoai](scripts/paoai/) | 2.2.0 | Pinned engine image, STRIX 1.0 weights, Q4 or Q8 GGUF with separate PLE table under `PaoAI/Qwen4-35B-A3B-PaoAI-STRIX-GGUF`. Four slots for waves. |
 | [fastasfuck](scripts/fastasfuck/) | 1.8.0 | Strixite fork. Native q5ht4 pack under `Cheblan/faf-1207`. Eight slots. KLD sends saved token IDs and flushes slot reuse. |
@@ -106,6 +106,15 @@ Check for `cached: 0` on all six speed rows and `cached_tokens: 0` with `cache_u
 For legacy libosmos KLD (`KLD_VERSION=v1`), `scripts/libosmos/build.sh` builds a resident worker that loads the model once. Each prefix gets a new sequence with no shared KV state. The worker reads only the target position and preserves the standalone tool’s log-probability format. The runner uses the slower standalone CLI if the worker is absent or `OSMOS_COLD=1` is set. Set `OSMOS_VALIDATE=1` to compare the first and longest prefixes against the standalone CLI automatically. For a larger set of controls, set `OSMOS_CHECK_REFS` to a standalone capture’s `kld/work/ref` directory. Every matching control must be byte-identical before scoring begins. The check saves hashes in `kld/equivalence.json`.
 
 The separate `needle` phase repeats the 1,048,032-token lookup from `data/retrieval/` on Gufo, Halogen, PaoAI, FastAsFuck, libosmos, libstrix, Loom or native Crucible AR. Run it explicitly, for example `MODE=mtp scripts/halogen/benchmark.sh needle`. Inspect `needle/needle.json` for both retrieval and exact-answer success.
+
+The libstrix retrieval profile uses one sequence, eager execution and 4,096-token prefill chunks. Its cache budget is 22 GiB for model dtype and 12 GiB for FP8. For this phase only, FP8 uses `STRIX_QSA_MIN_ROWS=4097` so the attention kernel can read FP8 pages directly. The standard path that expands pages to BF16 triggered the 9 GiB host memory guard on the million-token prompt. Compare these retrieval results as complete profiles since they also use different attention kernels.
+
+Libstrix uses the same KV setting in all four phases. The default prioritizes fidelity to the BF16 teacher. An FP8 cache can improve prompt processing and aggregate throughput. Use the same `KV` for both scores in a speed and quality comparison. The launcher disables prefix caching. The driver requires all six cold prompts in full, 128 generated tokens each, and zero cache hits on the current release. `scripts/libstrix/short.py` remains available for a standalone 4K-only check.
+
+```bash
+QUANT=fp8 MODE=ar scripts/libstrix/benchmark.sh all
+KV=fp8 QUANT=fp8 MODE=ar scripts/libstrix/benchmark.sh all
+```
 
 Each `archive/` holds older release or package launchers where a prior recipe was available. They reuse the current measurement code and select historical images, model folders or binaries. Old assets must still be installed. An archived profile does not guarantee bit-for-bit reproduction of historical defaults. The archive is empty for llama.cpp.
 
