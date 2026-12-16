@@ -109,6 +109,8 @@ The separate `needle` phase repeats the 1,048,032-token lookup from `data/retrie
 
 The libstrix retrieval profile uses one sequence, eager execution and 4,096-token prefill chunks. Its cache budget is 22 GiB for model dtype and 12 GiB for FP8. For this phase only, FP8 uses `STRIX_QSA_MIN_ROWS=4097` so the attention kernel can read FP8 pages directly. The standard path that expands pages to BF16 triggered the 9 GiB host memory guard on the million-token prompt. Compare these retrieval results as complete profiles since they also use different attention kernels.
 
+**Libstrix FP8 checkpoint check.** The local MTP1207 repack had six mismatched embedding tensors. [Restoring those tensors](results/reference/20261216T132017Z/report.md) reduced BF16-KV KL from 0.043583 to 0.028136. For new comparisons on this host use `QUANT=fp8-ple-control` after the [checkpoint audit](scripts/reference/README.md#libstrix-embedding-control). Keep `QUANT=fp8` for the historical repack. Verify your own copy before assuming the same issue.
+
 Libstrix uses the same KV setting in all four phases. The default prioritizes fidelity to the BF16 teacher. An FP8 cache can improve prompt processing and aggregate throughput. Use the same `KV` for both scores in a speed and quality comparison. The launcher disables prefix caching. The driver requires all six cold prompts in full, 128 generated tokens each, and zero cache hits on the current release. `scripts/libstrix/short.py` remains available for a standalone 4K-only check.
 
 ```bash
