@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # shellcheck source=scripts/common/env.sh
 source "$(dirname "$0")/../common/env.sh"
-bin=${CRUCIBLE_BIN:-$PWD/.cache/crucible-v0.44.25}
+bin=${CRUCIBLE_BIN:-$PWD/.cache/crucible-v0.44.33}
 ckpt=${CRUCIBLE_MODEL:-$models/heni86/Qwen4-35B-A3B-exl3-4.0bpw-hq-mtp1207}
 export CRUCIBLE_PLE_HOST=1
 opts=()

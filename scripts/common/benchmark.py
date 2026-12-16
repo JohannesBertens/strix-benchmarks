@@ -23,7 +23,7 @@ ROOT = Path(__file__).resolve().parents[2]
 BASE = "http://127.0.0.1:18088"
 PY = sys.executable
 VERSIONS = {
-    "crucible": "0.44.25",
+    "crucible": "0.44.33",
     "gufo": "0.42.0",
     "halogen": "0.23.5",
     "loom": "0.3.0",

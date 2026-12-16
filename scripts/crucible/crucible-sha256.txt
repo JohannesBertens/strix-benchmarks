@@ -1,1 +1,1 @@
-3b492223cf8b2dcdfa0103cca02fbd15e6b5c1cbd50de85b607918a9fc28821c  crucible-v0.44.25-linux-x86_64-gfx1151.tar.gz
+69791fa9ddc77da981de51be3dfe21e5c279f228d47dd5a19001852500f9e5c5  crucible-v0.44.33-linux-x86_64-gfx1151.tar.gz
