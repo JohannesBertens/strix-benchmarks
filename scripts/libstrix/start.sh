@@ -11,8 +11,8 @@ case "$kv" in
   fp8|auto) ;;
   *) echo "KV must be fp8 or auto" >&2; exit 2 ;;
 esac
-ctx=8192
-if [[ $phase == speed ]]; then ctx=131072; fi
+# The 128k code fixture has 175,533 Qwen IDs before generation.
+if [[ $phase != speed ]]; then ctx=8192; fi
 mtp=0
 if [[ $mode == mtp ]];then mtp=2;fi
 version=${VERSION:-0.3.4}

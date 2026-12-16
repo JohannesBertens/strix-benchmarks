@@ -3,6 +3,7 @@
 import hashlib
 import json
 import os
+import shlex
 import subprocess
 import sys
 from pathlib import Path
@@ -22,10 +23,18 @@ if len(corpus) != 1180 or any(
     for r in corpus
 ):
     sys.exit("quality prefix mismatch")
+plan = shlex.split(
+    subprocess.check_output(["scripts/libstrix/start.sh", "--plan", "speed"], text=True)
+)
+context = int(
+    next(arg.split("=")[1] for arg in plan if arg.startswith("--max-model-len="))
+)
 for txt in Path("data/speed").glob("*.txt"):
     ids = list(
         map(int, txt.with_suffix(".ids").read_text().strip().strip(",").split(","))
     )
+    if len(ids) + 128 > context:
+        sys.exit(f"libstrix speed context too small for {txt}")
     if tokenizer.encode(txt.read_text(), add_special_tokens=False).ids != ids:
         sys.exit(f"speed token mismatch: {txt}")
 for engine in VERSIONS:
