@@ -30,8 +30,10 @@ int main(int argc, char **argv) {
         llama_batch_ext_clear(batch);
         for (int i = 0; i < count; ++i) {
             llama_token token;
+            const llama_pos pos = i;
             if (!(std::cin >> token) || token < 0 || token >= vocab ||
                 llama_batch_ext_add_token(batch, 0, token) != i ||
+                !llama_batch_ext_set_pos(batch, i, &pos) ||
                 !llama_batch_ext_set_output_logits(batch, i, true)) return 8;
         }
         if (llama_process(ctx, LLAMA_PROCESS_TYPE_DECODE, batch) != 0) return 9;
