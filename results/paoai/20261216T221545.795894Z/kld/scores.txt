@@ -1,0 +1,1 @@
+v2 paoai KL 0.043850, top-1 91.88%, 10240 positions over 20 windows

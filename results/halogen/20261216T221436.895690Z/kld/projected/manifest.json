@@ -1,0 +1,123 @@
+{
+  "fixture": "a23bc905a1ecd43ea0d5f71bb9bd074052a4261b35f1b0c1815212cf276200fe",
+  "teacher": "abef1b4041afcdddb618b371c602bee79d9242696fec30c36250977150e1353a",
+  "engine": "halogen",
+  "log_softmax": "float64",
+  "status": "complete",
+  "windows": [
+    {
+      "w": 0,
+      "sha256": "4a0174001bd2f5202e4695ffab8566b6f7e45e66500da3ff24b05be51693292e",
+      "first_logit": 255
+    },
+    {
+      "w": 1,
+      "sha256": "b19c0fe91cc6845f2500a5528da945b3a8993bd8dfa928078b891fba38f03056",
+      "first_logit": 255
+    },
+    {
+      "w": 2,
+      "sha256": "325fb41fdf6abe4235d1464f117d677cd1f70e11209ee2c9740a29d872ac662b",
+      "first_logit": 255
+    },
+    {
+      "w": 3,
+      "sha256": "3519f15c1e6c494d995ad4e4995cc234c9cb829eae69784715292250453af90c",
+      "first_logit": 255
+    },
+    {
+      "w": 4,
+      "sha256": "dd7d73bc9834a9bac7526bbf6c893567984b9ba4b70d53237be75706ffa20850",
+      "first_logit": 255
+    },
+    {
+      "w": 5,
+      "sha256": "b57384ac5e5d4b1ea48566875b4bf5f2ca169b5afee0c2d58b740e8b663abbee",
+      "first_logit": 255
+    },
+    {
+      "w": 6,
+      "sha256": "4afe0e9a2bc549ba2fc401bafa0bd34f9828dd3ac0aee879f183b497b3054e63",
+      "first_logit": 255
+    },
+    {
+      "w": 7,
+      "sha256": "97ab32b2d7140be0b29892c86093d57551ce43282383e775ab0af94e4ba86ecb",
+      "first_logit": 255
+    },
+    {
+      "w": 8,
+      "sha256": "aa1bbe70804ac9ac4ce6ff57614bf626d44cef0a993bf1b6fa4c74fefb203df4",
+      "first_logit": 255
+    },
+    {
+      "w": 9,
+      "sha256": "0ec688acbf35218317e158a4eab4262623b3489366f875750d1a17faa7d796cd",
+      "first_logit": 255
+    },
+    {
+      "w": 10,
+      "sha256": "c0ed2f3207bf29d93a780384f3719b5a2a788d9133f8f42c776ed42c682d234e",
+      "first_logit": 255
+    },
+    {
+      "w": 11,
+      "sha256": "c86cf1024a206ab09e5c56d236189b35c6b8233c93251981e9eed12cd0656ff5",
+      "first_logit": 255
+    },
+    {
+      "w": 12,
+      "sha256": "1a4978240954e14f1dc9397089996b34bff85762ab1d3bfdd2ba89ebb064ee37",
+      "first_logit": 255
+    },
+    {
+      "w": 13,
+      "sha256": "a55e0e60069176adf15423e2bf659be3ada7d832680d8dfe7cdbc3f52117a344",
+      "first_logit": 255
+    },
+    {
+      "w": 14,
+      "sha256": "6c9b74e3f7ea4ea42100005890783acb2ee498cfbf90396fa4bf13a468a6c940",
+      "first_logit": 255
+    },
+    {
+      "w": 15,
+      "sha256": "a8a3064dc7157fbe2a599dc6cca295e498971ae0445b69db03bb09b388908f46",
+      "first_logit": 255
+    },
+    {
+      "w": 16,
+      "sha256": "68ae5cc9ccb0459e3a85021c89a2b41d7418bee98c0b37c46a07a0c8859562fd",
+      "first_logit": 255
+    },
+    {
+      "w": 17,
+      "sha256": "bb54809cf49ab9d1ebca86c42c6e223d3305e793cb6e97add19a7b22a1d5e0da",
+      "first_logit": 255
+    },
+    {
+      "w": 18,
+      "sha256": "de06bb4ecc889b621071619939a155920b48d0eeb9884cc326c7a1b1c86e2126",
+      "first_logit": 255
+    },
+    {
+      "w": 19,
+      "sha256": "7a9529b8effb64e4c33d1ac8d2d77f8a000b6b43695b5d989ac50ef314056b47",
+      "first_logit": 255
+    }
+  ],
+  "image": {
+    "image": "ghcr.io/peonist-ai/halogen-flash-server:0.23.5",
+    "digest": "sha256:e7215dc510e4fa784dde97133160b2337b8f4d78cb7303c38e173e307422d4e0",
+    "tools": "halogen-tools-qwen4a3",
+    "tune_plan": {
+      "in_the_image": "/opt/halogen/qwen4a3-tune.plan",
+      "sha256": "1a0aeb16b3d6fcd69fea4a3101715245a5aedd6a55c848e934208534551d7c1f",
+      "bytes": 49028,
+      "pristine_copy": "$HOME/projects/strix-benchmarks/results/halogen/20261216T221436.895690Z/kld/projected/work/qwen4a3-tune.plan"
+    }
+  },
+  "chunk": 1024,
+  "positions": 10240,
+  "raw": "fe483f41acf57da6ff87b9b941b488f39f28f10a86f03856eb0c2dc80dc33a9a"
+}
