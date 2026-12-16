@@ -78,6 +78,7 @@ for engine, version, ok in [
     result = subprocess.run(
         [f"scripts/{engine}/benchmark.sh", "kld", "--plan"],
         env=dict(env, KLD_VERSION=version),
+        check=False,
         capture_output=True,
         text=True,
     )

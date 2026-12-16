@@ -97,13 +97,13 @@ if engine in ("crucible", "mbufo"):
         assert int(count) == len(ids)
         path.write_text(
             json.dumps(
-                dict(
-                    expected=len(ids),
-                    text=answer,
-                    prefill_s=float(seconds),
-                    found=meta["key"] in answer,
-                    exact=meta["key"] == answer.strip(),
-                ),
+                {
+                    "expected": len(ids),
+                    "text": answer,
+                    "prefill_s": float(seconds),
+                    "found": meta["key"] in answer,
+                    "exact": meta["key"] == answer.strip(),
+                },
                 indent=2,
             )
         )
@@ -175,6 +175,9 @@ assert observed and (
     observed == meta["tokens"]
     or (engine == "libosmos" and meta["tokens"] <= observed <= 1048560)
 )
-if engine == "libstrix" and record["usage"]["prompt_tokens_details"]["cached_tokens"] != 0:
+if (
+    engine == "libstrix"
+    and record["usage"]["prompt_tokens_details"]["cached_tokens"] != 0
+):
     raise ValueError("unexpected retrieval cache hit")
 assert record["text"]
