@@ -31,8 +31,10 @@ class Quality(unittest.TestCase):
     def test_long_context(self):
         docs, digest = long_context.build()
         self.assertEqual(
-            digest, "e12626e78d2dca42ed1debdd64e41a7de8407f2871da07c386a88af402620a92"
+            digest, "92cc790aa265ba5ab423f2491d590337f314c00b7961a7acfe28c7455feca807"
         )
+        self.assertEqual(long_context.build(pilot=True)[1], long_context.PILOT)
+        self.assertEqual(docs[0]["ids"][-128:], inputs(V2)[0]["ids"][-128:])
         self.assertEqual(len(docs), 6)
         with tempfile.TemporaryDirectory() as d:
             raw = Path(d) / "raw.jsonl"

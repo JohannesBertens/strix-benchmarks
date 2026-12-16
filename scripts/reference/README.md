@@ -339,8 +339,17 @@ The default single-key fixture and its historical scores stay separate.
 ### Paired long continuations
 
 This separate diagnostic builds six token windows from the checksummed speed
-fixtures. Remove the chat wrappers and join the 32K and 128K prose bodies
-for sufficient length. For prose and code separately, hold the final 128
+fixtures. Remove the chat wrappers and speed tasks and join the 32K and
+128K prose bodies for sufficient length. Append WikiText window 0 from
+v2 to prose and a frozen 629-ID C++ file to code. The latter is
+`scripts/llama.cpp/v2.cpp` at commit `b3ad8e5`, encoded once with
+`data/tokenizer.json` and no special tokens. Reject any 32-ID target
+span already present in the prefix. This measures sensitivity to the
+length of preceding synthetic content, without requiring the model to
+retrieve a distant fact. The first pilot scored speed instructions
+and is supported by the scorer only for historical comparison.
+
+For prose and code separately, hold the final 128
 target IDs fixed and vary the preceding history through 4096, 32768 and
 131072 IDs. The first prediction uses the last prefix logit. Subsequent
 predictions use the ground-truth continuation. These synthetic texts reuse

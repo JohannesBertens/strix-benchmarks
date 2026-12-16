@@ -5,14 +5,17 @@ import hashlib
 import json
 from pathlib import Path
 
-from fixtures import sha
-from score import capture_digest, read, score
+from fixtures import V2, inputs, sha
+from score import capture_digest, capture_stream, read, score
 
 DEPTHS = (4096, 32768, 131072)
 COUNT = 128
 
 
-def build():
+PILOT = "e12626e78d2dca42ed1debdd64e41a7de8407f2871da07c386a88af402620a92"
+
+
+def build(*, pilot=False):
     pins = {
         name: digest
         for digest, name in (
@@ -20,16 +23,34 @@ def build():
         )
     }
 
-    def body(name):
-        path = Path(f"data/speed/{name}.ids")
+    def load(path):
         if sha(path) != pins[str(path)]:
             raise ValueError(f"input mismatch: {path}")
-        ids = list(map(int, path.read_text().split(",")))[3:-7]
+        return list(map(int, path.read_text().split(",")))
+
+    def body(name):
+        ids = load(Path(f"data/speed/{name}.ids"))[3:-7]
         if min(ids) < 0 or max(ids) >= 248044:
             raise ValueError("unexpected special token")
-        return ids
+        if pilot:
+            return ids
+        # The speed fixtures end with a shared blank line and "Task:".
+        cuts = [i for i in range(len(ids) - 2) if ids[i : i + 3] == [987, 6065, 25]]
+        if len(cuts) != 1:
+            raise ValueError(f"{name}: ambiguous speed task boundary")
+        return ids[: cuts[0]] + [987]
 
     pools = {"prose": body("prose_32k") + body("prose_128k"), "code": body("code_128k")}
+    if not pilot:
+        pools["prose"].extend(inputs(V2)[0]["ids"])
+        pools["code"].extend(load(Path("data/long/code.ids")))
+        for kind, pool in pools.items():
+            # Reject an exact 32-ID target span anywhere in the prefix.
+            held = pool[-COUNT:]
+            prefix = pool[-COUNT - max(DEPTHS) : -COUNT]
+            spans = {tuple(held[i : i + 32]) for i in range(COUNT - 31)}
+            if any(tuple(prefix[i : i + 32]) in spans for i in range(len(prefix) - 31)):
+                raise ValueError(f"{kind}: repeated target span")
     docs = []
     for depth in DEPTHS:
         for kind, pool in pools.items():
@@ -51,7 +72,9 @@ def build():
 
 
 def compare(teacher, student):
-    docs, digest = build()
+    with capture_stream(teacher) as stream:
+        pilot = json.loads(next(stream))["fixture"] == PILOT
+    docs, digest = build(pilot=pilot)
     t = read(teacher, docs, True, fixture=digest)
     s = read(student, docs, fixture=digest)
     rows = []
