@@ -1,0 +1,1 @@
+v2 libstrix KL 0.043583, top-1 92.42%, 10240 positions over 20 windows
