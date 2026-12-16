@@ -18,21 +18,15 @@ if [[ ! -d $src ]];then
 fi
 test "$(git -C "$src" rev-parse HEAD)" = "$rev"
 patch="$PWD/scripts/$engine/capture.patch"
+if [[ $engine == abyss ]];then source scripts/common/rocprim.sh;fi
 cd "$src"
 if [[ $engine != ugollm ]];then
  if ! git apply -R --check "$patch" 2>/dev/null;then git apply "$patch";fi
 fi
 case $engine in
- abyss) prim=$PWD/../rocprim-7.0.2
+ abyss)
         # Clang 20 requires the alignment attribute before the HIP storage qualifier.
         sed -E -i "s/__shared__ +(alignas[(][^)]*[)])/\\1 __shared__/g" kernels/*.hip
-        if [[ ! -d $prim ]];then
-          git clone --depth 1 -b rocm-7.0.2 https://github.com/ROCm/rocPRIM.git "$prim"
-        fi
-        test "$(git -C "$prim" rev-parse HEAD)" = e8156373f17b6a2071d75a9ec9e8de29e98cabca
-        header=$prim/rocprim/include/rocprim/rocprim_version.hpp
-        sed -e "s/@rocprim_VERSION_NUMBER@/400001/g;s/@rocprim_VERSION_MAJOR@/4/g;s/@rocprim_VERSION_MINOR@/0/g;s/@rocprim_VERSION_PATCH@/1/g" "$header.in" >"$header"
-        export CPLUS_INCLUDE_PATH="$prim/rocprim/include${CPLUS_INCLUDE_PATH:+:$CPLUS_INCLUDE_PATH}"
         HIPCC=${HIPCC:-/usr/bin/hipcc} cargo build --locked --release --bin abyss ;;
  brane) rocm=${ROCM_PATH:-$HOME/rocm/rocm}
         HIP_CLANG="$rocm/llvm/bin/clang++" ROCM_LIB_DIR="$rocm/lib" bash scripts/build_hip_gfx1151.sh ;;

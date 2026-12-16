@@ -28,6 +28,12 @@ if [[ $1 == gfx1151 ]];then
    touch "$src/.patches-applied"
  fi
 elif [[ $1 == hon6 ]]; then
+ source scripts/common/rocprim.sh
+ cub=$PWD/.cache/hipcub-7.0.2
+ checkout "$cub" ROCm/hipCUB 1acc113aa1ab93390de8f3913c26914da5bf0f3d
+ header=$cub/hipcub/include/hipcub/hipcub_version.hpp
+ sed -e "s/@hipcub_VERSION_NUMBER@/400000/g;s/@hipcub_VERSION_MAJOR@/4/g;s/@hipcub_VERSION_MINOR@/0/g;s/@hipcub_VERSION_PATCH@/0/g" "$header.in" >"$header"
+ export CPLUS_INCLUDE_PATH="$cub/hipcub/include:$CPLUS_INCLUDE_PATH"
  extra+=(-DCMAKE_HIP_FLAGS=-DGGML_HIP_NO_KPRO)
 fi
 cmake -S "$src" -B "$src/build-hip" -DCMAKE_BUILD_TYPE=Release -DGGML_HIP=ON \
