@@ -20,6 +20,14 @@ case "$kv" in
 esac
 # The 128k code fixture has 175,533 Qwen IDs before generation.
 if [[ $phase == waves || $phase == kld ]]; then ctx=8192; fi
+capacity=(--max-num-batched-tokens=16384 --max-num-seqs=16)
+if [[ $phase == needle ]]; then
+  # Only one request. Leave room for long-context attention scratch on shared RAM.
+  gib=12
+  if [[ $kv == auto ]]; then gib=22; fi
+  capacity=(--max-num-batched-tokens=4096 --max-num-seqs=1 --enforce-eager
+            --kv-cache-memory-bytes="$((gib * 1024**3))")
+fi
 mtp=0
 if [[ $mode == mtp ]];then mtp=2;fi
 version=${VERSION:-0.3.4}
@@ -33,4 +41,4 @@ else
 fi
 launch "${gpu[@]}" --ipc=host --security-opt seccomp=unconfined -v "$models:/models:ro" -v "$cache:/cache" -e HF_HUB_OFFLINE=1 -e SERVED_MODEL_NAME=bench -e XDG_CACHE_HOME=/cache -e STRIX_MIN_AVAIL_GB=9 -p 127.0.0.1:18088:8000 -e MTP="$mtp" \
  "ghcr.io/asf0/strix-vllm:$version" "/models/$model" --trust-remote-code --mm-encoder-attn-backend=TRITON_ATTN \
- '--engram-config={"disk_offload":false,"cpu_offload":false}' --kv-cache-dtype="$kv" --gpu-memory-utilization=0.70 --max-model-len="$ctx" --max-num-batched-tokens=16384 --max-num-seqs=16 --no-enable-prefix-caching --language-model-only "${metrics[@]}"
+ '--engram-config={"disk_offload":false,"cpu_offload":false}' --kv-cache-dtype="$kv" --gpu-memory-utilization=0.70 --max-model-len="$ctx" "${capacity[@]}" --no-enable-prefix-caching --language-model-only "${metrics[@]}"
