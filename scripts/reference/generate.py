@@ -170,7 +170,8 @@ def capture(a, controls=False):
     if a.long and device.type == "cuda":
         total = torch.cuda.get_device_properties(device).total_memory
         limit = min(88 * 1024**3, int(0.9 * total))
-        torch.cuda.set_per_process_memory_fraction(limit / total, device)
+        index = torch.cuda.current_device() if device.index is None else device.index
+        torch.cuda.set_per_process_memory_fraction(limit / total, index)
         manifest["allocator_limit_bytes"] = limit
 
     (a.out / "manifest.json").write_text(json.dumps(manifest, indent=2) + "\n")
