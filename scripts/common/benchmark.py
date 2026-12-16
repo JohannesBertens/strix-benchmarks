@@ -28,7 +28,7 @@ VERSIONS = {
     "halogen": "0.23.5",
     "loom": "0.3.0",
     "libstrix": "0.3.4",
-    "libosmos": "0.29.3",
+    "libosmos": "0.30.3",
     "llama.cpp": "1.1.1",
     "paoai": "2.2.0",
     "fastasfuck": "1.8.0",
@@ -475,7 +475,7 @@ def offline(engine, mode, out):
     if engine == "libosmos":
         args = []
         worker = (
-            Path(os.environ.get("OSMOS_SRC", ROOT / ".cache/libosmos-0293"))
+            Path(os.environ.get("OSMOS_SRC", ROOT / ".cache/libosmos-0303"))
             / "bin/kld_resident"
         )
         if worker.is_file() and os.environ.get("OSMOS_COLD") != "1":
