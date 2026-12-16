@@ -1,0 +1,49 @@
+{
+  "revision": "96ea0a8503cae69ab63ba4710bce595e50d2998e",
+  "tensors": 64361,
+  "unchanged_mtp_differences": 1556,
+  "restored": {
+    "model.language_model.layers.1.ple.ple_embedding.ngram_embedding.shard_26.weight": {
+      "original": "d8128b7b2c9dbe7c4e2d0b2c394f495080aa25c68eec7622ac062b721920738d",
+      "served": "05351eebe019e3d8a4d9ea94698e87c40ebfbfa32fbe7911262ae5cc3d997b27",
+      "served_zero_bytes": 2866,
+      "original_zero_bytes": 1375
+    },
+    "model.language_model.layers.1.ple.ple_embedding.ngram_embedding.shard_27.weight": {
+      "original": "1425b8fb82d6044583a6e99ee49dd94a5fe96c3cd336547ddd0ef47252f9dc03",
+      "served": "d8510f5351c0ee3765812778bfb4f999e0ed4db4f768c68fdf18da0913059d72",
+      "served_zero_bytes": 96001336,
+      "original_zero_bytes": 1307
+    },
+    "model.language_model.layers.1.ple.ple_embedding.ngram_embedding.shard_28.weight": {
+      "original": "2e4018d130f73eef801598436395c4e1e2e0ef8045cfec7afb25bdc9e95bb107",
+      "served": "c3285a6c8d2df38d8eb836c28ce062f0239f79078a0e65f19f3210b10b369745",
+      "served_zero_bytes": 128004419,
+      "original_zero_bytes": 1287
+    },
+    "model.language_model.layers.1.ple.ple_embedding.ngram_embedding.shard_29.weight": {
+      "original": "3d559f9585294a2c2250550a08818e34de953591fc47273d778cb1422ff4a5bb",
+      "served": "7587478a0aba066cbe9497166186db4cf15eafd7d4e7fbfc2d2a84280d9dcbb4",
+      "served_zero_bytes": 64001165,
+      "original_zero_bytes": 1428
+    },
+    "model.language_model.layers.1.ple.ple_embedding.ngram_embedding.shard_34.weight": {
+      "original": "010689a6b58247b42ef2a81b9891a8014141a6cd14ed3e92aaede8df70fd73cc",
+      "served": "c19a43b08a2bca383456962972616dabbeb18dd87100359f9ee78e39395c5ef6",
+      "served_zero_bytes": 32001975,
+      "original_zero_bytes": 1341
+    },
+    "model.language_model.layers.1.ple.ple_embedding.ngram_embedding.shard_35.weight": {
+      "original": "550a6ed7287e1712b4b18d3d6139c073bb20ccca155f0892c47ea68517a3f8a1",
+      "served": "d92aff23d2ca85306000c29e84d278312f4d0eaff5f314409270c15a6c714438",
+      "served_zero_bytes": 160003572,
+      "original_zero_bytes": 1328
+    }
+  },
+  "files": {
+    "model-00034-of-00033-ple.safetensors": {
+      "served": "525c65b61ab42e1c0605c9c6dd69010b0e671e0818835ff61d79735d7dee3625",
+      "control": "5073b9c1e52ac2af3d37c084df679c8b8cf9aae2b02467919d2e373adca6af4e"
+    }
+  }
+}
