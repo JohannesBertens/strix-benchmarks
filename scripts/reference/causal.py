@@ -1,6 +1,5 @@
 """Feed exact token IDs to native AR readers in independent windows."""
 
-import json
 import os
 import subprocess
 from pathlib import Path

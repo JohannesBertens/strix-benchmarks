@@ -26,7 +26,7 @@ index 4c6ce2e..9b4604c 100644
          return strix::run_http_server(engine, srv_opts);
      }
 diff --git a/src/model/qwen4_engine.hip b/src/model/qwen4_engine.hip
-index b366a3c..6f6e188 100644
+index b366a3c..d4b239c 100644
 --- a/src/model/qwen4_engine.hip
 +++ b/src/model/qwen4_engine.hip
 @@ -1,3 +1,4 @@
@@ -34,7 +34,17 @@ index b366a3c..6f6e188 100644
  #include "model/qwen4_engine.h"
  #include "core/repacker.h"
  #include "core/iq4.h"
-@@ -2512,6 +2513,13 @@ Qwen4Engine::PplResult Qwen4Engine::eval_perplexity(const std::vector<int32_t>&
+@@ -9,7 +10,9 @@
+ #include <cstdio>
+ #include <cstring>
+ #include <random>
++#if __has_include(<omp.h>)
+ #include <omp.h>
++#endif
+ #include <sys/mman.h>
+ #include <unistd.h>
+ 
+@@ -2512,6 +2515,13 @@ Qwen4Engine::PplResult Qwen4Engine::eval_perplexity(const std::vector<int32_t>&
          int32_t len = std::min(chunk_m, N - 1 - off);
          forward_backbone(tokens.data() + off, len, off, true, false, true, nullptr, nullptr);
          HIP_CHECK(hipMemcpy(host_logits.data(), buf_logits_, (size_t)len * V * sizeof(float), hipMemcpyDeviceToHost));

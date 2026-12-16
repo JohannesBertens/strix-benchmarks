@@ -23,7 +23,13 @@ if [[ $engine != ugollm ]];then
  if ! git apply -R --check "$patch" 2>/dev/null;then git apply "$patch";fi
 fi
 case $engine in
- abyss) HIPCC=${HIPCC:-/usr/bin/hipcc} cargo build --locked --release --bin abyss ;;
+ abyss) prim=$PWD/../rocprim-7.0.2
+        if [[ ! -d $prim ]];then
+          git clone --depth 1 -b rocm-7.0.2 https://github.com/ROCm/rocPRIM.git "$prim"
+        fi
+        test "$(git -C "$prim" rev-parse HEAD)" = e8156373f17b6a2071d75a9ec9e8de29e98cabca
+        export CPLUS_INCLUDE_PATH="$prim/rocprim/include${CPLUS_INCLUDE_PATH:+:$CPLUS_INCLUDE_PATH}"
+        HIPCC=${HIPCC:-/usr/bin/hipcc} cargo build --locked --release --bin abyss ;;
  brane) rocm=${ROCM_PATH:-$HOME/rocm/rocm}
         HIP_CLANG="$rocm/llvm/bin/clang++" ROCM_LIB_DIR="$rocm/lib" bash scripts/build_hip_gfx1151.sh ;;
  strix-qwen4) cmake -B build -DCMAKE_BUILD_TYPE=Release -DCMAKE_HIP_ARCHITECTURES=gfx1151
