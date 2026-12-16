@@ -34,6 +34,7 @@ VERSIONS = {
     "fastasfuck": "1.8.0",
 }
 V2_ENGINES = {
+    "paoai",
     "crucible",
     "gufo",
     "halogen",

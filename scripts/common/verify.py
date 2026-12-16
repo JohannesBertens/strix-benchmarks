@@ -72,7 +72,7 @@ for kv in ("fp8", "auto"):
         sys.exit(f"unexpected libstrix retrieval profile for {kv}")
 for engine, version, ok in [
     ("gufo", "v1", True),
-    ("paoai", "v2", False),
+    ("fastasfuck", "v2", False),
     ("libstrix", "invalid", False),
 ]:
     result = subprocess.run(
