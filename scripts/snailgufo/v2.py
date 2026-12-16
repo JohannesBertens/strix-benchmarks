@@ -35,10 +35,10 @@ def dump(work, docs):
         "2048",
         "--context",
         "4096",
-        "--kld-base",
-        "v2",
-        "--kld-out",
-        "/work/out",
+        "--prompt",
+        "benchmark-v2",
+        "--logit-rows",
+        "2048",
     ]
     write(
         work / "capture.json",

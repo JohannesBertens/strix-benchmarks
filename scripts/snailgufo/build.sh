@@ -19,7 +19,11 @@ checkout "$src" gufo-org/gufo "$rev"
 checkout "$patches" snailbrainx/qwen4-35b-strix-halo 379edb601e90efe53b06502cf678119eec263982
 git -C "$src" archive "$rev" | tar -xf - -C "$work"
 git -C "$patches" show 379edb601e90efe53b06502cf678119eec263982:patches/gufo-strix-halo.diff | (cd "$work" && git apply --whitespace=nowarn)
-sed -i '/^  if (!kld_base.empty()) {/r scripts/gufo/v2.inc' "$work/tests/families/qwen/qwen4exp/gpu_probe.cpp"
+# This earlier probe has a prefill row limit but no upstream --kld-base.
+probe="$work/tests/families/qwen/qwen4exp/gpu_probe.cpp"
+sed 's/kld_base == "v2"/prompt == "benchmark-v2"/' scripts/gufo/v2.inc > "$work/readback.inc"
+sed -i '/^  auto session = executor->CreateSession(/i #include "readback.inc"' "$probe"
+grep -q 'include "readback.inc"' "$probe"
 cd "$work"
 cargo build --locked --release -p gufo-rust
 # The HIP build image lacks Rust and XRT. Import the host static library
