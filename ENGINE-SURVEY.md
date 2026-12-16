@@ -2,7 +2,7 @@
 
 Checked 16 December 2026 for Qwen4-35B-A3B on a single Ryzen AI Max+ 395
 with an integrated Radeon 8060S (gfx1151). The figures below come from
-the linked publishers. Treat them as reasons to test, not a leaderboard.
+the linked publishers. The different workloads prevent a direct ranking.
 Rates are generated tokens/s unless labelled prefill. The speed suite here
 times six cold requests on three fresh servers, with a warm-up on each.
 An AR run cannot validate a headline that includes a drafter.
@@ -11,6 +11,7 @@ An AR run cannot validate a headline that includes a drafter.
 
 | Candidate | Published workload and rate | What needs controlling |
 |---|---|---|
+| [Strix Halo Engine Lab](https://github.com/hyukudan/strix-halo-engine-lab/blob/9aab39acfe72ba18ce153cebc9dc63f4340d03f0/README.md) | 154.2 code, 160.9 JSON and 72.6 prose. 32K prefill 2,539 FAST and 3,324 TURBO. | Single-node FAST Q4_K with MTP. Use EXACT target-only for the primary test. Exclude dual-node prefill and eight-client aggregate figures. |
 | [Super Roc 0.26.0](https://github.com/kingjones30/superroc/blob/60db8b331918aee74a7327a706b6f3b00abed91f/README.md#qwen4-35b-a3b) | 114.3 at 1,576 prompt tokens and 141.3 at 26,831. Prefill 3,255 and 3,202. | ROCmFP4, shared-expert overlay, hybrid DFlash2 and MTP, temperature zero, 256 output tokens, cold. Keep the overlay in the AR test. |
 | [Brane AMD](https://github.com/melon6142-eng/brane-amd/blob/e0174b09ffa7abab39ffd83d216179b8354f148c/README.md) | 111.01 English prose and 197.70 code edits. Including prefill reduces those to 108.40 and 165.43. | G3/G4 mix with MTP and adaptive speculation. Its 131,072-token example cannot hold our largest 175,533-token input. Verify PLE loading and count the full request. |
 | [Hon6](https://github.com/hon6/hon6-qwen4-inference/blob/7c144af9767765196b01fd1f577ab24bc084ae08/README.md) | 106.2 prose, 180.0 code and 3,050 prefill at 128K. | Separate the dedicated hon6t draft path and custom dense4 pack from the fork's llama-server on the shared GGUF. |
@@ -30,6 +31,9 @@ An AR run cannot validate a headline that includes a drafter.
 - [Chameleon](https://www.reddit.com/r/StrixHalo/comments/1yloqb4/chameleon_on_strix_halo_35b_moe_at_173_toks/) changes the checkpoint to a Swift derivative. Its high acceptance rate cannot be attributed to an engine alone. [Halo-Halo](https://github.com/rossbrigoli/halo-halo) lists a performance target.
 - [Chinook](https://github.com/danexpo/chinook), [Ember](https://github.com/Chromadera/ember), [ROCmFPX-Engine](https://github.com/charlie12345/ROCmFPX-Engine), [Glacier.Strix](https://github.com/ian-cowley/Glacier.Strix) and [Project Maya](https://github.com/mw00/project-maya) have related Qwen4 work. The headline results reviewed were on other hardware or lacked a comparable single-Halo measurement. Support for gfx1151 alone is insufficient evidence.
 
+- [Lucebox](https://github.com/Luce-Org/lucebox) uses LuceQwen4 Fast on the R9700. The Ryzen can hold overflow slots. [Radiance](https://github.com/opengfx1030/radiance/blob/main/docs/QWEN4-35B.md) also quotes the R9700 for Qwen4. Neither rate measures single-Halo decoding.
+- [The Windows Qwen4Exp port](https://github.com/jamesweiym-ops/win-Qwen4exp-rocm-Strix-Halo) targets a different OS. [An independent Strix-llama test](https://github.com/huppiflupp/strix-halo-llm-speeds) changes trunk quantization, so its figures belong with the fork's variants.
+
 ## Running the added profiles
 
 Use the [shared environment](README.md) and run from the project root.
@@ -44,11 +48,17 @@ done
 for engine in brane strix-qwen4 abyss ugollm; do
   scripts/common/build-native.sh "$engine"
 done
+scripts/strix-lab/build.sh
+scripts/strix-lab/build.sh convert
 scripts/snailgufo/build.sh
 scripts/superroc/build.sh
 scripts/loom/install-super.sh
 ```
 
+- Strix Halo Engine Lab uses its Q4_K converter on the pinned BF16 teacher
+  in `$MODELS/Qwen/Qwen4-35B-A3B-c93e56b8`. Allow another 35 GB for its pack.
+  The native spool contains all token IDs, row indices and a terminal count.
+  The importer verifies each against the original fixture before scoring.
 - The llama.cpp variants, Strix-Qwen4, Abyss, ugollm and patched Gufo
   default to the shared two-part Unsloth UD-Q4_K_XL. Use the existing
   [GGUF paths](scripts/common/env.sh). These tests isolate a common model

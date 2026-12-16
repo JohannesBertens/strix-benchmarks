@@ -83,7 +83,7 @@ The default mode is `ar`. All profiles also accept `MODE=mtp`. Gufo, Crucible an
 | [loom](scripts/loom/) | hrx-loom 0.3.0 | Install loom-serve on PATH and run `scripts/loom/install.sh` for the capture helper. Default Ciru CROWN under `ciruai/Qwen4-35B-A3B-Ciru-CROWN`. AR uses four rows and 4,096-token prefill outside waves by default. Set `SMALL_PREFILL=0` for the publisher’s AR sizing. The offline reader uses Gufo 0.42.0. Select another package with `LOOM_MODEL` and `PRESET`. Use the `archive/ciru-v6.1` wrappers for MASTERCLASS v6.1. Hybrid packages accept MODE=auto and use `PRESET=vision-mtp`. Generated chat packages require `MODE=ar` for KLD. |
 
 See the [Strix Halo engine survey](ENGINE-SURVEY.md) for published speeds,
-workload differences, build steps and weight paths for Brane, Strix-Qwen4,
+workload differences, build steps and weight paths for Strix Halo Engine Lab, Brane, Strix-Qwen4,
 Abyss, ugollm, Hon6, Strix-llama, gfx1151, Snailbrainx Gufo, Super Roc and
 the Ciru Super Loom profile. Use the individual `kld` and `speed` phases.
 

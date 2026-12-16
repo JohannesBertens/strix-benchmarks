@@ -15,8 +15,7 @@ from native import project_dump
 from repeat import pair
 from score import VOCAB, kl, read, score
 from selected import project
-from student import exporter_for, prefix_rows
-from common.benchmark import V2_ENGINES
+from student import V2_ENGINES, exporter_for, prefix_rows
 from transformers import Qwen4MoeConfig, Qwen4MoeForConditionalGeneration
 
 
@@ -76,6 +75,29 @@ class Quality(unittest.TestCase):
         self.assertEqual(result["changed_on_confident_teacher"], 0)
         with self.assertRaises(ValueError):
             pair(t, {key: dict(b, ids=b["ids"][::-1])}, t)
+
+    def test_lab_spool(self):
+        unpack = exporter_for("strix-lab").unpack
+        with tempfile.TemporaryDirectory() as root:
+            src = Path(root) / "spool"
+            out = Path(root) / "rows"
+            header = struct.pack("<8sQQQII", b"TMLLOG01", VOCAB, 1, 2, 4, 9)
+            payload = struct.pack("<IQ", 4, 0) + bytes(4 * VOCAB)
+            valid = header + payload + struct.pack("<8sQ", b"TMLEOF01", 1)
+            src.write_bytes(valid)
+            unpack(src, out, [4, 9])
+            self.assertEqual(out.stat().st_size, 4 * VOCAB)
+            for i, (data, ids) in enumerate(
+                [
+                    (valid, [9, 4]),
+                    (valid[:-1], [4, 9]),
+                    (valid + b"x", [4, 9]),
+                    (valid[:512], [4, 9]),
+                ]
+            ):
+                src.write_bytes(data)
+                with self.assertRaises(ValueError):
+                    unpack(src, Path(root) / str(i), ids)
 
     def test_managed_exporters(self):
         for engine in V2_ENGINES - {"halogen"}:

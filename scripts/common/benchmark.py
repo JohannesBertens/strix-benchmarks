@@ -23,6 +23,7 @@ ROOT = Path(__file__).resolve().parents[2]
 BASE = "http://127.0.0.1:18088"
 PY = sys.executable
 VERSIONS = {
+    "strix-lab": "9aab39ac",
     "snailgufo": "c4724bfc+379edb60",
     "ugollm": "9d1ca383",
     "abyss": "d573be60",
@@ -43,6 +44,7 @@ VERSIONS = {
     "fastasfuck": "1.8.0",
 }
 V2_ENGINES = {
+    "strix-lab",
     "snailgufo",
     "ugollm",
     "abyss",
@@ -777,7 +779,7 @@ def main():
     if (
         "kld" in phases
         and protocol == "v1"
-        and engine in {"brane", "strix-qwen4", "abyss", "ugollm"}
+        and engine in {"brane", "strix-qwen4", "abyss", "ugollm", "strix-lab"}
     ):
         parser.error("this native adapter supports KLD v2 only")
     if v2 and not supports_v2:
