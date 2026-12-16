@@ -91,7 +91,7 @@ Run `scripts/libosmos/build.sh` to build the pinned upstream API, worker and log
 
 ### Cold libosmos runs
 
-The [December MTP comparison](results/audit-20261213/UPDATE.md) disabled conversation caching on both versions. A new server can reuse prompts saved on disk. To reproduce the comparison, copy the pack’s `osmos.json` into a separate directory, keep the model and engram paths absolute, and set `"slots": {"keep": false}` in the copy. Point `OSMOS_PACK` at that directory. This leaves the original pack and saved conversations intact. `OSMOS_COLD` controls the KLD reader only.
+The speed launcher disables saved slots in its per-run config. The [December MTP comparison](results/audit-20261213/UPDATE.md) disabled conversation caching on both versions. A new server can reuse prompts saved on disk. To reproduce the comparison, copy the pack’s `osmos.json` into a separate directory, keep the model and engram paths absolute, and set `"slots": {"keep": false}` in the copy. Point `OSMOS_PACK` at that directory. This leaves the original pack and saved conversations intact. `OSMOS_COLD` controls the KLD reader only.
 
 This example assumes the copy is in `.cache/libosmos-cold/`. With both builds installed and the GPU reserved, run from the repository root.
 

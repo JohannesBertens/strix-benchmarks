@@ -7,11 +7,12 @@ if [[ $phase != waves ]];then slots=8;fi
 out=${OUT:-$PWD/results/libosmos/manual-$$}
 if [[ ${PLAN:-0} != 1 ]];then
   mkdir -p "$out"
-  python3 - "$pack/osmos.json" "$out/config.json" "$slots" "$mode" <<'PY'
+  python3 - "$pack/osmos.json" "$out/config.json" "$slots" "$mode" "$phase" <<'PY'
 import json,sys
-src,dst,slots,mode=sys.argv[1:]
+src,dst,slots,mode,phase=sys.argv[1:]
 with open(src) as f: cfg=json.load(f)
 cfg.update(max_context=1048576,max_tokens=4096,parallel=int(slots))
+if phase=="speed": cfg.setdefault("slots",{})["keep"]=False
 if mode=="ar": cfg.pop("drafter",None)
 else: cfg["drafter"]="inline"
 with open(dst,"w") as f: json.dump(cfg,f,indent=2)
