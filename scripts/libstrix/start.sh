@@ -21,8 +21,13 @@ if [[ $phase == waves || $phase == kld ]]; then ctx=8192; fi
 capacity=(--max-num-batched-tokens=16384 --max-num-seqs=16)
 if [[ $phase == needle ]]; then
   # Only one request. Leave room for long-context attention scratch on shared RAM.
-  gib=12
-  if [[ $kv == auto ]]; then gib=22; fi
+  gib=22
+  if [[ $kv == fp8 ]]; then
+    gib=12
+    # Read FP8 pages directly. Widening the growing cache on each prefill
+    # chunk exhausted host memory on the million-token fixture.
+    gpu+=(-e STRIX_QSA_MIN_ROWS=4097)
+  fi
   capacity=(--max-num-batched-tokens=4096 --max-num-seqs=1 --enforce-eager
             --kv-cache-memory-bytes="$((gib * 1024**3))")
 fi

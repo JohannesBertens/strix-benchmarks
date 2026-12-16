@@ -57,7 +57,18 @@ for kv in ("fp8", "auto"):
         env=dict(env, KV=kv),
         text=True,
     )
-    if f"--kv-cache-dtype={kv}" not in plan or "--max-model-len=1048576" not in plan:
+    args = shlex.split(plan)
+    required = {
+        f"--kv-cache-dtype={kv}",
+        "--max-model-len=1048576",
+        "--max-num-batched-tokens=4096",
+        "--max-num-seqs=1",
+        "--enforce-eager",
+        f"--kv-cache-memory-bytes={(12 if kv == 'fp8' else 22) * 1024**3}",
+    }
+    if not required.issubset(args) or ("STRIX_QSA_MIN_ROWS=4097" in args) != (
+        kv == "fp8"
+    ):
         sys.exit(f"unexpected libstrix retrieval profile for {kv}")
 for engine, version, ok in [
     ("gufo", "v1", True),
