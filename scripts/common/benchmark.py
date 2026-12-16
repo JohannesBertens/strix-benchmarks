@@ -438,7 +438,12 @@ def telemetry(dest, meta):
 
 
 def waves(engine, mode, out, model):
-    api = {"loom": "chat-raw", "libosmos": "chat"}.get(engine, "raw")
+    api = {
+        "loom": "chat-raw",
+        "brane": "chat-raw",
+        "strix-qwen4": "chat-raw",
+        "libosmos": "chat",
+    }.get(engine, "raw")
     path = out / "waves.jsonl"
     run(
         PY,
@@ -769,6 +774,12 @@ def main():
     v2 = "kld" in phases and protocol == "v2"
     if "kld" in phases and protocol not in ("v1", "v2"):
         parser.error("KLD_VERSION must be v1 or v2")
+    if (
+        "kld" in phases
+        and protocol == "v1"
+        and engine in {"brane", "strix-qwen4", "abyss", "ugollm"}
+    ):
+        parser.error("this native adapter supports KLD v2 only")
     if v2 and not supports_v2:
         parser.error("no v2 exporter for this engine version")
     if args.attached and v2:

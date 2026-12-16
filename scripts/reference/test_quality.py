@@ -16,6 +16,7 @@ from repeat import pair
 from score import VOCAB, kl, read, score
 from selected import project
 from student import exporter_for, prefix_rows
+from common.benchmark import V2_ENGINES
 from transformers import Qwen4MoeConfig, Qwen4MoeForConditionalGeneration
 
 
@@ -77,18 +78,12 @@ class Quality(unittest.TestCase):
             pair(t, {key: dict(b, ids=b["ids"][::-1])}, t)
 
     def test_managed_exporters(self):
-        for engine in (
-            "libosmos",
-            "libstrix",
-            "gufo",
-            "llama.cpp",
-            "loom",
-            "crucible",
-            "paoai",
-        ):
-            self.assertTrue(callable(exporter_for(engine).dump))
-        with self.assertRaises(ValueError):
-            exporter_for("fastasfuck")
+        for engine in V2_ENGINES - {"halogen"}:
+            with self.subTest(engine=engine):
+                self.assertTrue(callable(exporter_for(engine).dump))
+        for engine in ("fastasfuck", "superroc"):
+            with self.assertRaises(ValueError):
+                exporter_for(engine)
 
     def test_independent_prefixes(self):
         doc = {"w": 1, "positions": [1, 3], "ids": [2, 1, 7, 9]}
