@@ -3,6 +3,7 @@
 source "$(dirname "$0")/../common/env.sh"
 case "${QUANT:-fp8}" in
  fp8) model=Qwen/Qwen4-35B-A3B-FP8-mtp1207 ;;
+ fp8-ple-control) model=Qwen/Qwen4-35B-A3B-FP8-mtp1207-ple-control ;;
  int4) model=asf0/Qwen4-35B-A3B-GPTQ-Int4; gpu+=(-e STRIX_LM_HEAD_W8=w4rescore) ;;
  *) exit 2 ;;
 esac

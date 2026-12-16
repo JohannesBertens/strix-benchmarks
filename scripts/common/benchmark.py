@@ -699,7 +699,7 @@ def main():
     os.environ.setdefault("MODELS", str(Path.home() / "models"))
     if engine in ("gufo", "llama.cpp", "paoai", "libstrix"):
         choices = (
-            ["fp8", "int4"]
+            ["fp8", "int4", "fp8-ple-control"]
             if engine == "libstrix"
             else ["q4", "q8"] + ([] if engine == "paoai" else ["ud8"])
         )

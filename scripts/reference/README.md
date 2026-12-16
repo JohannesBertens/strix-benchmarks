@@ -362,3 +362,21 @@ use `--long --dumps DIR` with `window-W.ids.json` containing the complete
 ID array and `window-W.bin` containing the final 128 causal rows, each
 248320 little-endian FP32 logits. The first row predicts the first held-out
 ID. The long fixture digest is checked independently of v2.
+
+### Libstrix embedding control
+
+Compare the local repack against the pinned source before attributing a
+score to FP8 precision. The audit checks the indexed tensors, leaves MTP
+differences untouched, rejects other non-embedding differences and creates
+a new directory with only differing PLE tensors replaced. Use a fresh
+destination. The default launcher continues to use the original repack.
+
+```sh
+q=$HOME/models/Qwen/Qwen4-35B-A3B-FP8
+.venv/bin/python scripts/reference/ple_control.py "$q-96ea0a85-original" \
+  "$q-mtp1207" "$q-mtp1207-ple-control" >ple-audit.json
+MODE=ar QUANT=fp8-ple-control KV=auto scripts/libstrix/benchmark.sh kld
+```
+
+For the cache comparison rerun with `KV=fp8`. Use the same AR mode and
+engine build for both checkpoint variants.
