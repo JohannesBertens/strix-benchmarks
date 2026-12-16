@@ -112,8 +112,13 @@ def cpu_model():
 
 def capture(a, controls=False):
     fixture = V2 if a.v2 else V1
-    docs = inputs(fixture)
-    teacher = read(a.teacher, docs, True) if a.teacher else None
+    if a.long:
+        from long_context import build
+
+        docs, digest = build()
+    else:
+        docs, digest = inputs(fixture), sha(fixture)
+    teacher = read(a.teacher, docs, True, fixture=digest) if a.teacher else None
     tok = tokenizers.Tokenizer.from_file(str(TOKENIZER))
     if a.limit:
         docs = docs[: a.limit]
@@ -123,7 +128,7 @@ def capture(a, controls=False):
     manifest = {
         "checkpoint": pin,
         "tokenizer": sha(TOKENIZER),
-        "fixture": sha(fixture),
+        "fixture": digest,
         "teacher": capture_digest(a.teacher) if a.teacher else None,
         "generator": sha(Path(__file__)),
         "commit": os.environ.get("KLD_COMMIT")
@@ -279,7 +284,14 @@ if __name__ == "__main__":
     p.add_argument(
         "--fp8", action="store_true", help="run the official FP8 weight control in BF16"
     )
+    p.add_argument(
+        "--long", action="store_true", help="paired 4K, 32K and 128K contexts"
+    )
     a = p.parse_args()
+    if a.long:
+        if a.v2 or a.controls or a.limit or not a.chunk:
+            p.error("--long requires --chunk and a complete separate run")
+        a.v2 = True
     if a.fp8 and not (a.v2 and a.teacher):
         p.error("--fp8 requires --v2 and --teacher")
     controls = vars(a).pop("controls")

@@ -335,3 +335,30 @@ Each `multi-*k` directory records prompt digest, actual token offsets,
 reply, individual hits, all-key recall, order and exact format after trimming
 outer whitespace. This is a retrieval diagnostic with one trial per size.
 The default single-key fixture and its historical scores stay separate.
+
+### Paired long continuations
+
+This separate diagnostic builds six token windows from the checksummed speed
+fixtures. Remove the chat wrappers and join the 32K and 128K prose bodies
+for sufficient length. For prose and code separately, hold the final 128
+target IDs fixed and vary the preceding history through 4096, 32768 and
+131072 IDs. The first prediction uses the last prefix logit. Subsequent
+predictions use the ground-truth continuation. These synthetic texts reuse
+targets across lengths, so report each workload and depth separately.
+Do not pool them into the v2 leaderboard or infer a population interval.
+
+```sh
+run=$(date -u +%Y%m%dT%H%M%SZ)
+root=results/reference/$run
+scripts/reference/rocm.sh "$run/long-bf16" --long --chunk 256
+teacher=$root/long-bf16/raw.jsonl
+OMP_NUM_THREADS=4 .cache/kld-env/bin/python scripts/reference/native.py \
+  "$teacher" "$root/long-halogen" --long --halogen --chunk 1024
+.venv/bin/python scripts/reference/long_context.py "$teacher" "$root/long-halogen/raw.jsonl"
+```
+
+Record chunk sizes because they can affect numerics. For other native engines
+use `--long --dumps DIR` with `window-W.ids.json` containing the complete
+ID array and `window-W.bin` containing the final 128 causal rows, each
+248320 little-endian FP32 logits. The first row predicts the first held-out
+ID. The long fixture digest is checked independently of v2.

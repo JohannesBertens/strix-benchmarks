@@ -7,6 +7,7 @@ import tempfile
 import unittest
 from pathlib import Path
 
+import long_context
 import torch
 from fixtures import V2, build, inputs, sha
 from generate import forward, map_ple
@@ -26,6 +27,36 @@ class Quality(unittest.TestCase):
         cls.digest = sha(V2)
         cls.lp = torch.zeros(VOCAB).log_softmax(0)
         cls.teacher = project(cls.doc, 1, cls.lp, cls.digest)
+
+    def test_long_context(self):
+        docs, digest = long_context.build()
+        self.assertEqual(
+            digest, "e12626e78d2dca42ed1debdd64e41a7de8407f2871da07c386a88af402620a92"
+        )
+        self.assertEqual(len(docs), 6)
+        with tempfile.TemporaryDirectory() as d:
+            raw = Path(d) / "raw.jsonl"
+            with raw.open("w") as stream:
+                for doc in docs:
+                    self.assertEqual(
+                        doc["ids"][-128:], docs[doc["w"] % 2]["ids"][-128:]
+                    )
+                    for pos in doc["positions"]:
+                        row = {
+                            **self.teacher,
+                            "w": doc["w"],
+                            "fixture": digest,
+                            "position": pos,
+                            "target": doc["ids"][pos],
+                        }
+                        print(json.dumps(row), file=stream)
+            results = long_context.compare(raw, raw)["results"]
+            self.assertEqual(len(results), 6)
+            self.assertTrue(
+                all(r["mean"] == 0 and r["positions"] == 128 for r in results)
+            )
+            with self.assertRaises(ValueError):
+                read(raw, docs)
 
     def test_repeat(self):
         key = (1, 1)

@@ -49,9 +49,13 @@ def halogen(out):
 
 
 def capture(a, lock_fd=None):
-    docs = inputs(V2)
-    teacher = read(a.teacher, docs, True)
-    fixture = sha(V2)
+    if getattr(a, "long", False):
+        from long_context import build
+
+        docs, fixture = build()
+    else:
+        docs, fixture = inputs(V2), sha(V2)
+    teacher = read(a.teacher, docs, True, fixture=fixture)
     a.out.mkdir(parents=True, exist_ok=False)
     raw = a.out / "raw.jsonl"
     meta = {
@@ -137,8 +141,12 @@ def capture(a, lock_fd=None):
                     != doc["ids"]
                 ):
                     raise ValueError(f"{prefix}: input mismatch")
-                collect(doc, prefix.with_suffix(".bin"), 0)
-    read(raw, docs)
+                collect(
+                    doc,
+                    prefix.with_suffix(".bin"),
+                    doc["positions"][0] - 1 if getattr(a, "long", False) else 0,
+                )
+    read(raw, docs, fixture=fixture)
     meta.update(
         status="complete",
         positions=sum(len(doc["positions"]) for doc in docs),
@@ -158,4 +166,9 @@ if __name__ == "__main__":
         "--reproject", type=Path, help="verify and reuse saved Halogen rows"
     )
     p.add_argument("--chunk", type=int, choices=[8, 1024], default=1024)
+    p.add_argument(
+        "--long",
+        action="store_true",
+        help="paired contexts, external dumps contain only final 128 predictions",
+    )
     capture(p.parse_args())

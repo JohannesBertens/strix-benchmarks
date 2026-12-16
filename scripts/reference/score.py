@@ -54,9 +54,9 @@ def capture_digest(path):
         return hashlib.file_digest(stream, "sha256").hexdigest()
 
 
-def read(path, docs, teacher=False):
+def read(path, docs, teacher=False, *, fixture=None):
     expected = {(d["w"], p): d["ids"][p] for d in docs for p in d["positions"]}
-    fixture = sha(V2)
+    fixture = fixture or sha(V2)
     rows = {}
     with capture_stream(path) as stream:
         for line in stream:
