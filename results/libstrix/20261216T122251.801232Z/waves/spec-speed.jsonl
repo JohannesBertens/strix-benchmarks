@@ -1,0 +1,4 @@
+{"n": 1, "requests": 16, "tokens": 3917, "wall_s": 79.63, "tok_s": 49.2, "ms_per_step": 19.834, "ms_per_token": 19.834, "ttft_ms_median": 112.8, "engine_steps": 3917, "tokens_per_engine_step": 1.24}
+{"n": 4, "requests": 16, "tokens": 3937, "wall_s": 41.98, "tok_s": 93.8, "ms_per_step": 40.302, "ms_per_token": 40.302, "ttft_ms_median": 157.3, "engine_steps": 1031, "tokens_per_engine_step": 4.73}
+{"n": 8, "requests": 16, "tokens": 3872, "wall_s": 29.72, "tok_s": 130.3, "ms_per_step": 57.861, "ms_per_token": 57.861, "ttft_ms_median": 226.4, "engine_steps": 515, "tokens_per_engine_step": 9.33}
+{"n": 16, "requests": 16, "tokens": 3849, "wall_s": 23.06, "tok_s": 166.9, "ms_per_step": 89.01, "ms_per_token": 89.01, "ttft_ms_median": 423.9, "engine_steps": 257, "tokens_per_engine_step": 18.61}

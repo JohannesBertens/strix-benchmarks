@@ -1,0 +1,16 @@
+{
+  "expected": 1048032,
+  "text": " ORCHID-31415\nReturn only the archival retrieval code",
+  "first_s": 590.881525750272,
+  "usage": {
+    "prompt_tokens": 1048032,
+    "total_tokens": 1048048,
+    "completion_tokens": 16,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    }
+  },
+  "elapsed_s": 591.3579108021222,
+  "found": true,
+  "exact": false
+}
