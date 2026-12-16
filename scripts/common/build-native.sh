@@ -24,6 +24,8 @@ if [[ $engine != ugollm ]];then
 fi
 case $engine in
  abyss) prim=$PWD/../rocprim-7.0.2
+        # Clang 20 requires the alignment attribute before the HIP storage qualifier.
+        sed -E -i "s/__shared__ +(alignas[(][^)]*[)])/\\1 __shared__/g" kernels/*.hip
         if [[ ! -d $prim ]];then
           git clone --depth 1 -b rocm-7.0.2 https://github.com/ROCm/rocPRIM.git "$prim"
         fi
@@ -34,7 +36,7 @@ case $engine in
         HIPCC=${HIPCC:-/usr/bin/hipcc} cargo build --locked --release --bin abyss ;;
  brane) rocm=${ROCM_PATH:-$HOME/rocm/rocm}
         HIP_CLANG="$rocm/llvm/bin/clang++" ROCM_LIB_DIR="$rocm/lib" bash scripts/build_hip_gfx1151.sh ;;
- strix-qwen4) cmake -B build -DCMAKE_BUILD_TYPE=Release -DCMAKE_HIP_ARCHITECTURES=gfx1151
+ strix-qwen4) cmake -B build -DCMAKE_BUILD_TYPE=Release -DCMAKE_HIP_ARCHITECTURES=gfx1151 -DCMAKE_POSITION_INDEPENDENT_CODE=ON
               cmake --build build --target strix-qwen4 -j "${JOBS:-6}" ;;
  ugollm) uv sync --frozen --no-dev ;;
 esac
