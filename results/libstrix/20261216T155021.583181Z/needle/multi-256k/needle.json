@@ -1,0 +1,22 @@
+{
+  "expected": 261120,
+  "text": "\n14498125 92105853 21961772\n\nThe indigo archive code is 14498125.\n A botan",
+  "first_s": 95.75754296313971,
+  "usage": {
+    "prompt_tokens": 261120,
+    "total_tokens": 261168,
+    "completion_tokens": 48,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    }
+  },
+  "elapsed_s": 97.01115226885304,
+  "found": true,
+  "exact": false,
+  "per_key": {
+    "amber": true,
+    "indigo": true,
+    "silver": true
+  },
+  "ordered": false
+}

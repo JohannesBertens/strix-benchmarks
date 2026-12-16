@@ -1,0 +1,22 @@
+{
+  "expected": 1047552,
+  "text": " 83558369 66323507 70925827\nThe indigo archive code is 83558369.\nThe silver archive",
+  "first_s": 577.8459340161644,
+  "usage": {
+    "prompt_tokens": 1047552,
+    "total_tokens": 1047600,
+    "completion_tokens": 48,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    }
+  },
+  "elapsed_s": 579.4457516409457,
+  "found": true,
+  "exact": false,
+  "per_key": {
+    "amber": true,
+    "indigo": true,
+    "silver": true
+  },
+  "ordered": false
+}

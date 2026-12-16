@@ -1,0 +1,22 @@
+{
+  "expected": 523264,
+  "text": "\n27658428 50130487 38095266\n\nThe user asks for the three eight-digit numbers separated by single spaces, in the order indigo,",
+  "first_s": 224.25451738899574,
+  "usage": {
+    "prompt_tokens": 523264,
+    "total_tokens": 523312,
+    "completion_tokens": 48,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    }
+  },
+  "elapsed_s": 225.90972001478076,
+  "found": true,
+  "exact": false,
+  "per_key": {
+    "amber": true,
+    "indigo": true,
+    "silver": true
+  },
+  "ordered": true
+}
