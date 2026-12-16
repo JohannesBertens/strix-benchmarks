@@ -23,6 +23,7 @@ ROOT = Path(__file__).resolve().parents[2]
 BASE = "http://127.0.0.1:18088"
 PY = sys.executable
 VERSIONS = {
+    "snailgufo": "c4724bfc+379edb60",
     "ugollm": "9d1ca383",
     "abyss": "d573be60",
     "strix-qwen4": "96959d64",
@@ -42,6 +43,7 @@ VERSIONS = {
     "fastasfuck": "1.8.0",
 }
 V2_ENGINES = {
+    "snailgufo",
     "ugollm",
     "abyss",
     "strix-qwen4",
@@ -718,6 +720,7 @@ def main():
         "llama.cpp",
         "paoai",
         "libstrix",
+        "snailgufo",
         "ugollm",
         "abyss",
         "strix-qwen4",
