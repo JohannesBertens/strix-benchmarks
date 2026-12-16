@@ -41,6 +41,49 @@ def validate(log, corpus, raw):
     run(sys.executable, "scripts/common/kld_ref.py", "check", raw)
 
 
+def capture(src, out, ids, preset, mode, binary):
+    log = out / "capture.log"
+    with tempfile.TemporaryDirectory() as work:
+        pkg = src
+        width = 248320
+        if (src / "program/head.loom").exists():
+            pkg = Path(work) / "pkg"
+            width = 248077
+            run(
+                sys.executable,
+                "scripts/loom/patch.py",
+                src,
+                pkg,
+                preset,
+                mode,
+            )
+            (pkg / "parameter").mkdir()
+        elif mode != "ar":
+            raise ValueError("generated packages only support undrafted logit rows")
+        (out / "card.json").write_bytes((pkg / "model.json").read_bytes())
+        with (out / "hashes.txt").open("w") as f:
+            run(
+                "sha256sum",
+                *sorted(src.glob("model.json*")),
+                *sorted((src / "parameter").glob("*.gguf")),
+                stdout=f,
+            )
+        with ids.open() as inp, log.open("w") as trace:
+            run(
+                "bash",
+                "scripts/loom/run.sh",
+                binary.resolve(),
+                pkg,
+                src / "parameter",
+                out / "rows",
+                preset,
+                str(width),
+                stdin=inp,
+                stderr=trace,
+            )
+    return log
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("model", type=Path)
@@ -76,45 +119,7 @@ def main():
             if tok.encode(row["prompt"], add_special_tokens=False).ids != row["ids"]:
                 raise ValueError(f"prefix {i} token mismatch")
             print(i, len(row["ids"]), *row["ids"], file=f)
-    log = out / "capture.log"
-    with tempfile.TemporaryDirectory() as work:
-        pkg = src
-        width = 248320
-        if (src / "program/head.loom").exists():
-            pkg = Path(work) / "pkg"
-            width = 248077
-            run(
-                sys.executable,
-                "scripts/loom/patch.py",
-                src,
-                pkg,
-                args.preset,
-                args.mode,
-            )
-            (pkg / "parameter").mkdir()
-        elif args.mode != "ar":
-            parser.error("generated packages only support undrafted logit rows")
-        (out / "card.json").write_bytes((pkg / "model.json").read_bytes())
-        with (out / "hashes.txt").open("w") as f:
-            run(
-                "sha256sum",
-                *sorted(src.glob("model.json*")),
-                *sorted((src / "parameter").glob("*.gguf")),
-                stdout=f,
-            )
-        with ids.open() as inp, log.open("w") as trace:
-            run(
-                "bash",
-                "scripts/loom/run.sh",
-                args.binary.resolve(),
-                pkg,
-                src / "parameter",
-                out / "rows",
-                args.preset,
-                str(width),
-                stdin=inp,
-                stderr=trace,
-            )
+    log = capture(src, out, ids, args.preset, args.mode, args.binary)
     raw = out / "raw.jsonl"
     run(
         sys.executable,
