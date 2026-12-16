@@ -23,6 +23,9 @@ ROOT = Path(__file__).resolve().parents[2]
 BASE = "http://127.0.0.1:18088"
 PY = sys.executable
 VERSIONS = {
+    "hon6": "7c144af9",
+    "gfx1151": "59b7165+4bf73a8a",
+    "strix-llama": "b13721",
     "crucible": "0.44.33",
     "gufo": "0.42.0",
     "halogen": "0.23.5",
@@ -34,6 +37,9 @@ VERSIONS = {
     "fastasfuck": "1.8.0",
 }
 V2_ENGINES = {
+    "hon6",
+    "gfx1151",
+    "strix-llama",
     "paoai",
     "crucible",
     "gufo",
@@ -569,7 +575,7 @@ def collect(engine, mode, out, model):
         if engine == "libstrix":
             opts = {"logprobs": 20}
             args = ["--prompt-ids"]
-        if engine in ("llama.cpp", "paoai"):
+        if engine in ("llama.cpp", "paoai", "hon6", "gfx1151", "strix-llama"):
             opts["logprobs"] = 20
         run(
             PY,
@@ -698,7 +704,15 @@ def main():
     engine = args.engine
     mode = os.environ.setdefault("MODE", "ar")
     os.environ.setdefault("MODELS", str(Path.home() / "models"))
-    if engine in ("gufo", "llama.cpp", "paoai", "libstrix"):
+    if engine in (
+        "gufo",
+        "llama.cpp",
+        "paoai",
+        "libstrix",
+        "hon6",
+        "gfx1151",
+        "strix-llama",
+    ):
         choices = (
             ["fp8", "int4", "fp8-ple-control"]
             if engine == "libstrix"

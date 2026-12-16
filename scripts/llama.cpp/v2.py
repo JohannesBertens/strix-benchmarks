@@ -9,9 +9,13 @@ from common.benchmark import write
 from fixtures import sha
 
 
-def build(server, dest):
+def build(server, dest, engine):
     lib = server.parent
-    src = Path(os.getenv("LLAMA_SRC", lib.parents[1]))
+    src = (
+        Path(os.getenv("LLAMA_SRC", lib.parents[1]))
+        if engine == "llama.cpp"
+        else lib.parents[1]
+    )
     subprocess.run(
         [
             "c++",
@@ -30,16 +34,16 @@ def build(server, dest):
     )
 
 
-def dump(work, docs):
+def dump(work, docs, engine="llama.cpp"):
     plan = shlex.split(
         subprocess.check_output(
-            ["scripts/llama.cpp/start.sh", "--plan", "kld"], text=True
+            [f"scripts/{engine}/start.sh", "--plan", "kld"], text=True
         )
     )
     server = Path(plan[0]).resolve(strict=True)
     model = plan[plan.index("-m") + 1]
     helper = work / "capture"
-    build(server, helper)
+    build(server, helper, engine)
     write(
         work / "capture.json",
         {

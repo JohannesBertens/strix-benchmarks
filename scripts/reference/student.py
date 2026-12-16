@@ -62,8 +62,9 @@ def prefix_rows(engine, work, docs, dest, teacher):
 def exporter_for(engine):
     if engine not in V2_ENGINES or engine == "halogen":
         raise ValueError(f"no external exporter for {engine}")
+    adapter = "llama.cpp" if engine in ("hon6", "gfx1151", "strix-llama") else engine
     spec = importlib.util.spec_from_file_location(
-        "exporter", Path("scripts") / engine / "v2.py"
+        "exporter", Path("scripts") / adapter / "v2.py"
     )
     exporter = importlib.util.module_from_spec(spec)
     spec.loader.exec_module(exporter)
@@ -86,7 +87,10 @@ def main(engine, out, lock):
     if engine != "halogen":
         work.mkdir()
         exporter = exporter_for(engine)
-        exporter.dump(work, docs)
+        if engine in ("hon6", "gfx1151", "strix-llama"):
+            exporter.dump(work, docs, engine)
+        else:
+            exporter.dump(work, docs)
     if engine in ("loom", "crucible"):
         prefix_rows(engine, work, docs, raw, read(TEACHER, docs, True))
     else:
