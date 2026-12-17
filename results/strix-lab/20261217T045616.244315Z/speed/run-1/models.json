@@ -1,0 +1,13 @@
+{
+  "object": "list",
+  "data": [
+    {
+      "id": "qwen4-35b-a3b",
+      "object": "model",
+      "created": 1797483398,
+      "capabilities_id": "2c623e778ec8dac6",
+      "owned_by": "strix",
+      "context_length": 262144
+    }
+  ]
+}
