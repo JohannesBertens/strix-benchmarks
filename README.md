@@ -85,7 +85,7 @@ The default mode is `ar`. All profiles also accept `MODE=mtp`. Gufo, Crucible an
 See the [Strix Halo engine survey](ENGINE-SURVEY.md) for published speeds,
 workload differences, build steps and weight paths for Strix Halo Engine Lab, Brane, Strix-Qwen4,
 Abyss, ugollm, Hon6, Strix-llama, gfx1151, Snailbrainx Gufo, Super Roc and
-the Ciru Super Loom profile. Use the individual `kld` and `speed` phases.
+the Ciru Super Loom profile. Skip [Engine Lab](scripts/strix-lab/README.md) while its AR server uses serial prefill. Use the individual `kld` and `speed` phases.
 
 Run `scripts/libosmos/build.sh` to build the pinned upstream API, worker and logit reader for gfx1151. Set `ROCM_PATH` to override `$HOME/rocm/rocm`.
 
