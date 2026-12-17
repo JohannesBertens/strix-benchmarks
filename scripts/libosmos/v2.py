@@ -9,7 +9,7 @@ from fixtures import sha
 
 
 def dump(work, docs):
-    worker = Path(os.getenv("OSMOS_SRC", ".cache/libosmos-0303")) / "bin/kld_resident"
+    worker = Path(os.getenv("OSMOS_SRC", ".cache/libosmos-0312")) / "bin/kld_resident"
     pack = Path(os.environ["OSMOS_PACK"])
     args = [
         worker,

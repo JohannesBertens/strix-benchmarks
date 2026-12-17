@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # shellcheck source=scripts/common/env.sh
 source "$(dirname "$0")/../common/env.sh"
-src=${OSMOS_SRC:-$PWD/.cache/libosmos-0303}
+src=${OSMOS_SRC:-$PWD/.cache/libosmos-0312}
 pack=${OSMOS_PACK:-$models/osmos/qwen4-35b-a3b-fp8}
 if [[ $phase != waves ]];then slots=8;fi
 out=${OUT:-$PWD/results/libosmos/manual-$$}
