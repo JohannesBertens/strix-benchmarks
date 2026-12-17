@@ -53,7 +53,7 @@ A new capture uses v2 except for Super Roc, which uses v1 top-5.
 | gufo | Gufo Q8_0 | AR | `QUANT=q8` | Match |
 | gufo | Gufo UD-Q8_K_XL | AR | `QUANT=ud8` | Match |
 | loom | Ciru MASTERCLASS | AR | `LOOM_MODEL=.cache/audit/models/master SMALL_PREFILL=0` | Match |
-| loom | Ciru CROWN | AR | `LOOM_MODEL=.cache/audit/models/crown SMALL_PREFILL=1 (AR only SMALL_PREFILL=1)` | Match |
+| loom | Ciru CROWN | AR | `LOOM_MODEL=.cache/audit/models/crown SMALL_PREFILL=1` | Match |
 | loom | Ciru Super | AR | `LOOM_MODEL=.cache/ciru-super-e294582c` | Match |
 | loom | Loom UD-Q4_K_XL | AR | `LOOM_MODEL=.cache/audit/models/udnew PRESET=vision-mtp` | Match |
 | loom | Loom Q4_K_M | MTP | `LOOM_MODEL=.cache/audit/models/q4km COMPACT=1 PRESET=chat` | New |
