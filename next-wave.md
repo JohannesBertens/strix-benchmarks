@@ -1,7 +1,7 @@
 # Next wave · parked
 
-The December 17 split keeps 24 of 76 single-request profiles in the first wave.
-The 52 below are on hold, including 11 additional quality captures. This list
+The December 17 split keeps 35 of 76 single-request profiles in the first wave.
+The 41 below are on hold, including 7 additional quality captures. This list
 does not schedule any runs. The later concurrency test is a separate task for
 the ten fastest measured profiles from the first wave.
 
@@ -31,6 +31,10 @@ and both DFlash2 and MTP for Ciru Super, halo-box/strix-llama.cpp, Hon6 and
 Snailbrainx Gufo. See the [candidate survey](ENGINE-SURVEY.md) for the published
 workloads. FastAsFuck AR and MTP and Crucible MTP already had fresh measurements.
 
+The extension targeting 07:00 CET adds Ciru CROWN, Gufo Q8_0 and Gufo UD-Q8_K_XL
+in both DFlash2 and MTP. It also adds MTP on CiruHalo Ultra, libosmos FP8 and
+three libstrix targets (GPTQ-Int4, local FP8 and restored FP8).
+
 ## Held single-request profiles
 
 Each mode is one speed profile. The settings apply to the launcher under
@@ -44,23 +48,22 @@ A new capture uses v2 except for Super Roc, which uses v1 top-5.
 | superroc | Super Roc ROCmFP4 | AR | — | New |
 | halogen | Halogen HT4 | AR | — | Match |
 | crucible | Crucible EXL3 | AR | — | Match |
-| libosmos | libosmos FP8 | AR, MTP | — | New |
+| libosmos | libosmos FP8 | AR | — | Match |
 | gufo | Gufo UD-Q4_K_XL | AR | `QUANT=q4` | Match |
-| gufo | Gufo Q8_0 | AR, MTP, DFlash2 | `QUANT=q8` | New |
-| gufo | Gufo UD-Q8_K_XL | AR, MTP, DFlash2 | `QUANT=ud8` | New |
+| gufo | Gufo Q8_0 | AR | `QUANT=q8` | Match |
+| gufo | Gufo UD-Q8_K_XL | AR | `QUANT=ud8` | Match |
 | loom | Ciru MASTERCLASS | AR | `LOOM_MODEL=.cache/audit/models/master SMALL_PREFILL=0` | Match |
-| loom | Ciru CROWN | AR, MTP, DFlash2 | `LOOM_MODEL=.cache/audit/models/crown (AR only SMALL_PREFILL=1)` | Match |
+| loom | Ciru CROWN | AR | `LOOM_MODEL=.cache/audit/models/crown SMALL_PREFILL=1 (AR only SMALL_PREFILL=1)` | Match |
 | loom | Ciru Super | AR | `LOOM_MODEL=.cache/ciru-super-e294582c` | Match |
 | loom | Loom UD-Q4_K_XL | AR | `LOOM_MODEL=.cache/audit/models/udnew PRESET=vision-mtp` | Match |
-| loom | CiruHalo Ultra | MTP | `LOOM_MODEL=.cache/audit/models/ultra COMPACT=1 PRESET=chat` | New |
 | loom | Loom Q4_K_M | MTP | `LOOM_MODEL=.cache/audit/models/q4km COMPACT=1 PRESET=chat` | New |
 | loom | Loom UD-Q6_K_XL | MTP | `LOOM_MODEL=.cache/audit/models/q6 COMPACT=0 PRESET=chat` | New |
 | loom | Loom UD-Q8_K_XL | MTP | `LOOM_MODEL=.cache/audit/models/q8 COMPACT=0 PRESET=chat` | New |
 | paoai | PaoAI Q4 | AR, MTP | `QUANT=q4` | Match |
 | paoai | PaoAI Q8 | AR, MTP | `QUANT=q8` | New |
-| libstrix | vLLM + libstrix GPTQ-Int4 | AR, MTP | `KV=auto QUANT=int4` | Match |
-| libstrix | vLLM + libstrix FP8 restored | AR, MTP | `KV=auto QUANT=fp8-ple-control` | Match |
-| libstrix | vLLM + libstrix FP8 local | AR, MTP | `KV=auto QUANT=fp8` | Match |
+| libstrix | vLLM + libstrix GPTQ-Int4 | AR | `KV=auto QUANT=int4` | Match |
+| libstrix | vLLM + libstrix FP8 restored | AR | `KV=auto QUANT=fp8-ple-control` | Match |
+| libstrix | vLLM + libstrix FP8 local | AR | `KV=auto QUANT=fp8` | Match |
 | snailgufo | Patched Gufo Q4 | AR | — | Match |
 | strix-qwen4 | Strix-Qwen4 Q4 | AR | — | Match |
 | brane | Brane G34Mix | AR, MTP | — | Match |
