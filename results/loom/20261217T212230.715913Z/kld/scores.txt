@@ -1,0 +1,1 @@
+v2 loom KL 0.079826, top-1 87.74%, 10240 positions over 20 windows
