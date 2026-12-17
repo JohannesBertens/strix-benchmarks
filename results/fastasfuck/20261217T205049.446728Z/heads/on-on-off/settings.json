@@ -1,0 +1,9 @@
+{
+  "version": "1.8.0",
+  "mode": "mtp",
+  "options": {
+    "draft-head-2stage": "on",
+    "lm-head-2stage": "on",
+    "suffix-draft": "off"
+  }
+}
