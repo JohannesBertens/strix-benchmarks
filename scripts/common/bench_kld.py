@@ -120,6 +120,9 @@ def collect(a):
                 }
                 body["prompt"] = r["ids"] if a.prompt_ids else r["prompt"]
                 body.update(json.loads(a.extra_json))
+                if a.name == "superroc":
+                    body.pop("top_logprobs", None)
+                    body["logprobs"] = a.topk
                 resp = request(a.url, "/v1/completions", body)
                 if "error" in resp and "top_logprobs" in str(resp.get("body", "")):
                     # llama.cpp-style servers (Gufo edge, MBufo): logprobs: N is the only accepted spelling

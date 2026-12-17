@@ -610,7 +610,7 @@ def collect(engine, mode, out, model):
             "--out",
             raw,
             "--topk",
-            "20",
+            "5" if engine == "superroc" else "20",
             "--extra-json",
             json.dumps(opts),
             *args,

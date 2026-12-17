@@ -41,7 +41,9 @@ def request(args, prompt, limit):
         else:
             body["ignore_eos"] = True
             if args.engine != "libstrix":
-                body.update(cache_prompt=False, cache_persist=False)
+                body.update(cache_prompt=False)
+                if args.engine not in ("superroc", "snailgufo"):
+                    body["cache_persist"] = False
                 body.update(args.extra_json)
     return urllib.request.Request(
         args.base + route,
