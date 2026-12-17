@@ -27,7 +27,6 @@ there is no paired v2 baseline. The earlier PaoAI run used v1.
 | [abyss](../../abyss/20261217T021017.755995Z/kld/scores.json) | d573be60 | 0.078294 | 88.41% | — | — |
 | [ugollm](../../ugollm/20261217T011514.299319Z/kld/scores.json) | 9d1ca383 | 0.040742 | 91.85% | — | — |
 | [ciru](../../loom/20261217T012343.177776Z/kld/scores.json) | 0.3.0 | 0.079826 | 87.74% | — | — |
-| [strix-lab](../../strix-lab/20261217T034040.148558Z/kld/scores.json) | 9aab39ac | 0.659775 | 66.95% | — | — |
 
 ## Cold speed
 
@@ -106,3 +105,8 @@ reused persisted slots. The retry disabled slot retention.
   was 72.35%. The BF16 repeat lower bound at the same cutoff was 0.0314.
   The original default scorer requested a top-20 comparison. Use the linked
   top-five rescore of the same raw rows. Keep v1 separate from v2.
+- [Engine Lab diagnosis](../../../scripts/strix-lab/README.md) and [unranked v2 KLD](../../strix-lab/20261217T034040.148558Z/kld/scores.json).
+  [Speed testing](../../strix-lab/20261217T045616.244315Z/failure.md)
+  stopped by request after 4 of 18 measurements. Its single-request AR
+  route processed only 36.06–38.34 input tokens/s. The separate KLD run
+  completed, using its automatic teacher-forced prompt path.
