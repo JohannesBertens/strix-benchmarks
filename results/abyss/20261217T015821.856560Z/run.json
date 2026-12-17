@@ -1,0 +1,69 @@
+{
+  "engine": "abyss",
+  "version": "d573be60",
+  "mode": "ar",
+  "attached": false,
+  "options": {
+    "MODELS": "$HOME/models"
+  },
+  "phases": {
+    "kld": "Command '('.cache/kld-env/bin/python', 'scripts/reference/student.py', 'abyss', PosixPath('$HOME/projects/strix-benchmarks/results/abyss/20261217T015821.856560Z/kld'), '3')' returned non-zero exit status 1."
+  },
+  "multi_needle": null,
+  "kld_version": "v2",
+  "speed_protocol": null,
+  "telemetry": {
+    "start": {
+      "profile": null,
+      "governor": "powersave",
+      "energy_preference": "balance_performance",
+      "power_limits_w": {
+        "stapm": 120.0,
+        "fast_ppt": 160.0,
+        "slow_ppt": 140.0,
+        "apu_slow_ppt": 70.0
+      },
+      "ryzen_smu_pm_table": "0x64020c",
+      "core_temp_limit_c": 98.0
+    },
+    "interval_s": 1,
+    "samples": 80,
+    "kernel": "7.2.10-200.fc44.x86_64",
+    "amdgpu_version": null,
+    "ranges": {
+      "k10temp.hwmon4.temp1_input.Tctl.C": [
+        39.5,
+        81.75
+      ],
+      "amdgpu.hwmon3.temp1_input.edge.C": [
+        36.0,
+        75.0
+      ],
+      "amdgpu.hwmon3.freq1_input.sclk.MHz": [
+        600.0,
+        2506.0
+      ],
+      "amdgpu.hwmon3.power1_input.PPT.W": [
+        10.535,
+        127.733
+      ],
+      "amdgpu.hwmon3.power1_average.PPT.W": [
+        10.535,
+        127.733
+      ]
+    },
+    "end": {
+      "profile": null,
+      "governor": "powersave",
+      "energy_preference": "balance_performance",
+      "power_limits_w": {
+        "stapm": 120.0,
+        "fast_ppt": 160.0,
+        "slow_ppt": 140.0,
+        "apu_slow_ppt": 70.0
+      },
+      "ryzen_smu_pm_table": "0x64020c",
+      "core_temp_limit_c": 98.0
+    }
+  }
+}
