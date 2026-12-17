@@ -1,0 +1,1 @@
+v2 strix-lab KL 0.659775, top-1 66.95%, 10240 positions over 20 windows
