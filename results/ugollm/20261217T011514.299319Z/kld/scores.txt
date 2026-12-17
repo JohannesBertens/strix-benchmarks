@@ -1,0 +1,1 @@
+v2 ugollm KL 0.040742, top-1 91.85%, 10240 positions over 20 windows

@@ -1,0 +1,10 @@
+{
+  "ugollm": {
+    "expected": 10240,
+    "observed": 10240,
+    "usable": 10240,
+    "matched": 10240,
+    "reference": 10240,
+    "errors": 0
+  }
+}
