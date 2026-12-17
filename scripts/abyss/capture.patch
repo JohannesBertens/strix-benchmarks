@@ -39,3 +39,38 @@ index 34c38e7..19ef13a 100644
              for b in 0..batch {
                  let target_tok = tokens[i + b + 1] as usize;
                  let row = &host_logits[b * self.vocab..(b + 1) * self.vocab];
+diff --git a/src/serving.rs b/src/serving.rs
+index 829eaa0..550cdba 100644
+--- a/src/serving.rs
++++ b/src/serving.rs
+@@ -2558,6 +2558,10 @@ fn handle_concurrent_text_completions(
+     let (sampling, seed) = build_sampling_params(&req_json, meta.default_sampling);
+     let stop_sequences = extract_stop_sequences(req_json.get("stop"));
+     let session_key = extract_session_key(&req_json);
++    let bench = std::env::var_os("BENCH_RAW").is_some();
++    if bench {
++        st.sched.erase_cache()?;
++    }
+     let (prompt_tokens, _) = prepare_prompt_tokens(&st.sched, prompt, 0);
+ 
+     let req_id = st.sched.alloc_req_id();
+@@ -2568,7 +2572,7 @@ fn handle_concurrent_text_completions(
+         prompt.to_string(),
+         0,
+         max_tokens,
+-        true,
++        !bench,
+         stop_sequences,
+         sampling,
+         seed,
+@@ -2580,6 +2584,10 @@ fn handle_concurrent_text_completions(
+         return write_json_response(sock, 500, &format!(r#"{{"error":"{}"}}"#, json_escape(&e)));
+     }
+ 
++    // Use the native per-token benchmark stream with the raw completion IDs.
++    if bench && req_json.get("stream").and_then(|v| v.as_bool()).unwrap_or(false) {
++        return finish_benchmark_chat(st, req_id, rx, model_name, true, sock);
++    }
+     let summary = match collect_non_stream(st, req_id, &rx, Some(sock)) {
+         Ok(s) => s,
+         Err(Some(err)) => return write_openai_error(sock, 500, &err, None),
