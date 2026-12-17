@@ -1,0 +1,18 @@
+{
+  "object": "list",
+  "data": [
+    {
+      "id": "qwen4-35b-a3b",
+      "object": "model",
+      "created": 1797541069,
+      "owned_by": "superroc",
+      "context_length": 262144,
+      "architecture": {
+        "input_modalities": [
+          "text",
+          "image"
+        ]
+      }
+    }
+  ]
+}
