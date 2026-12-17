@@ -624,6 +624,8 @@ def score(students, out):
 
     corpus = {key(r): r for r in rows(Path("data/quality.jsonl"))}
     cmd = [PY, "scripts/common/score_kld.py", "--json-out", out / "scores.json"]
+    if "superroc" in students:
+        cmd.extend(["--topk", "5"])
     reference = {
         key(r)
         for r in rows(Path("data/bf16/kld-bf16-raw.jsonl"))
