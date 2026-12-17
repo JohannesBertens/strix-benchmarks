@@ -2,13 +2,13 @@
 # The official gfx1151 build targets ROCm 7.2.
 set -euo pipefail
 cd "$(dirname "$0")/../.."
-mkdir -p .cache/superroc-0.26.0
-cd .cache/superroc-0.26.0
-name=superroc-0.26.0-linux-x86_64-rocm7.2-gfx1151.tar.gz
+mkdir -p .cache/superroc-0.26.2
+cd .cache/superroc-0.26.2
+name=superroc-0.26.2-linux-x86_64-rocm7.2-gfx1151.tar.gz
 if [[ ! -f $name ]];then
- curl -fLSs --retry 3 "https://github.com/kingjones30/superroc/releases/download/v0.26.0/$name" -o "$name"
+ curl -fLSs --retry 3 "https://github.com/kingjones30/superroc/releases/download/v0.26.2/$name" -o "$name"
 fi
-echo "7d062bdf0aed138412f22fb5245a4fe49166965a10f10217f28df748a556ac35  $name" | sha256sum -c -
+echo "4857ec87e0ec821c257d6ca7b5ead1a039ec279d5fb93e05a15f1cbf196af88a  $name" | sha256sum -c -
 tar xzf "$name" --strip-components=1
 # Supply the two Ubuntu ABIs absent on Fedora without installing system packages.
 fetch_lib(){

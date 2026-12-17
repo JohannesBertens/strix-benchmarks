@@ -29,7 +29,7 @@ VERSIONS = {
     "abyss": "d573be60",
     "strix-qwen4": "96959d64",
     "brane": "e0174b09",
-    "superroc": "0.26.0",
+    "superroc": "0.26.2",
     "hon6": "7c144af9",
     "gfx1151": "59b7165+4bf73a8a",
     "strix-llama": "b13721",
