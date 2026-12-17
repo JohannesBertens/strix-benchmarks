@@ -126,10 +126,16 @@ def check_clients(root):
                 assert [req["max_tokens"] for _, req in server.requests] == [16] + [
                     128
                 ] * len(samples)
-                chat = engine in ("libosmos", "loom", "fastasfuck")
+                chat = engine in (
+                    "libosmos",
+                    "loom",
+                    "fastasfuck",
+                    "strix-qwen4",
+                    "brane",
+                )
                 route = "/v1/chat/completions" if chat else "/v1/completions"
                 for path, req in server.requests:
-                    assert path == route and req["stream"]
+                    assert path == route and req["stream"], (engine, path)
                     assert ("messages" in req) == chat
                     assert req["stream_options"]["include_usage"]
                     if engine == "crucible":
