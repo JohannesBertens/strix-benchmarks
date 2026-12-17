@@ -110,3 +110,13 @@ reused persisted slots. The retry disabled slot retention.
   stopped by request after 4 of 18 measurements. Its single-request AR
   route processed only 36.06–38.34 input tokens/s. The separate KLD run
   completed, using its automatic teacher-forced prompt path.
+- [ugollm speed](../../ugollm/20261217T062525.126489Z/speed/speed.jsonl)
+  completed two cold requests at peak overlap one with zero cached tokens.
+  At 180,224 context and 32-token dynamic chunks, prefill reached 189.0
+  and 184.8 tokens/s, below one tenth of the respective peer medians.
+  Decode reached 49.7 and 51.0 tokens/s. We stopped before completing the
+  32K and 128K cases. Fixed chunks of
+  [512](../../ugollm/20261217T063004.984159Z/failure.md) and
+  [64](../../ugollm/20261217T063337.137588Z/failure.md) both reached the
+  68 GiB service limit during compilation. The quality row uses a separate
+  full-logit session and covers all 10,240 positions.
