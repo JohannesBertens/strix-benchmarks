@@ -51,6 +51,20 @@ for engine in VERSIONS:
         sys.exit(f"wrong KLD protocol for {engine}")
     if engine == "libstrix" and plan.count("--kv-cache-dtype=auto") != 3:
         sys.exit("expected model dtype KV across libstrix phases")
+for mode in ("ar", "mtp"):
+    plan = subprocess.check_output(
+        ["scripts/fastasfuck/start.sh", "--plan", "speed"],
+        env=dict(env, MODE=mode),
+        text=True,
+    )
+    args = shlex.split(plan)
+    overrides = {"--draft-head-2stage", "--lm-head-2stage", "--suffix-draft"}
+    if overrides.intersection(arg.split("=")[0] for arg in args):
+        sys.exit(
+            "FastAsFuck must inherit accelerator settings from its config and image"
+        )
+    if args[args.index("--mtp") + 1] != ("on" if mode == "mtp" else "off"):
+        sys.exit(f"incorrect FastAsFuck MTP setting for {mode}")
 for kv in ("fp8", "auto"):
     plan = subprocess.check_output(
         ["scripts/libstrix/benchmark.sh", "needle", "--plan"],
