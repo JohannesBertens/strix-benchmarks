@@ -1,0 +1,17 @@
+{
+  "object": "list",
+  "data": [
+    {
+      "id": "bench",
+      "object": "model",
+      "created": 1797475793,
+      "owned_by": "superroc",
+      "context_length": 262144,
+      "architecture": {
+        "input_modalities": [
+          "text"
+        ]
+      }
+    }
+  ]
+}
