@@ -32,7 +32,7 @@ VERSIONS = {
     "superroc": "0.26.2",
     "hon6": "7c144af9",
     "gfx1151": "59b7165+4bf73a8a",
-    "strix-llama": "b13721",
+    "strix-llama": "b13753",
     "crucible": "0.45.1",
     "gufo": "0.43.0",
     "halogen": "0.23.5",

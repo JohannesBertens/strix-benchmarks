@@ -4,7 +4,7 @@ set -euo pipefail
 cd "$(dirname "$0")/../.."
 case "${1:-}" in
  hon6) repo=hon6/hon6-qwen4-inference; rev=7c144af9767765196b01fd1f577ab24bc084ae08 ;;
- strix-llama) repo=halo-box/strix-llama.cpp; rev=6f65f2c766589221ede53ff98e02d0c64b230837 ;;
+ strix-llama) repo=halo-box/strix-llama.cpp; rev=0d74e79f9a7c06806e15ae029ca9e3b841b21031 ;;
  gfx1151) repo=ggml-org/llama.cpp; rev=59b716523f1ba73be12a9f0f51eb4c072b7fa523 ;;
  *) echo 'Usage: build-fork.sh hon6|strix-llama|gfx1151' >&2;exit 2;;
 esac
