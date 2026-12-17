@@ -1,0 +1,1 @@
+v2 strix-qwen4 KL 0.042713, top-1 91.57%, 10240 positions over 20 windows

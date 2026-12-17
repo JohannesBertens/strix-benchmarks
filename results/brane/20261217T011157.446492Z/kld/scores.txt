@@ -1,0 +1,1 @@
+v2 brane KL 0.337260, top-1 75.87%, 10240 positions over 20 windows
