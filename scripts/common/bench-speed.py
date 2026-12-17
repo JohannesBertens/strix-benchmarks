@@ -34,9 +34,7 @@ def request(args, prompt, limit):
         body.update(prompt=prompt)
         if args.engine == "crucible":
             body.update(args.extra_json)
-            if body.get("spec") and (
-                os.getenv("MODE") == "dflash2" or os.getenv("FULL_HEAD") == "1"
-            ):
+            if body.get("spec") and os.getenv("FULL_HEAD") == "1":
                 body["draft_head"] = "full"
         else:
             body["ignore_eos"] = True
