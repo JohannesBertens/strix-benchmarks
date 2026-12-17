@@ -123,6 +123,7 @@ def collect(a):
                 if a.name == "superroc":
                     body.pop("top_logprobs", None)
                     body["logprobs"] = a.topk
+                    body["ignore_eos"] = True
                 resp = request(a.url, "/v1/completions", body)
                 if "error" in resp and "top_logprobs" in str(resp.get("body", "")):
                     # llama.cpp-style servers (Gufo edge, MBufo): logprobs: N is the only accepted spelling
@@ -133,10 +134,9 @@ def collect(a):
                     ch = resp["choices"][0]
                     rec["gen"] = ch.get("text") or ""
                     lp = ch.get("logprobs") or {}
+                    top = lp.get("top_logprobs")
                     rec["dist"] = (
-                        dict(lp.get("top_logprobs", [{}])[0] or {})
-                        if isinstance(lp.get("top_logprobs"), list)
-                        else {}
+                        dict(top[0] or {}) if isinstance(top, list) and top else {}
                     )
                     if not rec["dist"]:
                         rec["dist"] = dist(lp.get("content"), 0, tok)
