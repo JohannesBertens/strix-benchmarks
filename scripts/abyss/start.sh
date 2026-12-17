@@ -2,7 +2,8 @@
 source "$(dirname "$0")/../common/env.sh"
 file=.cache/zs-abyss-engine-d573be60/q4-hq.gguf
 bin=.cache/zs-abyss-engine-d573be60/target/release/abyss
-export ABYSS_QWEN4_PREFILL_CHUNK=1024
+# A perplexity chunk omits its final boundary prediction. Fit the entire window.
+export ABYSS_QWEN4_PREFILL_CHUNK=2048
 if [[ -n ${BENCH_ROWS:-} ]]; then
  launch "$bin" --engine qwen4 --model "$file" --ctx-size 4096 --no-mtp --ppl "$BENCH_ROWS/windows.txt"
 fi
