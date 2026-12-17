@@ -2,8 +2,8 @@
 # Build the native AR logits probe without modifying the user's Gufo checkout.
 set -euo pipefail
 cd "$(dirname "$0")/../.."
-src=${GUFO_SRC:-.cache/gufo-0.42.0}
-rev=4c07096a292d2ae55860fab8996bac94c3f8f513
+src=${GUFO_SRC:-.cache/gufo-0.43.0}
+rev=b4ffa663343bc76d565d554a91a4985e8fe005e7
 root=$PWD/.cache/gufo-v2
 mkdir -p "$root"
 work=$(mktemp -d "$root/build.XXXXXX")

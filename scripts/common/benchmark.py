@@ -34,7 +34,7 @@ VERSIONS = {
     "gfx1151": "59b7165+4bf73a8a",
     "strix-llama": "b13721",
     "crucible": "0.45.1",
-    "gufo": "0.42.0",
+    "gufo": "0.43.0",
     "halogen": "0.23.5",
     "loom": "0.3.0",
     "libstrix": "0.3.4",

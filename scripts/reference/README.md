@@ -37,7 +37,7 @@ do not assess draft acceptance or free-running answer quality.
 |---|---|
 | libstrix | The pinned 0.3.4 image provides the prompt scorer. The adapter verifies its source hash and mounts a temporary copy that also saves the logits. Each request must have the exact IDs and zero reused tokens. All top choices and target log probabilities are cross-checked against the HTTP response. |
 | Halogen | One native ppl pass per window at chunk 1,024. The original v1 chunk comparison remains available. |
-| Gufo | Build the 0.42.0 probe below. It runs the native target prefill in a new session per window, with the same GGUF selection as the launcher. |
+| Gufo | Build the 0.43.0 probe below. It runs the native target prefill in a new session per window, with the same GGUF selection as the launcher. |
 | libosmos | Rebuild with `scripts/libosmos/build.sh` to enable `--full`. The resident helper keeps weights loaded and creates a new sequence for every window. Cold and equivalence controls apply to v1. |
 | llama.cpp | Supply the matching C++ headers and shared libraries for `LLAMA_SERVER`. The helper compiles with C++17 against the library in the server directory. Set `LLAMA_SRC` when the build lives outside the source tree. |
 | Hon6, Strix-llama, gfx1151 | Build each fork separately. The shared llama.cpp collector compiles against the selected fork's headers and shared library. |
@@ -55,14 +55,14 @@ repeatability limits below still apply.
 ### Gufo probe setup
 
 The pinned Gufo checkout can be shared with Loom. Set `GUFO_SRC` to use
-another checkout containing commit `4c07096a292d2ae55860fab8996bac94c3f8f513`.
+another checkout containing commit `b4ffa663343bc76d565d554a91a4985e8fe005e7`.
 The build exports a separate source tree, uses the host Cargo toolchain
 and compiles the HIP probe in the existing Fedora ROCm build image. The
 image contains build tools only. No archived inference engine runs.
 Set `GUFO_BUILD_IMAGE` at build and measurement time to override the tag.
 
 ```bash
-git clone --depth 1 --branch v0.42.0 https://github.com/gufo-org/gufo .cache/gufo-0.42.0
+git clone --depth 1 --branch v0.43.0 https://github.com/gufo-org/gufo .cache/gufo-0.43.0
 podman build -t localhost/mbufo-build:1213 scripts/mbufo/archive/0.48.0
 scripts/gufo/build-v2.sh
 QUANT=q4 scripts/gufo/benchmark.sh kld
