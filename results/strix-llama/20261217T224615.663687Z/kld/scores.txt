@@ -1,0 +1,1 @@
+v2 strix-llama KL 0.040418, top-1 91.71%, 10240 positions over 20 windows
