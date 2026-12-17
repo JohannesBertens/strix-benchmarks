@@ -764,11 +764,12 @@ def main():
         os.environ.setdefault(
             "OSMOS_PACK", str(Path(os.environ["MODELS"]) / "osmos/qwen4-35b-a3b-fp8")
         )
-    if mode not in (
-        ["ar", "mtp", "dflash2"] + (["auto"] if engine == "loom" else [])
-        if engine in ["gufo", "crucible", "loom", "mbufo"]
-        else ["ar", "mtp"]
-    ):
+    modes = {"ar", "mtp"}
+    if engine in {"gufo", "crucible", "loom", "mbufo"}:
+        modes.add("dflash2")
+    if engine in {"loom", "superroc"}:
+        modes.add("auto")
+    if mode not in modes:
         parser.error("unsupported MODE")
     phases = ["speed", "waves", "kld"] if args.phase == "all" else [args.phase]
     current = os.getenv("VERSION", profiles[engine]) == profiles[engine]

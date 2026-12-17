@@ -8,7 +8,7 @@ mode=${MODE:-ar}
 if [[ $phase == --plan ]];then PLAN=1;phase=${2:-speed};fi
 case "$mode" in
   ar|mtp) ;;
-  auto) case "$launcher" in */loom/*) ;; *) exit 2;; esac ;;
+  auto) case "$launcher" in */loom/*|*/superroc/*) ;; *) exit 2;; esac ;;
   dflash2) case "$launcher" in */gufo/*|*/crucible/*|*/mbufo/*|*/loom/*) ;; *) exit 2;; esac ;;
   *) echo "Unsupported MODE: $mode" >&2;exit 2 ;;
 esac

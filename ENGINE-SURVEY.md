@@ -81,7 +81,7 @@ scripts/loom/install-super.sh
 - Super Roc uses the [ROCmFP4 pack](https://huggingface.co/kingjones777/Qwen4-35B-A3B-ROCmFP4-GGUF/tree/e296e5dd2d840110d16775e3e856a6000a531d77)
   in `$MODELS/kingjones777/Qwen4-35B-A3B-ROCmFP4-GGUF`.
   The [launcher](scripts/superroc/start.sh) specifies the main file,
-  shared-expert overlay and optional MTP head.
+  shared-expert overlay and optional MTP head. See [the 0.26.2 auto profile](scripts/superroc/README.md) for the combined DFlash2 and MTP recipe.
 - Patched Gufo needs the same offline HIP build image as the regular
   [Gufo probe](scripts/gufo/build-v2.sh). The patch is paired with its
   original December 4 base. The local build omits the optional NPU runtime.

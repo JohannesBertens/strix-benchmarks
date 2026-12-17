@@ -65,6 +65,23 @@ for mode in ("ar", "mtp"):
         )
     if args[args.index("--mtp") + 1] != ("on" if mode == "mtp" else "off"):
         sys.exit(f"incorrect FastAsFuck MTP setting for {mode}")
+for phase in ("speed", "kld"):
+    args = shlex.split(
+        subprocess.check_output(
+            ["scripts/superroc/start.sh", "--plan", phase],
+            env=dict(env, MODE="auto"),
+            text=True,
+        )
+    )
+    for flag, value in (
+        ("--recipe", "auto"),
+        ("--sessions", "1"),
+        ("--context", "262144"),
+    ):
+        if args[args.index(flag) + 1] != value:
+            sys.exit(f"unexpected Super Roc {flag} for {phase}")
+    if "--speculative" in args or "--draft-tokens" in args:
+        sys.exit("Super Roc auto must inherit the recipe's drafting policy")
 for kv in ("fp8", "auto"):
     plan = subprocess.check_output(
         ["scripts/libstrix/benchmark.sh", "needle", "--plan"],
