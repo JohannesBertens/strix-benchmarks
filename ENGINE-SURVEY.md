@@ -48,6 +48,7 @@ done
 for engine in brane strix-qwen4 abyss ugollm; do
   scripts/common/build-native.sh "$engine"
 done
+scripts/abyss/pack.sh
 scripts/strix-lab/build.sh
 scripts/strix-lab/build.sh convert
 scripts/snailgufo/build.sh
@@ -55,11 +56,19 @@ scripts/superroc/build.sh
 scripts/loom/install-super.sh
 ```
 
+- Abyss expects its own `qwen4moe` GGUF. Its packer reads the pinned BF16
+  checkpoint and repository tokenizer, producing one 30.59 GiB Q4 HQ file.
+  It stores GDN and attention weights in a mix of formats and uses IQ4_NL
+  for PLE. The shared Unsloth file declares `qwen4exp`, which this reader
+  assigns to Flash-Next.
 - Strix Halo Engine Lab uses its Q4_K converter on the pinned BF16 teacher
   in `$MODELS/Qwen/Qwen4-35B-A3B-c93e56b8`. Allow another 35 GB for its pack.
+  The local build uses the Fedora ROCm compiler with newer LLVM
+  for GDN and an unrelated linked Inkling2 source. The generated model SHA-256
+  was `14b77600227cc86ef7dcff3a5c07d1171a0d7f74c8a729d770654b6798804595`.
   The native spool contains all token IDs, row indices and a terminal count.
   The importer verifies each against the original fixture before scoring.
-- The llama.cpp variants, Strix-Qwen4, Abyss, ugollm and patched Gufo
+- The llama.cpp variants, Strix-Qwen4, ugollm and patched Gufo
   default to the shared two-part Unsloth UD-Q4_K_XL. Use the existing
   [GGUF paths](scripts/common/env.sh). These tests isolate a common model
   path where possible. Hon6's standalone hon6t results require another
