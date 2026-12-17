@@ -33,7 +33,7 @@ VERSIONS = {
     "hon6": "7c144af9",
     "gfx1151": "59b7165+4bf73a8a",
     "strix-llama": "b13721",
-    "crucible": "0.44.33",
+    "crucible": "0.45.1",
     "gufo": "0.42.0",
     "halogen": "0.23.5",
     "loom": "0.3.0",
