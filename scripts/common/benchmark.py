@@ -729,7 +729,6 @@ def main():
         "libstrix",
         "snailgufo",
         "ugollm",
-        "abyss",
         "strix-qwen4",
         "hon6",
         "gfx1151",
