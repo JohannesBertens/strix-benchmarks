@@ -82,6 +82,19 @@ for phase in ("speed", "kld"):
             sys.exit(f"unexpected Super Roc {flag} for {phase}")
     if "--speculative" in args or "--draft-tokens" in args:
         sys.exit("Super Roc auto must inherit the recipe's drafting policy")
+for engine in ("llama.cpp", "strix-llama", "hon6", "gfx1151", "snailgufo"):
+    plan = subprocess.check_output(
+        [f"scripts/{engine}/benchmark.sh", "speed", "--plan"],
+        env=dict(env, MODE="dflash2"),
+        text=True,
+    )
+    strategy = (
+        "--speculative dflash2"
+        if engine == "snailgufo"
+        else "--spec-type draft-dflash2"
+    )
+    if strategy not in plan or "Qwen4-35B-A3B-DFlash2-Q4_K_M.gguf" not in plan:
+        sys.exit(f"missing DFlash2 strategy or model for {engine}")
 for kv in ("fp8", "auto"):
     plan = subprocess.check_output(
         ["scripts/libstrix/benchmark.sh", "needle", "--plan"],

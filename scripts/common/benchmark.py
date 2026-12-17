@@ -765,7 +765,17 @@ def main():
             "OSMOS_PACK", str(Path(os.environ["MODELS"]) / "osmos/qwen4-35b-a3b-fp8")
         )
     modes = {"ar", "mtp"}
-    if engine in {"gufo", "crucible", "loom", "mbufo"}:
+    if engine in {
+        "gufo",
+        "crucible",
+        "loom",
+        "mbufo",
+        "snailgufo",
+        "llama.cpp",
+        "gfx1151",
+        "hon6",
+        "strix-llama",
+    }:
         modes.add("dflash2")
     if engine in {"loom", "superroc"}:
         modes.add("auto")

@@ -9,7 +9,7 @@ if [[ $phase == --plan ]];then PLAN=1;phase=${2:-speed};fi
 case "$mode" in
   ar|mtp) ;;
   auto) case "$launcher" in */loom/*|*/superroc/*) ;; *) exit 2;; esac ;;
-  dflash2) case "$launcher" in */gufo/*|*/crucible/*|*/mbufo/*|*/loom/*) ;; *) exit 2;; esac ;;
+  dflash2) case "$launcher" in */gufo/*|*/crucible/*|*/mbufo/*|*/loom/*|*/snailgufo/*|*/llama.cpp/*|*/gfx1151/*|*/hon6/*|*/strix-llama/*) ;; *) exit 2;; esac ;;
   *) echo "Unsupported MODE: $mode" >&2;exit 2 ;;
 esac
 ctx=262144
@@ -47,6 +47,16 @@ draft() {
     ar) spec=(--speculative off) ;;
     mtp) spec=(--speculative mtp) ;;
     dflash2) spec=(--speculative dflash2 --dflash-model /models/gufo-dflash2/Qwen4-35B-A3B-DFlash2-Q4_K_M.gguf) ;;
+    *) exit 2 ;;
+  esac
+}
+llama_draft() {
+  case "$mode" in
+    ar) spec=() ;;
+    mtp) spec=(--spec-type draft-mtp) ;;
+    dflash2)
+      spec=(-md "$models/gufo-dflash2/Qwen4-35B-A3B-DFlash2-Q4_K_M.gguf"
+            -ngld 99 --spec-type draft-dflash2 --spec-draft-n-max 7) ;;
     *) exit 2 ;;
   esac
 }
