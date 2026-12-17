@@ -1,5 +1,5 @@
 diff --git a/src/bin/qwen4_hip.rs b/src/bin/qwen4_hip.rs
-index ff1a4ec..07e0d3b 100644
+index ff1a4ec..b549011 100644
 --- a/src/bin/qwen4_hip.rs
 +++ b/src/bin/qwen4_hip.rs
 @@ -731,6 +731,8 @@ fn serve_http(
@@ -29,11 +29,12 @@ index ff1a4ec..07e0d3b 100644
                  prompt.to_string()
              } else {
                  format!("<|im_start|>user\n{prompt}<|im_end|>\n<|im_start|>assistant\n<think>\n\n</think>\n\n")
-@@ -1912,7 +1914,13 @@ fn serve_http(
+@@ -1912,8 +1914,14 @@ fn serve_http(
                          }
                      }
                  } else if engine.slot.pos + 1 <= engine.slot.max_seq {
 -                    let next_tok = unsafe { engine.step_token(req.cur) };
+-                    if next_tok == EOS_IM_END || next_tok == EOS_EOT {
 +                    // Single-token NVFP4 kernels cannot read G3/G4 expert weights.
 +                    // Use the causal mixed-format kernel, committing exactly one row.
 +                    assert!(engine.slot.pos + 4 <= engine.slot.max_seq);
@@ -41,9 +42,10 @@ index ff1a4ec..07e0d3b 100644
 +                    let next_tok = unsafe { step_tokens_m4(engine, ws, &cand, None)[0] };
 +                    unsafe { commit_m4(engine, ws, 1); }
 +                    unsafe { engine.ple.as_mut().unwrap().rollback_and_replay(&engine.stream, 1, &cand); }
-                     if next_tok == EOS_IM_END || next_tok == EOS_EOT {
++                    if std::env::var_os("BENCH_IGNORE_EOS").is_none() && (next_tok == EOS_IM_END || next_tok == EOS_EOT) {
                          finished = true;
                      } else {
+                         req.cur = next_tok;
 @@ -2035,6 +2043,35 @@ fn main() {
              Err(e) => eprintln!("[qwen4-hip] PLE load warning: {e}"),
          }

@@ -1,6 +1,7 @@
 #!/usr/bin/env bash
 source "$(dirname "$0")/../common/env.sh"
 export BENCH_RAW=1
+if [[ $phase == speed ]];then export BENCH_IGNORE_EOS=1;fi
 # The asynchronous prewarmer retains raw PLE mappings beyond shutdown.
 export BRANE_NO_PLE_PREWARM=1
 pack="$models/dubugomi/brane-amd-qwen4-35b-a3b-gfx1151"
