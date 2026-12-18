@@ -139,8 +139,16 @@ def build(folder):
                 group = (phase, key if phase != "soak" else "all")
                 require(seen.setdefault(group, hashes) == hashes, stamp)
             row[phase] = data
+        require(
+            set(refs[p["speed"]]) == {"coding", "scale1", "scale8", "soak", "reuse"},
+            folder,
+        )
         table.append(row)
     require(len(table) == 5, folder)
+    for size in SIZES:
+        require(seen["scale1", str(size)] == seen["scale8", str(size)][:4], folder)
+    require(seen["scale8", "4"] == seen["soak", "all"], folder)
+    require(seen["scale8", "16"] == seen["reuse", "cold"], folder)
     return table
 
 
@@ -148,11 +156,11 @@ def report(folder, table):
     lines = [
         "# Finalist workload checks",
         "",
-        "Five profiles selected before testing. Rates are aggregate tokens/s. C1 is sequential and C8 offers eight simultaneous requests. Overlap counts streams from first to last response text. The [machine-readable results](trials.json) include cache counts, latency and system-wide memory samples. Each profile links to its requests.",
+        "Five profiles selected before testing. Rates are aggregate tokens/s. C1 is sequential and C8 offers eight simultaneous requests. Overlap counts streams from first to last response text. Decode excludes the first token of each request and spans the earliest first text to the latest last text per batch. End-to-end includes prefill. The [machine-readable results](trials.json) include cache counts, latency and system-wide memory samples. Each profile links to its requests.",
         "",
         "## Engineering tasks",
         "",
-        "Eight [repository tasks](../../../data/engineering.json) cover three one-line edits, three debugging questions and two proposed tool calls. Each ran once at C1 and once at C8. The grader parses JSON and checks patch syntax trees or exact structured answers. It never executes model output. A failed check can mean a formatting error. These small tasks measure instruction following, not full software development.",
+        "Eight [repository tasks](../../../data/engineering.json) cover three one-line edits, three debugging questions and two proposed tool calls. Each ran once at C1 and once at C8. The grader parses JSON and checks patch syntax trees or exact structured answers. It never executes model output. A failed check can mean a formatting error. A valid alternative outside the prescribed syntax can fail. The sample is too small to rank general coding ability.",
         "",
         "| Profile | C1 pass | C8 pass | C1 / C8 end-to-end | C1 / C8 median first text (s) | C8 overlap |",
         "|---|---:|---:|---:|---:|---:|",
@@ -212,7 +220,7 @@ def report(folder, table):
             "",
             "## Prompt reuse at C8",
             "",
-            "Three identical batches with caching requested. Each cell gives median first text in seconds, then confirmed cache hits / unknown counts out of eight. Latency alone cannot confirm reuse.",
+            "Three identical batches with caching requested, each with 16,384 input and 256 output tokens per request. Each cell gives median first text in seconds, then confirmed cache hits / unknown counts out of eight. Latency alone cannot confirm reuse.",
             "",
             "| Profile | Cold | Repeat 1 | Repeat 2 |",
             "|---|---:|---:|---:|",
