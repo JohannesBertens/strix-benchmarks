@@ -1,0 +1,71 @@
+{
+  "engine": "crucible",
+  "version": "0.45.1",
+  "mode": "dflash2",
+  "attached": false,
+  "options": {
+    "WAVE_MAX": "8",
+    "WAVE_PROFILE": "32k",
+    "MODELS": "$HOME/models"
+  },
+  "phases": {
+    "waves": "Command '('$HOME/projects/strix-benchmarks/.venv/bin/python3', 'scripts/common/run.py', '--base', 'http://127.0.0.1:18088', '--model', 'bench', '--engine', 'crucible', '--mode', 'dflash2', '--api', 'raw', '--waves', 'ABCDEFG', '--long', '--out', PosixPath('$HOME/projects/strix-benchmarks/results/crucible/20261218T092823.137218Z/waves/waves.jsonl'), '--extra-json', '{\"spec\": 7, \"presence_penalty\": 0}')' returned non-zero exit status 1."
+  },
+  "multi_needle": null,
+  "kld_version": null,
+  "speed_protocol": null,
+  "telemetry": {
+    "start": {
+      "profile": null,
+      "governor": "powersave",
+      "energy_preference": "balance_performance",
+      "power_limits_w": {
+        "stapm": 120.0,
+        "fast_ppt": 160.0,
+        "slow_ppt": 140.0,
+        "apu_slow_ppt": 70.0
+      },
+      "ryzen_smu_pm_table": "0x64020c",
+      "core_temp_limit_c": 98.0
+    },
+    "interval_s": 1,
+    "samples": 62,
+    "kernel": "7.2.10-200.fc44.x86_64",
+    "amdgpu_version": null,
+    "ranges": {
+      "k10temp.hwmon4.temp1_input.Tctl.C": [
+        64.25,
+        89.25
+      ],
+      "amdgpu.hwmon3.temp1_input.edge.C": [
+        41.0,
+        77.0
+      ],
+      "amdgpu.hwmon3.freq1_input.sclk.MHz": [
+        600.0,
+        2899.0
+      ],
+      "amdgpu.hwmon3.power1_input.PPT.W": [
+        29.025,
+        159.773
+      ],
+      "amdgpu.hwmon3.power1_average.PPT.W": [
+        29.025,
+        159.773
+      ]
+    },
+    "end": {
+      "profile": null,
+      "governor": "powersave",
+      "energy_preference": "balance_performance",
+      "power_limits_w": {
+        "stapm": 120.0,
+        "fast_ppt": 160.0,
+        "slow_ppt": 140.0,
+        "apu_slow_ppt": 70.0
+      },
+      "ryzen_smu_pm_table": "0x64020c",
+      "core_temp_limit_c": 98.0
+    }
+  }
+}
