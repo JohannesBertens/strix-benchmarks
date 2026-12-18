@@ -462,6 +462,7 @@ def waves(engine, mode, out, model):
         api,
         "--waves",
         "ABCDEFG" if os.getenv("WAVE_MAX") == "8" else "ABCDEFGH",
+        *(["--long"] if os.getenv("WAVE_PROFILE") == "32k" else []),
         "--out",
         path,
         "--extra-json",
@@ -784,6 +785,19 @@ def main():
     phases = ["speed", "waves", "kld"] if args.phase == "all" else [args.phase]
     if "waves" in phases and os.getenv("WAVE_MAX", "16") not in {"8", "16"}:
         parser.error("WAVE_MAX must be 8 or 16")
+    workload = os.getenv("WAVE_PROFILE", "short")
+    if (
+        "waves" in phases
+        and workload != "short"
+        and (
+            workload != "32k"
+            or os.getenv("WAVE_MAX") != "8"
+            or engine not in {"loom", "crucible", "halogen"}
+        )
+    ):
+        parser.error(
+            "WAVE_PROFILE=32k requires WAVE_MAX=8 and Loom, Crucible or Halogen"
+        )
     current = os.getenv("VERSION", profiles[engine]) == profiles[engine]
     supports_v2 = current and engine in V2_ENGINES
     protocol = os.getenv("KLD_VERSION", "v2" if supports_v2 else "v1")
@@ -885,6 +899,7 @@ def main():
                     "QUANT",
                     "SLOTS",
                     "WAVE_MAX",
+                    "WAVE_PROFILE",
                     "KV",
                     "PRESET",
                     "LOOM_MODEL",

@@ -19,6 +19,7 @@ def score(path):
         raise ValueError(
             f"{path}: expected exactly one result per wave"
         )  # (any subset of WAVES: G = C8)
+    long_run = "prompt_sha256" in records[0]["requests"][0] if records else False
     for concurrency in sorted({r["concurrency"] for r in records}):
         waves = [r for r in records if r["concurrency"] == concurrency]
         requests = [s for r in waves for s in r["requests"]]
@@ -32,9 +33,15 @@ def score(path):
             assert (
                 "error" not in s and s["start"] <= s["first"] <= s["last"] <= s["end"]
             )
-            assert (
-                0 < s["output"] <= 512 and (s["input"] or s["expected"]) + 512 <= 5000
-            )
+            if long_run:
+                from long_waves import INPUT, OUTPUT
+
+                assert s["input"] == s["expected"] == INPUT and s["output"] == OUTPUT
+            else:
+                assert (
+                    0 < s["output"] <= 512
+                    and (s["input"] or s["expected"]) + 512 <= 5000
+                )
         total = sum(s["output"] for s in requests)
         cached = [cached_tokens(s) for s in requests]
         yield dict(

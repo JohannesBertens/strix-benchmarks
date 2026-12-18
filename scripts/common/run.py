@@ -32,10 +32,17 @@ def main():
     )
     parser.add_argument("--extra-json", default="{}")
     parser.add_argument("--waves", default="ABCDEF")
+    parser.add_argument("--long", action="store_true")
     parser.add_argument("--input-ids", action="store_true")
     args = parser.parse_args()
     fixtures = json.loads((HERE / "prompts.json").read_text())
     counts = json.loads((HERE / "token-counts.json").read_text())
+    limit = 512
+    if args.long:
+        from long_waves import INPUT, OUTPUT, prompts
+
+        extended = prompts()
+        limit = OUTPUT
     if args.input_ids:
         from tokenizers import Tokenizer
 
@@ -54,10 +61,12 @@ def main():
                 + content
                 + "<|im_end|>\n<|im_start|>assistant\n<think></think>"
             )
+            if args.long:
+                prompt = f"<|im_start|>user\nRun {key}.\n" + extended[lane % 4]
             route = "/v1/completions"
             body = dict(
                 model=args.model,
-                max_tokens=512,
+                max_tokens=limit,
                 temperature=0,
                 stream=True,
                 stream_options={"include_usage": True},
@@ -84,21 +93,25 @@ def main():
             ck = (
                 key if key in counts else f"A{lane % 4}"
             )  # G lanes 4-7 count as their fixture's
-            assert counts[ck] + 512 <= 5000
+            expected = INPUT if args.long else counts[ck]
+            if expected + limit > (36864 if args.long else 5000):
+                raise ValueError(f"{key} exceeds context capacity")
             req = urllib.request.Request(
                 args.base.rstrip("/") + route,
                 json.dumps(body).encode(),
                 {"Content-Type": "application/json", "Accept": "text/event-stream"},
             )
-            row = dict(
-                lane=lane, expected=counts[key if key in counts else f"A{lane % 4}"]
-            )
+            row = {"lane": lane, "expected": expected}
+            if args.long:
+                row["prompt_sha256"] = hashlib.sha256(prompt.encode()).hexdigest()
             pieces = []
             usage, timings, strix = {}, {}, {}
             barrier.wait()
             row["start"] = time.monotonic() - origin
             try:
-                with urllib.request.urlopen(req, timeout=300) as response:
+                with urllib.request.urlopen(
+                    req, timeout=600 if args.long else 300
+                ) as response:
                     for line in response:
                         if not line.startswith(b"data:"):
                             continue
@@ -140,14 +153,14 @@ def main():
                     "completion_tokens", timings.get("predicted_n")
                 )
                 row["input"] = usage.get("prompt_tokens", timings.get("prompt_n"))
+                if args.long and (row["input"] != expected or row["output"] != limit):
+                    raise ValueError(
+                        f"Expected {expected}/{limit} tokens, got {row['input']}/{row['output']}"
+                    )
                 if (
                     not pieces
-                    or not (0 < (row["output"] or 0) <= 512)
-                    or (
-                        row["input"] or counts[key if key in counts else f"A{lane % 4}"]
-                    )
-                    + 512
-                    > 5000
+                    or not (0 < (row["output"] or 0) <= limit)
+                    or (not args.long and (row["input"] or expected) + limit > 5000)
                 ):
                     raise ValueError("missing stream text or invalid token counts")
             except urllib.error.HTTPError as error:
