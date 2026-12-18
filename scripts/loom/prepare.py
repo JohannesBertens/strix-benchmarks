@@ -45,7 +45,9 @@ def prepare(src, dst, preset, mode, concurrent, compact=False, small_prefill=Fal
     if concurrent:
         ex.update(
             rows=16,
-            context_capacity=36864 if os.getenv("WAVE_PROFILE") == "32k" else 5120,
+            context_capacity=36864
+            if os.getenv("WAVE_PROFILE") in ("32k", "control")
+            else 5120,
             prefill_capacity=4096,
             max_tokens=4096,
         )
