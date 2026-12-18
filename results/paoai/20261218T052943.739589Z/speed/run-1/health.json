@@ -1,0 +1,7 @@
+{
+  "base": "http://127.0.0.1:18088",
+  "model": "Qwen4-35B-A3B-STRIX-Q8-1.0",
+  "models_status": 200,
+  "health_status": 200,
+  "readiness": "health"
+}
