@@ -7,7 +7,9 @@ import sys
 from pathlib import Path
 
 
-def prepare(src, dst, preset, mode, concurrent, compact=False, small_prefill=False):
+def prepare(
+    src, dst, preset, mode, concurrent, compact=False, small_prefill=False, trial=None
+):
     shutil.copytree(src / "program", dst / "program")
     for f in src.iterdir():
         if f.is_file() and f.suffix in (".json", ".loom", ".lock"):
@@ -51,6 +53,15 @@ def prepare(src, dst, preset, mode, concurrent, compact=False, small_prefill=Fal
             prefill_capacity=4096,
             max_tokens=4096,
         )
+    if trial:
+        ex.update(
+            rows=8,
+            context_capacity=266240 if trial in ("scale1", "scale8") else 36864,
+            prefill_capacity=4096,
+            max_tokens=4096,
+        )
+        if trial == "reuse":
+            ex.update(prefix_cache_capacity=16)
     if mode == "ar":
         if small_prefill:
             ex.update(rows=4, prefill_capacity=4096)
@@ -82,5 +93,6 @@ if __name__ == "__main__":
         phase == "waves",
         os.getenv("COMPACT") == "1" and phase != "waves",
         os.getenv("SMALL_PREFILL") == "1" and phase != "waves",
+        phase if phase in ("coding", "soak", "reuse", "scale1", "scale8") else None,
     )
     (Path(dst).parent / "settings.json").write_text(json.dumps(pre, indent=2))
