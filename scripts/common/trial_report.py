@@ -225,7 +225,7 @@ def report(folder, table):
                 "",
                 f"## Prompt reuse at C8 with {size}K inputs",
                 "",
-                f"Three identical batches with caching requested, each with {size * 1024:,} input and 256 output tokens per request. Each cell gives median first text in seconds, then confirmed cache hits / unknown counts out of eight. Latency alone cannot confirm reuse.",
+                f"Three identical batches with caching requested, each with {size * 1024:,} input and 256 output tokens per request. Each cell gives median first text in seconds, then confirmed cache hits / unknown counts / peak overlap out of eight. Latency alone cannot confirm reuse.",
                 "",
                 "| Profile | Cold | Repeat 1 | Repeat 2 |",
                 "|---|---:|---:|---:|",
@@ -234,7 +234,9 @@ def report(folder, table):
         for r in table:
             cells = [link(r, phase)]
             for x in r[phase]["groups"].values():
-                cells.append(f"{x['ttft']:.2f} ({x['hits']} / {x['unknown']})")
+                cells.append(
+                    f"{x['ttft']:.2f} ({x['hits']} / {x['unknown']} / {x['peak']})"
+                )
             lines.append("| " + " | ".join(cells) + " |")
     (folder / "trials.md").write_text("\n".join(lines) + "\n")
     (folder / "trials.json").write_text(json.dumps(table, indent=2) + "\n")

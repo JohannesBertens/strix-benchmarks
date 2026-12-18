@@ -4,6 +4,10 @@ See the [December 17–18 single-request matrix](results/reference/20261217T2004
 
 The [three-launch concurrency report](results/reference/20261217T200401Z/repeatability.md) gives medians, ranges and overlap. The [greedy comparison](results/reference/20261217T200401Z/greedy.md) checks each shortlisted configuration against its own autoregressive target. Seven matched every completion. Both Crucible modes and Fast102 MTP gave repeatable differences. Fast102 changes both draft depth and continuation epochs between the two launches, so this comparison alone cannot isolate their effects.
 
+The [five finalist trials](results/reference/20261217T200401Z/trials.md) compare engineering tasks, context cost with 2,048 generated tokens, five-minute C8 load and repeated prompts. Halogen led sustained throughput. All four Loom configurations reported hits for every repeated request at 16K and 64K. Halogen reported none under these settings. Its startup logs showed a 32K cache chunk, zero stores at 16K and 24 stores with KV pool evictions at 64K. These probes cannot establish behavior for other pool sizes or session policies. The first [UD-Q4 C1 launch](results/loom/20261218T185758.901737Z/run.json) lost its driver connection during 64K. The retry used the same settings.
+
+To reproduce the trials, use the same profile settings as the linked launches and run each of `coding`, `scale1`, `scale8`, `soak`, `reuse` and `reuse64` separately through the Loom or Halogen benchmark launcher. Record run IDs by speed capture in `trial-runs.json` and run `.venv/bin/python scripts/common/trial_report.py results/reference/20261217T200401Z` to validate and rebuild the tables.
+
 The [configuration review](ENGINE-CONFIGURATIONS.md) explains the builds and settings. The [parked list](next-wave.md) records the remaining profiles. [Patched Gufo DFlash2](results/snailgufo/20261218T002907.634394Z/run.json) failed during startup and has no rank.
 
 Read the [benchmark report](results/audit-20261213/REPORT.md) and [release follow-up](results/audit-20261213/UPDATE.md) for the December 2026 measurements.

@@ -50,14 +50,26 @@ Back-to-back waves for at least five minutes, 4,096 input and 512 output tokens 
 | [Ciru Super MTP](../../loom/20261218T211711.387758Z/soak/batches.jsonl) | 120 | 320 | 192.1 | 191.6 / 192.2 | 21.50 / 21.68 | 29.0 | 80.4 | 8/8 |
 | [Loom UD-Q4_K_XL DFlash2](../../loom/20261218T212908.524780Z/soak/batches.jsonl) | 112 | 303 | 189.1 | 188.6 / 187.2 | 21.92 / 22.13 | 35.7 | 73.5 | 8/8 |
 
-## Prompt reuse at C8
+## Prompt reuse at C8 with 16K inputs
 
-Three identical batches with caching requested, each with 16,384 input and 256 output tokens per request. Each cell gives median first text in seconds, then confirmed cache hits / unknown counts out of eight. Latency alone cannot confirm reuse.
+Three identical batches with caching requested, each with 16,384 input and 256 output tokens per request. Each cell gives median first text in seconds, then confirmed cache hits / unknown counts / peak overlap out of eight. Latency alone cannot confirm reuse.
 
 | Profile | Cold | Repeat 1 | Repeat 2 |
 |---|---:|---:|---:|
-| [Halogen HT4 MTP](../../halogen/20261218T214028.713586Z/reuse/batches.jsonl) | 18.50 (0 / 0) | 18.29 (0 / 0) | 18.51 (0 / 0) |
-| [Ciru Super DFlash2](../../loom/20261218T213641.037411Z/reuse/batches.jsonl) | 28.52 (0 / 0) | 10.18 (8 / 0) | 10.01 (8 / 0) |
-| [Ciru MASTERCLASS DFlash2](../../loom/20261218T213446.526214Z/reuse/batches.jsonl) | 27.97 (0 / 0) | 9.43 (8 / 0) | 9.42 (8 / 0) |
-| [Ciru Super MTP](../../loom/20261218T213837.241067Z/reuse/batches.jsonl) | 28.14 (0 / 0) | 9.89 (8 / 0) | 9.72 (8 / 0) |
-| [Loom UD-Q4_K_XL DFlash2](../../loom/20261218T214247.111290Z/reuse/batches.jsonl) | 23.78 (0 / 0) | 8.46 (8 / 0) | 8.33 (8 / 0) |
+| [Halogen HT4 MTP](../../halogen/20261218T214028.713586Z/reuse/batches.jsonl) | 18.50 (0 / 0 / 8) | 18.29 (0 / 0 / 8) | 18.51 (0 / 0 / 8) |
+| [Ciru Super DFlash2](../../loom/20261218T213641.037411Z/reuse/batches.jsonl) | 28.52 (0 / 0 / 8) | 10.18 (8 / 0 / 8) | 10.01 (8 / 0 / 8) |
+| [Ciru MASTERCLASS DFlash2](../../loom/20261218T213446.526214Z/reuse/batches.jsonl) | 27.97 (0 / 0 / 8) | 9.43 (8 / 0 / 8) | 9.42 (8 / 0 / 8) |
+| [Ciru Super MTP](../../loom/20261218T213837.241067Z/reuse/batches.jsonl) | 28.14 (0 / 0 / 8) | 9.89 (8 / 0 / 8) | 9.72 (8 / 0 / 8) |
+| [Loom UD-Q4_K_XL DFlash2](../../loom/20261218T214247.111290Z/reuse/batches.jsonl) | 23.78 (0 / 0 / 8) | 8.46 (8 / 0 / 8) | 8.33 (8 / 0 / 8) |
+
+## Prompt reuse at C8 with 64K inputs
+
+Three identical batches with caching requested, each with 65,536 input and 256 output tokens per request. Each cell gives median first text in seconds, then confirmed cache hits / unknown counts / peak overlap out of eight. Latency alone cannot confirm reuse.
+
+| Profile | Cold | Repeat 1 | Repeat 2 |
+|---|---:|---:|---:|
+| [Halogen HT4 MTP](../../halogen/20261218T220734.679799Z/reuse64/batches.jsonl) | 81.10 (0 / 0 / 6) | 83.49 (0 / 0 / 4) | 82.63 (0 / 0 / 4) |
+| [Ciru Super DFlash2](../../loom/20261218T215710.749716Z/reuse64/batches.jsonl) | 106.36 (0 / 0 / 6) | 11.09 (8 / 0 / 8) | 11.05 (8 / 0 / 8) |
+| [Ciru MASTERCLASS DFlash2](../../loom/20261218T215232.739343Z/reuse64/batches.jsonl) | 99.33 (0 / 0 / 6) | 10.62 (8 / 0 / 8) | 10.57 (8 / 0 / 8) |
+| [Ciru Super MTP](../../loom/20261218T220224.011144Z/reuse64/batches.jsonl) | 105.14 (0 / 0 / 8) | 11.18 (8 / 0 / 8) | 11.01 (8 / 0 / 8) |
+| [Loom UD-Q4_K_XL DFlash2](../../loom/20261218T221616.552735Z/reuse64/batches.jsonl) | 84.79 (0 / 0 / 7) | 9.28 (8 / 0 / 8) | 9.29 (8 / 0 / 8) |

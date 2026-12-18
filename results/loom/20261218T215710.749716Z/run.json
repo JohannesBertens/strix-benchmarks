@@ -1,0 +1,71 @@
+{
+  "engine": "loom",
+  "version": "0.3.0",
+  "mode": "dflash2",
+  "attached": false,
+  "options": {
+    "PRESET": "vision-dflash-1m-c8",
+    "LOOM_MODEL": ".cache/ciru-super-e294582c",
+    "MODELS": "$HOME/models"
+  },
+  "phases": {
+    "reuse64": "complete"
+  },
+  "multi_needle": null,
+  "kld_version": null,
+  "speed_protocol": null,
+  "telemetry": {
+    "start": {
+      "profile": null,
+      "governor": "powersave",
+      "energy_preference": "balance_performance",
+      "power_limits_w": {
+        "stapm": 120.0,
+        "fast_ppt": 160.0,
+        "slow_ppt": 140.0,
+        "apu_slow_ppt": 70.0
+      },
+      "ryzen_smu_pm_table": "0x64020c",
+      "core_temp_limit_c": 98.0
+    },
+    "interval_s": 1,
+    "samples": 312,
+    "kernel": "7.2.10-200.fc44.x86_64",
+    "amdgpu_version": null,
+    "ranges": {
+      "k10temp.hwmon4.temp1_input.Tctl.C": [
+        35.25,
+        87.125
+      ],
+      "amdgpu.hwmon3.temp1_input.edge.C": [
+        32.0,
+        89.0
+      ],
+      "amdgpu.hwmon3.freq1_input.sclk.MHz": [
+        600.0,
+        2897.0
+      ],
+      "amdgpu.hwmon3.power1_input.PPT.W": [
+        11.128,
+        147.969
+      ],
+      "amdgpu.hwmon3.power1_average.PPT.W": [
+        11.128,
+        147.969
+      ]
+    },
+    "end": {
+      "profile": null,
+      "governor": "powersave",
+      "energy_preference": "balance_performance",
+      "power_limits_w": {
+        "stapm": 120.0,
+        "fast_ppt": 160.0,
+        "slow_ppt": 140.0,
+        "apu_slow_ppt": 70.0
+      },
+      "ryzen_smu_pm_table": "0x64020c",
+      "core_temp_limit_c": 98.0
+    }
+  }
+}
