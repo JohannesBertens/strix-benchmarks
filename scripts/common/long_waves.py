@@ -44,9 +44,8 @@ def prompts(profile="32k"):
 
 
 def hashes(profile="32k"):
-    from tokenizers import Tokenizer
-
     from run import WAVES
+    from tokenizers import Tokenizer
 
     tokenizer = Tokenizer.from_file("data/tokenizer.json")
     fixtures = prompts(profile)
