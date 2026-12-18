@@ -1,0 +1,38 @@
+{
+  "service": "vision-chat",
+  "variant": "ciruhalo-fast102-vision-mtp",
+  "programs": "vision-source",
+  "options": {
+    "sampling": {
+      "temperature": 1.0,
+      "top_p": 0.95,
+      "top_k": 20
+    }
+  },
+  "execution": {
+    "rows": 8,
+    "context_capacity": 262144,
+    "prefill_capacity": 16384,
+    "draft_depth": 3,
+    "continuation_epochs": 2,
+    "checkpoint_capacity": 8,
+    "max_tokens": 65536,
+    "prefix_cache_capacity": 0,
+    "session_cache_capacity": 0
+  },
+  "request": {
+    "messages": [
+      {
+        "role": "user",
+        "content": "What is 2+2?"
+      }
+    ],
+    "enable_thinking": false,
+    "temperature": 0,
+    "max_tokens": 64
+  },
+  "memory": {
+    "weights_bytes": 42530221248,
+    "workload": "fixed-pool 256k default (prefill_capacity=16384, rows=8, max_tokens=65536, draft_depth=3); 120W EVO-X2 Strix Halo: 97.26 tok/s B=1 short (89.91 after 32K), 304.4-314.4 tok/s C=8, 3,725.3 tok/s @ 16K prefill (3,699.5 @ 32K); fits 64/96/128 GB Strix Halo."
+  }
+}
