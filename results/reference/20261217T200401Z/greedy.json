@@ -1,0 +1,1291 @@
+[
+  {
+    "name": "Crucible EXL3 DFlash2",
+    "engine": "crucible",
+    "speed": "20261217T220241.902116Z",
+    "ar": "20261218T173037.261450Z",
+    "cases": [
+      {
+        "case": "prose_4k",
+        "input": 3669,
+        "ar_unique": 1,
+        "speculative_unique": 1,
+        "pairs": [
+          {
+            "equal_positions": 42,
+            "first_difference": 41
+          },
+          {
+            "equal_positions": 42,
+            "first_difference": 41
+          },
+          {
+            "equal_positions": 42,
+            "first_difference": 41
+          }
+        ]
+      },
+      {
+        "case": "code_4k",
+        "input": 5079,
+        "ar_unique": 1,
+        "speculative_unique": 1,
+        "pairs": [
+          {
+            "equal_positions": 38,
+            "first_difference": 39
+          },
+          {
+            "equal_positions": 38,
+            "first_difference": 39
+          },
+          {
+            "equal_positions": 38,
+            "first_difference": 39
+          }
+        ]
+      },
+      {
+        "case": "prose_32k",
+        "input": 31269,
+        "ar_unique": 1,
+        "speculative_unique": 1,
+        "pairs": [
+          {
+            "equal_positions": 91,
+            "first_difference": 92
+          },
+          {
+            "equal_positions": 91,
+            "first_difference": 92
+          },
+          {
+            "equal_positions": 91,
+            "first_difference": 92
+          }
+        ]
+      },
+      {
+        "case": "code_32k",
+        "input": 43441,
+        "ar_unique": 1,
+        "speculative_unique": 1,
+        "pairs": [
+          {
+            "equal_positions": 128,
+            "first_difference": null
+          },
+          {
+            "equal_positions": 128,
+            "first_difference": null
+          },
+          {
+            "equal_positions": 128,
+            "first_difference": null
+          }
+        ]
+      },
+      {
+        "case": "prose_128k",
+        "input": 126126,
+        "ar_unique": 1,
+        "speculative_unique": 1,
+        "pairs": [
+          {
+            "equal_positions": 128,
+            "first_difference": null
+          },
+          {
+            "equal_positions": 128,
+            "first_difference": null
+          },
+          {
+            "equal_positions": 128,
+            "first_difference": null
+          }
+        ]
+      },
+      {
+        "case": "code_128k",
+        "input": 175533,
+        "ar_unique": 1,
+        "speculative_unique": 1,
+        "pairs": [
+          {
+            "equal_positions": 106,
+            "first_difference": 107
+          },
+          {
+            "equal_positions": 106,
+            "first_difference": 107
+          },
+          {
+            "equal_positions": 106,
+            "first_difference": 107
+          }
+        ]
+      }
+    ],
+    "proposed": 2103,
+    "accepted": 1446,
+    "acceptance": 0.6875891583452212
+  },
+  {
+    "name": "Halogen HT4 MTP",
+    "engine": "halogen",
+    "speed": "20261217T221459.767357Z",
+    "ar": "20261216T232853.224701Z",
+    "cases": [
+      {
+        "case": "prose_4k",
+        "input": 3669,
+        "ar_unique": 1,
+        "speculative_unique": 1,
+        "pairs": [
+          {
+            "equal_positions": 128,
+            "first_difference": null
+          },
+          {
+            "equal_positions": 128,
+            "first_difference": null
+          },
+          {
+            "equal_positions": 128,
+            "first_difference": null
+          }
+        ]
+      },
+      {
+        "case": "code_4k",
+        "input": 5079,
+        "ar_unique": 1,
+        "speculative_unique": 1,
+        "pairs": [
+          {
+            "equal_positions": 128,
+            "first_difference": null
+          },
+          {
+            "equal_positions": 128,
+            "first_difference": null
+          },
+          {
+            "equal_positions": 128,
+            "first_difference": null
+          }
+        ]
+      },
+      {
+        "case": "prose_32k",
+        "input": 31269,
+        "ar_unique": 1,
+        "speculative_unique": 1,
+        "pairs": [
+          {
+            "equal_positions": 128,
+            "first_difference": null
+          },
+          {
+            "equal_positions": 128,
+            "first_difference": null
+          },
+          {
+            "equal_positions": 128,
+            "first_difference": null
+          }
+        ]
+      },
+      {
+        "case": "code_32k",
+        "input": 43441,
+        "ar_unique": 1,
+        "speculative_unique": 1,
+        "pairs": [
+          {
+            "equal_positions": 128,
+            "first_difference": null
+          },
+          {
+            "equal_positions": 128,
+            "first_difference": null
+          },
+          {
+            "equal_positions": 128,
+            "first_difference": null
+          }
+        ]
+      },
+      {
+        "case": "prose_128k",
+        "input": 126126,
+        "ar_unique": 1,
+        "speculative_unique": 1,
+        "pairs": [
+          {
+            "equal_positions": 128,
+            "first_difference": null
+          },
+          {
+            "equal_positions": 128,
+            "first_difference": null
+          },
+          {
+            "equal_positions": 128,
+            "first_difference": null
+          }
+        ]
+      },
+      {
+        "case": "code_128k",
+        "input": 175533,
+        "ar_unique": 1,
+        "speculative_unique": 1,
+        "pairs": [
+          {
+            "equal_positions": 128,
+            "first_difference": null
+          },
+          {
+            "equal_positions": 128,
+            "first_difference": null
+          },
+          {
+            "equal_positions": 128,
+            "first_difference": null
+          }
+        ]
+      }
+    ],
+    "proposed": 2259,
+    "accepted": 1491,
+    "acceptance": 0.6600265604249668
+  },
+  {
+    "name": "Ciru Super DFlash2",
+    "engine": "loom",
+    "speed": "20261218T000728.165993Z",
+    "ar": "20261217T044526.878730Z",
+    "cases": [
+      {
+        "case": "prose_4k",
+        "input": 3669,
+        "ar_unique": 1,
+        "speculative_unique": 1,
+        "pairs": [
+          {
+            "equal_positions": 128,
+            "first_difference": null
+          },
+          {
+            "equal_positions": 128,
+            "first_difference": null
+          },
+          {
+            "equal_positions": 128,
+            "first_difference": null
+          }
+        ]
+      },
+      {
+        "case": "code_4k",
+        "input": 5079,
+        "ar_unique": 1,
+        "speculative_unique": 1,
+        "pairs": [
+          {
+            "equal_positions": 128,
+            "first_difference": null
+          },
+          {
+            "equal_positions": 128,
+            "first_difference": null
+          },
+          {
+            "equal_positions": 128,
+            "first_difference": null
+          }
+        ]
+      },
+      {
+        "case": "prose_32k",
+        "input": 31269,
+        "ar_unique": 1,
+        "speculative_unique": 1,
+        "pairs": [
+          {
+            "equal_positions": 128,
+            "first_difference": null
+          },
+          {
+            "equal_positions": 128,
+            "first_difference": null
+          },
+          {
+            "equal_positions": 128,
+            "first_difference": null
+          }
+        ]
+      },
+      {
+        "case": "code_32k",
+        "input": 43441,
+        "ar_unique": 1,
+        "speculative_unique": 1,
+        "pairs": [
+          {
+            "equal_positions": 128,
+            "first_difference": null
+          },
+          {
+            "equal_positions": 128,
+            "first_difference": null
+          },
+          {
+            "equal_positions": 128,
+            "first_difference": null
+          }
+        ]
+      },
+      {
+        "case": "prose_128k",
+        "input": 126126,
+        "ar_unique": 1,
+        "speculative_unique": 1,
+        "pairs": [
+          {
+            "equal_positions": 128,
+            "first_difference": null
+          },
+          {
+            "equal_positions": 128,
+            "first_difference": null
+          },
+          {
+            "equal_positions": 128,
+            "first_difference": null
+          }
+        ]
+      },
+      {
+        "case": "code_128k",
+        "input": 175533,
+        "ar_unique": 1,
+        "speculative_unique": 1,
+        "pairs": [
+          {
+            "equal_positions": 128,
+            "first_difference": null
+          },
+          {
+            "equal_positions": 128,
+            "first_difference": null
+          },
+          {
+            "equal_positions": 128,
+            "first_difference": null
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "name": "Ciru MASTERCLASS DFlash2",
+    "engine": "loom",
+    "speed": "20261217T210800.724329Z",
+    "ar": "20261218T173638.253170Z",
+    "cases": [
+      {
+        "case": "prose_4k",
+        "input": 3669,
+        "ar_unique": 1,
+        "speculative_unique": 1,
+        "pairs": [
+          {
+            "equal_positions": 128,
+            "first_difference": null
+          },
+          {
+            "equal_positions": 128,
+            "first_difference": null
+          },
+          {
+            "equal_positions": 128,
+            "first_difference": null
+          }
+        ]
+      },
+      {
+        "case": "code_4k",
+        "input": 5079,
+        "ar_unique": 1,
+        "speculative_unique": 1,
+        "pairs": [
+          {
+            "equal_positions": 128,
+            "first_difference": null
+          },
+          {
+            "equal_positions": 128,
+            "first_difference": null
+          },
+          {
+            "equal_positions": 128,
+            "first_difference": null
+          }
+        ]
+      },
+      {
+        "case": "prose_32k",
+        "input": 31269,
+        "ar_unique": 1,
+        "speculative_unique": 1,
+        "pairs": [
+          {
+            "equal_positions": 128,
+            "first_difference": null
+          },
+          {
+            "equal_positions": 128,
+            "first_difference": null
+          },
+          {
+            "equal_positions": 128,
+            "first_difference": null
+          }
+        ]
+      },
+      {
+        "case": "code_32k",
+        "input": 43441,
+        "ar_unique": 1,
+        "speculative_unique": 1,
+        "pairs": [
+          {
+            "equal_positions": 128,
+            "first_difference": null
+          },
+          {
+            "equal_positions": 128,
+            "first_difference": null
+          },
+          {
+            "equal_positions": 128,
+            "first_difference": null
+          }
+        ]
+      },
+      {
+        "case": "prose_128k",
+        "input": 126126,
+        "ar_unique": 1,
+        "speculative_unique": 1,
+        "pairs": [
+          {
+            "equal_positions": 128,
+            "first_difference": null
+          },
+          {
+            "equal_positions": 128,
+            "first_difference": null
+          },
+          {
+            "equal_positions": 128,
+            "first_difference": null
+          }
+        ]
+      },
+      {
+        "case": "code_128k",
+        "input": 175533,
+        "ar_unique": 1,
+        "speculative_unique": 1,
+        "pairs": [
+          {
+            "equal_positions": 128,
+            "first_difference": null
+          },
+          {
+            "equal_positions": 128,
+            "first_difference": null
+          },
+          {
+            "equal_positions": 128,
+            "first_difference": null
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "name": "Crucible EXL3 MTP",
+    "engine": "crucible",
+    "speed": "20261217T220839.617434Z",
+    "ar": "20261218T173037.261450Z",
+    "cases": [
+      {
+        "case": "prose_4k",
+        "input": 3669,
+        "ar_unique": 1,
+        "speculative_unique": 1,
+        "pairs": [
+          {
+            "equal_positions": 42,
+            "first_difference": 41
+          },
+          {
+            "equal_positions": 42,
+            "first_difference": 41
+          },
+          {
+            "equal_positions": 42,
+            "first_difference": 41
+          }
+        ]
+      },
+      {
+        "case": "code_4k",
+        "input": 5079,
+        "ar_unique": 1,
+        "speculative_unique": 1,
+        "pairs": [
+          {
+            "equal_positions": 38,
+            "first_difference": 39
+          },
+          {
+            "equal_positions": 38,
+            "first_difference": 39
+          },
+          {
+            "equal_positions": 38,
+            "first_difference": 39
+          }
+        ]
+      },
+      {
+        "case": "prose_32k",
+        "input": 31269,
+        "ar_unique": 1,
+        "speculative_unique": 1,
+        "pairs": [
+          {
+            "equal_positions": 91,
+            "first_difference": 92
+          },
+          {
+            "equal_positions": 91,
+            "first_difference": 92
+          },
+          {
+            "equal_positions": 91,
+            "first_difference": 92
+          }
+        ]
+      },
+      {
+        "case": "code_32k",
+        "input": 43441,
+        "ar_unique": 1,
+        "speculative_unique": 1,
+        "pairs": [
+          {
+            "equal_positions": 128,
+            "first_difference": null
+          },
+          {
+            "equal_positions": 128,
+            "first_difference": null
+          },
+          {
+            "equal_positions": 128,
+            "first_difference": null
+          }
+        ]
+      },
+      {
+        "case": "prose_128k",
+        "input": 126126,
+        "ar_unique": 1,
+        "speculative_unique": 1,
+        "pairs": [
+          {
+            "equal_positions": 128,
+            "first_difference": null
+          },
+          {
+            "equal_positions": 128,
+            "first_difference": null
+          },
+          {
+            "equal_positions": 128,
+            "first_difference": null
+          }
+        ]
+      },
+      {
+        "case": "code_128k",
+        "input": 175533,
+        "ar_unique": 1,
+        "speculative_unique": 1,
+        "pairs": [
+          {
+            "equal_positions": 128,
+            "first_difference": null
+          },
+          {
+            "equal_positions": 128,
+            "first_difference": null
+          },
+          {
+            "equal_positions": 128,
+            "first_difference": null
+          }
+        ]
+      }
+    ],
+    "proposed": 2019,
+    "accepted": 1281,
+    "acceptance": 0.6344725111441307
+  },
+  {
+    "name": "Ciru Super MTP",
+    "engine": "loom",
+    "speed": "20261218T001336.011214Z",
+    "ar": "20261217T044526.878730Z",
+    "cases": [
+      {
+        "case": "prose_4k",
+        "input": 3669,
+        "ar_unique": 1,
+        "speculative_unique": 1,
+        "pairs": [
+          {
+            "equal_positions": 128,
+            "first_difference": null
+          },
+          {
+            "equal_positions": 128,
+            "first_difference": null
+          },
+          {
+            "equal_positions": 128,
+            "first_difference": null
+          }
+        ]
+      },
+      {
+        "case": "code_4k",
+        "input": 5079,
+        "ar_unique": 1,
+        "speculative_unique": 1,
+        "pairs": [
+          {
+            "equal_positions": 128,
+            "first_difference": null
+          },
+          {
+            "equal_positions": 128,
+            "first_difference": null
+          },
+          {
+            "equal_positions": 128,
+            "first_difference": null
+          }
+        ]
+      },
+      {
+        "case": "prose_32k",
+        "input": 31269,
+        "ar_unique": 1,
+        "speculative_unique": 1,
+        "pairs": [
+          {
+            "equal_positions": 128,
+            "first_difference": null
+          },
+          {
+            "equal_positions": 128,
+            "first_difference": null
+          },
+          {
+            "equal_positions": 128,
+            "first_difference": null
+          }
+        ]
+      },
+      {
+        "case": "code_32k",
+        "input": 43441,
+        "ar_unique": 1,
+        "speculative_unique": 1,
+        "pairs": [
+          {
+            "equal_positions": 128,
+            "first_difference": null
+          },
+          {
+            "equal_positions": 128,
+            "first_difference": null
+          },
+          {
+            "equal_positions": 128,
+            "first_difference": null
+          }
+        ]
+      },
+      {
+        "case": "prose_128k",
+        "input": 126126,
+        "ar_unique": 1,
+        "speculative_unique": 1,
+        "pairs": [
+          {
+            "equal_positions": 128,
+            "first_difference": null
+          },
+          {
+            "equal_positions": 128,
+            "first_difference": null
+          },
+          {
+            "equal_positions": 128,
+            "first_difference": null
+          }
+        ]
+      },
+      {
+        "case": "code_128k",
+        "input": 175533,
+        "ar_unique": 1,
+        "speculative_unique": 1,
+        "pairs": [
+          {
+            "equal_positions": 128,
+            "first_difference": null
+          },
+          {
+            "equal_positions": 128,
+            "first_difference": null
+          },
+          {
+            "equal_positions": 128,
+            "first_difference": null
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "name": "Ciru MASTERCLASS MTP",
+    "engine": "loom",
+    "speed": "20261217T211518.692842Z",
+    "ar": "20261218T173638.253170Z",
+    "cases": [
+      {
+        "case": "prose_4k",
+        "input": 3669,
+        "ar_unique": 1,
+        "speculative_unique": 1,
+        "pairs": [
+          {
+            "equal_positions": 128,
+            "first_difference": null
+          },
+          {
+            "equal_positions": 128,
+            "first_difference": null
+          },
+          {
+            "equal_positions": 128,
+            "first_difference": null
+          }
+        ]
+      },
+      {
+        "case": "code_4k",
+        "input": 5079,
+        "ar_unique": 1,
+        "speculative_unique": 1,
+        "pairs": [
+          {
+            "equal_positions": 128,
+            "first_difference": null
+          },
+          {
+            "equal_positions": 128,
+            "first_difference": null
+          },
+          {
+            "equal_positions": 128,
+            "first_difference": null
+          }
+        ]
+      },
+      {
+        "case": "prose_32k",
+        "input": 31269,
+        "ar_unique": 1,
+        "speculative_unique": 1,
+        "pairs": [
+          {
+            "equal_positions": 128,
+            "first_difference": null
+          },
+          {
+            "equal_positions": 128,
+            "first_difference": null
+          },
+          {
+            "equal_positions": 128,
+            "first_difference": null
+          }
+        ]
+      },
+      {
+        "case": "code_32k",
+        "input": 43441,
+        "ar_unique": 1,
+        "speculative_unique": 1,
+        "pairs": [
+          {
+            "equal_positions": 128,
+            "first_difference": null
+          },
+          {
+            "equal_positions": 128,
+            "first_difference": null
+          },
+          {
+            "equal_positions": 128,
+            "first_difference": null
+          }
+        ]
+      },
+      {
+        "case": "prose_128k",
+        "input": 126126,
+        "ar_unique": 1,
+        "speculative_unique": 1,
+        "pairs": [
+          {
+            "equal_positions": 128,
+            "first_difference": null
+          },
+          {
+            "equal_positions": 128,
+            "first_difference": null
+          },
+          {
+            "equal_positions": 128,
+            "first_difference": null
+          }
+        ]
+      },
+      {
+        "case": "code_128k",
+        "input": 175533,
+        "ar_unique": 1,
+        "speculative_unique": 1,
+        "pairs": [
+          {
+            "equal_positions": 128,
+            "first_difference": null
+          },
+          {
+            "equal_positions": 128,
+            "first_difference": null
+          },
+          {
+            "equal_positions": 128,
+            "first_difference": null
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "name": "Loom UD-Q4_K_XL DFlash2",
+    "engine": "loom",
+    "speed": "20261217T232927.239017Z",
+    "ar": "20261218T174353.191661Z",
+    "cases": [
+      {
+        "case": "prose_4k",
+        "input": 3669,
+        "ar_unique": 1,
+        "speculative_unique": 1,
+        "pairs": [
+          {
+            "equal_positions": 128,
+            "first_difference": null
+          },
+          {
+            "equal_positions": 128,
+            "first_difference": null
+          },
+          {
+            "equal_positions": 128,
+            "first_difference": null
+          }
+        ]
+      },
+      {
+        "case": "code_4k",
+        "input": 5079,
+        "ar_unique": 1,
+        "speculative_unique": 1,
+        "pairs": [
+          {
+            "equal_positions": 128,
+            "first_difference": null
+          },
+          {
+            "equal_positions": 128,
+            "first_difference": null
+          },
+          {
+            "equal_positions": 128,
+            "first_difference": null
+          }
+        ]
+      },
+      {
+        "case": "prose_32k",
+        "input": 31269,
+        "ar_unique": 1,
+        "speculative_unique": 1,
+        "pairs": [
+          {
+            "equal_positions": 128,
+            "first_difference": null
+          },
+          {
+            "equal_positions": 128,
+            "first_difference": null
+          },
+          {
+            "equal_positions": 128,
+            "first_difference": null
+          }
+        ]
+      },
+      {
+        "case": "code_32k",
+        "input": 43441,
+        "ar_unique": 1,
+        "speculative_unique": 1,
+        "pairs": [
+          {
+            "equal_positions": 128,
+            "first_difference": null
+          },
+          {
+            "equal_positions": 128,
+            "first_difference": null
+          },
+          {
+            "equal_positions": 128,
+            "first_difference": null
+          }
+        ]
+      },
+      {
+        "case": "prose_128k",
+        "input": 126126,
+        "ar_unique": 1,
+        "speculative_unique": 1,
+        "pairs": [
+          {
+            "equal_positions": 128,
+            "first_difference": null
+          },
+          {
+            "equal_positions": 128,
+            "first_difference": null
+          },
+          {
+            "equal_positions": 128,
+            "first_difference": null
+          }
+        ]
+      },
+      {
+        "case": "code_128k",
+        "input": 175533,
+        "ar_unique": 1,
+        "speculative_unique": 1,
+        "pairs": [
+          {
+            "equal_positions": 128,
+            "first_difference": null
+          },
+          {
+            "equal_positions": 128,
+            "first_difference": null
+          },
+          {
+            "equal_positions": 128,
+            "first_difference": null
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "name": "CiruHalo Fast102 MTP",
+    "engine": "loom",
+    "speed": "20261217T234050.614538Z",
+    "ar": "20261218T174926.125655Z",
+    "cases": [
+      {
+        "case": "prose_4k",
+        "input": 3669,
+        "ar_unique": 1,
+        "speculative_unique": 1,
+        "pairs": [
+          {
+            "equal_positions": 68,
+            "first_difference": 68
+          },
+          {
+            "equal_positions": 68,
+            "first_difference": 68
+          },
+          {
+            "equal_positions": 68,
+            "first_difference": 68
+          }
+        ]
+      },
+      {
+        "case": "code_4k",
+        "input": 5079,
+        "ar_unique": 1,
+        "speculative_unique": 1,
+        "pairs": [
+          {
+            "equal_positions": 94,
+            "first_difference": 95
+          },
+          {
+            "equal_positions": 94,
+            "first_difference": 95
+          },
+          {
+            "equal_positions": 94,
+            "first_difference": 95
+          }
+        ]
+      },
+      {
+        "case": "prose_32k",
+        "input": 31269,
+        "ar_unique": 1,
+        "speculative_unique": 1,
+        "pairs": [
+          {
+            "equal_positions": 33,
+            "first_difference": 32
+          },
+          {
+            "equal_positions": 33,
+            "first_difference": 32
+          },
+          {
+            "equal_positions": 33,
+            "first_difference": 32
+          }
+        ]
+      },
+      {
+        "case": "code_32k",
+        "input": 43441,
+        "ar_unique": 1,
+        "speculative_unique": 1,
+        "pairs": [
+          {
+            "equal_positions": 128,
+            "first_difference": null
+          },
+          {
+            "equal_positions": 128,
+            "first_difference": null
+          },
+          {
+            "equal_positions": 128,
+            "first_difference": null
+          }
+        ]
+      },
+      {
+        "case": "prose_128k",
+        "input": 126126,
+        "ar_unique": 1,
+        "speculative_unique": 1,
+        "pairs": [
+          {
+            "equal_positions": 8,
+            "first_difference": 5
+          },
+          {
+            "equal_positions": 8,
+            "first_difference": 5
+          },
+          {
+            "equal_positions": 8,
+            "first_difference": 5
+          }
+        ]
+      },
+      {
+        "case": "code_128k",
+        "input": 175533,
+        "ar_unique": 1,
+        "speculative_unique": 1,
+        "pairs": [
+          {
+            "equal_positions": 33,
+            "first_difference": 33
+          },
+          {
+            "equal_positions": 33,
+            "first_difference": 33
+          },
+          {
+            "equal_positions": 33,
+            "first_difference": 33
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "name": "Loom UD-Q4_K_XL Auto",
+    "engine": "loom",
+    "speed": "20261217T234817.596899Z",
+    "ar": "20261218T174353.191661Z",
+    "cases": [
+      {
+        "case": "prose_4k",
+        "input": 3669,
+        "ar_unique": 1,
+        "speculative_unique": 1,
+        "pairs": [
+          {
+            "equal_positions": 128,
+            "first_difference": null
+          },
+          {
+            "equal_positions": 128,
+            "first_difference": null
+          },
+          {
+            "equal_positions": 128,
+            "first_difference": null
+          }
+        ]
+      },
+      {
+        "case": "code_4k",
+        "input": 5079,
+        "ar_unique": 1,
+        "speculative_unique": 1,
+        "pairs": [
+          {
+            "equal_positions": 128,
+            "first_difference": null
+          },
+          {
+            "equal_positions": 128,
+            "first_difference": null
+          },
+          {
+            "equal_positions": 128,
+            "first_difference": null
+          }
+        ]
+      },
+      {
+        "case": "prose_32k",
+        "input": 31269,
+        "ar_unique": 1,
+        "speculative_unique": 1,
+        "pairs": [
+          {
+            "equal_positions": 128,
+            "first_difference": null
+          },
+          {
+            "equal_positions": 128,
+            "first_difference": null
+          },
+          {
+            "equal_positions": 128,
+            "first_difference": null
+          }
+        ]
+      },
+      {
+        "case": "code_32k",
+        "input": 43441,
+        "ar_unique": 1,
+        "speculative_unique": 1,
+        "pairs": [
+          {
+            "equal_positions": 128,
+            "first_difference": null
+          },
+          {
+            "equal_positions": 128,
+            "first_difference": null
+          },
+          {
+            "equal_positions": 128,
+            "first_difference": null
+          }
+        ]
+      },
+      {
+        "case": "prose_128k",
+        "input": 126126,
+        "ar_unique": 1,
+        "speculative_unique": 1,
+        "pairs": [
+          {
+            "equal_positions": 128,
+            "first_difference": null
+          },
+          {
+            "equal_positions": 128,
+            "first_difference": null
+          },
+          {
+            "equal_positions": 128,
+            "first_difference": null
+          }
+        ]
+      },
+      {
+        "case": "code_128k",
+        "input": 175533,
+        "ar_unique": 1,
+        "speculative_unique": 1,
+        "pairs": [
+          {
+            "equal_positions": 128,
+            "first_difference": null
+          },
+          {
+            "equal_positions": 128,
+            "first_difference": null
+          },
+          {
+            "equal_positions": 128,
+            "first_difference": null
+          }
+        ]
+      }
+    ]
+  }
+]

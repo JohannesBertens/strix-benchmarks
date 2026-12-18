@@ -2,6 +2,8 @@
 
 See the [December 17–18 single-request matrix](results/reference/20261217T200401Z/report.md) for 37 configurations with matching KLD. The [dashboard](https://strix.jreb.nl/) includes per-prompt rates and ranges. The [top-ten concurrency report](results/reference/20261217T200401Z/concurrency.md) covers 2, 4 and 8 clients. The [32K workload comparison](results/reference/20261217T200401Z/long-concurrency.md) measures the same profiles against both short raw continuations and the original chat workload. The December 13–14 concurrency audit remains separate.
 
+The [three-launch concurrency report](results/reference/20261217T200401Z/repeatability.md) gives medians, ranges and overlap. The [greedy comparison](results/reference/20261217T200401Z/greedy.md) checks each shortlisted configuration against its own autoregressive target. Seven matched every completion. Both Crucible modes and Fast102 MTP gave repeatable differences. Fast102 changes both draft depth and continuation epochs between the two launches, so this comparison alone cannot isolate their effects.
+
 The [configuration review](ENGINE-CONFIGURATIONS.md) explains the builds and settings. The [parked list](next-wave.md) records the remaining profiles. [Patched Gufo DFlash2](results/snailgufo/20261218T002907.634394Z/run.json) failed during startup and has no rank.
 
 Read the [benchmark report](results/audit-20261213/REPORT.md) and [release follow-up](results/audit-20261213/UPDATE.md) for the December 2026 measurements.
