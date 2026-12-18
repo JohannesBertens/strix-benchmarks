@@ -683,6 +683,9 @@ def retrieval(engine, model, mode, out, multi):
         )
 
 
+TRIALS = ("coding", "scale1", "scale8", "soak", "reuse")
+
+
 def main():
     os.chdir(ROOT)
     signal.signal(signal.SIGTERM, signal.default_int_handler)
@@ -691,7 +694,7 @@ def main():
     parser.add_argument("engine", choices=profiles)
     parser.add_argument(
         "phase",
-        choices=["speed", "waves", "kld", "all", "needle"],
+        choices=["speed", "waves", "kld", "all", "needle", *TRIALS],
         default="all",
         nargs="?",
     )
@@ -727,6 +730,8 @@ def main():
             parser.error(str(error))
         return
     engine = args.engine
+    if args.phase in TRIALS and (args.attached or engine not in {"loom", "halogen"}):
+        parser.error("trials need a managed Loom or Halogen server")
     mode = os.environ.setdefault("MODE", "ar")
     os.environ.setdefault("MODELS", str(Path.home() / "models"))
     if engine in (
@@ -976,7 +981,17 @@ def main():
                             students = offline(engine, mode, out)
                         else:
                             with endpoint(engine, phase, out, args.attached) as model:
-                                if phase == "needle":
+                                if phase in TRIALS:
+                                    run(
+                                        PY,
+                                        "scripts/common/trials.py",
+                                        phase,
+                                        engine,
+                                        mode,
+                                        model,
+                                        out,
+                                    )
+                                elif phase == "needle":
                                     retrieval(engine, model, mode, out, args.multi)
                                 elif phase == "kld":
                                     students = collect(engine, mode, out, model)
