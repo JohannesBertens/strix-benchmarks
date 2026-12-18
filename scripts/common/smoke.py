@@ -161,6 +161,7 @@ if __name__ == "__main__":
             MODE="ar",
             QUANT="q4",
             TEST_RUN="1",
+            WAVE_MAX="16",
             KLD_VERSION="v1",
         )
         proc = subprocess.run(
@@ -216,6 +217,18 @@ if __name__ == "__main__":
         assert [s["cached_tokens"] for s in scores] == [24, 24, 24, 48]
         assert [s["cached_requests"] for s in scores] == [8, 8, 8, 16]
         assert all(s["cache_unreported"] == 0 for s in scores)
+        capped = subprocess.check_output(
+            ["scripts/llama.cpp/benchmark.sh", "waves"],
+            cwd=root,
+            env=dict(env, WAVE_MAX="8"),
+            text=True,
+        )
+        folder = Path(capped.splitlines()[0])
+        assert json.loads((folder / "run.json").read_text())["options"]["WAVE_MAX"] == "8"
+        assert [
+            json.loads(line)["concurrency"]
+            for line in (folder / "waves/scores.jsonl").read_text().splitlines()
+        ] == [2, 4, 8]
         stats = json.loads((dest / "kld/scores.json").read_text())["symmetric_topk"]
         assert stats[-1]["positions"] == 1179
         cached = subprocess.run(
