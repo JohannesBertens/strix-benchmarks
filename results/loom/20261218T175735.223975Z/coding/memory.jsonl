@@ -1,0 +1,17 @@
+{"seconds": 0.000839937012642622, "MemAvailable": 117068038144, "SwapFree": 4624936960, "gtt_used": 1080090624, "vram_used": 155148288}
+{"seconds": 1.0023662261664867, "MemAvailable": 97589469184, "SwapFree": 4624941056, "gtt_used": 20319399936, "vram_used": 155582464}
+{"seconds": 2.003419367130846, "MemAvailable": 97616736256, "SwapFree": 4624945152, "gtt_used": 20319399936, "vram_used": 155582464}
+{"seconds": 3.0047035911120474, "MemAvailable": 97104572416, "SwapFree": 4624949248, "gtt_used": 20319399936, "vram_used": 155582464}
+{"seconds": 4.006016305182129, "MemAvailable": 97121611776, "SwapFree": 4624949248, "gtt_used": 20319399936, "vram_used": 155582464}
+{"seconds": 5.007032666821033, "MemAvailable": 96957808640, "SwapFree": 4624949248, "gtt_used": 20319399936, "vram_used": 155582464}
+{"seconds": 6.00806994875893, "MemAvailable": 97060823040, "SwapFree": 4625006592, "gtt_used": 20319399936, "vram_used": 155582464}
+{"seconds": 7.009364683181047, "MemAvailable": 97124700160, "SwapFree": 4625006592, "gtt_used": 20319399936, "vram_used": 155582464}
+{"seconds": 8.011008687783033, "MemAvailable": 97448722432, "SwapFree": 4625010688, "gtt_used": 20319399936, "vram_used": 155582464}
+{"seconds": 9.012006571050733, "MemAvailable": 97688907776, "SwapFree": 4625018880, "gtt_used": 20319399936, "vram_used": 155582464}
+{"seconds": 10.013007503002882, "MemAvailable": 96152621056, "SwapFree": 4624842752, "gtt_used": 21796806656, "vram_used": 161128448}
+{"seconds": 11.013877149205655, "MemAvailable": 95893188608, "SwapFree": 4624826368, "gtt_used": 21998133248, "vram_used": 161959936}
+{"seconds": 12.014797924086452, "MemAvailable": 95755993088, "SwapFree": 4624818176, "gtt_used": 22132350976, "vram_used": 162545664}
+{"seconds": 13.015705838799477, "MemAvailable": 95501684736, "SwapFree": 4624822272, "gtt_used": 22266572800, "vram_used": 163016704}
+{"seconds": 14.016783388797194, "MemAvailable": 91251019776, "SwapFree": 4624388096, "gtt_used": 27165532160, "vram_used": 180846592}
+{"seconds": 15.0177369331941, "MemAvailable": 91067715584, "SwapFree": 4624338944, "gtt_used": 27433971712, "vram_used": 181112832}
+{"seconds": 16.01859320886433, "MemAvailable": 91028471808, "SwapFree": 4624392192, "gtt_used": 27433988096, "vram_used": 181178368}
