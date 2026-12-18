@@ -1,7 +1,7 @@
 # Next wave · parked
 
-The December 17 split keeps 35 of 76 single-request profiles in the first wave.
-The 41 below are on hold, including 7 additional quality captures. This list
+The December 17 split keeps 36 of 76 single-request profiles in the first wave.
+The 40 below are on hold, including 7 additional quality captures. This list
 does not schedule any runs. The later concurrency test is a separate task for
 the ten fastest measured profiles from the first wave.
 
@@ -35,6 +35,9 @@ The extension targeting 07:00 CET adds Ciru CROWN, Gufo Q8_0 and Gufo UD-Q8_K_XL
 in both DFlash2 and MTP. It also adds MTP on CiruHalo Ultra, libosmos FP8 and
 three libstrix targets (GPTQ-Int4, local FP8 and restored FP8).
 
+Patched Gufo rejected the DFlash2 target at startup. Its failed attempt stays
+unranked. PaoAI Q4 MTP fills that slot for 35 planned ranked profiles.
+
 ## Held single-request profiles
 
 Each mode is one speed profile. The settings apply to the launcher under
@@ -59,7 +62,7 @@ A new capture uses v2 except for Super Roc, which uses v1 top-5.
 | loom | Loom Q4_K_M | MTP | `LOOM_MODEL=.cache/audit/models/q4km COMPACT=1 PRESET=chat` | New |
 | loom | Loom UD-Q6_K_XL | MTP | `LOOM_MODEL=.cache/audit/models/q6 COMPACT=0 PRESET=chat` | New |
 | loom | Loom UD-Q8_K_XL | MTP | `LOOM_MODEL=.cache/audit/models/q8 COMPACT=0 PRESET=chat` | New |
-| paoai | PaoAI Q4 | AR, MTP | `QUANT=q4` | Match |
+| paoai | PaoAI Q4 | AR | `QUANT=q4` | Match |
 | paoai | PaoAI Q8 | AR, MTP | `QUANT=q8` | New |
 | libstrix | vLLM + libstrix GPTQ-Int4 | AR | `KV=auto QUANT=int4` | Match |
 | libstrix | vLLM + libstrix FP8 restored | AR | `KV=auto QUANT=fp8-ple-control` | Match |

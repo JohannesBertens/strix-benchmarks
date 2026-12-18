@@ -29,7 +29,7 @@ of a speedup.
 | [Ciru Super](https://github.com/DuragonYama/qwen4-ciru-super/tree/e294582c) | e294582c | Overlay the program on MASTERCLASS v6.1. Preserve its separate quality row because changing the program can affect the distribution. |
 | [gfx1151](scripts/gfx1151) | 59b7165 + 4bf73a8a | [6994aa1b](https://github.com/lide4144/qwen4-gfx1151-engine/blob/6994aa1b/scripts/serve.sh) changed the launch and profiling scripts. The fork patches match. Use the long profile's 8,192 batch, 4,096 microbatch and explicit Q8 MTP sidecar with depth two. |
 | [Hon6](scripts/hon6) | 7c144af9 | Test draft-MTP and the DFlash2 selector on the same HIP target. The separate hon6t format is a different pack. |
-| [Patched Gufo](scripts/snailgufo) | c4724bfc + 379edb60 | Keep the patch's base revision. Test the same drafting strategies as stock Gufo. |
+| [Patched Gufo](scripts/snailgufo) | c4724bfc + 379edb60 | Keep the patch's base revision. MTP loads successfully. DFlash2 rejects this Q4 target at startup because the patched engine requires Q8_0 embedding and output tensors with no custom head format. |
 | [Strix-Qwen4](scripts/strix-qwen4) | 96959d64 | Use adaptive MTP depth for speculative decoding. Preserve the raw template and zero RAM cache. |
 | [Brane](scripts/brane) | e0174b09 | Load the 1207 draft head for MTP and use G34Mix with its original PLE. Check completion lengths and treat absent cache counters as unknown. |
 | [Abyss](scripts/abyss) | d573be60 | Compare the bundled draft path with serial decode using the same Q4 HQ model. Keep KLD windows inside the native chunk boundary. |
