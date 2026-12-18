@@ -1,0 +1,224 @@
+[
+  {
+    "name": "FastAsFuck Q5HT4 MTP",
+    "engine": "fastasfuck",
+    "speed": "20261217T200401.389983Z",
+    "kld": "20261217T202029.887349Z"
+  },
+  {
+    "name": "FastAsFuck Q5HT4 AR",
+    "engine": "fastasfuck",
+    "speed": "20261217T201217.501237Z",
+    "kld": "20261217T202716.207207Z"
+  },
+  {
+    "name": "Ciru MASTERCLASS DFlash2",
+    "engine": "loom",
+    "speed": "20261217T210800.724329Z",
+    "kld": "20261217T212230.715913Z"
+  },
+  {
+    "name": "Ciru MASTERCLASS MTP",
+    "engine": "loom",
+    "speed": "20261217T211518.692842Z",
+    "kld": "20261217T212230.715913Z"
+  },
+  {
+    "name": "Halogen HT4 MTP",
+    "engine": "halogen",
+    "speed": "20261217T221459.767357Z",
+    "kld": "20261216T221436.895690Z"
+  },
+  {
+    "name": "Loom UD-Q4_K_XL DFlash2",
+    "engine": "loom",
+    "speed": "20261217T232927.239017Z",
+    "kld": "20261218T012315.758153Z"
+  },
+  {
+    "name": "Crucible EXL3 DFlash2",
+    "engine": "crucible",
+    "speed": "20261217T220241.902116Z",
+    "kld": "20261217T224659.813486Z"
+  },
+  {
+    "name": "Loom UD-Q4_K_XL MTP",
+    "engine": "loom",
+    "speed": "20261217T233513.448587Z",
+    "kld": "20261218T012315.758153Z"
+  },
+  {
+    "name": "CiruHalo Fast102 MTP",
+    "engine": "loom",
+    "speed": "20261217T234050.614538Z",
+    "kld": "20261218T015754.937544Z"
+  },
+  {
+    "name": "Loom UD-Q4_K_XL Auto",
+    "engine": "loom",
+    "speed": "20261217T234817.596899Z",
+    "kld": "20261218T012315.758153Z"
+  },
+  {
+    "name": "Gufo UD-Q4_K_XL DFlash2",
+    "engine": "gufo",
+    "speed": "20261217T235353.318141Z",
+    "kld": "20261218T012223.761895Z"
+  },
+  {
+    "name": "Gufo UD-Q4_K_XL MTP",
+    "engine": "gufo",
+    "speed": "20261218T000035.069694Z",
+    "kld": "20261218T012223.761895Z"
+  },
+  {
+    "name": "Super Roc ROCmFP4 Auto (DFlash2 + MTP)",
+    "engine": "superroc",
+    "speed": "20261217T205453.489212Z",
+    "kld": "20261217T210236.530302Z"
+  },
+  {
+    "name": "Crucible EXL3 MTP",
+    "engine": "crucible",
+    "speed": "20261217T220839.617434Z",
+    "kld": "20261217T224659.813486Z"
+  },
+  {
+    "name": "halo-box/strix-llama.cpp Q4 DFlash2",
+    "engine": "strix-llama",
+    "speed": "20261217T222248.099151Z",
+    "kld": "20261217T224615.663687Z"
+  },
+  {
+    "name": "halo-box/strix-llama.cpp Q4 MTP",
+    "engine": "strix-llama",
+    "speed": "20261217T223513.000683Z",
+    "kld": "20261217T224615.663687Z"
+  },
+  {
+    "name": "Ciru Super DFlash2",
+    "engine": "loom",
+    "speed": "20261218T000728.165993Z",
+    "kld": "20261217T012343.177776Z"
+  },
+  {
+    "name": "Ciru Super MTP",
+    "engine": "loom",
+    "speed": "20261218T001336.011214Z",
+    "kld": "20261217T012343.177776Z"
+  },
+  {
+    "name": "Super Roc ROCmFP4 MTP",
+    "engine": "superroc",
+    "speed": "20261218T002103.956806Z",
+    "kld": "20261218T011618.072982Z"
+  },
+  {
+    "name": "Patched Gufo Q4 MTP",
+    "engine": "snailgufo",
+    "speed": "20261218T002923.748998Z",
+    "kld": "20261217T005716.592509Z"
+  },
+  {
+    "name": "Hon6 Q4 DFlash2",
+    "engine": "hon6",
+    "speed": "20261218T003704.122679Z",
+    "kld": "20261216T223103.144880Z"
+  },
+  {
+    "name": "Hon6 Q4 MTP",
+    "engine": "hon6",
+    "speed": "20261218T004725.050400Z",
+    "kld": "20261216T223103.144880Z"
+  },
+  {
+    "name": "Strix-Qwen4 Q4 MTP",
+    "engine": "strix-qwen4",
+    "speed": "20261218T005804.048102Z",
+    "kld": "20261217T010417.156613Z"
+  },
+  {
+    "name": "Ciru CROWN DFlash2",
+    "engine": "loom",
+    "speed": "20261218T023649.602835Z",
+    "kld": "20261216T182817.342000Z"
+  },
+  {
+    "name": "Ciru CROWN MTP",
+    "engine": "loom",
+    "speed": "20261218T024539.049036Z",
+    "kld": "20261216T182817.342000Z"
+  },
+  {
+    "name": "Gufo Q8_0 MTP",
+    "engine": "gufo",
+    "speed": "20261218T025516.634483Z",
+    "kld": "20261218T030237.586645Z"
+  },
+  {
+    "name": "Gufo Q8_0 DFlash2",
+    "engine": "gufo",
+    "speed": "20261218T030357.350186Z",
+    "kld": "20261218T030237.586645Z"
+  },
+  {
+    "name": "Gufo UD-Q8_K_XL MTP",
+    "engine": "gufo",
+    "speed": "20261218T031057.654465Z",
+    "kld": "20261218T031840.973248Z"
+  },
+  {
+    "name": "Gufo UD-Q8_K_XL DFlash2",
+    "engine": "gufo",
+    "speed": "20261218T031956.944148Z",
+    "kld": "20261218T031840.973248Z"
+  },
+  {
+    "name": "libosmos FP8 MTP",
+    "engine": "libosmos",
+    "speed": "20261218T032714.354245Z",
+    "kld": "20261218T033821.013646Z"
+  },
+  {
+    "name": "CiruHalo Ultra MTP",
+    "engine": "loom",
+    "speed": "20261218T033942.026972Z",
+    "kld": "20261218T035027.599420Z"
+  },
+  {
+    "name": "vLLM + libstrix GPTQ-Int4 MTP",
+    "engine": "libstrix",
+    "speed": "20261218T043307.299501Z",
+    "kld": "20261216T144808.125584Z"
+  },
+  {
+    "name": "vLLM + libstrix FP8 restored MTP",
+    "engine": "libstrix",
+    "speed": "20261218T044703.387019Z",
+    "kld": "20261216T152605.196323Z"
+  },
+  {
+    "name": "vLLM + libstrix FP8 local MTP",
+    "engine": "libstrix",
+    "speed": "20261218T050356.959276Z",
+    "kld": "20261216T153620.290247Z"
+  },
+  {
+    "name": "PaoAI Q4 MTP",
+    "engine": "paoai",
+    "speed": "20261218T052156.471185Z",
+    "kld": "20261216T221545.795894Z"
+  },
+  {
+    "name": "PaoAI Q8 MTP",
+    "engine": "paoai",
+    "speed": "20261218T052943.739589Z",
+    "kld": "20261218T053748.980526Z"
+  },
+  {
+    "name": "gfx1151 fork Q4 MTP",
+    "engine": "gfx1151",
+    "speed": "20261218T053854.591611Z",
+    "kld": "20261216T223446.908697Z"
+  }
+]

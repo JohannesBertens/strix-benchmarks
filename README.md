@@ -1,8 +1,12 @@
 # Strix benchmarks
 
+See the [December 17–18 single-request matrix](results/reference/20261217T200401Z/report.md) for 37 configurations with matching KLD. The [dashboard](https://strix.jreb.nl/) includes per-prompt rates and ranges. The fastest ten qualify for later concurrency tests. Existing concurrency results belong to the earlier audit.
+
+The [configuration review](ENGINE-CONFIGURATIONS.md) explains the builds and settings. The [parked list](next-wave.md) records the remaining profiles. [Patched Gufo DFlash2](results/snailgufo/20261218T002907.634394Z/run.json) failed during startup and has no rank.
+
 Read the [benchmark report](results/audit-20261213/REPORT.md) and [release follow-up](results/audit-20261213/UPDATE.md) for the December 2026 measurements.
 
-This project measures how quickly nine active inference engines run Qwen4-35B-A3B on AMD Strix Halo (gfx1151) and how closely their next-token predictions match a BF16 reference. It keeps prompts, reference probabilities and measurement code together so a new release can be compared with an earlier run.
+This project measures how quickly inference engines run Qwen4-35B-A3B on AMD Strix Halo (gfx1151) and how closely their next-token predictions match a BF16 reference. It keeps prompts, reference probabilities and measurement code together so a new release can be compared with an earlier run.
 
 ## What to look at
 
