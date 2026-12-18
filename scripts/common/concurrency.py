@@ -9,18 +9,21 @@ from matrix import load, require
 from scores import score
 
 
-def measure(profile, run):
+def measure(profile, run, hashes=None):
     base = Path("results", profile["engine"])
     directory = base / run
     meta = load(directory / "run.json")
     original = load(base / profile["speed"] / "run.json")
+    options = dict(original["options"], WAVE_MAX="8")
+    if hashes is not None:
+        options["WAVE_PROFILE"] = "32k"
     require(
         not meta["attached"]
         and meta["phases"]["waves"] == "complete"
         and all(
             meta[k] == original[k] == profile[k] for k in ("engine", "mode", "version")
         )
-        and meta["options"] == dict(original["options"], WAVE_MAX="8"),
+        and meta["options"] == options,
         directory,
     )
     raw = directory / "waves/waves.jsonl"
@@ -28,6 +31,17 @@ def measure(profile, run):
     require([w["wave"] for w in waves] == list("ABCDEFG"), raw)
     for w in waves:
         requests = w["requests"]
+        if hashes is not None:
+            from long_waves import INPUT, OUTPUT
+
+            for r in requests:
+                key = w["wave"] + str(r["lane"])
+                require(
+                    r["prompt_sha256"] == hashes[key]
+                    and r["input"] == INPUT
+                    and r["output"] == OUTPUT,
+                    raw,
+                )
         peak = max(
             sum(s["first"] <= r["first"] <= s["last"] for s in requests)
             for r in requests
