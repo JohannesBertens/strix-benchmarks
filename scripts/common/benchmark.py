@@ -801,11 +801,11 @@ def main():
         and (
             workload not in {"32k", "control"}
             or os.getenv("WAVE_MAX") != "8"
-            or engine not in {"loom", "crucible", "halogen"}
+            or engine not in {"loom", "crucible", "halogen", "gufo"}
         )
     ):
         parser.error(
-            "WAVE_PROFILE must be short, or 32k/control with WAVE_MAX=8 and Loom, Crucible or Halogen"
+            "WAVE_PROFILE must be short, or 32k/control with WAVE_MAX=8 and Loom, Crucible, Gufo or Halogen"
         )
     current = os.getenv("VERSION", profiles[engine]) == profiles[engine]
     supports_v2 = current and engine in V2_ENGINES

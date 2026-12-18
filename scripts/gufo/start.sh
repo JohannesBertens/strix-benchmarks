@@ -3,6 +3,10 @@
 source "$(dirname "$0")/../common/env.sh"
 weights
 draft
+if [[ $phase == waves && ${WAVE_MAX:-16} == 8 ]]; then
+  slots=8
+  if [[ ${WAVE_PROFILE:-} =~ ^(32k|control)$ ]]; then ctx=36864; fi
+fi
 if [[ ${VERSION:-} == 0.40.0 ]]; then
   file=unsloth/Qwen4-35B-A3B-GGUF/$q/Qwen4-35B-A3B-$q-00001-of-00002.gguf
   if [[ $mode == ar ]]; then spec=();fi
