@@ -62,7 +62,7 @@ def main():
     lines = [
         "# Concurrency through eight clients",
         "",
-        "Rows follow [single-request rank](report.md). Each cell gives aggregate decode in tokens/s and the minimum peak number of overlapping response streams. The four C2 waves, two C4 waves and one C8 wave each group the same four fixtures into eight requests per load, up to 512 tokens each.",
+        "Rows follow [single-request rank](report.md). Each cell gives aggregate decode in tokens/s and the minimum peak number of overlapping response streams. Each load uses the same four fixtures for eight requests of up to 512 tokens each. C2 runs four waves, C4 runs two and C8 runs one. A single C8 wave cannot establish the significance of small differences.",
         "",
         "Links open the scored captures. The [full table](concurrency.json) includes end-to-end throughput, median time to first text and prompt cache reporting. Unknown cache counts stay separate from confirmed hits.",
         "",
