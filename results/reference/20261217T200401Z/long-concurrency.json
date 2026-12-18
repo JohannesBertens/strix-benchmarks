@@ -1,0 +1,492 @@
+[
+  {
+    "name": "Crucible EXL3 DFlash2",
+    "speed": "20261217T220241.902116Z",
+    "run": "20261218T093352.865405Z",
+    "levels": [
+      {
+        "engine": "crucible",
+        "mode": "dflash2",
+        "concurrency": 2,
+        "output": 16384,
+        "cached_tokens": 0,
+        "cached_requests": 0,
+        "cache_unreported": 0,
+        "decode": 145.29201071856616,
+        "end_to_end": 115.13039581274764,
+        "median_ttft": 11.854566464200616,
+        "min_peak_overlap": 2,
+        "largest_wave_tokens": 69632
+      },
+      {
+        "engine": "crucible",
+        "mode": "dflash2",
+        "concurrency": 4,
+        "output": 16384,
+        "cached_tokens": 0,
+        "cached_requests": 0,
+        "cache_unreported": 0,
+        "decode": 139.54754904311272,
+        "end_to_end": 123.53747165462966,
+        "median_ttft": 21.559740538010374,
+        "min_peak_overlap": 4,
+        "largest_wave_tokens": 139264
+      },
+      {
+        "engine": "crucible",
+        "mode": "dflash2",
+        "concurrency": 8,
+        "output": 16384,
+        "cached_tokens": 0,
+        "cached_requests": 0,
+        "cache_unreported": 0,
+        "decode": 125.17642278063121,
+        "end_to_end": 118.10811854183274,
+        "median_ttft": 41.43971620174125,
+        "min_peak_overlap": 8,
+        "largest_wave_tokens": 278528
+      }
+    ]
+  },
+  {
+    "name": "Halogen HT4 MTP",
+    "speed": "20261217T221459.767357Z",
+    "run": "20261218T094109.348516Z",
+    "levels": [
+      {
+        "engine": "halogen",
+        "mode": "mtp",
+        "concurrency": 2,
+        "output": 16384,
+        "cached_tokens": 0,
+        "cached_requests": 0,
+        "cache_unreported": 0,
+        "decode": 154.3146482031348,
+        "end_to_end": 119.43559391908995,
+        "median_ttft": 11.894266611896455,
+        "min_peak_overlap": 2,
+        "largest_wave_tokens": 69632
+      },
+      {
+        "engine": "halogen",
+        "mode": "mtp",
+        "concurrency": 4,
+        "output": 16384,
+        "cached_tokens": 0,
+        "cached_requests": 0,
+        "cache_unreported": 0,
+        "decode": 151.6417083965671,
+        "end_to_end": 132.58559010335946,
+        "median_ttft": 20.481493613217026,
+        "min_peak_overlap": 4,
+        "largest_wave_tokens": 139264
+      },
+      {
+        "engine": "halogen",
+        "mode": "mtp",
+        "concurrency": 8,
+        "output": 16384,
+        "cached_tokens": 0,
+        "cached_requests": 0,
+        "cache_unreported": 0,
+        "decode": 162.2733611501487,
+        "end_to_end": 150.60899268782168,
+        "median_ttft": 37.7335568475537,
+        "min_peak_overlap": 8,
+        "largest_wave_tokens": 278528
+      }
+    ]
+  },
+  {
+    "name": "Ciru Super DFlash2",
+    "speed": "20261218T000728.165993Z",
+    "run": "20261218T094743.551917Z",
+    "levels": [
+      {
+        "engine": "loom",
+        "mode": "dflash2",
+        "concurrency": 2,
+        "output": 16384,
+        "cached_tokens": 0,
+        "cached_requests": 0,
+        "cache_unreported": 0,
+        "decode": 198.08005882398945,
+        "end_to_end": 122.78037377247318,
+        "median_ttft": 18.684789687395096,
+        "min_peak_overlap": 2,
+        "largest_wave_tokens": 69632
+      },
+      {
+        "engine": "loom",
+        "mode": "dflash2",
+        "concurrency": 4,
+        "output": 16384,
+        "cached_tokens": 0,
+        "cached_requests": 0,
+        "cache_unreported": 0,
+        "decode": 193.73851504325455,
+        "end_to_end": 129.1849041408838,
+        "median_ttft": 27.351300711510703,
+        "min_peak_overlap": 4,
+        "largest_wave_tokens": 139264
+      },
+      {
+        "engine": "loom",
+        "mode": "dflash2",
+        "concurrency": 8,
+        "output": 16384,
+        "cached_tokens": 0,
+        "cached_requests": 0,
+        "cache_unreported": 0,
+        "decode": 217.74221151809945,
+        "end_to_end": 140.954387812031,
+        "median_ttft": 53.93938977876678,
+        "min_peak_overlap": 8,
+        "largest_wave_tokens": 278528
+      }
+    ]
+  },
+  {
+    "name": "Ciru MASTERCLASS DFlash2",
+    "speed": "20261217T210800.724329Z",
+    "run": "20261218T095430.656328Z",
+    "levels": [
+      {
+        "engine": "loom",
+        "mode": "dflash2",
+        "concurrency": 2,
+        "output": 16384,
+        "cached_tokens": 0,
+        "cached_requests": 0,
+        "cache_unreported": 0,
+        "decode": 182.8255055555314,
+        "end_to_end": 117.6861181019018,
+        "median_ttft": 18.290402622893453,
+        "min_peak_overlap": 2,
+        "largest_wave_tokens": 69632
+      },
+      {
+        "engine": "loom",
+        "mode": "dflash2",
+        "concurrency": 4,
+        "output": 16384,
+        "cached_tokens": 0,
+        "cached_requests": 0,
+        "cache_unreported": 0,
+        "decode": 200.46853530350594,
+        "end_to_end": 134.27457713885502,
+        "median_ttft": 26.134553386596963,
+        "min_peak_overlap": 4,
+        "largest_wave_tokens": 139264
+      },
+      {
+        "engine": "loom",
+        "mode": "dflash2",
+        "concurrency": 8,
+        "output": 16384,
+        "cached_tokens": 0,
+        "cached_requests": 0,
+        "cache_unreported": 0,
+        "decode": 222.8973042021431,
+        "end_to_end": 145.5682653912319,
+        "median_ttft": 51.61200813064352,
+        "min_peak_overlap": 8,
+        "largest_wave_tokens": 278528
+      }
+    ]
+  },
+  {
+    "name": "Crucible EXL3 MTP",
+    "speed": "20261217T220839.617434Z",
+    "run": "20261218T100111.037585Z",
+    "levels": [
+      {
+        "engine": "crucible",
+        "mode": "mtp",
+        "concurrency": 2,
+        "output": 16384,
+        "cached_tokens": 0,
+        "cached_requests": 0,
+        "cache_unreported": 0,
+        "decode": 148.03214460850666,
+        "end_to_end": 115.8725957780699,
+        "median_ttft": 12.425290165934712,
+        "min_peak_overlap": 2,
+        "largest_wave_tokens": 69632
+      },
+      {
+        "engine": "crucible",
+        "mode": "mtp",
+        "concurrency": 4,
+        "output": 16384,
+        "cached_tokens": 0,
+        "cached_requests": 0,
+        "cache_unreported": 0,
+        "decode": 141.55499188845585,
+        "end_to_end": 124.41589397523575,
+        "median_ttft": 22.457667871844023,
+        "min_peak_overlap": 4,
+        "largest_wave_tokens": 139264
+      },
+      {
+        "engine": "crucible",
+        "mode": "mtp",
+        "concurrency": 8,
+        "output": 16384,
+        "cached_tokens": 0,
+        "cached_requests": 0,
+        "cache_unreported": 0,
+        "decode": 134.13883087001292,
+        "end_to_end": 125.9017496638404,
+        "median_ttft": 42.28535795887001,
+        "min_peak_overlap": 8,
+        "largest_wave_tokens": 278528
+      }
+    ]
+  },
+  {
+    "name": "Ciru Super MTP",
+    "speed": "20261218T001336.011214Z",
+    "run": "20261218T100824.909488Z",
+    "levels": [
+      {
+        "engine": "loom",
+        "mode": "mtp",
+        "concurrency": 2,
+        "output": 16384,
+        "cached_tokens": 0,
+        "cached_requests": 0,
+        "cache_unreported": 0,
+        "decode": 168.63726415295773,
+        "end_to_end": 113.40028927680748,
+        "median_ttft": 16.888877677731216,
+        "min_peak_overlap": 2,
+        "largest_wave_tokens": 69632
+      },
+      {
+        "engine": "loom",
+        "mode": "mtp",
+        "concurrency": 4,
+        "output": 16384,
+        "cached_tokens": 0,
+        "cached_requests": 0,
+        "cache_unreported": 0,
+        "decode": 179.56727984589875,
+        "end_to_end": 122.72923227790127,
+        "median_ttft": 27.34099833201617,
+        "min_peak_overlap": 4,
+        "largest_wave_tokens": 139264
+      },
+      {
+        "engine": "loom",
+        "mode": "mtp",
+        "concurrency": 8,
+        "output": 16384,
+        "cached_tokens": 0,
+        "cached_requests": 0,
+        "cache_unreported": 0,
+        "decode": 187.9429195133311,
+        "end_to_end": 127.82967714984237,
+        "median_ttft": 54.06212415685877,
+        "min_peak_overlap": 8,
+        "largest_wave_tokens": 278528
+      }
+    ]
+  },
+  {
+    "name": "Ciru MASTERCLASS MTP",
+    "speed": "20261217T211518.692842Z",
+    "run": "20261218T101543.767941Z",
+    "levels": [
+      {
+        "engine": "loom",
+        "mode": "mtp",
+        "concurrency": 2,
+        "output": 16384,
+        "cached_tokens": 0,
+        "cached_requests": 0,
+        "cache_unreported": 0,
+        "decode": 170.65195986118152,
+        "end_to_end": 115.82327452042307,
+        "median_ttft": 16.257925279904157,
+        "min_peak_overlap": 2,
+        "largest_wave_tokens": 69632
+      },
+      {
+        "engine": "loom",
+        "mode": "mtp",
+        "concurrency": 4,
+        "output": 16384,
+        "cached_tokens": 0,
+        "cached_requests": 0,
+        "cache_unreported": 0,
+        "decode": 180.97151020752386,
+        "end_to_end": 125.33571745824416,
+        "median_ttft": 26.04272769810632,
+        "min_peak_overlap": 4,
+        "largest_wave_tokens": 139264
+      },
+      {
+        "engine": "loom",
+        "mode": "mtp",
+        "concurrency": 8,
+        "output": 16384,
+        "cached_tokens": 0,
+        "cached_requests": 0,
+        "cache_unreported": 0,
+        "decode": 189.69484835055866,
+        "end_to_end": 130.6159009830513,
+        "median_ttft": 51.60819989698939,
+        "min_peak_overlap": 8,
+        "largest_wave_tokens": 278528
+      }
+    ]
+  },
+  {
+    "name": "Loom UD-Q4_K_XL DFlash2",
+    "speed": "20261217T232927.239017Z",
+    "run": "20261218T102247.980077Z",
+    "levels": [
+      {
+        "engine": "loom",
+        "mode": "dflash2",
+        "concurrency": 2,
+        "output": 16384,
+        "cached_tokens": 0,
+        "cached_requests": 0,
+        "cache_unreported": 0,
+        "decode": 150.99601060763916,
+        "end_to_end": 105.60849776678302,
+        "median_ttft": 16.319004627643153,
+        "min_peak_overlap": 2,
+        "largest_wave_tokens": 69632
+      },
+      {
+        "engine": "loom",
+        "mode": "dflash2",
+        "concurrency": 4,
+        "output": 16384,
+        "cached_tokens": 0,
+        "cached_requests": 0,
+        "cache_unreported": 0,
+        "decode": 185.18727724170049,
+        "end_to_end": 133.3929573732617,
+        "median_ttft": 22.62606281787157,
+        "min_peak_overlap": 4,
+        "largest_wave_tokens": 139264
+      },
+      {
+        "engine": "loom",
+        "mode": "dflash2",
+        "concurrency": 8,
+        "output": 16384,
+        "cached_tokens": 0,
+        "cached_requests": 0,
+        "cache_unreported": 0,
+        "decode": 181.47836991124288,
+        "end_to_end": 132.9411530017745,
+        "median_ttft": 44.40388630749658,
+        "min_peak_overlap": 8,
+        "largest_wave_tokens": 278528
+      }
+    ]
+  },
+  {
+    "name": "CiruHalo Fast102 MTP",
+    "speed": "20261217T234050.614538Z",
+    "run": "20261218T102949.820719Z",
+    "levels": [
+      {
+        "engine": "loom",
+        "mode": "mtp",
+        "concurrency": 2,
+        "output": 16384,
+        "cached_tokens": 0,
+        "cached_requests": 0,
+        "cache_unreported": 0,
+        "decode": 148.97492485439946,
+        "end_to_end": 100.31719154404675,
+        "median_ttft": 19.062624618643895,
+        "min_peak_overlap": 2,
+        "largest_wave_tokens": 69632
+      },
+      {
+        "engine": "loom",
+        "mode": "mtp",
+        "concurrency": 4,
+        "output": 16384,
+        "cached_tokens": 0,
+        "cached_requests": 0,
+        "cache_unreported": 0,
+        "decode": 165.23951160474982,
+        "end_to_end": 116.10236452565506,
+        "median_ttft": 27.16481858608313,
+        "min_peak_overlap": 4,
+        "largest_wave_tokens": 139264
+      },
+      {
+        "engine": "loom",
+        "mode": "mtp",
+        "concurrency": 8,
+        "output": 16384,
+        "cached_tokens": 0,
+        "cached_requests": 0,
+        "cache_unreported": 0,
+        "decode": 173.2204058805114,
+        "end_to_end": 121.21198446563973,
+        "median_ttft": 53.57140988833271,
+        "min_peak_overlap": 8,
+        "largest_wave_tokens": 278528
+      }
+    ]
+  },
+  {
+    "name": "Loom UD-Q4_K_XL Auto",
+    "speed": "20261217T234817.596899Z",
+    "run": "20261218T103730.034284Z",
+    "levels": [
+      {
+        "engine": "loom",
+        "mode": "auto",
+        "concurrency": 2,
+        "output": 16384,
+        "cached_tokens": 0,
+        "cached_requests": 0,
+        "cache_unreported": 0,
+        "decode": 151.07331000465987,
+        "end_to_end": 108.19795334272631,
+        "median_ttft": 16.219730709912255,
+        "min_peak_overlap": 2,
+        "largest_wave_tokens": 69632
+      },
+      {
+        "engine": "loom",
+        "mode": "auto",
+        "concurrency": 4,
+        "output": 16384,
+        "cached_tokens": 0,
+        "cached_requests": 0,
+        "cache_unreported": 0,
+        "decode": 170.74266158449677,
+        "end_to_end": 125.83890235945289,
+        "median_ttft": 22.495559343369678,
+        "min_peak_overlap": 4,
+        "largest_wave_tokens": 139264
+      },
+      {
+        "engine": "loom",
+        "mode": "auto",
+        "concurrency": 8,
+        "output": 16384,
+        "cached_tokens": 0,
+        "cached_requests": 0,
+        "cache_unreported": 0,
+        "decode": 183.35336444681778,
+        "end_to_end": 134.31700877180472,
+        "median_ttft": 44.02113494952209,
+        "min_peak_overlap": 8,
+        "largest_wave_tokens": 278528
+      }
+    ]
+  }
+]
