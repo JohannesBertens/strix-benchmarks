@@ -124,7 +124,13 @@ def assemble(entry):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("directory", type=Path)
-    folder = parser.parse_args().directory
+    parser.add_argument(
+        "--supplement",
+        action="store_true",
+        help="Report a separate set of profiles outside the original concurrency selection",
+    )
+    args = parser.parse_args()
+    folder = args.directory
     entries = load(folder / "runs.json")
     require(len({e["name"] for e in entries}) == len(entries) > 0, folder)
     table = sorted(map(assemble, entries), key=lambda r: -r["rates"]["decode"])
@@ -134,7 +140,13 @@ def main():
     lines = [
         "# Single-request speed and matching KLD",
         "",
-        "Each rate is the median of six prompt medians. Each prompt ran once on each of three fresh servers after warm-up, with one request in flight and 128 generated tokens. The top ten rows form the shortlist for later concurrency tests. No concurrent rates enter this ranking.",
+        "Each rate is the median of six prompt medians. Each prompt ran once on each of three fresh servers after warm-up, with one request in flight and 128 generated tokens. "
+        + (
+            "This supplement ranks the remaining profiles separately. The original concurrency selection stays fixed."
+            if args.supplement
+            else "The top ten rows form the shortlist for later concurrency tests."
+        )
+        + " No concurrent rates enter this ranking.",
         "",
         "The [machine-readable table](matrix.json) includes individual rates, ranges, input lengths, cache coverage and quality intervals. Each quality link identifies the measured target. Modes sharing an AR capture use its target score. V2 uses 10,240 positions. V1 top-5 and top-20 are separate lower bounds over 1,179 positions. Compare KL only within a protocol.",
         "",
