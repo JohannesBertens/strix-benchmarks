@@ -1,0 +1,71 @@
+{
+  "engine": "loom",
+  "version": "0.3.0",
+  "mode": "dflash2",
+  "attached": false,
+  "options": {
+    "PRESET": "vision-mtp",
+    "LOOM_MODEL": ".cache/audit/models/udnew",
+    "MODELS": "$HOME/models"
+  },
+  "phases": {
+    "scale1": "Command '('$HOME/projects/strix-benchmarks/.venv/bin/python3', 'scripts/common/trials.py', 'scale1', 'loom', 'dflash2', 'loom-fun-Qwen4-35B-A3B-UD-Q4_K_XL-loom', PosixPath('$HOME/projects/strix-benchmarks/results/loom/20261218T185758.901737Z/scale1'))' returned non-zero exit status 1."
+  },
+  "multi_needle": null,
+  "kld_version": null,
+  "speed_protocol": null,
+  "telemetry": {
+    "start": {
+      "profile": null,
+      "governor": "powersave",
+      "energy_preference": "balance_performance",
+      "power_limits_w": {
+        "stapm": 120.0,
+        "fast_ppt": 160.0,
+        "slow_ppt": 140.0,
+        "apu_slow_ppt": 70.0
+      },
+      "ryzen_smu_pm_table": "0x64020c",
+      "core_temp_limit_c": 98.0
+    },
+    "interval_s": 1,
+    "samples": 250,
+    "kernel": "7.2.10-200.fc44.x86_64",
+    "amdgpu_version": null,
+    "ranges": {
+      "k10temp.hwmon4.temp1_input.Tctl.C": [
+        47.875,
+        89.75
+      ],
+      "amdgpu.hwmon3.temp1_input.edge.C": [
+        44.0,
+        92.0
+      ],
+      "amdgpu.hwmon3.freq1_input.sclk.MHz": [
+        602.0,
+        2900.0
+      ],
+      "amdgpu.hwmon3.power1_input.PPT.W": [
+        14.695,
+        157.203
+      ],
+      "amdgpu.hwmon3.power1_average.PPT.W": [
+        14.695,
+        157.203
+      ]
+    },
+    "end": {
+      "profile": null,
+      "governor": "powersave",
+      "energy_preference": "balance_performance",
+      "power_limits_w": {
+        "stapm": 120.0,
+        "fast_ppt": 160.0,
+        "slow_ppt": 140.0,
+        "apu_slow_ppt": 70.0
+      },
+      "ryzen_smu_pm_table": "0x64020c",
+      "core_temp_limit_c": 98.0
+    }
+  }
+}
