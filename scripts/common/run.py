@@ -40,6 +40,7 @@ def main():
     limit = 512
     if args.long:
         from long_waves import INPUT, OUTPUT, prompts
+        from long_waves import prompt as continuation
 
         extended = prompts()
         limit = OUTPUT
@@ -62,7 +63,7 @@ def main():
                 + "<|im_end|>\n<|im_start|>assistant\n<think></think>"
             )
             if args.long:
-                prompt = f"<|im_start|>user\nRun {key}.\n" + extended[lane % 4]
+                prompt = continuation(key, extended[lane % 4])
             route = "/v1/completions"
             body = dict(
                 model=args.model,
