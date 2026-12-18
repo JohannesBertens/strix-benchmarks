@@ -462,7 +462,11 @@ def waves(engine, mode, out, model):
         api,
         "--waves",
         "ABCDEFG" if os.getenv("WAVE_MAX") == "8" else "ABCDEFGH",
-        *(["--long"] if os.getenv("WAVE_PROFILE") == "32k" else []),
+        *(
+            ["--continuation", os.environ["WAVE_PROFILE"]]
+            if os.getenv("WAVE_PROFILE", "short") != "short"
+            else []
+        ),
         "--out",
         path,
         "--extra-json",
@@ -790,13 +794,13 @@ def main():
         "waves" in phases
         and workload != "short"
         and (
-            workload != "32k"
+            workload not in {"32k", "control"}
             or os.getenv("WAVE_MAX") != "8"
             or engine not in {"loom", "crucible", "halogen"}
         )
     ):
         parser.error(
-            "WAVE_PROFILE=32k requires WAVE_MAX=8 and Loom, Crucible or Halogen"
+            "WAVE_PROFILE must be short, or 32k/control with WAVE_MAX=8 and Loom, Crucible or Halogen"
         )
     current = os.getenv("VERSION", profiles[engine]) == profiles[engine]
     supports_v2 = current and engine in V2_ENGINES

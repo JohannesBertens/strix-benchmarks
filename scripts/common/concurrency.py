@@ -9,14 +9,14 @@ from matrix import load, require
 from scores import score
 
 
-def measure(profile, run, hashes=None):
+def measure(profile, run, hashes=None, workload="32k"):
     base = Path("results", profile["engine"])
     directory = base / run
     meta = load(directory / "run.json")
     original = load(base / profile["speed"] / "run.json")
     options = dict(original["options"], WAVE_MAX="8")
     if hashes is not None:
-        options["WAVE_PROFILE"] = "32k"
+        options["WAVE_PROFILE"] = workload
     require(
         not meta["attached"]
         and meta["phases"]["waves"] == "complete"
@@ -32,14 +32,13 @@ def measure(profile, run, hashes=None):
     for w in waves:
         requests = w["requests"]
         if hashes is not None:
-            from long_waves import INPUT, OUTPUT
+            from long_waves import SIZES
 
             for r in requests:
                 key = w["wave"] + str(r["lane"])
                 require(
                     r["prompt_sha256"] == hashes[key]
-                    and r["input"] == INPUT
-                    and r["output"] == OUTPUT,
+                    and (r["input"], r["output"]) == SIZES[workload],
                     raw,
                 )
         peak = max(

@@ -6,13 +6,14 @@ from pathlib import Path
 
 INPUT = 32768
 OUTPUT = 2048
+SIZES = {"32k": (INPUT, OUTPUT), "control": (3182, 512)}
 
 
 def prompt(key, text):
     return f"Run {key}.\n" + text
 
 
-def prompts():
+def prompts(profile="32k"):
     from tokenizers import Tokenizer
 
     tokenizer = Tokenizer.from_file("data/tokenizer.json")
@@ -24,26 +25,40 @@ def prompts():
         start = source.index(fixture["content"][:3000])
         text = prompt("A0", source[start:])
         encoded = tokenizer.encode(text, add_special_tokens=False)
-        excerpt = text[:encoded.offsets[INPUT - 1][1]]
-        if tokenizer.encode(excerpt, add_special_tokens=False).ids != encoded.ids[:INPUT]:
+        excerpt = text[: encoded.offsets[INPUT - 1][1]]
+        if (
+            tokenizer.encode(excerpt, add_special_tokens=False).ids
+            != encoded.ids[:INPUT]
+        ):
             raise ValueError(f"Unstable token boundary for fixture {i}")
-        result.append(excerpt.removeprefix(prompt("A0", "")))
+        if profile == "control":
+            # Keep the continuation point identical. Trim only the start of the source.
+            prefix = len(
+                tokenizer.encode(prompt("A0", ""), add_special_tokens=False).ids
+            )
+            pos = INPUT - SIZES[profile][0] + prefix
+            result.append(excerpt[encoded.offsets[pos][0] :])
+        else:
+            result.append(excerpt.removeprefix(prompt("A0", "")))
     return result
 
 
-def hashes():
+def hashes(profile="32k"):
     from tokenizers import Tokenizer
 
     from run import WAVES
 
     tokenizer = Tokenizer.from_file("data/tokenizer.json")
-    fixtures = prompts()
+    fixtures = prompts(profile)
     result = {}
     for wave in "ABCDEFG":
         for lane in WAVES[wave]:
             key = wave + str(lane)
             text = prompt(key, fixtures[lane % 4])
-            if len(tokenizer.encode(text, add_special_tokens=False).ids) != INPUT:
+            if (
+                len(tokenizer.encode(text, add_special_tokens=False).ids)
+                != SIZES[profile][0]
+            ):
                 raise ValueError(f"{key} has the wrong length")
             result[key] = sha256(text.encode()).hexdigest()
     return result

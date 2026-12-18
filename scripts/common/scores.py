@@ -34,9 +34,10 @@ def score(path):
                 "error" not in s and s["start"] <= s["first"] <= s["last"] <= s["end"]
             )
             if long_run:
-                from long_waves import INPUT, OUTPUT
+                from long_waves import SIZES
 
-                assert s["input"] == s["expected"] == INPUT and s["output"] == OUTPUT
+                assert s["input"] == s["expected"]
+                assert (s["input"], s["output"]) in SIZES.values()
             else:
                 assert (
                     0 < s["output"] <= 512
