@@ -1,7 +1,7 @@
 # Next wave · parked
 
-The December 17 split keeps 36 of 76 single-request profiles in the first wave.
-The 40 below are on hold, including 7 additional quality captures. This list
+The December 17 split keeps 38 of 76 single-request profiles in the first wave.
+The 38 below are on hold, including 6 additional quality captures. This list
 does not schedule any runs. The later concurrency test is a separate task for
 the ten fastest measured profiles from the first wave.
 
@@ -36,7 +36,8 @@ in both DFlash2 and MTP. It also adds MTP on CiruHalo Ultra, libosmos FP8 and
 three libstrix targets (GPTQ-Int4, local FP8 and restored FP8).
 
 Patched Gufo rejected the DFlash2 target at startup. Its failed attempt stays
-unranked. PaoAI Q4 MTP fills that slot for 35 planned ranked profiles.
+unranked. PaoAI Q4 MTP fills that slot and the remaining morning time covers
+PaoAI Q8 MTP and gfx1151 MTP, for 37 planned ranked profiles.
 
 ## Held single-request profiles
 
@@ -63,7 +64,7 @@ A new capture uses v2 except for Super Roc, which uses v1 top-5.
 | loom | Loom UD-Q6_K_XL | MTP | `LOOM_MODEL=.cache/audit/models/q6 COMPACT=0 PRESET=chat` | New |
 | loom | Loom UD-Q8_K_XL | MTP | `LOOM_MODEL=.cache/audit/models/q8 COMPACT=0 PRESET=chat` | New |
 | paoai | PaoAI Q4 | AR | `QUANT=q4` | Match |
-| paoai | PaoAI Q8 | AR, MTP | `QUANT=q8` | New |
+| paoai | PaoAI Q8 | AR | `QUANT=q8` | Match |
 | libstrix | vLLM + libstrix GPTQ-Int4 | AR | `KV=auto QUANT=int4` | Match |
 | libstrix | vLLM + libstrix FP8 restored | AR | `KV=auto QUANT=fp8-ple-control` | Match |
 | libstrix | vLLM + libstrix FP8 local | AR | `KV=auto QUANT=fp8` | Match |
@@ -72,7 +73,7 @@ A new capture uses v2 except for Super Roc, which uses v1 top-5.
 | brane | Brane G34Mix | AR, MTP | — | Match |
 | abyss | Abyss Q4 HQ | AR, MTP | — | Match |
 | hon6 | Hon6 Q4 | AR | — | Match |
-| gfx1151 | gfx1151 fork Q4 | AR, MTP, DFlash2 | — | Match |
+| gfx1151 | gfx1151 fork Q4 | AR, DFlash2 | — | Match |
 | strix-llama | halo-box/strix-llama.cpp Q4 | AR | — | Match |
 | llama.cpp | llama.cpp UD-Q4_K_XL | AR, MTP, DFlash2 | `QUANT=q4` | Match |
 | llama.cpp | llama.cpp Q8_0 | AR, MTP, DFlash2 | `QUANT=q8` | New |
