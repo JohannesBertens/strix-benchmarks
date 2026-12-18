@@ -1,0 +1,18 @@
+{
+  "pack": "qwen4-35b-a3b-fp8",
+  "title": "Qwen4-35B-A3B-FP8 (lossless FP8_128 experts + BF16 dense) with lossless BF16 Engram (SSD-streamed) and inline MTP drafter, 1M native context",
+  "model": "$HOME/models/osmos/qwen4-35b-a3b-fp8/Qwen4-35B-A3B-FP8.gguf",
+  "engram": "$HOME/models/osmos/qwen4-35b-a3b-fp8/Qwen4-35B-A3B-engram-BF16.gguf_file",
+  "max_context": 1048576,
+  "max_tokens": 4096,
+  "stream_ngram": true,
+  "preserve_thinking": true,
+  "temperature": 1.0,
+  "top_p": 0.95,
+  "top_k": 20,
+  "parallel": 8,
+  "drafter": "inline",
+  "slots": {
+    "keep": false
+  }
+}
