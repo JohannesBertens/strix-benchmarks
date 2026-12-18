@@ -1,0 +1,50 @@
+# Eight-client repeatability
+
+These are the ten fastest single-request profiles. Each result shows the median and observed range of three C8 waves from separate server launches. Every launch replays the same four C2 and two C4 waves first. The original run counts once, followed by two fresh passes in opposite profile order. The ranges describe three observations and are not confidence intervals.
+
+Decode starts at first text across the wave. End-to-end includes all prompt processing. First text is the median across eight clients per wave. Overlap is the lowest peak number of simultaneous streams across launches. Cache columns count hits and missing reports across the 24 C8 requests. See [individual scores](repeatability.json) and [workload definitions](long-concurrency.md).
+
+## 32,768 in / 2,048 out
+
+| Profile | Decode tok/s | End-to-end tok/s | First text (s) | Overlap | Hits / unknown | Runs |
+|---|---:|---:|---:|---:|---:|---|
+| Ciru MASTERCLASS DFlash2 | 223.22 (222.90–223.79) | 145.72 (145.57–145.91) | 51.61 (51.58–51.62) | 8/8 | 0 / 0 | [1](../../loom/20261218T095430.656328Z/waves/scores.jsonl) · [2](../../loom/20261218T141840.898779Z/waves/scores.jsonl) · [3](../../loom/20261218T162749.907022Z/waves/scores.jsonl) |
+| Ciru Super DFlash2 | 218.69 (217.74–219.77) | 141.37 (140.95–142.19) | 53.94 (53.66–54.05) | 8/8 | 0 / 0 | [1](../../loom/20261218T094743.551917Z/waves/scores.jsonl) · [2](../../loom/20261218T141149.585341Z/waves/scores.jsonl) · [3](../../loom/20261218T163426.541280Z/waves/scores.jsonl) |
+| Ciru MASTERCLASS MTP | 189.79 (189.69–191.07) | 130.79 (130.62–131.49) | 51.45 (51.35–51.61) | 8/8 | 0 / 0 | [1](../../loom/20261218T101543.767941Z/waves/scores.jsonl) · [2](../../loom/20261218T144006.394061Z/waves/scores.jsonl) · [3](../../loom/20261218T160553.237647Z/waves/scores.jsonl) |
+| Ciru Super MTP | 187.45 (186.60–187.94) | 127.45 (127.34–127.83) | 54.06 (53.90–54.19) | 8/8 | 0 / 0 | [1](../../loom/20261218T100824.909488Z/waves/scores.jsonl) · [2](../../loom/20261218T143241.082367Z/waves/scores.jsonl) · [3](../../loom/20261218T161303.923490Z/waves/scores.jsonl) |
+| Loom UD-Q4_K_XL Auto | 183.11 (182.95–183.35) | 133.92 (133.81–134.32) | 44.20 (44.02–44.38) | 8/8 | 0 / 0 | [1](../../loom/20261218T103730.034284Z/waves/scores.jsonl) · [2](../../loom/20261218T150154.356458Z/waves/scores.jsonl) · [3](../../loom/20261218T154412.029590Z/waves/scores.jsonl) |
+| Loom UD-Q4_K_XL DFlash2 | 182.23 (181.48–183.45) | 133.56 (132.94–134.21) | 44.20 (44.17–44.40) | 8/8 | 0 / 0 | [1](../../loom/20261218T102247.980077Z/waves/scores.jsonl) · [2](../../loom/20261218T144712.638141Z/waves/scores.jsonl) · [3](../../loom/20261218T155857.294372Z/waves/scores.jsonl) |
+| CiruHalo Fast102 MTP | 173.22 (172.89–174.16) | 121.21 (121.10–121.83) | 53.52 (53.40–53.57) | 8/8 | 0 / 0 | [1](../../loom/20261218T102949.820719Z/waves/scores.jsonl) · [2](../../loom/20261218T145414.006102Z/waves/scores.jsonl) · [3](../../loom/20261218T155116.660474Z/waves/scores.jsonl) |
+| Halogen HT4 MTP | 162.29 (162.27–162.32) | 150.61 (150.40–150.62) | 37.73 (37.49–37.79) | 8/8 | 0 / 0 | [1](../../halogen/20261218T094109.348516Z/waves/scores.jsonl) · [2](../../halogen/20261218T140501.273428Z/waves/scores.jsonl) · [3](../../halogen/20261218T164114.782502Z/waves/scores.jsonl) |
+| Crucible EXL3 MTP | 134.14 (133.62–134.49) | 125.90 (125.33–126.13) | 42.42 (42.29–42.43) | 8/8 | 0 / 0 | [1](../../crucible/20261218T100111.037585Z/waves/scores.jsonl) · [2](../../crucible/20261218T142522.209424Z/waves/scores.jsonl) · [3](../../crucible/20261218T162030.717626Z/waves/scores.jsonl) |
+| Crucible EXL3 DFlash2 | 125.77 (125.18–125.83) | 118.69 (118.11–118.78) | 41.44 (41.29–41.49) | 8/8 | 0 / 0 | [1](../../crucible/20261218T093352.865405Z/waves/scores.jsonl) · [2](../../crucible/20261218T135743.323944Z/waves/scores.jsonl) · [3](../../crucible/20261218T164806.922121Z/waves/scores.jsonl) |
+
+## 3,182 in / 512 out
+
+| Profile | Decode tok/s | End-to-end tok/s | First text (s) | Overlap | Hits / unknown | Runs |
+|---|---:|---:|---:|---:|---:|---|
+| Ciru Super DFlash2 | 269.91 (267.56–273.30) | 252.24 (250.22–255.21) | 5.03 (5.03–5.05) | 8/8 | 0 / 0 | [1](../../loom/20261218T104821.507998Z/waves/scores.jsonl) · [2](../../loom/20261218T151251.755110Z/waves/scores.jsonl) · [3](../../loom/20261218T170656.326617Z/waves/scores.jsonl) |
+| Halogen HT4 MTP | 263.71 (263.65–264.13) | 251.15 (251.11–251.31) | 3.78 (3.78–3.79) | 8/8 | 0 / 0 | [1](../../halogen/20261218T104618.505152Z/waves/scores.jsonl) · [2](../../halogen/20261218T151042.841216Z/waves/scores.jsonl) · [3](../../halogen/20261218T170832.588067Z/waves/scores.jsonl) |
+| Ciru MASTERCLASS DFlash2 | 261.95 (255.83–269.90) | 245.47 (240.10–251.75) | 4.95 (4.93–5.00) | 8/8 | 0 / 0 | [1](../../loom/20261218T104956.815645Z/waves/scores.jsonl) · [2](../../loom/20261218T151427.750918Z/waves/scores.jsonl) · [3](../../loom/20261218T170523.258595Z/waves/scores.jsonl) |
+| Ciru Super MTP | 229.51 (223.41–230.33) | 216.55 (211.17–217.33) | 5.06 (5.05–5.10) | 8/8 | 0 / 0 | [1](../../loom/20261218T105317.083566Z/waves/scores.jsonl) · [2](../../loom/20261218T151743.555227Z/waves/scores.jsonl) · [3](../../loom/20261218T170204.765877Z/waves/scores.jsonl) |
+| Ciru MASTERCLASS MTP | 229.50 (228.91–231.04) | 216.49 (216.37–217.87) | 4.98 (4.94–4.99) | 8/8 | 0 / 0 | [1](../../loom/20261218T105456.458272Z/waves/scores.jsonl) · [2](../../loom/20261218T151925.762088Z/waves/scores.jsonl) · [3](../../loom/20261218T170025.313098Z/waves/scores.jsonl) |
+| Loom UD-Q4_K_XL Auto | 216.94 (214.03–217.85) | 205.97 (203.80–206.88) | 4.57 (4.52–4.58) | 8/8 | 0 / 0 | [1](../../loom/20261218T105950.564631Z/waves/scores.jsonl) · [2](../../loom/20261218T152416.046438Z/waves/scores.jsonl) · [3](../../loom/20261218T165530.144826Z/waves/scores.jsonl) |
+| Loom UD-Q4_K_XL DFlash2 | 214.57 (214.35–215.80) | 204.31 (204.14–205.13) | 4.51 (4.49–4.58) | 8/8 | 0 / 0 | [1](../../loom/20261218T105630.301030Z/waves/scores.jsonl) · [2](../../loom/20261218T152056.022081Z/waves/scores.jsonl) · [3](../../loom/20261218T165849.801597Z/waves/scores.jsonl) |
+| CiruHalo Fast102 MTP | 210.39 (208.06–210.58) | 199.32 (197.20–199.44) | 5.19 (5.13–5.24) | 8/8 | 0 / 0 | [1](../../loom/20261218T105809.316608Z/waves/scores.jsonl) · [2](../../loom/20261218T152234.762099Z/waves/scores.jsonl) · [3](../../loom/20261218T165709.063164Z/waves/scores.jsonl) |
+| Crucible EXL3 MTP | 195.50 (192.96–197.80) | 188.65 (186.38–190.89) | 3.99 (3.98–4.05) | 8/8 | 0 / 0 | [1](../../crucible/20261218T105130.399810Z/waves/scores.jsonl) · [2](../../crucible/20261218T151603.337082Z/waves/scores.jsonl) · [3](../../crucible/20261218T170347.018690Z/waves/scores.jsonl) |
+| Crucible EXL3 DFlash2 | 178.29 (177.95–178.44) | 172.77 (172.38–172.79) | 4.00 (3.99–4.03) | 8/8 | 0 / 0 | [1](../../crucible/20261218T104439.199687Z/waves/scores.jsonl) · [2](../../crucible/20261218T150852.335425Z/waves/scores.jsonl) · [3](../../crucible/20261218T171019.375305Z/waves/scores.jsonl) |
+
+## Original short chat
+
+| Profile | Decode tok/s | End-to-end tok/s | First text (s) | Overlap | Hits / unknown | Runs |
+|---|---:|---:|---:|---:|---:|---|
+| Ciru Super MTP | 213.33 (212.06–213.37) | 202.30 (201.18–202.38) | 5.02 (4.99–5.04) | 8/8 | 0 / 0 | [1](../../loom/20261218T080847.969316Z/waves/scores.jsonl) · [2](../../loom/20261218T153500.847325Z/waves/scores.jsonl) · [3](../../loom/20261218T171924.176563Z/waves/scores.jsonl) |
+| Ciru Super DFlash2 | 210.43 (207.68–212.86) | 199.59 (197.28–201.70) | 5.00 (4.99–5.01) | 8/8 | 0 / 0 | [1](../../loom/20261218T080302.461406Z/waves/scores.jsonl) · [2](../../loom/20261218T152925.950652Z/waves/scores.jsonl) · [3](../../loom/20261218T172505.280147Z/waves/scores.jsonl) |
+| Halogen HT4 MTP | 203.77 (202.31–204.05) | 195.96 (194.73–196.41) | 3.77 (3.71–3.77) | 8/8 | 0 / 0 | [1](../../halogen/20261218T080040.660687Z/waves/scores.jsonl) · [2](../../halogen/20261218T152737.551283Z/waves/scores.jsonl) · [3](../../halogen/20261218T172658.117943Z/waves/scores.jsonl) |
+| Crucible EXL3 MTP | 184.78 (184.63–186.52) | 178.10 (178.03–179.80) | 3.92 (3.92–3.93) | 8/8 | 0 / 0 | [1](../../crucible/20261218T080701.337708Z/waves/scores.jsonl) · [2](../../crucible/20261218T153320.104935Z/waves/scores.jsonl) · [3](../../crucible/20261218T172118.195243Z/waves/scores.jsonl) |
+| Ciru MASTERCLASS MTP | 183.97 (182.58–192.31) | 173.88 (172.49–181.71) | 5.01 (4.98–5.18) | 8/8 | 0 / 0 | [1](../../loom/20261218T081040.735412Z/waves/scores.jsonl) · [2](../../loom/20261218T153647.838081Z/waves/scores.jsonl) · [3](../../loom/20261218T171732.717267Z/waves/scores.jsonl) |
+| CiruHalo Fast102 MTP | 180.41 (170.63–193.05) | 171.30 (161.64–183.57) | 5.24 (5.20–5.26) | 8/8 | 0 / 0 | [1](../../loom/20261218T081424.266372Z/waves/scores.jsonl) · [2](../../loom/20261218T154026.312483Z/waves/scores.jsonl) · [3](../../loom/20261218T171352.965608Z/waves/scores.jsonl) |
+| Loom UD-Q4_K_XL Auto | 167.58 (165.86–167.82) | 159.19 (157.57–159.35) | 4.53 (4.49–4.55) | 8/8 | 0 / 0 | [1](../../loom/20261218T081618.027271Z/waves/scores.jsonl) · [2](../../loom/20261218T154220.240213Z/waves/scores.jsonl) · [3](../../loom/20261218T171159.285428Z/waves/scores.jsonl) |
+| Loom UD-Q4_K_XL DFlash2 | 166.99 (166.48–169.09) | 158.55 (157.85–160.65) | 4.56 (4.49–4.62) | 8/8 | 0 / 0 | [1](../../loom/20261218T081229.281766Z/waves/scores.jsonl) · [2](../../loom/20261218T153831.675472Z/waves/scores.jsonl) · [3](../../loom/20261218T171547.510398Z/waves/scores.jsonl) |
+| Ciru MASTERCLASS DFlash2 | 162.36 (157.32–168.61) | 154.97 (150.02–161.23) | 5.02 (4.98–5.03) | 8/8 | 0 / 0 | [1](../../loom/20261218T080458.840965Z/waves/scores.jsonl) · [2](../../loom/20261218T153119.373966Z/waves/scores.jsonl) · [3](../../loom/20261218T172305.253692Z/waves/scores.jsonl) |
+| Crucible EXL3 DFlash2 | 161.11 (160.91–161.43) | 156.14 (155.95–156.44) | 3.91 (3.91–3.93) | 8/8 | 0 / 0 | [1](../../crucible/20261218T075850.329545Z/waves/scores.jsonl) · [2](../../crucible/20261218T152551.372206Z/waves/scores.jsonl) · [3](../../crucible/20261218T172852.368805Z/waves/scores.jsonl) |

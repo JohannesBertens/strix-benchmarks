@@ -1,0 +1,53 @@
+{
+  "object": "list",
+  "data": [
+    {
+      "object": "model",
+      "id": "Qwen4-35B-A3B-Ciru-MASTERCLASS",
+      "created": 1797613523,
+      "owned_by": "local",
+      "architecture": {
+        "input_modalities": [
+          "text",
+          "image"
+        ],
+        "output_modalities": [
+          "text"
+        ]
+      },
+      "input_modalities": [
+        "text",
+        "image"
+      ],
+      "output_modalities": [
+        "text"
+      ],
+      "reasoning": true,
+      "supported_reasoning_levels": [
+        "none",
+        "low",
+        "high",
+        "xhigh"
+      ],
+      "default_reasoning_level": "high",
+      "context_length": 36864,
+      "limits": {
+        "max_output_tokens": 36864
+      },
+      "loom": {
+        "kind": "text",
+        "endpoint": "/v1/chat/completions",
+        "tokenize": true,
+        "input_tokens": true,
+        "variants": {
+          "selected": 1,
+          "count": 1
+        },
+        "incarnation": 1,
+        "registration": "ready",
+        "device": "device",
+        "pool": "pool"
+      }
+    }
+  ]
+}
