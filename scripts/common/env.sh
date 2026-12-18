@@ -23,6 +23,7 @@ case "$phase" in
     esac ;;
   waves) ctx=5120; slots=16 ;;
   coding|soak|reuse) ctx=36864; slots=8 ;;
+  reuse64) ctx=69632; slots=8 ;;
   scale1|scale8) ctx=266240; slots=8 ;;
   *) echo "Use speed, waves or kld" >&2; exit 2 ;;
 esac

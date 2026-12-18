@@ -60,7 +60,9 @@ def prepare(
             prefill_capacity=4096,
             max_tokens=4096,
         )
-        if trial == "reuse":
+        if trial == "reuse64":
+            ex.update(context_capacity=69632)
+        if trial in ("reuse", "reuse64"):
             ex.update(prefix_cache_capacity=16)
     if mode == "ar":
         if small_prefill:
@@ -93,6 +95,8 @@ if __name__ == "__main__":
         phase == "waves",
         os.getenv("COMPACT") == "1" and phase != "waves",
         os.getenv("SMALL_PREFILL") == "1" and phase != "waves",
-        phase if phase in ("coding", "soak", "reuse", "scale1", "scale8") else None,
+        phase
+        if phase in ("coding", "soak", "reuse", "reuse64", "scale1", "scale8")
+        else None,
     )
     (Path(dst).parent / "settings.json").write_text(json.dumps(pre, indent=2))

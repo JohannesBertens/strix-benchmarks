@@ -63,7 +63,7 @@ def inspect(profile, phase, stamp):
                 r["start"] < r["first"] < r["last"] <= r["end"] and not r.get("error"),
                 folder,
             )
-            if phase != "reuse":
+            if phase not in ("reuse", "reuse64"):
                 require(not r.get("cached"), folder)
             if phase == "coding":
                 i = r["lane"]
@@ -73,9 +73,11 @@ def inspect(profile, phase, stamp):
                     folder,
                 )
             else:
-                size, limit = {"soak": (4, 512), "reuse": (16, 256)}.get(
-                    phase, (key, 2048)
-                )
+                size, limit = {
+                    "soak": (4, 512),
+                    "reuse": (16, 256),
+                    "reuse64": (64, 256),
+                }.get(phase, (key, 2048))
                 require(
                     r["input_tokens"] == int(size) * 1024
                     and r["output_tokens"] == limit,
@@ -96,7 +98,7 @@ def inspect(profile, phase, stamp):
             len(batches) >= 10 and sum(b["elapsed"] for b in batches) >= 295, folder
         )
         grouped = {"all": batches, "first": batches[:3], "last": batches[-3:]}
-    if phase == "reuse":
+    if phase in ("reuse", "reuse64"):
         require(
             list(grouped) == ["cold", "repeat1", "repeat2"]
             and ids["cold"] == ids["repeat1"] == ids["repeat2"],
@@ -140,7 +142,8 @@ def build(folder):
                 require(seen.setdefault(group, hashes) == hashes, stamp)
             row[phase] = data
         require(
-            set(refs[p["speed"]]) == {"coding", "scale1", "scale8", "soak", "reuse"},
+            set(refs[p["speed"]])
+            == {"coding", "scale1", "scale8", "soak", "reuse", "reuse64"},
             folder,
         )
         table.append(row)
@@ -149,6 +152,7 @@ def build(folder):
         require(seen["scale1", str(size)] == seen["scale8", str(size)][:4], folder)
     require(seen["scale8", "4"] == seen["soak", "all"], folder)
     require(seen["scale8", "16"] == seen["reuse", "cold"], folder)
+    require(seen["scale8", "64"] == seen["reuse64", "cold"], folder)
     return table
 
 
@@ -215,22 +219,23 @@ def report(folder, table):
         lines.append(
             f"| {link(r, 'soak')} | {x['requests']} | {x['duration']:.0f} | {x['end_to_end']:.1f} | {first['end_to_end']:.1f} / {last['end_to_end']:.1f} | {x['p95']:.2f} / {x['p99']:.2f} | {a['peak_gtt_gib']:.1f} | {a['min_available_gib']:.1f} | {x['peak']}/8 |"
         )
-    lines.extend(
-        [
-            "",
-            "## Prompt reuse at C8",
-            "",
-            "Three identical batches with caching requested, each with 16,384 input and 256 output tokens per request. Each cell gives median first text in seconds, then confirmed cache hits / unknown counts out of eight. Latency alone cannot confirm reuse.",
-            "",
-            "| Profile | Cold | Repeat 1 | Repeat 2 |",
-            "|---|---:|---:|---:|",
-        ]
-    )
-    for r in table:
-        cells = [link(r, "reuse")]
-        for x in r["reuse"]["groups"].values():
-            cells.append(f"{x['ttft']:.2f} ({x['hits']} / {x['unknown']})")
-        lines.append("| " + " | ".join(cells) + " |")
+    for phase, size in (("reuse", 16), ("reuse64", 64)):
+        lines.extend(
+            [
+                "",
+                f"## Prompt reuse at C8 with {size}K inputs",
+                "",
+                f"Three identical batches with caching requested, each with {size * 1024:,} input and 256 output tokens per request. Each cell gives median first text in seconds, then confirmed cache hits / unknown counts out of eight. Latency alone cannot confirm reuse.",
+                "",
+                "| Profile | Cold | Repeat 1 | Repeat 2 |",
+                "|---|---:|---:|---:|",
+            ]
+        )
+        for r in table:
+            cells = [link(r, phase)]
+            for x in r[phase]["groups"].values():
+                cells.append(f"{x['ttft']:.2f} ({x['hits']} / {x['unknown']})")
+            lines.append("| " + " | ".join(cells) + " |")
     (folder / "trials.md").write_text("\n".join(lines) + "\n")
     (folder / "trials.json").write_text(json.dumps(table, indent=2) + "\n")
 

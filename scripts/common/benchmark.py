@@ -683,7 +683,7 @@ def retrieval(engine, model, mode, out, multi):
         )
 
 
-TRIALS = ("coding", "scale1", "scale8", "soak", "reuse")
+TRIALS = ("coding", "scale1", "scale8", "soak", "reuse", "reuse64")
 
 
 def main():

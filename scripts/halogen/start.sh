@@ -5,7 +5,7 @@ if [[ $phase == waves ]]; then slots=${SLOTS:-16}; ctx=1048576;fi
 cache=0
 case "$phase" in
   coding|soak|scale1|scale8) ctx=1048576 ;;
-  reuse) ctx=1048576; cache=1 ;;
+  reuse|reuse64) ctx=1048576; cache=1 ;;
 esac
 dir=${HALOGEN_MODELS:-$HOME/halogen-models-qwen4}
 launch "${gpu[@]}" -p 127.0.0.1:18088:8731 -v "$dir:/models:ro" -v "$dir/tokenizer:/tokenizer:ro" \

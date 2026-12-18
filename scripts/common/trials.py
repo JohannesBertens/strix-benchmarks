@@ -79,7 +79,7 @@ def main(phase, engine, mode, model, directory):
             # Let coding answers finish normally. Cache probing uses the server cache.
             if phase == "coding":
                 body.pop("ignore_eos", None)
-            if phase == "reuse" and engine == "halogen":
+            if phase in ("reuse", "reuse64") and engine == "halogen":
                 body.update(cache_prompt=True, cache_persist=True)
             request.data = json.dumps(body).encode()
             row = {
@@ -104,7 +104,7 @@ def main(phase, engine, mode, model, directory):
                     and row["output_tokens"] != limit
                 ):
                     raise ValueError(f"short output: {row['output_tokens']}")
-                if phase != "reuse" and row.get("cached"):
+                if phase not in ("reuse", "reuse64") and row.get("cached"):
                     raise ValueError("unexpected cache reuse")
                 if phase == "coding" and name != "warmup":
                     row["passed"] = grade(row["lane"], row["text"])
@@ -154,10 +154,11 @@ def main(phase, engine, mode, model, directory):
                         wave(str(size), [text], 2048, lane, size * 1024)
                 else:
                     wave(str(size), texts, 2048, expected=size * 1024)
-        elif phase == "reuse":
-            texts = scaling(tokenizer, 8, [16])[16]
+        elif phase in ("reuse", "reuse64"):
+            size = 64 if phase == "reuse64" else 16
+            texts = scaling(tokenizer, 8, [size])[size]
             for label in ("cold", "repeat1", "repeat2"):
-                wave(label, texts, 256, expected=16384)
+                wave(label, texts, 256, expected=size * 1024)
         elif phase == "soak":
             texts = scaling(tokenizer, 8, [4])[4]
             start = time.monotonic()
