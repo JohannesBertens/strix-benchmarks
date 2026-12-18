@@ -18,29 +18,31 @@ METRICS = ("decode", "end_to_end", "median_ttft")
 
 def aggregate(profile, runs, expected, workload):
     require(len(set(runs)) == len(runs) == 3, runs)
-    scores = [
-        measure(profile, stamp, expected, workload)["levels"][2] for stamp in runs
-    ]
+    captures = [measure(profile, stamp, expected, workload) for stamp in runs]
     result = {
         "name": profile["name"],
         "engine": profile["engine"],
         "speed": profile["speed"],
-        "captures": [
-            {"run": stamp, **s} for stamp, s in zip(runs, scores, strict=True)
-        ],
+        "runs": runs,
+        "levels": [],
     }
-    for metric in METRICS:
-        values = [s[metric] for s in scores]
-        result[metric] = {
-            "median": median(values),
-            "min": min(values),
-            "max": max(values),
+    for scores in zip(*(c["levels"] for c in captures), strict=True):
+        level = {
+            "concurrency": scores[0]["concurrency"],
+            "min_peak_overlap": min(s["min_peak_overlap"] for s in scores),
         }
+        for key in ("output", "cached_requests", "cache_unreported"):
+            level[key] = sum(s[key] for s in scores)
+        for metric in METRICS:
+            values = [s[metric] for s in scores]
+            level[metric] = median(values)
+            level[metric + "_runs"] = values
+        result["levels"].append(level)
     return result
 
 
-def display(s):
-    return f"{s['median']:.2f} ({s['min']:.2f}–{s['max']:.2f})"
+def display(values):
+    return f"{median(values):.2f} ({min(values):.2f}–{max(values):.2f})"
 
 
 def main():
@@ -68,7 +70,7 @@ def main():
             require(not seen.intersection(runs), runs)
             seen.update(runs)
             table.append(aggregate(profile, runs, expected, workload))
-        table.sort(key=lambda r: -r["decode"]["median"])
+        table.sort(key=lambda r: -r["levels"][2]["decode"])
         results[key] = table
         lines.extend(
             [
@@ -80,19 +82,14 @@ def main():
             ]
         )
         for row in table:
-            cells = [row["name"], *(display(row[m]) for m in METRICS)]
-            captures = row["captures"]
-            cells.append(f"{min(c['min_peak_overlap'] for c in captures)}/8")
-            cells.append(
-                " / ".join(
-                    str(sum(c[k] for c in captures))
-                    for k in ("cached_requests", "cache_unreported")
-                )
-            )
+            c8 = row["levels"][2]
+            cells = [row["name"], *(display(c8[m + "_runs"]) for m in METRICS)]
+            cells.append(f"{c8['min_peak_overlap']}/8")
+            cells.append(f"{c8['cached_requests']} / {c8['cache_unreported']}")
             cells.append(
                 " · ".join(
-                    f"[{i}](../../{row['engine']}/{c['run']}/waves/scores.jsonl)"
-                    for i, c in enumerate(captures, 1)
+                    f"[{i}](../../{row['engine']}/{run}/waves/scores.jsonl)"
+                    for i, run in enumerate(row["runs"], 1)
                 )
             )
             lines.append("| " + " | ".join(cells) + " |")
