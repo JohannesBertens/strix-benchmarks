@@ -9,6 +9,7 @@ import sys
 from pathlib import Path
 
 from benchmark import ROOT, V2_ENGINES, VERSIONS, rows
+from long_waves import hashes, prompts
 from tokenizers import Tokenizer
 
 os.chdir(ROOT)
@@ -37,10 +38,16 @@ for txt in Path("data/speed").glob("*.txt"):
         sys.exit(f"libstrix speed context too small for {txt}")
     if tokenizer.encode(txt.read_text(), add_special_tokens=False).ids != ids:
         sys.exit(f"speed token mismatch: {txt}")
+for long_text, control in zip(prompts(), prompts("control"), strict=True):
+    if not long_text.endswith(control):
+        sys.exit("wave control does not end at the same source position")
+for workload in ("32k", "control"):
+    if len(set(hashes(workload).values())) != 24:
+        sys.exit(f"invalid wave prompts for {workload}")
 env = {
     k: v
     for k, v in os.environ.items()
-    if k not in ("KLD_VERSION", "KV", "VERSION", "QUANT", "MODE")
+    if k not in ("KLD_VERSION", "KV", "VERSION", "QUANT", "MODE", "WAVE_MAX", "WAVE_PROFILE")
 }
 for engine in VERSIONS:
     plan = subprocess.check_output(
