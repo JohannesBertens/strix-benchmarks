@@ -45,7 +45,8 @@ Every active engine directory under `scripts/` has the same two entry points.
 - `start.sh [speed|waves|kld]` starts a foreground server, defaulting to the single-request profile. In a second terminal, run `benchmark.sh speed --attached` with the same environment to use it. Attached mode leaves the server running. Stop it before changing profiles or running offline KLD. Attached speed tests run one warmed suite and are excluded from repeated comparisons.
 
 ```bash
-MODE=mtp SLOTS=16 scripts/halogen/benchmark.sh waves
+# Limit offered concurrency to 2, 4 and 8 clients. Omit WAVE_MAX to include 16.
+MODE=mtp WAVE_MAX=8 SLOTS=16 scripts/halogen/benchmark.sh waves
 MODE=dflash2 QUANT=q8 scripts/gufo/benchmark.sh speed
 QUANT=int4 MODE=mtp scripts/libstrix/benchmark.sh kld
 MODE=dflash2 PRESET=vision-dflash-1m-c8 scripts/loom/benchmark.sh all
