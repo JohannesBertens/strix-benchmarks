@@ -1,0 +1,1 @@
+v2 gufo KL 0.040883, top-1 92.06%, 10240 positions over 20 windows
