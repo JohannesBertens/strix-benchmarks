@@ -1,0 +1,10 @@
+{
+  "object": "list",
+  "data": [
+    {
+      "id": "qwen4-35b-a3b",
+      "object": "model",
+      "owned_by": "brane"
+    }
+  ]
+}
