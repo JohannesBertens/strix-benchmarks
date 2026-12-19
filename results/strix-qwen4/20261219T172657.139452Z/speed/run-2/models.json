@@ -1,0 +1,13 @@
+{
+  "object": "list",
+  "data": [
+    {
+      "id": "bench",
+      "object": "model",
+      "created": 1760000000,
+      "owned_by": "strix-qwen4",
+      "max_model_len": 262144,
+      "context_length": 262144
+    }
+  ]
+}
