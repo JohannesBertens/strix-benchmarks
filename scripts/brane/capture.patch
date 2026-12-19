@@ -1,17 +1,20 @@
 diff --git a/src/bin/qwen4_hip.rs b/src/bin/qwen4_hip.rs
-index ff1a4ec..b549011 100644
+index ff1a4ec..c2334e4 100644
 --- a/src/bin/qwen4_hip.rs
 +++ b/src/bin/qwen4_hip.rs
-@@ -731,6 +731,8 @@ fn serve_http(
+@@ -731,6 +731,11 @@ fn serve_http(
      } else {
          None
      };
 +    prefix_rungs.clear();
 +    exact_snap = None;
++    // Keep speed captures at the requested length on every decode path.
++    let stop_at_eos = std::env::var_os("BENCH_IGNORE_EOS").is_none();
++    let is_stop = |t| stop_at_eos && (t == EOS_IM_END || t == EOS_EOT);
      let mut current_slot = 0usize;
      let mut prefilling: Vec<Option<PrefillJob>> = (0..n_slots).map(|_| None).collect();
      let mut active: Vec<Option<ActiveSlot>> = (0..n_slots).map(|_| None).collect();
-@@ -744,7 +746,7 @@ fn serve_http(
+@@ -744,7 +749,7 @@ fn serve_http(
          );
      }
  
@@ -20,7 +23,7 @@ index ff1a4ec..b549011 100644
      println!(
          "[qwen4-hip] BRANE OpenAI+MCP Tools HTTP server listening on 0.0.0.0:{port} (slots={n_slots}, max_seq={max_seq}, mtp={}, dflash2={}, cross_slot_batch=true)",
          use_spec && mtp.is_some(),
-@@ -983,7 +985,7 @@ fn serve_http(
+@@ -983,7 +988,7 @@ fn serve_http(
              if let Some(m) = mtp.as_mut() { m.reset(); }
  
              let prompt = &incoming.creq.formatted_prompt;
@@ -29,7 +32,106 @@ index ff1a4ec..b549011 100644
                  prompt.to_string()
              } else {
                  format!("<|im_start|>user\n{prompt}<|im_end|>\n<|im_start|>assistant\n<think>\n\n</think>\n\n")
-@@ -1912,8 +1914,14 @@ fn serve_http(
+@@ -1207,7 +1212,7 @@ fn serve_http(
+                     ngram16_rounds: 0,
+                     ngram16_accepted: 0,
+                 };
+-                if slot_req.cur == EOS_IM_END || slot_req.cur == EOS_EOT || slot_req.creq.max_tokens == 0 {
++                if is_stop(slot_req.cur) || slot_req.creq.max_tokens == 0 {
+                     let _ = slot_req.tx.send(StreamEv::Done {
+                         full_text: String::new(),
+                         prefill_toks: slot_req.prefill_toks,
+@@ -1416,7 +1421,7 @@ fn serve_http(
+                     req.ema_acc_rate = req.ema_acc_rate * 0.82 + ((out.n_acc - 1) as f32) * 0.18;
+                     for k in 1..out.n_acc {
+                         let t = cand[k];
+-                        if t == EOS_IM_END || t == EOS_EOT || req.out_ids.len() >= req.creq.max_tokens {
++                        if is_stop(t) || req.out_ids.len() >= req.creq.max_tokens {
+                             finished = true;
+                             break;
+                         }
+@@ -1424,7 +1429,7 @@ fn serve_http(
+                         req.ngram.append(&[t as i64]);
+                     }
+                     if !finished {
+-                        if out.next_tok == EOS_IM_END || out.next_tok == EOS_EOT || req.out_ids.len() >= req.creq.max_tokens {
++                        if is_stop(out.next_tok) || req.out_ids.len() >= req.creq.max_tokens {
+                             finished = true;
+                         } else {
+                             req.cur = out.next_tok;
+@@ -1604,7 +1609,7 @@ fn serve_http(
+                     req.ema_acc_rate = req.ema_acc_rate * 0.82 + (((out.n_acc - 1) as f32) / 3.0) * 0.18;
+                     for k in 1..out.n_acc {
+                         let t = cand[k];
+-                        if t == EOS_IM_END || t == EOS_EOT || req.out_ids.len() >= req.creq.max_tokens {
++                        if is_stop(t) || req.out_ids.len() >= req.creq.max_tokens {
+                             finished = true;
+                             break;
+                         }
+@@ -1612,7 +1617,7 @@ fn serve_http(
+                         req.ngram.append(&[t as i64]);
+                     }
+                     if !finished {
+-                        if out.next_tok == EOS_IM_END || out.next_tok == EOS_EOT || req.out_ids.len() >= req.creq.max_tokens {
++                        if is_stop(out.next_tok) || req.out_ids.len() >= req.creq.max_tokens {
+                             finished = true;
+                         } else {
+                             req.cur = out.next_tok;
+@@ -1769,7 +1774,7 @@ fn serve_http(
+                     req.ngram16_accepted += n_acc;
+                     for k in 1..n_acc {
+                         let t = cand16[k];
+-                        if t == EOS_IM_END || t == EOS_EOT || req.out_ids.len() >= req.creq.max_tokens {
++                        if is_stop(t) || req.out_ids.len() >= req.creq.max_tokens {
+                             finished = true;
+                             break;
+                         }
+@@ -1777,7 +1782,7 @@ fn serve_http(
+                         req.ngram.append(&[t as i64]);
+                     }
+                     if !finished {
+-                        if next_tok == EOS_IM_END || next_tok == EOS_EOT || req.out_ids.len() >= req.creq.max_tokens {
++                        if is_stop(next_tok) || req.out_ids.len() >= req.creq.max_tokens {
+                             finished = true;
+                         } else {
+                             req.cur = next_tok;
+@@ -1833,7 +1838,7 @@ fn serve_http(
+                     req.ngram_accepted += n_acc;
+                     for k in 1..n_acc {
+                         let t = cand8[k];
+-                        if t == EOS_IM_END || t == EOS_EOT || req.out_ids.len() >= req.creq.max_tokens {
++                        if is_stop(t) || req.out_ids.len() >= req.creq.max_tokens {
+                             finished = true;
+                             break;
+                         }
+@@ -1841,7 +1846,7 @@ fn serve_http(
+                         req.ngram.append(&[t as i64]);
+                     }
+                     if !finished {
+-                        if next_tok == EOS_IM_END || next_tok == EOS_EOT || req.out_ids.len() >= req.creq.max_tokens {
++                        if is_stop(next_tok) || req.out_ids.len() >= req.creq.max_tokens {
+                             finished = true;
+                         } else {
+                             req.cur = next_tok;
+@@ -1894,7 +1899,7 @@ fn serve_http(
+                     req.spec_accepted += n_acc;
+                     for k in 1..n_acc {
+                         let t = cand[k];
+-                        if t == EOS_IM_END || t == EOS_EOT || req.out_ids.len() >= req.creq.max_tokens {
++                        if is_stop(t) || req.out_ids.len() >= req.creq.max_tokens {
+                             finished = true;
+                             break;
+                         }
+@@ -1902,7 +1907,7 @@ fn serve_http(
+                         req.ngram.append(&[t as i64]);
+                     }
+                     if !finished {
+-                        if next_tok == EOS_IM_END || next_tok == EOS_EOT || req.out_ids.len() >= req.creq.max_tokens {
++                        if is_stop(next_tok) || req.out_ids.len() >= req.creq.max_tokens {
+                             finished = true;
+                         } else {
+                             req.cur = next_tok;
+@@ -1912,8 +1917,14 @@ fn serve_http(
                          }
                      }
                  } else if engine.slot.pos + 1 <= engine.slot.max_seq {
@@ -42,11 +144,11 @@ index ff1a4ec..b549011 100644
 +                    let next_tok = unsafe { step_tokens_m4(engine, ws, &cand, None)[0] };
 +                    unsafe { commit_m4(engine, ws, 1); }
 +                    unsafe { engine.ple.as_mut().unwrap().rollback_and_replay(&engine.stream, 1, &cand); }
-+                    if std::env::var_os("BENCH_IGNORE_EOS").is_none() && (next_tok == EOS_IM_END || next_tok == EOS_EOT) {
++                    if is_stop(next_tok) {
                          finished = true;
                      } else {
                          req.cur = next_tok;
-@@ -2035,6 +2043,35 @@ fn main() {
+@@ -2035,6 +2046,35 @@ fn main() {
              Err(e) => eprintln!("[qwen4-hip] PLE load warning: {e}"),
          }
      }

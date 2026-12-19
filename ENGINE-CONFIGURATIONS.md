@@ -31,7 +31,7 @@ of a speedup.
 | [Hon6](scripts/hon6) | 7c144af9 | Test draft-MTP and the DFlash2 selector on the same HIP target. The separate hon6t format is a different pack. |
 | [Patched Gufo](scripts/snailgufo) | c4724bfc + 379edb60 | Keep the patch's base revision. MTP loads successfully. DFlash2 rejects this Q4 target at startup because the patched engine requires Q8_0 embedding and output tensors with no custom head format. |
 | [Strix-Qwen4](scripts/strix-qwen4) | 96959d64 | Use adaptive MTP depth for speculative decoding. Preserve the raw template and zero RAM cache. |
-| [Brane](scripts/brane) | e0174b09 | Load the 1207 draft head for MTP and use G34Mix with its original PLE. Check completion lengths and treat absent cache counters as unknown. |
+| [Brane](scripts/brane) | e0174b09 | Load the 1207 draft head for MTP and use G34Mix with its original PLE. The capture patch applies BENCH_IGNORE_EOS to AR and speculative branches during speed tests. The [first MTP capture](results/brane/20261219T093546.020706Z/speed/speed.jsonl) stopped at 79 tokens on a code prompt and is excluded. Treat absent cache counters as unknown. |
 | [Abyss](scripts/abyss) | d573be60 | Compare the bundled draft path with serial decode using the same Q4 HQ model. Keep KLD windows inside the native chunk boundary. |
 | [ugollm](scripts/ugollm) | 9d1ca383 | Dynamic 32-token chunks compiled but failed the prefill screen. Larger fixed chunks need a compiler memory fix before another full run. |
 | [Engine Lab](scripts/strix-lab/README.md) | paused | Wait for tiled AR prompt processing or evaluate a separate MTP recipe if resumed. |
