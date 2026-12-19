@@ -10,7 +10,7 @@ The [five finalist trials](results/reference/20261217T200401Z/trials.md) compare
 
 To reproduce the trials, use the same profile settings as the linked launches and run each of `coding`, `scale1`, `scale8`, `soak`, `reuse` and `reuse64` separately through the Loom or Halogen benchmark launcher. Record run IDs by speed capture in `trial-runs.json` and run `.venv/bin/python scripts/common/trial_report.py results/reference/20261217T200401Z` to validate and rebuild the tables.
 
-The [configuration review](ENGINE-CONFIGURATIONS.md) explains the builds and settings. The [parked list](next-wave.md) records the remaining profiles. [Patched Gufo DFlash2](results/snailgufo/20261218T002907.634394Z/run.json) failed during startup and has no rank.
+The [configuration review](ENGINE-CONFIGURATIONS.md) explains the builds and settings. The [supplement](results/reference/20261218T135743Z/report.md) completes the [remaining 38 profiles](next-wave.md). Together the two tables cover 75 configurations, with 70 v2 scores, three v1 top-five scores and two v1 top-20 scores. Brane lacks cache counters on both profiles. See [elapsed time](results/reference/20261218T135743Z/runtime.md) and [optimization options](results/reference/20261218T135743Z/optimizations.md). [Patched Gufo DFlash2](results/snailgufo/20261218T002907.634394Z/run.json) failed during startup and has no rank.
 
 Read the [benchmark report](results/audit-20261213/REPORT.md) and [release follow-up](results/audit-20261213/UPDATE.md) for the December 2026 measurements.
 

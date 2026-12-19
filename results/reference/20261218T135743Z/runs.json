@@ -1,0 +1,230 @@
+[
+  {
+    "name": "gfx1151 fork Q4 DFlash2",
+    "engine": "gfx1151",
+    "speed": "20261219T085959.126406Z",
+    "kld": "20261216T223446.908697Z"
+  },
+  {
+    "name": "llama.cpp UD-Q4_K_XL DFlash2",
+    "engine": "llama.cpp",
+    "speed": "20261219T054302.486837Z",
+    "kld": "20261216T232634.169600Z"
+  },
+  {
+    "name": "llama.cpp Q8_0 DFlash2",
+    "engine": "llama.cpp",
+    "speed": "20261219T115322.336546Z",
+    "kld": "20261219T152728.269993Z"
+  },
+  {
+    "name": "llama.cpp UD-Q8_K_XL DFlash2",
+    "engine": "llama.cpp",
+    "speed": "20261219T124509.903865Z",
+    "kld": "20261219T152914.289003Z"
+  },
+  {
+    "name": "llama.cpp UD-Q8_K_XL MTP",
+    "engine": "llama.cpp",
+    "speed": "20261219T133737.797318Z",
+    "kld": "20261219T152914.289003Z"
+  },
+  {
+    "name": "Loom Q4_K_M MTP",
+    "engine": "loom",
+    "speed": "20261219T081130.652519Z",
+    "kld": "20261219T082131.665406Z"
+  },
+  {
+    "name": "Loom UD-Q6_K_XL MTP",
+    "engine": "loom",
+    "speed": "20261218T230439.469157Z",
+    "kld": "20261218T222125.037109Z"
+  },
+  {
+    "name": "Loom UD-Q8_K_XL MTP",
+    "engine": "loom",
+    "speed": "20261218T231515.781002Z",
+    "kld": "20261219T043932.889844Z"
+  },
+  {
+    "name": "Brane G34Mix MTP",
+    "engine": "brane",
+    "speed": "20261219T111543.772515Z",
+    "kld": "20261217T011157.446492Z"
+  },
+  {
+    "name": "Abyss Q4 HQ MTP",
+    "engine": "abyss",
+    "speed": "20261219T102600.231094Z",
+    "kld": "20261217T021017.755995Z"
+  },
+  {
+    "name": "llama.cpp UD-Q4_K_XL MTP",
+    "engine": "llama.cpp",
+    "speed": "20261219T063220.970106Z",
+    "kld": "20261216T232634.169600Z"
+  },
+  {
+    "name": "llama.cpp Q8_0 MTP",
+    "engine": "llama.cpp",
+    "speed": "20261219T143319.615349Z",
+    "kld": "20261219T152728.269993Z"
+  },
+  {
+    "name": "Super Roc ROCmFP4 AR",
+    "engine": "superroc",
+    "speed": "20261219T114540.568104Z",
+    "kld": "20261219T114017.788367Z"
+  },
+  {
+    "name": "Halogen HT4 AR",
+    "engine": "halogen",
+    "speed": "20261216T232853.224701Z",
+    "kld": "20261216T221436.895690Z"
+  },
+  {
+    "name": "Crucible EXL3 AR",
+    "engine": "crucible",
+    "speed": "20261218T173037.261450Z",
+    "kld": "20261217T224659.813486Z"
+  },
+  {
+    "name": "libosmos FP8 AR",
+    "engine": "libosmos",
+    "speed": "20261219T153242.338584Z",
+    "kld": "20261218T033821.013646Z"
+  },
+  {
+    "name": "Gufo UD-Q4_K_XL AR",
+    "engine": "gufo",
+    "speed": "20261219T154416.618541Z",
+    "kld": "20261218T012223.761895Z"
+  },
+  {
+    "name": "Gufo Q8_0 AR",
+    "engine": "gufo",
+    "speed": "20261219T155109.715887Z",
+    "kld": "20261218T030237.586645Z"
+  },
+  {
+    "name": "Gufo UD-Q8_K_XL AR",
+    "engine": "gufo",
+    "speed": "20261219T155827.659791Z",
+    "kld": "20261218T031840.973248Z"
+  },
+  {
+    "name": "Ciru MASTERCLASS AR",
+    "engine": "loom",
+    "speed": "20261218T173638.253170Z",
+    "kld": "20261217T212230.715913Z"
+  },
+  {
+    "name": "Ciru CROWN AR",
+    "engine": "loom",
+    "speed": "20261219T160617.947880Z",
+    "kld": "20261216T182817.342000Z"
+  },
+  {
+    "name": "Ciru Super AR",
+    "engine": "loom",
+    "speed": "20261217T044526.878730Z",
+    "kld": "20261217T012343.177776Z"
+  },
+  {
+    "name": "Loom UD-Q4_K_XL AR",
+    "engine": "loom",
+    "speed": "20261218T174353.191661Z",
+    "kld": "20261218T012315.758153Z"
+  },
+  {
+    "name": "PaoAI Q4 AR",
+    "engine": "paoai",
+    "speed": "20261219T161924.849162Z",
+    "kld": "20261216T221545.795894Z"
+  },
+  {
+    "name": "PaoAI Q8 AR",
+    "engine": "paoai",
+    "speed": "20261219T162652.866746Z",
+    "kld": "20261218T053748.980526Z"
+  },
+  {
+    "name": "vLLM + libstrix GPTQ-Int4 AR",
+    "engine": "libstrix",
+    "speed": "20261219T163446.042484Z",
+    "kld": "20261216T144808.125584Z"
+  },
+  {
+    "name": "vLLM + libstrix FP8 restored AR",
+    "engine": "libstrix",
+    "speed": "20261219T164705.650677Z",
+    "kld": "20261216T152605.196323Z"
+  },
+  {
+    "name": "vLLM + libstrix FP8 local AR",
+    "engine": "libstrix",
+    "speed": "20261219T170318.138218Z",
+    "kld": "20261216T153620.290247Z"
+  },
+  {
+    "name": "Patched Gufo Q4 AR",
+    "engine": "snailgufo",
+    "speed": "20261219T171922.144854Z",
+    "kld": "20261217T005716.592509Z"
+  },
+  {
+    "name": "Strix-Qwen4 Q4 AR",
+    "engine": "strix-qwen4",
+    "speed": "20261219T172657.139452Z",
+    "kld": "20261217T010417.156613Z"
+  },
+  {
+    "name": "Brane G34Mix AR",
+    "engine": "brane",
+    "speed": "20261219T100042.395414Z",
+    "kld": "20261217T011157.446492Z"
+  },
+  {
+    "name": "Abyss Q4 HQ AR",
+    "engine": "abyss",
+    "speed": "20261219T105121.718512Z",
+    "kld": "20261217T021017.755995Z"
+  },
+  {
+    "name": "Hon6 Q4 AR",
+    "engine": "hon6",
+    "speed": "20261219T174440.697532Z",
+    "kld": "20261216T223103.144880Z"
+  },
+  {
+    "name": "gfx1151 fork Q4 AR",
+    "engine": "gfx1151",
+    "speed": "20261219T091828.014663Z",
+    "kld": "20261216T223446.908697Z"
+  },
+  {
+    "name": "halo-box/strix-llama.cpp Q4 AR",
+    "engine": "strix-llama",
+    "speed": "20261219T175412.123585Z",
+    "kld": "20261217T224615.663687Z"
+  },
+  {
+    "name": "llama.cpp UD-Q4_K_XL AR",
+    "engine": "llama.cpp",
+    "speed": "20261219T072331.964478Z",
+    "kld": "20261216T232634.169600Z"
+  },
+  {
+    "name": "llama.cpp Q8_0 AR",
+    "engine": "llama.cpp",
+    "speed": "20261219T180458.901415Z",
+    "kld": "20261219T152728.269993Z"
+  },
+  {
+    "name": "llama.cpp UD-Q8_K_XL AR",
+    "engine": "llama.cpp",
+    "speed": "20261219T185701.438720Z",
+    "kld": "20261219T152914.289003Z"
+  }
+]

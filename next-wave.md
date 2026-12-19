@@ -1,9 +1,8 @@
-# Next wave · parked
+# Next wave · completed December 19
 
-The December 17 split keeps 38 of 76 single-request profiles in the first wave.
-The 38 below are on hold, including 6 additional quality captures. This list
-does not schedule any runs. The later concurrency test is a separate task for
-the ten fastest measured profiles from the first wave.
+All 38 profiles have [speed and matching quality evidence](results/reference/20261218T135743Z/report.md). This includes 33 additional speed suites, five AR controls also used for greedy comparisons and six additional quality captures. The original first wave had 37 valid profiles and one failed startup. The [concurrency extension](results/reference/20261217T200401Z/quality-c8.md) covers five further configurations alongside the original ten.
+
+Loom UD-Q6 used fixed backing after two elastic memory reservation failures. Brane MTP used the corrected fixed-length capture path. The table records the original selection with the successful Q6 override.
 
 ## How we selected the first wave
 
@@ -39,7 +38,7 @@ Patched Gufo rejected the DFlash2 target at startup. Its failed attempt stays
 unranked. PaoAI Q4 MTP fills that slot and the remaining morning time covers
 PaoAI Q8 MTP and gfx1151 MTP, for 37 planned ranked profiles.
 
-## Held single-request profiles
+## Supplemental single-request profiles
 
 Each mode is one speed profile. The settings apply to the launcher under
 `scripts/<engine>/`. For Loom, the model value identifies the local model
@@ -61,7 +60,7 @@ A new capture uses v2 except for Super Roc, which uses v1 top-5.
 | loom | Ciru Super | AR | `LOOM_MODEL=.cache/ciru-super-e294582c` | Match |
 | loom | Loom UD-Q4_K_XL | AR | `LOOM_MODEL=.cache/audit/models/udnew PRESET=vision-mtp` | Match |
 | loom | Loom Q4_K_M | MTP | `LOOM_MODEL=.cache/audit/models/q4km COMPACT=1 PRESET=chat` | New |
-| loom | Loom UD-Q6_K_XL | MTP | `LOOM_MODEL=.cache/audit/models/q6 COMPACT=0 PRESET=chat` | New |
+| loom | Loom UD-Q6_K_XL | MTP | `LOOM_MODEL=.cache/audit/models/q6 FIXED=1 COMPACT=0 PRESET=chat` | New |
 | loom | Loom UD-Q8_K_XL | MTP | `LOOM_MODEL=.cache/audit/models/q8 COMPACT=0 PRESET=chat` | New |
 | paoai | PaoAI Q4 | AR | `QUANT=q4` | Match |
 | paoai | PaoAI Q8 | AR | `QUANT=q8` | Match |
