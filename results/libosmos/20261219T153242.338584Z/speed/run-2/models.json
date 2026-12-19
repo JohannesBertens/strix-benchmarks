@@ -1,0 +1,25 @@
+{
+  "object": "list",
+  "data": [
+    {
+      "id": "osmos-qwen4-35b-a3b-fp8",
+      "object": "model",
+      "created": 1797694598,
+      "owned_by": "osmos",
+      "quantization": "FP8_128+BF16+F32",
+      "osmos": {
+        "ready": false,
+        "pack": "qwen4-35b-a3b-fp8",
+        "bpw": 8.87,
+        "engram": {
+          "quantization": "BF16",
+          "bpw": 16.0
+        },
+        "parallel": 8,
+        "temperature": 1,
+        "top_p": 0.95,
+        "top_k": 20
+      }
+    }
+  ]
+}
