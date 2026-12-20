@@ -38,7 +38,7 @@ VERSIONS = {
     "halogen": "0.23.10",
     "loom": "0.3.0",
     "libstrix": "0.3.4",
-    "libosmos": "0.31.2",
+    "libosmos": "0.34.3",
     "llama.cpp": "1.2.0",
     "paoai": "2.3.0",
     "fastasfuck": "1.8.0",
@@ -509,7 +509,7 @@ def offline(engine, mode, out):
     if engine == "libosmos":
         args = []
         worker = (
-            Path(os.environ.get("OSMOS_SRC", ROOT / ".cache/libosmos-0312"))
+            Path(os.environ.get("OSMOS_SRC", ROOT / ".cache/libosmos-0343"))
             / "bin/kld_resident"
         )
         if worker.is_file() and os.environ.get("OSMOS_COLD") != "1":
@@ -698,7 +698,7 @@ def main():
     parser.add_argument("engine", choices=profiles)
     parser.add_argument(
         "phase",
-        choices=["speed", "waves", "kld", "all", "needle", *TRIALS],
+        choices=["speed", "waves", "kld", "all", "needle", "agents", *TRIALS],
         default="all",
         nargs="?",
     )
@@ -740,6 +740,10 @@ def main():
             parser.error(str(error))
         return
     engine = args.engine
+    if args.phase == "agents" and (
+        engine != "libosmos" or args.attached or os.getenv("MODE") != "mtp"
+    ):
+        parser.error("agents requires managed libosmos with MODE=mtp")
     if args.phase in TRIALS and (args.attached or engine not in {"loom", "halogen"}):
         parser.error("trials need a managed Loom or Halogen server")
     mode = os.environ.setdefault("MODE", "ar")
@@ -781,6 +785,10 @@ def main():
             ),
         )
     if engine == "libosmos":
+        version = os.getenv("VERSION", profiles[engine])
+        os.environ.setdefault(
+            "OSMOS_SRC", str(ROOT / ".cache" / ("libosmos-" + version.replace(".", "")))
+        )
         os.environ.setdefault(
             "OSMOS_PACK", str(Path(os.environ["MODELS"]) / "osmos/qwen4-35b-a3b-fp8")
         )
@@ -880,7 +888,11 @@ def main():
                             env=dict(os.environ, PLAN="1", MODE="ar"),
                         )
                     continue
-            if phase == "needle" and engine == "crucible":
+            if phase == "agents":
+                print(
+                    "libosmos native agent_bench, four lanes, eight turns, 65536 context, seed 1"
+                )
+            elif phase == "needle" and engine == "crucible":
                 print("crucible-qwen4 gen --ids-file (native retrieval)")
             elif phase == "speed":
                 print(
@@ -965,7 +977,17 @@ def main():
                     meta["phases"][phase] = "running"
                     write(dest / "run.json", meta)
                     try:
-                        if phase == "needle" and engine == "crucible":
+                        if phase == "agents":
+                            unoccupied()
+                            with (out / "server.log").open("w") as log:
+                                run(
+                                    PY,
+                                    "scripts/libosmos/agents.py",
+                                    out,
+                                    stdout=log,
+                                    stderr=sp.STDOUT,
+                                )
+                        elif phase == "needle" and engine == "crucible":
                             unoccupied()
                             retrieval(engine, "bench", mode, out, args.multi)
                         elif phase == "speed":

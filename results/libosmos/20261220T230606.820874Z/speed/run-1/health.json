@@ -1,0 +1,7 @@
+{
+  "base": "http://127.0.0.1:18088",
+  "model": "osmos-qwen4-35b-a3b-fp8",
+  "models_status": 200,
+  "health_status": 200,
+  "readiness": "health"
+}

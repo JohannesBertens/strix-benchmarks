@@ -1,0 +1,398 @@
+{
+  "profiles": [
+    {
+      "engine": "libosmos",
+      "version": "0.34.2",
+      "runs": {
+        "agents": "libosmos/20261220T225126.439598Z",
+        "waves": "libosmos/20261220T225812.432293Z",
+        "speed": "libosmos/20261220T230606.820874Z"
+      },
+      "agents": {
+        "pool": 65536,
+        "wall": 238.052166862999,
+        "peak": 4,
+        "ttft": [
+          11.11448257200027,
+          32.23257851800008,
+          36.2010138930018
+        ],
+        "done": [
+          24.4741800289994,
+          45.94691806400078,
+          77.2606309139992
+        ],
+        "reused": 13,
+        "output": 7714
+      },
+      "waves": [
+        {
+          "engine": "libosmos",
+          "mode": "mtp",
+          "concurrency": 2,
+          "output": 4096,
+          "cached_tokens": 0,
+          "cached_requests": 0,
+          "cache_unreported": 0,
+          "decode": 78.59250565686072,
+          "end_to_end": 71.19243574948138,
+          "median_ttft": 2.0949595810016035,
+          "min_peak_overlap": 2,
+          "largest_wave_tokens": 7415,
+          "ttft": [
+            2.766853301000083,
+            2.9565621450019535,
+            2.9565621450019535
+          ]
+        },
+        {
+          "engine": "libosmos",
+          "mode": "mtp",
+          "concurrency": 4,
+          "output": 4096,
+          "cached_tokens": 0,
+          "cached_requests": 0,
+          "cache_unreported": 0,
+          "decode": 99.3053463273186,
+          "end_to_end": 93.2997402157909,
+          "median_ttft": 3.5165358105005,
+          "min_peak_overlap": 4,
+          "largest_wave_tokens": 14829,
+          "ttft": [
+            4.231306957000925,
+            5.810022937002941,
+            5.810022937002941
+          ]
+        },
+        {
+          "engine": "libosmos",
+          "mode": "mtp",
+          "concurrency": 8,
+          "output": 4096,
+          "cached_tokens": 0,
+          "cached_requests": 0,
+          "cache_unreported": 0,
+          "decode": 132.77609739952675,
+          "end_to_end": 127.40830100705574,
+          "median_ttft": 6.399171110500902,
+          "min_peak_overlap": 8,
+          "largest_wave_tokens": 29658,
+          "ttft": [
+            7.127932199000497,
+            11.560978278997936,
+            11.560978278997936
+          ]
+        },
+        {
+          "engine": "libosmos",
+          "mode": "mtp",
+          "concurrency": 16,
+          "output": 8192,
+          "cached_tokens": 0,
+          "cached_requests": 0,
+          "cache_unreported": 0,
+          "decode": 145.33167108430914,
+          "end_to_end": 142.17049580993643,
+          "median_ttft": 12.254164060499534,
+          "min_peak_overlap": 16,
+          "largest_wave_tokens": 59322,
+          "ttft": [
+            12.994997416000842,
+            22.362053357999685,
+            23.95057934200304
+          ]
+        }
+      ],
+      "speed": {
+        "repeats": 1,
+        "cases": [
+          {
+            "case": "prose_4k",
+            "inputs": 3709,
+            "decode": 40.421065886849206,
+            "prefill": 2406.4272210386634
+          },
+          {
+            "case": "code_4k",
+            "inputs": 5119,
+            "decode": 67.99841811268769,
+            "prefill": 2276.088276270503
+          }
+        ]
+      }
+    },
+    {
+      "engine": "libosmos",
+      "version": "0.34.3",
+      "runs": {
+        "agents": "libosmos/20261220T225554.202211Z",
+        "waves": "libosmos/20261220T230207.132403Z",
+        "speed": "libosmos/20261220T230657.271429Z"
+      },
+      "agents": {
+        "pool": 262144,
+        "wall": 108.29008871800033,
+        "peak": 4,
+        "ttft": [
+          0.7614617090002866,
+          11.32564959299998,
+          16.745603955998376
+        ],
+        "done": [
+          8.975757853000687,
+          22.00210906999928,
+          33.657515810002224
+        ],
+        "reused": 28,
+        "output": 7714
+      },
+      "waves": [
+        {
+          "engine": "libosmos",
+          "mode": "mtp",
+          "concurrency": 2,
+          "output": 4096,
+          "cached_tokens": 0,
+          "cached_requests": 0,
+          "cache_unreported": 0,
+          "decode": 77.5533432391997,
+          "end_to_end": 70.55997027883491,
+          "median_ttft": 2.1219339259969274,
+          "min_peak_overlap": 2,
+          "largest_wave_tokens": 7415,
+          "ttft": [
+            2.8813349889969686,
+            2.9499015789988334,
+            2.9499015789988334
+          ]
+        },
+        {
+          "engine": "libosmos",
+          "mode": "mtp",
+          "concurrency": 4,
+          "output": 4096,
+          "cached_tokens": 0,
+          "cached_requests": 0,
+          "cache_unreported": 0,
+          "decode": 96.81752108356744,
+          "end_to_end": 91.27360990522776,
+          "median_ttft": 3.7215708875010023,
+          "min_peak_overlap": 4,
+          "largest_wave_tokens": 14829,
+          "ttft": [
+            4.519564672998968,
+            6.200802232000569,
+            6.200802232000569
+          ]
+        },
+        {
+          "engine": "libosmos",
+          "mode": "mtp",
+          "concurrency": 8,
+          "output": 4096,
+          "cached_tokens": 0,
+          "cached_requests": 0,
+          "cache_unreported": 0,
+          "decode": 126.9128267761655,
+          "end_to_end": 122.11952377801839,
+          "median_ttft": 7.106487571498292,
+          "min_peak_overlap": 8,
+          "largest_wave_tokens": 29658,
+          "ttft": [
+            7.9593813519968535,
+            13.20040101199993,
+            13.20040101199993
+          ]
+        },
+        {
+          "engine": "libosmos",
+          "mode": "mtp",
+          "concurrency": 16,
+          "output": 8192,
+          "cached_tokens": 0,
+          "cached_requests": 0,
+          "cache_unreported": 0,
+          "decode": 139.81649651998413,
+          "end_to_end": 136.96146444385084,
+          "median_ttft": 13.962401287501052,
+          "min_peak_overlap": 16,
+          "largest_wave_tokens": 59322,
+          "ttft": [
+            14.848130110000056,
+            26.077397561999533,
+            28.023744535999867
+          ]
+        }
+      ],
+      "speed": {
+        "repeats": 3,
+        "cases": [
+          {
+            "case": "prose_4k",
+            "inputs": 3709,
+            "decode": 40.55489506604765,
+            "prefill": 2471.0115864028785
+          },
+          {
+            "case": "code_4k",
+            "inputs": 5119,
+            "decode": 67.9478648189252,
+            "prefill": 2313.957341545557
+          },
+          {
+            "case": "prose_32k",
+            "inputs": 31309,
+            "decode": 41.094079731624184,
+            "prefill": 2353.2230611603627
+          },
+          {
+            "case": "code_32k",
+            "inputs": 43481,
+            "decode": 75.63318749730524,
+            "prefill": 2345.5107775969923
+          },
+          {
+            "case": "prose_128k",
+            "inputs": 126166,
+            "decode": 43.75909878075045,
+            "prefill": 2242.601832673274
+          },
+          {
+            "case": "code_128k",
+            "inputs": 175573,
+            "decode": 83.46417191161873,
+            "prefill": 2126.887677690341
+          }
+        ]
+      }
+    },
+    {
+      "engine": "halogen",
+      "version": "0.23.10",
+      "runs": {
+        "speed": "halogen/20261220T224042.046253Z",
+        "waves": "halogen/20261220T224924.717809Z"
+      },
+      "speed": {
+        "repeats": 3,
+        "cases": [
+          {
+            "case": "prose_4k",
+            "inputs": 3669,
+            "decode": 99.18768348771395,
+            "prefill": 4106.039236586299
+          },
+          {
+            "case": "code_4k",
+            "inputs": 5079,
+            "decode": 175.82029630643484,
+            "prefill": 4390.417898675346
+          },
+          {
+            "case": "prose_32k",
+            "inputs": 31269,
+            "decode": 93.03841305090668,
+            "prefill": 4443.019192987284
+          },
+          {
+            "case": "code_32k",
+            "inputs": 43441,
+            "decode": 161.8160261460847,
+            "prefill": 4387.902123690844
+          },
+          {
+            "case": "prose_128k",
+            "inputs": 126126,
+            "decode": 96.13266079516148,
+            "prefill": 4067.745392168233
+          },
+          {
+            "case": "code_128k",
+            "inputs": 175533,
+            "decode": 162.85981277251787,
+            "prefill": 4034.3057708461165
+          }
+        ]
+      },
+      "waves": [
+        {
+          "engine": "halogen",
+          "mode": "mtp",
+          "concurrency": 2,
+          "output": 3818,
+          "cached_tokens": 0,
+          "cached_requests": 0,
+          "cache_unreported": 0,
+          "decode": 152.6641513125092,
+          "end_to_end": 136.00975057504738,
+          "median_ttft": 1.2092664940009854,
+          "min_peak_overlap": 2,
+          "largest_wave_tokens": 7389,
+          "ttft": [
+            1.5959802500001388,
+            1.6373984360034228,
+            1.6373984360034228
+          ]
+        },
+        {
+          "engine": "halogen",
+          "mode": "mtp",
+          "concurrency": 4,
+          "output": 4096,
+          "cached_tokens": 0,
+          "cached_requests": 0,
+          "cache_unreported": 0,
+          "decode": 186.79557949904935,
+          "end_to_end": 174.8239063155289,
+          "median_ttft": 2.001766866498656,
+          "min_peak_overlap": 4,
+          "largest_wave_tokens": 14777,
+          "ttft": [
+            2.4076381509985367,
+            3.2326211060026253,
+            3.2326211060026253
+          ]
+        },
+        {
+          "engine": "halogen",
+          "mode": "mtp",
+          "concurrency": 8,
+          "output": 4096,
+          "cached_tokens": 0,
+          "cached_requests": 0,
+          "cache_unreported": 0,
+          "decode": 235.74512852643235,
+          "end_to_end": 226.07242667925865,
+          "median_ttft": 3.646625328998198,
+          "min_peak_overlap": 8,
+          "largest_wave_tokens": 29554,
+          "ttft": [
+            4.060290820998489,
+            6.550461021000956,
+            6.550461021000956
+          ]
+        },
+        {
+          "engine": "halogen",
+          "mode": "mtp",
+          "concurrency": 16,
+          "output": 8192,
+          "cached_tokens": 0,
+          "cached_requests": 0,
+          "cache_unreported": 0,
+          "decode": 248.7399672558427,
+          "end_to_end": 243.31704399334802,
+          "median_ttft": 7.171100212499368,
+          "min_peak_overlap": 16,
+          "largest_wave_tokens": 59114,
+          "ttft": [
+            7.60114053000143,
+            13.000960205998126,
+            13.927661549998447
+          ]
+        }
+      ]
+    }
+  ],
+  "matches": 32
+}

@@ -1,5 +1,7 @@
 # Strix benchmarks
 
+The [December 20 libosmos and Halogen comparison](results/reference/20261220T224042Z/report.md) measures four eight-turn conversations, independent requests at 2–16 clients and cold prompt speed. On Qwen4 FP8, libosmos 0.34.3 reduced four-agent wall time from 238.1 to 108.3 seconds with all 32 token hashes matching 0.34.2. At 16 independent clients, throughput fell from 142.2 to 137.0 end-to-end tok/s. Halogen HT4 mixed reached 243.3 with 16/16 overlap using raw continuations. See the [release analysis, model differences and reproduction steps](results/reference/20261220T224042Z/method.md).
+
 The [December 20 release screen](results/reference/20261220T153745Z/report.md) covers 17 new Crucible and five new Halogen versions, fresh controls and four concurrency runs. Halogen 0.23.10 with the mixed drafter led the eight-client check at 224.5 end-to-end tok/s with 8/8 overlap. MTP alone reached 198.2 on the same release and 198.4 on 0.23.5. All three Halogen 0.23.10 launches per drafting mode matched the two serial completions. Crucible 0.51.2 DFlash2 differed on both prompts in all three launches. These short tests have no new KL scores. See the [pinned reproduction commands and Napkin compatibility check](scripts/screen/README.md).
 
 See the [December 17–18 single-request matrix](results/reference/20261217T200401Z/report.md) for 37 configurations with matching KLD. The [dashboard](https://strix.jreb.nl/) includes per-prompt rates and ranges. The [top-ten concurrency report](results/reference/20261217T200401Z/concurrency.md) covers 2, 4 and 8 clients. The [32K workload comparison](results/reference/20261217T200401Z/long-concurrency.md) measures the same profiles against both short raw continuations and the original chat workload. The December 13–14 concurrency audit remains separate.
@@ -102,13 +104,15 @@ The default mode is `ar`. All profiles also accept `MODE=mtp`. Gufo, Crucible an
 | [llama.cpp](scripts/llama.cpp/) | v1.2.0 | HIP `LLAMA_SERVER`, default built by `scripts/llama.cpp/build.sh`. Same GGUF choices as Gufo. |
 | [paoai](scripts/paoai/) | 2.3.0 | Run `scripts/paoai/build-v2.sh` for full logits. Pinned engine image, STRIX 1.0 weights, Q4 or Q8 GGUF with separate PLE table under `PaoAI/Qwen4-35B-A3B-PaoAI-STRIX-GGUF`. Four slots for waves. |
 | [fastasfuck](scripts/fastasfuck/) | 1.8.0 | [Native Q5HT4](scripts/fastasfuck/README.md) under `Cheblan/faf-1207`. The shipped two-stage heads and suffix drafting are enabled where applicable. Calibration files persist under `.cache/fastasfuck`. Eight slots for waves. KLD sends saved token IDs and flushes slot reuse. |
-| [libosmos](scripts/libosmos/) | 0.31.2 | `OSMOS_SRC` defaults to `.cache/libosmos-0312` with bin/osmos-api, osmos-serve, kld_resident and q4x_kld. `OSMOS_PACK` defaults to `$MODELS/osmos/qwen4-35b-a3b-fp8` with osmos.json and both model files. |
+| [libosmos](scripts/libosmos/) | 0.34.3 | `OSMOS_SRC` defaults to `.cache/libosmos-0343` with bin/osmos-api, osmos-serve, kld_resident and q4x_kld. `OSMOS_PACK` defaults to `$MODELS/osmos/qwen4-35b-a3b-fp8` with osmos.json and both model files. |
 | [loom](scripts/loom/) | hrx-loom 0.3.0 | Install loom-serve on PATH and run `scripts/loom/install.sh` for the capture helper. Default Ciru CROWN under `ciruai/Qwen4-35B-A3B-Ciru-CROWN`. AR uses four rows and 4,096-token prefill outside waves by default. Set `SMALL_PREFILL=0` for the publisher’s AR sizing. The offline reader still uses the Gufo 0.42.0 ABI. Select another package with `LOOM_MODEL` and `PRESET`. Use the `archive/ciru-v6.1` wrappers for MASTERCLASS v6.1. Hybrid packages accept MODE=auto and use `PRESET=vision-mtp`. Generated chat packages require `MODE=ar` for KLD. |
 
 See the [Strix Halo engine survey](ENGINE-SURVEY.md) for published speeds,
 workload differences, build steps and weight paths for Strix Halo Engine Lab, Brane, Strix-Qwen4,
 Abyss, ugollm, Hon6, Strix-llama, gfx1151, Snailbrainx Gufo, Super Roc and
 the Ciru Super Loom profile. Skip [Engine Lab](scripts/strix-lab/README.md) while its AR server uses serial prefill. Use the individual `kld` and `speed` phases.
+
+Use `VERSION=0.34.2` for the previous libosmos build and its benchmark commands. The default is 0.34.3. Run `MODE=mtp scripts/libosmos/benchmark.sh agents` for the seeded native 4 × 8 turn workload. It uses 64K context per lane and disables disk slots.
 
 Run `scripts/libosmos/build.sh` to build the pinned upstream API, worker and logit reader for gfx1151. Set `ROCM_PATH` to override `$HOME/rocm/rocm`.
 
