@@ -1,0 +1,36 @@
+[
+  {
+    "case": "prose_4k",
+    "timing": "client",
+    "runs": 1,
+    "cached": 0,
+    "text_match": true,
+    "prefill_tps": 4171.7507391554645,
+    "prefill_tps_range": [
+      4171.7507391554645,
+      4171.7507391554645
+    ],
+    "decode_tps": 97.33647653202928,
+    "decode_tps_range": [
+      97.33647653202928,
+      97.33647653202928
+    ]
+  },
+  {
+    "case": "code_4k",
+    "timing": "client",
+    "runs": 1,
+    "cached": 0,
+    "text_match": true,
+    "prefill_tps": 4333.5013973647465,
+    "prefill_tps_range": [
+      4333.5013973647465,
+      4333.5013973647465
+    ],
+    "decode_tps": 181.60592725825612,
+    "decode_tps_range": [
+      181.60592725825612,
+      181.60592725825612
+    ]
+  }
+]

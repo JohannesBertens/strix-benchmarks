@@ -8,7 +8,7 @@ from pathlib import Path
 
 def dump(work, docs):
     binary = (
-        Path(os.getenv("CRUCIBLE_BIN", ".cache/crucible-v0.45.1")) / "crucible-qwen4"
+        Path(os.getenv("CRUCIBLE_BIN", ".cache/crucible-v0.51.2")) / "crucible-qwen4"
     )
     model = os.getenv(
         "CRUCIBLE_MODEL",

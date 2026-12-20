@@ -1,5 +1,7 @@
 # Strix benchmarks
 
+The [December 20 release screen](results/reference/20261220T153745Z/report.md) covers 17 new Crucible and five new Halogen versions, fresh controls and four concurrency runs. Halogen 0.23.10 with the mixed drafter led the eight-client check at 224.5 end-to-end tok/s with 8/8 overlap. MTP alone reached 198.2 on the same release and 198.4 on 0.23.5. All three Halogen 0.23.10 launches per drafting mode matched the two serial completions. Crucible 0.51.2 DFlash2 differed on both prompts in all three launches. These short tests have no new KL scores. See the [pinned reproduction commands and Napkin compatibility check](scripts/screen/README.md).
+
 See the [December 17–18 single-request matrix](results/reference/20261217T200401Z/report.md) for 37 configurations with matching KLD. The [dashboard](https://strix.jreb.nl/) includes per-prompt rates and ranges. The [top-ten concurrency report](results/reference/20261217T200401Z/concurrency.md) covers 2, 4 and 8 clients. The [32K workload comparison](results/reference/20261217T200401Z/long-concurrency.md) measures the same profiles against both short raw continuations and the original chat workload. The December 13–14 concurrency audit remains separate.
 
 The [three-launch concurrency report](results/reference/20261217T200401Z/repeatability.md) gives medians, ranges and overlap. The [greedy comparison](results/reference/20261217T200401Z/greedy.md) checks each shortlisted configuration against its own autoregressive target. Seven matched every completion. Both Crucible modes and Fast102 MTP gave repeatable differences. Fast102 changes both draft depth and continuation epochs between the two launches, so this comparison alone cannot isolate their effects.
@@ -45,6 +47,14 @@ MODE=mtp QUANT=q4 scripts/gufo/benchmark.sh speed
 
 Before running `all` or `kld`, follow the [quality setup by engine](scripts/reference/README.md#managed-engine-runs). Full-logit adapters require the separate reference Python environment and their native capture tools.
 
+For a daily screen, use `speed --short`. It launches once, warms up once and requests 128 tokens each on the fixed 4K prose and code fixtures. The driver excludes these runs from repeated speed comparisons. Halogen keeps prompt lookup on and the optional block drafter off by default in MTP mode. To enable its mixed drafter, point `HALOGEN_DF2_FILE` at the [Qwen4 block drafter](https://huggingface.co/peonist-ai/halogen-qwen4-35b-a3b-ht4/blob/main/qwen4-35b-a3b-dflash2-mixed.hgn) on the host.
+
+```bash
+MODE=mtp scripts/halogen/benchmark.sh speed --short
+MODE=mtp HALOGEN_DF2_FILE="$HOME/halogen-models-qwen4/qwen4-35b-a3b-dflash2-mixed.hgn" scripts/halogen/benchmark.sh speed --short
+MODE=dflash2 scripts/crucible/benchmark.sh speed --short
+```
+
 Reserve the GPU before a real run. The scripts leave production services alone. Managed runs require port 18088 to be free and take a lock under `results/`. A different service on another port can still consume GPU memory.
 
 Every active engine directory under `scripts/` has the same two entry points.
@@ -86,8 +96,8 @@ The default mode is `ar`. All profiles also accept `MODE=mtp`. Gufo, Crucible an
 | Directory | Version | Configuration and prerequisites |
 |---|---|---|
 | [gufo](scripts/gufo/) | 0.43.0 | Podman. `QUANT=q4` or `q8` under `unsloth-400b9113`, or `ud8` under `unsloth/Qwen4-35B-A3B-GGUF`. DFlash2 uses `gufo-dflash2`. |
-| [crucible](scripts/crucible/) | 0.45.1 | Run `scripts/crucible/install.sh` for a checksum-verified server and the native Qwen4 CLI compiled from the matching source tag, or set `CRUCIBLE_BIN` to their directory. Set `CRUCIBLE_MODEL` for a different EXL3 package. Speed uses the HTTP server. `FULL_HEAD=1` selects the full MTP head for speed. |
-| [halogen](scripts/halogen/) | 0.23.5 | MTP uses the image’s default prompt lookup. Earlier measurements with `HALOGEN_PLD=0` used different drafting settings. HT4 with v2 drafter, n-gram table and tokenizer under `$HOME/halogen-models-qwen4` or `HALOGEN_MODELS`. Pull `ghcr.io/peonist-ai/halogen-flash-server:0.23.5` before offline KLD. Use `SLOTS=8` or `16` for waves. |
+| [crucible](scripts/crucible/) | 0.51.2 | Run `scripts/crucible/install.sh` for a checksum-verified server and the native Qwen4 CLI compiled from the matching source tag, or set `CRUCIBLE_BIN` to their directory. Set `CRUCIBLE_MODEL` for a different EXL3 package. Speed uses the HTTP server. `FULL_HEAD=1` selects the full MTP head for speed. |
+| [halogen](scripts/halogen/) | 0.23.10 | MTP uses the image’s default prompt lookup. Earlier measurements with `HALOGEN_PLD=0` used different drafting settings. HT4 with v2 drafter, n-gram table and tokenizer under `$HOME/halogen-models-qwen4` or `HALOGEN_MODELS`. Pull `ghcr.io/peonist-ai/halogen-flash-server:0.23.10` before offline KLD. Use `SLOTS=8` or `16` for waves. |
 | [libstrix](scripts/libstrix/) | vLLM 0.3.4 | Resident PLE. `KV=auto` uses model-dtype KV (BF16 on Qwen FP8). Set `KV=fp8` for the FP8 cache control. Context is 262,144 for speed, 8,192 for waves and KLD, and 1,048,576 for retrieval. `QUANT=fp8` uses Qwen FP8 MTP1207, `int4` uses asf0 GPTQ with W4 rescore. MTP uses depth two. |
 | [llama.cpp](scripts/llama.cpp/) | v1.2.0 | HIP `LLAMA_SERVER`, default built by `scripts/llama.cpp/build.sh`. Same GGUF choices as Gufo. |
 | [paoai](scripts/paoai/) | 2.3.0 | Run `scripts/paoai/build-v2.sh` for full logits. Pinned engine image, STRIX 1.0 weights, Q4 or Q8 GGUF with separate PLE table under `PaoAI/Qwen4-35B-A3B-PaoAI-STRIX-GGUF`. Four slots for waves. |

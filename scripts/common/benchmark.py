@@ -33,9 +33,9 @@ VERSIONS = {
     "hon6": "7c144af9",
     "gfx1151": "59b7165+4bf73a8a",
     "strix-llama": "b13753",
-    "crucible": "0.45.1",
+    "crucible": "0.51.2",
     "gufo": "0.43.0",
-    "halogen": "0.23.5",
+    "halogen": "0.23.10",
     "loom": "0.3.0",
     "libstrix": "0.3.4",
     "libosmos": "0.31.2",
@@ -208,8 +208,7 @@ def cached_tokens(row):
 SPEED_REPEATS = 3
 
 
-def speed(engine, mode, out, attached):
-    repeats = 1 if attached else SPEED_REPEATS
+def speed(engine, mode, out, attached, repeats, short):
     path = out / "speed.jsonl"
     groups = {}
     for index in range(1, repeats + 1):
@@ -228,6 +227,7 @@ def speed(engine, mode, out, attached):
                 BASE,
                 "--repeat",
                 str(index),
+                *(["--short"] if short else []),
                 "--extra-json",
                 json.dumps(extra(engine, mode)),
             )
@@ -235,11 +235,14 @@ def speed(engine, mode, out, attached):
         names = [r["case"] for r in results]
         if (
             len(set(names)) != len(names)
-            or len(names) != 6
+            or len(names) != (2 if short else 6)
+            or (short and set(names) != {"prose_4k", "code_4k"})
             or (groups and names != list(groups))
         ):
             raise RuntimeError(f"missing or mismatched speed requests: {path}")
         for r in results:
+            if short and r["output_tokens"] != 128:
+                raise RuntimeError(f"{r['case']}: incomplete screening decode")
             count = cached_tokens(r)
             if engine == "libstrix":
                 ids = (
@@ -292,6 +295,7 @@ def compare_speed(engine, paths):
             meta["options"].get("QUANT"),
             meta["options"].get("PRESET"),
             meta["options"].get("FULL_HEAD"),
+            meta["options"].get("HALOGEN_DF2_FILE", "none"),
             meta["options"].get("KV", "fp8") if engine == "libstrix" else None,
         )
         if previous is not None and config != previous:
@@ -720,7 +724,13 @@ def main():
         choices=("all", "256", "512", "1024"),
         help="three keys at 256K, 512K and 1M in the needle phase",
     )
+    parser.add_argument(
+        "--short", action="store_true", help="screen speed once on 4K prose and code"
+    )
     args = parser.parse_args()
+    if args.short and (args.phase != "speed" or args.compare_speed):
+        parser.error("--short requires the speed phase")
+    repeats = 1 if args.attached or args.short else SPEED_REPEATS
     if args.multi and (args.phase != "needle" or args.engine == "mbufo"):
         parser.error("--multi requires an active engine's needle phase")
     if args.compare_speed:
@@ -875,9 +885,12 @@ def main():
             elif phase == "speed":
                 print(
                     "Client timing, one warm-up per suite,",
+                    "4K prose and code only," if args.short else "all six cases,",
                     "1 attached suite"
                     if args.attached
-                    else f"{SPEED_REPEATS} independent launches",
+                    else "1 launch"
+                    if args.short
+                    else f"{repeats} independent launches",
                     flush=True,
                 )
                 if not args.attached:
@@ -913,6 +926,7 @@ def main():
                     "PRESET",
                     "LOOM_MODEL",
                     "HALOGEN_IMAGE",
+                    "HALOGEN_DF2_FILE",
                     "MODELS",
                     "COMPACT",
                     "FIXED",
@@ -936,7 +950,8 @@ def main():
             "kld_version": protocol if "kld" in phases else None,
             "speed_protocol": {
                 "timing": "client",
-                "repeats": 1 if args.attached else SPEED_REPEATS,
+                "repeats": repeats,
+                **({"short": True} if args.short else {}),
                 "warmup_requests_per_suite": 1,
             }
             if "speed" in phases
@@ -954,7 +969,7 @@ def main():
                             unoccupied()
                             retrieval(engine, "bench", mode, out, args.multi)
                         elif phase == "speed":
-                            speed(engine, mode, out, args.attached)
+                            speed(engine, mode, out, args.attached, repeats, args.short)
                         elif phase == "kld" and v2:
                             python = os.getenv(
                                 "KLD_PYTHON", ".cache/kld-env/bin/python"

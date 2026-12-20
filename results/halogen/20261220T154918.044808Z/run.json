@@ -1,0 +1,65 @@
+{
+  "engine": "halogen",
+  "version": "0.23.10",
+  "mode": "ar",
+  "attached": false,
+  "options": {
+    "HALOGEN_IMAGE": "ghcr.io/peonist-ai/halogen-flash-server@sha256:f2e63e9137cd09f85fe84c5e7ec4f45963816c14bb8ecddb5d02856dd121c719",
+    "MODELS": "$HOME/models"
+  },
+  "phases": {
+    "speed": "complete"
+  },
+  "multi_needle": null,
+  "kld_version": null,
+  "speed_protocol": {
+    "timing": "client",
+    "repeats": 1,
+    "short": true,
+    "warmup_requests_per_suite": 1
+  },
+  "telemetry": {
+    "start": {
+      "profile": null,
+      "governor": "powersave",
+      "energy_preference": "balance_performance",
+      "power_limits_w": null,
+      "ryzen_smu_pm_table": null,
+      "core_temp_limit_c": null
+    },
+    "interval_s": 1,
+    "samples": 23,
+    "kernel": "7.3.9-200.fc44.x86_64",
+    "amdgpu_version": null,
+    "ranges": {
+      "k10temp.hwmon4.temp1_input.Tctl.C": [
+        41.625,
+        69.625
+      ],
+      "amdgpu.hwmon3.temp1_input.edge.C": [
+        35.0,
+        73.0
+      ],
+      "amdgpu.hwmon3.freq1_input.sclk.MHz": [
+        602.0,
+        2859.0
+      ],
+      "amdgpu.hwmon3.power1_input.PPT.W": [
+        9.312,
+        133.305
+      ],
+      "amdgpu.hwmon3.power1_average.PPT.W": [
+        9.312,
+        133.305
+      ]
+    },
+    "end": {
+      "profile": null,
+      "governor": "powersave",
+      "energy_preference": "balance_performance",
+      "power_limits_w": null,
+      "ryzen_smu_pm_table": null,
+      "core_temp_limit_c": null
+    }
+  }
+}

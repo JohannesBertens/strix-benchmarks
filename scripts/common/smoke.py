@@ -29,6 +29,8 @@ class Handler(BaseHTTPRequestHandler):
         self.send_response(200)
         self.end_headers()
         n = req["max_tokens"]
+        if n == 128 and os.getenv("TEST_RUN") == "incomplete":
+            n = 73
         cached = n == 512 or os.getenv("TEST_RUN") == "cached"
         usage = {
             "prompt_tokens": 42,
@@ -217,6 +219,34 @@ if __name__ == "__main__":
         assert [s["cached_tokens"] for s in scores] == [24, 24, 24, 48]
         assert [s["cached_requests"] for s in scores] == [8, 8, 8, 16]
         assert all(s["cache_unreported"] == 0 for s in scores)
+        screen = subprocess.check_output(
+            ["scripts/llama.cpp/benchmark.sh", "speed", "--short"],
+            cwd=root,
+            env=env,
+            text=True,
+        )
+        folder = Path(screen.splitlines()[0])
+        protocol = json.loads((folder / "run.json").read_text())["speed_protocol"]
+        assert protocol["short"] and protocol["repeats"] == 1
+        cases = json.loads((folder / "speed/summary.json").read_text())
+        assert [row["case"] for row in cases] == ["prose_4k", "code_4k"]
+        assert all(row["runs"] == 1 for row in cases)
+        incomplete = subprocess.run(
+            ["scripts/llama.cpp/benchmark.sh", "speed", "--short"],
+            cwd=root,
+            env=dict(env, TEST_RUN="incomplete"),
+            check=False,
+            capture_output=True,
+            text=True,
+        )
+        assert (
+            incomplete.returncode == 1
+            and "incomplete screening decode" in incomplete.stderr
+        )
+        failed = Path(incomplete.stdout.splitlines()[0]) / "speed"
+        assert (failed / "speed.jsonl").exists() and not (
+            failed / "summary.json"
+        ).exists()
         capped = subprocess.check_output(
             ["scripts/llama.cpp/benchmark.sh", "waves"],
             cwd=root,
@@ -224,7 +254,9 @@ if __name__ == "__main__":
             text=True,
         )
         folder = Path(capped.splitlines()[0])
-        assert json.loads((folder / "run.json").read_text())["options"]["WAVE_MAX"] == "8"
+        assert (
+            json.loads((folder / "run.json").read_text())["options"]["WAVE_MAX"] == "8"
+        )
         assert [
             json.loads(line)["concurrency"]
             for line in (folder / "waves/scores.jsonl").read_text().splitlines()
