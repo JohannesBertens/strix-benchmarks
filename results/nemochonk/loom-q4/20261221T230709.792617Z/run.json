@@ -1,0 +1,64 @@
+{
+  "model": "mistralai/NemoChonk-Nano-95B-A7B-Preview",
+  "profile": "loom-q4",
+  "revision": "10f5c6f8388c971c16585e8dea07d9e18f30bb04",
+  "engine": "loom",
+  "version": "0.3.0",
+  "mode": "ar",
+  "attached": false,
+  "options": {
+    "QUANT": "UD-Q4_K_XL",
+    "SLOTS": "1",
+    "PRESET": "chat-1m"
+  },
+  "phases": {
+    "kld": "complete"
+  },
+  "multi_needle": null,
+  "kld_version": "nano-native-v2",
+  "speed_protocol": null,
+  "telemetry": {
+    "start": {
+      "profile": null,
+      "governor": "powersave",
+      "energy_preference": "balance_performance",
+      "power_limits_w": null,
+      "ryzen_smu_pm_table": null,
+      "core_temp_limit_c": null
+    },
+    "interval_s": 1,
+    "samples": 425,
+    "kernel": "7.3.9-200.fc44.x86_64",
+    "amdgpu_version": null,
+    "ranges": {
+      "k10temp.hwmon4.temp1_input.Tctl.C": [
+        39.0,
+        82.125
+      ],
+      "amdgpu.hwmon3.temp1_input.edge.C": [
+        36.0,
+        80.0
+      ],
+      "amdgpu.hwmon3.freq1_input.sclk.MHz": [
+        600.0,
+        2900.0
+      ],
+      "amdgpu.hwmon3.power1_input.PPT.W": [
+        10.777,
+        135.597
+      ],
+      "amdgpu.hwmon3.power1_average.PPT.W": [
+        10.777,
+        135.597
+      ]
+    },
+    "end": {
+      "profile": null,
+      "governor": "powersave",
+      "energy_preference": "balance_performance",
+      "power_limits_w": null,
+      "ryzen_smu_pm_table": null,
+      "core_temp_limit_c": null
+    }
+  }
+}
