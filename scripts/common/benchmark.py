@@ -66,7 +66,26 @@ ARCHIVED = {"mbufo": "0.48.0"}
 OFFLINE = {"libosmos", "mbufo", "loom", "halogen"}
 
 
+NEMO = "mistralai/NemoChonk-Nano-95B-A7B-Preview"
+QWEN = "Qwen4-35B-A3B"
+NEMO_PROFILES = {
+    "loom-q8": (
+        "loom",
+        "Safetensors Q8_0 + MXFP4",
+        "da6e279a82c9b6f36ae87474efaf67431e34408b",
+    ),
+    "faf": (
+        "fastasfuck",
+        "near-native Q8_G64 + MXFP4",
+        "8e3d5511c14459b3220b456970f7813567ef5123",
+    ),
+    "loom-q4": ("loom", "UD-Q4_K_XL", "10f5c6f8388c971c16585e8dea07d9e18f30bb04"),
+}
+
+
 def launcher(engine):
+    if os.getenv("NEMO_PROFILE"):
+        return "scripts/nemochonk/start.sh"
     if engine in ARCHIVED:
         return f"scripts/{engine}/archive/{ARCHIVED[engine]}/start.sh"
     return f"scripts/{engine}/start.sh"
@@ -139,6 +158,12 @@ def endpoint(engine, phase, out, attached):
             else:
                 raise TimeoutError("no model available on " + BASE)
             write(out / "models.json", models)
+            advertised = [item.get("id") for item in models["data"]]
+            if os.getenv("NEMO_PROFILE"):
+                if advertised != [NEMO]:
+                    raise RuntimeError(f"expected only {NEMO}, got {advertised}")
+            elif "nemochonk" in str(advertised[0]).lower():
+                raise RuntimeError("NemoChonk requires --nemo")
             if proc:
                 time.sleep(3)
                 if proc.poll() is not None:
@@ -195,6 +220,13 @@ def endpoint(engine, phase, out, attached):
 
 
 def extra(engine, mode):
+    if os.getenv("NEMO_PROFILE"):
+        options = {"reasoning_effort": "low", "top_p": 1, "top_k": 1}
+        if engine == "fastasfuck":
+            # FAF reserves answer space even on the 16-token warm-up. Leave
+            # the full generation budget available, as on Loom.
+            options["chat_template_kwargs"] = {"thinking_budget": 1024}
+        return options
     if engine == "libstrix":
         return {}
     if engine == "crucible":
@@ -310,6 +342,8 @@ def compare_speed(engine, paths):
         if meta["engine"] != engine or meta["phases"].get("speed") != "complete":
             raise ValueError(f"expected a completed {engine} speed run in {path}")
         config = (
+            meta.get("model", QWEN),
+            meta.get("profile"),
             meta["mode"],
             meta["options"].get("QUANT"),
             meta["options"].get("PRESET"),
@@ -469,6 +503,8 @@ def waves(engine, mode, out, model):
         "strix-qwen4": "chat-raw",
         "libosmos": "chat",
     }.get(engine, "raw")
+    if os.getenv("NEMO_PROFILE"):
+        api = "chat"
     path = out / "waves.jsonl"
     run(
         PY,
@@ -484,7 +520,7 @@ def waves(engine, mode, out, model):
         "--api",
         api,
         "--waves",
-        "ABCDEFG" if os.getenv("WAVE_MAX") == "8" else "ABCDEFGH",
+        "ABCDEFGH"[: {4: 6, 8: 7, 16: 8}[int(os.getenv("WAVE_MAX", "16"))]],
         *(
             ["--continuation", os.environ["WAVE_PROFILE"]]
             if os.getenv("WAVE_PROFILE", "short") != "short"
@@ -717,7 +753,7 @@ def main():
     parser.add_argument("engine", choices=profiles)
     parser.add_argument(
         "phase",
-        choices=["speed", "waves", "kld", "all", "needle", "agents", *TRIALS],
+        choices=["speed", "tasks", "waves", "kld", "all", "needle", "agents", *TRIALS],
         default="all",
         nargs="?",
     )
@@ -746,7 +782,41 @@ def main():
     parser.add_argument(
         "--short", action="store_true", help="screen speed once on 4K prose and code"
     )
+    parser.add_argument("--nemo", choices=NEMO_PROFILES, help="NemoChonk Nano profile")
     args = parser.parse_args()
+    os.environ.pop("NEMO_PROFILE", None)
+    if args.phase == "tasks" and not args.nemo:
+        parser.error("tasks requires --nemo")
+    if args.nemo:
+        engine, quant, revision = NEMO_PROFILES[args.nemo]
+        if args.engine != engine or args.attached or args.compare_speed:
+            parser.error(f"{args.nemo} requires a managed {engine} launch")
+        if args.phase not in ("speed", "waves", "tasks"):
+            parser.error(
+                "NemoChonk supports speed, waves and tasks only. No Nano KLD reference yet."
+            )
+        if os.getenv("WAVE_PROFILE", "short") != "short":
+            parser.error("NemoChonk uses short chat waves")
+        os.environ.update(
+            NEMO_PROFILE=args.nemo,
+            MODE="mtp",
+            QUANT=quant,
+            VERSION="2.1.1" if engine == "fastasfuck" else "0.3.0",
+            SLOTS="4",
+            WAVE_MAX="4",
+        )
+        if engine == "loom":
+            os.environ.update(
+                PRESET="chat-1m",
+                LOOM_MODEL=str(
+                    Path(os.getenv("MODELS", Path.home() / "models"))
+                    / "nemochonk"
+                    / args.nemo
+                ),
+            )
+        else:
+            os.environ["FAF_CONFIG"] = "scripts/nemochonk/faf.conf"
+        print(NEMO, args.nemo, quant, revision, flush=True)
     if args.short and (args.phase != "speed" or args.compare_speed):
         parser.error("--short requires the speed phase")
     repeats = 1 if args.attached or args.short else SPEED_REPEATS
@@ -834,7 +904,11 @@ def main():
     if mode not in modes:
         parser.error("unsupported MODE")
     phases = ["speed", "waves", "kld"] if args.phase == "all" else [args.phase]
-    if "waves" in phases and os.getenv("WAVE_MAX", "16") not in {"8", "16"}:
+    if (
+        "waves" in phases
+        and not args.nemo
+        and os.getenv("WAVE_MAX", "16") not in {"8", "16"}
+    ):
         parser.error("WAVE_MAX must be 8 or 16")
     workload = os.getenv("WAVE_PROFILE", "short")
     if (
@@ -943,12 +1017,24 @@ def main():
         dest = (
             ROOT
             / "results"
-            / ("simulation" if os.getenv("TEST_RUN") else engine)
+            / (
+                "simulation"
+                if os.getenv("TEST_RUN")
+                else Path("nemochonk", args.nemo)
+                if args.nemo
+                else engine
+            )
             / datetime.datetime.now(datetime.UTC).strftime("%Y%m%dT%H%M%S.%fZ")
         )
         dest.mkdir(parents=True)
         print(dest, flush=True)
         meta = {
+            "model": NEMO if args.nemo else QWEN,
+            **(
+                {"profile": args.nemo, "revision": revision, "reasoning_effort": "low"}
+                if args.nemo
+                else {}
+            ),
             "engine": engine,
             "version": os.getenv("VERSION", profiles[engine]),
             "mode": mode,
@@ -1057,7 +1143,11 @@ def main():
                             students = offline(engine, mode, out)
                         else:
                             with endpoint(engine, phase, out, args.attached) as model:
-                                if phase in TRIALS:
+                                if phase == "tasks":
+                                    from nano import tasks
+
+                                    tasks(BASE, model, out, extra(engine, mode))
+                                elif phase in TRIALS:
                                     run(
                                         PY,
                                         "scripts/common/trials.py",

@@ -1,5 +1,7 @@
 # Strix benchmarks
 
+Qwen4-35B-A3B remains the default in `results/<engine>/<UTC timestamp>/`. The [NemoChonk Nano 95B A7B Preview screen](scripts/nemochonk/README.md) compares Loom Safetensors Q8 + MXFP4, FAF near-native and Loom UD-Q4_K_XL in `results/nemochonk/<profile>/<UTC timestamp>/`. Each model has its own dashboard tab. The historical reports below cover Qwen4.
+
 The [December 21 HT4 refresh](results/reference/20261221T104400Z/report.md) compares Halogen 0.23.11 AR, MTP and mixed drafting on the same HT4 target. MTP reached 134.7 tokens/s for single requests and 255.1 end-to-end tokens/s at 16 clients. All modes share the validated target-only KLD v2 measurement.
 
 The [December 21 four-agent and KLD v2 comparison](results/reference/20261221T081322Z/report.md) measures Halogen 0.23.11 HT4 mixed at 64.1 seconds and libosmos 0.34.3 FP8 at 108.3 seconds. Both reused a prefix on every follow-up. Halogen generated 6.3% fewer tokens. libosmos tracked BF16 more closely across all 10,240 positions.

@@ -3,6 +3,7 @@
 import argparse
 import hashlib
 import json
+import os
 import threading
 import time
 import urllib.error
@@ -36,7 +37,8 @@ def main():
     parser.add_argument("--input-ids", action="store_true")
     args = parser.parse_args()
     fixtures = json.loads((HERE / "prompts.json").read_text())
-    counts = json.loads((HERE / "token-counts.json").read_text())
+    nano = bool(os.getenv("NEMO_PROFILE"))
+    counts = {} if nano else json.loads((HERE / "token-counts.json").read_text())
     limit = 512
     if args.continuation:
         from long_waves import SIZES, prompts
@@ -94,8 +96,12 @@ def main():
             ck = (
                 key if key in counts else f"A{lane % 4}"
             )  # G lanes 4-7 count as their fixture's
-            expected = input_tokens if args.continuation else counts[ck]
-            if expected + limit > (36864 if args.continuation else 5000):
+            expected = (
+                None if nano else (input_tokens if args.continuation else counts[ck])
+            )
+            if expected is not None and expected + limit > (
+                36864 if args.continuation else 5000
+            ):
                 raise ValueError(f"{key} exceeds context capacity")
             req = urllib.request.Request(
                 args.base.rstrip("/") + route,
@@ -162,6 +168,7 @@ def main():
                     )
                 if (
                     not pieces
+                    or (nano and (row["input"] or 0) <= 0)
                     or not (0 < (row["output"] or 0) <= limit)
                     or (
                         not args.continuation

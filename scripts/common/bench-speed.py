@@ -1,6 +1,7 @@
 """One warmed speed suite. All rates use client-observed streaming timestamps."""
 
 import argparse
+import hashlib
 import json
 import os
 import time
@@ -25,7 +26,7 @@ def request(args, prompt, limit):
     if args.engine in ("loom", "fastasfuck", "strix-qwen4", "brane", "libosmos"):
         route = "/v1/chat/completions"
         body.update(messages=[{"role": "user", "content": prompt}], top_p=1)
-        if args.engine != "libosmos":
+        if args.engine != "libosmos" and not os.getenv("NEMO_PROFILE"):
             body["top_k"] = 1
         else:
             body.update(args.extra_json)
@@ -141,7 +142,17 @@ def main():
     for name in ("warmup", *cases):
         warm = name == "warmup"
         prompt = WARMUP if warm else Path("data/speed", name + ".txt").read_text()
-        row = {"case": name, "repeat": args.repeat or 1, "limit": 16 if warm else 128}
+        row = {
+            "model": args.model,
+            "case": name,
+            "repeat": args.repeat or 1,
+            "limit": 16 if warm else 128,
+        }
+        if os.getenv("NEMO_PROFILE") and not warm:
+            from nano import message
+
+            prompt = message(prompt)
+            row["prompt_sha256"] = hashlib.sha256(prompt.encode()).hexdigest()
         path = warmup if warm else measured
         with path.open("a") as log:
             try:

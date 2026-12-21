@@ -91,7 +91,8 @@ def check_smu_limits():
 
 def check_clients(root):
     # Exercise every HTTP adapter without invoking an engine launcher.
-    from benchmark import VERSIONS, extra, rows
+    from benchmark import NEMO, NEMO_PROFILES, VERSIONS, extra, rows
+    from unittest.mock import patch
 
     with (
         ThreadingHTTPServer(("127.0.0.1", 0), Handler) as server,
@@ -144,6 +145,40 @@ def check_clients(root):
                         assert req["spec"] == 7 and "cache_persist" not in req
                     if engine == "libosmos":
                         assert req["chat_template_kwargs"]["enable_thinking"] is False
+            for profile, (engine, _, _) in NEMO_PROFILES.items():
+                with patch.dict(os.environ, NEMO_PROFILE=profile):
+                    server.requests = []
+                    dest = Path(work) / profile
+                    dest.mkdir()
+                    subprocess.run(
+                        [
+                            sys.executable,
+                            "scripts/common/bench-speed.py",
+                            dest,
+                            "--engine",
+                            engine,
+                            "--model",
+                            NEMO,
+                            "--repeat",
+                            "1",
+                            "--short",
+                            "--base",
+                            f"http://127.0.0.1:{server.server_port}",
+                            "--extra-json",
+                            json.dumps(extra(engine, "mtp")),
+                        ],
+                        cwd=root,
+                        check=True,
+                    )
+                    assert len(server.requests) == 3
+                    for path, req in server.requests:
+                        assert path == "/v1/chat/completions"
+                        assert req["model"] == NEMO and req["reasoning_effort"] == "low"
+                        assert "<|im_" not in req["messages"][0]["content"]
+                    assert all(
+                        r["model"] == NEMO and r["prompt_sha256"]
+                        for r in rows(dest / "speed.jsonl")
+                    )
         finally:
             server.shutdown()
             thread.join()

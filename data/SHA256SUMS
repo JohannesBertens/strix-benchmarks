@@ -24,3 +24,4 @@ a23bc905a1ecd43ea0d5f71bb9bd074052a4261b35f1b0c1815212cf276200fe  data/quality-v
 b978fbf5a081d2e5b3f3dc3abec1391a8665960e8856cd0864b08d395d3ddc0c  data/bf16-v2/manifest.json
 9f23e1586c174b9acbefafb45917c83b8212c2ab06766dbacf51dd5f97ed571b  data/bf16-v2/teacher.jsonl.gz
 dc0a045110f32785a280c62f4462a70559f8bd9ed7e7a33a85b1060b06f1f68f  data/long/code.ids
+e1ad6783a5533aa14f5cfd1970720ede10c87b43f3f2fe41cd27d24ca84cb77c  data/nemochonk/tasks.json

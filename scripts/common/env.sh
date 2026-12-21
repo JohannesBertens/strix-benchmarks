@@ -16,6 +16,7 @@ ctx=262144
 slots=1
 case "$phase" in
   speed|kld) ;;
+  tasks) [[ $launcher == */nemochonk/start.sh ]] || exit 2 ;;
   needle) case "$launcher" in
       */gufo/*|*/halogen/*|*/loom/*|*/paoai/*|*/libosmos/*|*/libstrix/*|*/fastasfuck/*) ctx=1048576 ;;
       */mbufo/*) ctx=262144 ;;
