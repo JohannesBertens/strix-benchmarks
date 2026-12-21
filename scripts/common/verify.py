@@ -7,6 +7,7 @@ import shlex
 import subprocess
 import sys
 from pathlib import Path
+from tempfile import TemporaryDirectory
 
 from benchmark import ROOT, V2_ENGINES, VERSIONS, rows
 from long_waves import hashes, prompts
@@ -49,6 +50,51 @@ env = {
     for k, v in os.environ.items()
     if k not in ("KLD_VERSION", "KV", "VERSION", "QUANT", "MODE", "WAVE_MAX", "WAVE_PROFILE")
 }
+with TemporaryDirectory() as work:
+    for profile in ("loom-q8", "loom-q4"):
+        source = Path(work) / profile
+        source.mkdir()
+        for asset in ("program", "parameter", "tokenizer.json"):
+            (source / asset).touch()
+        card = {
+            "presets": {
+                "chat-1m": {
+                    "execution": {
+                        "rows": 4,
+                        "prefix_cache_capacity": 16,
+                        "session_cache_capacity": 2,
+                    }
+                }
+            }
+        }
+        original = json.dumps(card)
+        (source / "model.json").write_text(original)
+        target = source / "run-1/package"
+        subprocess.run(
+            [sys.executable, "scripts/nemochonk/prepare.py", source, target], check=True
+        )
+        card["presets"]["chat-1m"]["execution"].update(
+            prefix_cache_capacity=0, session_cache_capacity=0
+        )
+        if (
+            json.loads((target / "model.json").read_text()) != card
+            or (source / "model.json").read_text() != original
+        ):
+            sys.exit(f"{profile}: incorrect temporary Loom card")
+        plan = subprocess.check_output(
+            ["scripts/loom/benchmark.sh", "speed", "--nemo", profile, "--plan"],
+            env=env,
+            text=True,
+        )
+        if "/package/model.json" not in plan or "3 independent launches" not in plan:
+            sys.exit(f"{profile}: expected fresh Loom speed packages")
+for phase in ("speed", "waves", "tasks"):
+    plan = subprocess.check_output(
+        ["scripts/fastasfuck/benchmark.sh", phase, "--nemo", "faf", "--plan"],
+        env=env, text=True,
+    )
+    if ("--chunk 8191" in plan) != (phase == "speed"):
+        sys.exit(f"unexpected FAF Nano chunk setting for {phase}")
 for engine in VERSIONS:
     plan = subprocess.check_output(
         [f"scripts/{engine}/benchmark.sh", "--plan"], env=env, text=True

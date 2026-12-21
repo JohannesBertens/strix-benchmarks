@@ -1,6 +1,6 @@
 # NemoChonk Nano Preview
 
-Use the daily screen first. The three targets use MTP, greedy chat and low reasoning effort. These are separate from the Qwen4 rankings. The Loom packages use the same chat-1m preset with four rows. FAF uses its Mistral 5 template and four slots with disk prompt caching disabled. FAF uses an explicit 1,024-token thinking budget so its automatic answer reservation cannot consume the 16-token warm-up. The outer generation limits remain 16 for warm-up, 128 for speed, 512 for waves and 1,024 for tasks. Serving is local on port 18088. Check GPU users, free unified memory and the port before each launch.
+The published speed table uses the full six-prompt suite. The three targets use MTP, greedy chat and low reasoning effort. These are separate from the Qwen4 rankings. The Loom packages use the same chat-1m preset with four rows. FAF uses its Mistral 5 template and four slots with disk prompt caching disabled. FAF uses an explicit 1,024-token thinking budget so its automatic answer reservation cannot consume the 16-token warm-up. The outer generation limits remain 16 for warm-up, 128 for speed, 512 for waves and 1,024 for tasks. Serving is local on port 18088. Check GPU users, free unified memory and the port before each launch.
 
 ## Prepare
 
@@ -24,17 +24,21 @@ loom-fetch "huggingface:loom-fun/$name-loom:chat-1m@10f5c6f8388c971c16585e8dea07
 for profile in loom-q8 faf loom-q4; do
   engine=loom
   if [[ $profile == faf ]]; then engine=fastasfuck; fi
-  scripts/$engine/benchmark.sh speed --short --nemo "$profile"
-  scripts/$engine/benchmark.sh waves --nemo "$profile"
-  scripts/$engine/benchmark.sh tasks --nemo "$profile"
+  scripts/$engine/benchmark.sh speed --nemo "$profile"
 done
 ```
 
-Append `--plan` to preview a launch. Omit `--short` for three launches on all six speed fixtures. Preserve failures and retry individual phases. Each run goes to `results/nemochonk/<profile>/<UTC timestamp>/`. The client checks the advertised ID and sends it in each request. The profile and pinned package revision distinguish the two Loom conversions even though both advertise the same upstream model.
+Run from the repository root with `set -e`. Append `--plan` to preview launches. Use `--short` only for a one-launch 4K screen. Run `waves` and `tasks` separately with the same profile when those measurements need refreshing.
 
-- Speed uses the original user text with Qwen chat markers removed. Fixture names describe Qwen sizes. Use the actual prompt counts, prompt hashes and client streaming timings in speed.jsonl. Unreported cache use stays unknown.
+Each full speed phase launches three fresh servers. Each launch warms up once, then runs the prose and code fixtures at 4K, 32K and 128K in that order. For both Loom profiles, `start.sh` builds a disposable `speed/run-N/package/model.json` with `prefix_cache_capacity=0` and `session_cache_capacity=0` on the chat-1m preset. It links the tokenizer, programs and parameters without editing the installed package. The copies stay local. FAF 2.1.1 keeps a GPU prefix index even with disk caching off. Its [prefill loop](https://github.com/Cheblan/faf/blob/2.1.1/serve/engine.cpp#L1497-L1498) publishes page-aligned chunks. The speed launcher uses `--chunk 8191` to avoid those boundaries on these six prompts. The default 8,192-token chunks reused 16,384 prose tokens and 24,576 code tokens on the two longest requests. The waves and tasks phases keep their original settings. Check setup with `.venv/bin/python scripts/common/verify.py`.
+
+All 18 timed requests must report zero cached tokens and exactly 128 generated tokens. The exporter checks prompt hashes, input counts, launch order and ranges against the raw responses. For each metric the dashboard shows the median of three launches per prompt, then the median of the six prompt medians.
+
+Preserve failures and retry individual phases. Each run goes to `results/nemochonk/<profile>/<UTC timestamp>/`. The client checks the advertised ID and sends it in each request. The profile and pinned package revision distinguish the two Loom conversions even though both advertise the same upstream model.
+
+- Speed uses the original user text with Qwen chat markers removed. Fixture names describe Qwen sizes. Use the actual prompt counts, prompt hashes and client streaming timings in speed.jsonl. A missing cache count disqualifies a Nano speed run.
 - Waves use the four original message bodies with lane prefixes and 512-token caps. Inspect min_peak_overlap and cache reporting in scores.jsonl. No Qwen tokenizer or token counts apply.
 - Tasks use the twelve frozen questions in data/nemochonk/tasks.json. Only a stopped answer matching after outer whitespace removal passes. This tests instruction following and basic correctness. A tie is inconclusive.
 - KLD coverage is zero. A valid comparison needs a fresh teacher with the original BF16 body and MXFP4 experts, matched Tekken IDs, vocabulary, positions and student logits for each pack. [FAF's held-out study](https://github.com/Cheblan/faf/blob/2.1.1/docs/WEIGHTS_MISTRAL5_NANO.md) compares its own two packs. Its figures cannot measure the Loom Q4 penalty.
 
-For the dashboard, pass explicit completed short speed, waves and tasks directories to `.venv/bin/python scripts/nemochonk/export.py --output ../jreb-web-apps/apps/strix-halo-status/src/nemochonk.json RUN_DIR ...`. The export excludes host paths, logs and response text. Run the site tests and build before publishing.
+For the dashboard, pass explicit completed full speed, waves and tasks directories to `.venv/bin/python scripts/nemochonk/export.py --output ../jreb-web-apps/apps/strix-halo-status/src/nemochonk.json RUN_DIR ...`. The export excludes host paths, logs and response text. Run the site tests and build before publishing.

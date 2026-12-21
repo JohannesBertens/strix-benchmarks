@@ -21,7 +21,7 @@ def require(ok, path):
         raise ValueError(f"Incomplete or inconsistent evidence in {path}")
 
 
-def speed(path, engine):
+def speed(path, engine, *, input_counts=None):
     raw = rows(path / "speed.jsonl")
     cases = load(path / "summary.json")
     require(
@@ -29,7 +29,9 @@ def speed(path, engine):
         path,
     )
     overhead = {"fastasfuck": 29, "libosmos": 40}.get(engine, 0)
-    for i, (name, n) in enumerate(zip(CASES, TOKENS, strict=True)):
+    if input_counts is None:
+        input_counts = [n + overhead for n in TOKENS]
+    for i, (name, n) in enumerate(zip(CASES, input_counts, strict=True)):
         samples = raw[i::6]
         item = cases[i]
         require(
@@ -40,7 +42,7 @@ def speed(path, engine):
             require(
                 r["case"] == name
                 and r["repeat"] == rep
-                and r["input_tokens"] == n + overhead
+                and r["input_tokens"] == n
                 and r["output_tokens"] == 128
                 and cached_tokens(r) in (None, 0),
                 path,
@@ -49,7 +51,7 @@ def speed(path, engine):
             lo, mid, hi = sorted(r[metric] for r in samples)
             require(item[metric] == mid and item[metric + "_range"] == [lo, hi], path)
         require(item["text_match"] == (len({r["text"] for r in samples}) == 1), path)
-        item["input_tokens"] = n + overhead
+        item["input_tokens"] = n
     return {
         "cases": cases,
         "decode": median(c["decode_tps"] for c in cases),

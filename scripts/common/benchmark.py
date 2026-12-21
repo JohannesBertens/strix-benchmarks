@@ -292,6 +292,12 @@ def speed(engine, mode, out, attached, repeats, short):
         ):
             raise RuntimeError(f"missing or mismatched speed requests: {path}")
         for r in results:
+            if os.getenv("NEMO_PROFILE") and (
+                r["output_tokens"] != 128 or cached_tokens(r) != 0
+            ):
+                raise RuntimeError(
+                    f"{r['case']}: expected 128 output tokens and zero reported cache reuse"
+                )
             if short and r["output_tokens"] != 128:
                 raise RuntimeError(f"{r['case']}: incomplete screening decode")
             count = cached_tokens(r)
@@ -1077,6 +1083,12 @@ def main():
                 "repeats": repeats,
                 **({"short": True} if args.short else {}),
                 "warmup_requests_per_suite": 1,
+                **({"chunk": 8191} if args.nemo == "faf" else {}),
+                **(
+                    {"prefix_cache_capacity": 0, "session_cache_capacity": 0}
+                    if args.nemo and engine == "loom"
+                    else {}
+                ),
             }
             if "speed" in phases
             else None,

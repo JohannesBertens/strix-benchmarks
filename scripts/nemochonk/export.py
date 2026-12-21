@@ -5,10 +5,15 @@ import hashlib
 import json
 import sys
 from pathlib import Path
+from statistics import median
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "common"))
-from benchmark import NEMO, NEMO_PROFILES, ROOT, rows
+from benchmark import NEMO, NEMO_PROFILES, ROOT, cached_tokens, rows
+from matrix import CASES, speed
 from nano import message
+
+# Tekken counts for the unwrapped fixture texts, plus the low-effort chat template.
+INPUT_COUNTS = [n + 15 for n in (3363, 4233, 28697, 36150, 115830, 146007)]
 
 
 def export(paths):
@@ -40,28 +45,39 @@ def export(paths):
         folder = path / phase
         if phase == "speed":
             samples = rows(folder / "speed.jsonl")
-            if not meta["speed_protocol"].get("short") or [
-                r["case"] for r in samples
-            ] != ["prose_4k", "code_4k"]:
-                raise ValueError("expected short screen")
-            entry["speed"] = []
-            for r in samples:
-                prompt = message(
-                    (ROOT / "data/speed" / (r["case"] + ".txt")).read_text()
-                )
-                if (
-                    r["prompt_sha256"] != hashlib.sha256(prompt.encode()).hexdigest()
-                    or r["model"] != NEMO
-                    or r["output_tokens"] != 128
-                    or r.get("cached")
-                ):
-                    raise ValueError("invalid speed request")
-                entry["speed"].append(
+            short = meta["speed_protocol"].get("short", False)
+            names = CASES[:2] if short else CASES
+            repeats = 1 if short else 3
+            if (
+                meta["speed_protocol"]["repeats"] != repeats
+                or [r["case"] for r in samples] != names * repeats
+            ):
+                raise ValueError(f"incomplete speed suite in {path}")
+            for i, name in enumerate(names):
+                prompt = message((ROOT / "data/speed" / (name + ".txt")).read_text())
+                digest = hashlib.sha256(prompt.encode()).hexdigest()
+                for r in samples[i :: len(names)]:
+                    if (
+                        r["prompt_sha256"] != digest
+                        or r["model"] != NEMO
+                        or r["output_tokens"] != 128
+                        or cached_tokens(r) != 0
+                    ):
+                        raise ValueError(f"invalid speed request in {path}: {name}")
+            if short:
+                entry["speed"] = [
                     {
                         k: r[k]
                         for k in ("input_tokens", "prefill_tps", "decode_tps", "ttft")
                     }
-                )
+                    for r in samples
+                ]
+            else:
+                rates = speed(folder, engine, input_counts=INPUT_COUNTS)
+                entry["speed"] = rates.pop("cases")
+                for i, case in enumerate(entry["speed"]):
+                    case["ttft"] = median(r["ttft"] for r in samples[i :: len(CASES)])
+                entry["overall"] = rates
         elif phase == "tasks":
             score = json.loads((folder / "summary.json").read_text())
             answers = rows(folder / "answers.jsonl")
