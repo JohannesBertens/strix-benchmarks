@@ -1,0 +1,12 @@
+{
+  "object": "list",
+  "data": [
+    {
+      "id": "mistralai/NemoChonk-Nano-95B-A7B-Preview",
+      "object": "model",
+      "created": 1797871356,
+      "owned_by": "faf",
+      "context_length": 1048576
+    }
+  ]
+}

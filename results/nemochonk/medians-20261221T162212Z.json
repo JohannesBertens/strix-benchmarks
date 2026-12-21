@@ -1,0 +1,449 @@
+[
+  {
+    "profile": "loom-q8",
+    "quant": "Safetensors Q8_0 + MXFP4",
+    "version": "0.3.0",
+    "runs": {
+      "speed": "20261221T162212.165714Z",
+      "waves": "20261221T155317.555451Z",
+      "tasks": "20261221T155524.041006Z"
+    },
+    "speed": [
+      {
+        "case": "prose_4k",
+        "timing": "client",
+        "runs": 3,
+        "cached": 0,
+        "text_match": true,
+        "prefill_tps": 2627.5331718334464,
+        "prefill_tps_range": [
+          2608.1677403869994,
+          2720.4409655087775
+        ],
+        "decode_tps": 65.56855212537623,
+        "decode_tps_range": [
+          60.16102420267168,
+          65.85026926984538
+        ],
+        "input_tokens": 3378,
+        "ttft": 1.285616499997559
+      },
+      {
+        "case": "code_4k",
+        "timing": "client",
+        "runs": 3,
+        "cached": 0,
+        "text_match": true,
+        "prefill_tps": 2462.8642710027884,
+        "prefill_tps_range": [
+          2385.466952305574,
+          2575.627880112596
+        ],
+        "decode_tps": 73.52221338168921,
+        "decode_tps_range": [
+          71.46746295269907,
+          73.83458306617092
+        ],
+        "input_tokens": 4248,
+        "ttft": 1.7248209940007655
+      },
+      {
+        "case": "prose_32k",
+        "timing": "client",
+        "runs": 3,
+        "cached": 0,
+        "text_match": true,
+        "prefill_tps": 2834.2065927068184,
+        "prefill_tps_range": [
+          2816.0886401067132,
+          2841.1015348390115
+        ],
+        "decode_tps": 65.48692520888703,
+        "decode_tps_range": [
+          64.29626917290759,
+          65.63159010107856
+        ],
+        "input_tokens": 28712,
+        "ttft": 10.130524737993255
+      },
+      {
+        "case": "code_32k",
+        "timing": "client",
+        "runs": 3,
+        "cached": 0,
+        "text_match": true,
+        "prefill_tps": 2833.603233122578,
+        "prefill_tps_range": [
+          2812.0444607497307,
+          2834.7792773204983
+        ],
+        "decode_tps": 76.04608332107284,
+        "decode_tps_range": [
+          68.9583672153532,
+          76.10603995505907
+        ],
+        "input_tokens": 36165,
+        "ttft": 12.762901868991321
+      },
+      {
+        "case": "prose_128k",
+        "timing": "client",
+        "runs": 3,
+        "cached": 0,
+        "text_match": true,
+        "prefill_tps": 2596.383473959454,
+        "prefill_tps_range": [
+          2568.308688356118,
+          2621.8089602615332
+        ],
+        "decode_tps": 64.07383899046518,
+        "decode_tps_range": [
+          63.96009747317402,
+          64.43153652886818
+        ],
+        "input_tokens": 115845,
+        "ttft": 44.61783136500162
+      },
+      {
+        "case": "code_128k",
+        "timing": "client",
+        "runs": 3,
+        "cached": 0,
+        "text_match": true,
+        "prefill_tps": 2487.3160076325935,
+        "prefill_tps_range": [
+          2466.875150161004,
+          2513.745762177835
+        ],
+        "decode_tps": 71.6249878513243,
+        "decode_tps_range": [
+          67.59345022021786,
+          71.7178294011848
+        ],
+        "input_tokens": 146022,
+        "ttft": 58.7066538999934
+      }
+    ],
+    "overall": {
+      "decode": 68.59676998835027,
+      "prefill": 2611.95832289645,
+      "zero": 18
+    },
+    "waves": [
+      {
+        "concurrency": 2,
+        "end_to_end": 57.586943781391746,
+        "decode": 100.435662342408,
+        "median_ttft": 2.2282830179974553,
+        "min_peak_overlap": 2
+      },
+      {
+        "concurrency": 4,
+        "end_to_end": 105.15440591475114,
+        "decode": 115.00301926768107,
+        "median_ttft": 5.872351051999431,
+        "min_peak_overlap": 4
+      }
+    ],
+    "passed": 12,
+    "total": 12
+  },
+  {
+    "profile": "faf",
+    "quant": "near-native Q8_G64 + MXFP4",
+    "version": "2.1.1",
+    "runs": {
+      "speed": "20261221T163400.361405Z",
+      "waves": "20261221T155812.187805Z",
+      "tasks": "20261221T160054.371438Z"
+    },
+    "speed": [
+      {
+        "case": "prose_4k",
+        "timing": "client",
+        "runs": 3,
+        "cached": 0,
+        "text_match": true,
+        "prefill_tps": 1637.0383713499111,
+        "prefill_tps_range": [
+          1629.546736890218,
+          1641.3933195093127
+        ],
+        "decode_tps": 47.68100587723775,
+        "decode_tps_range": [
+          47.631024151665486,
+          47.75028330164572
+        ],
+        "input_tokens": 3378,
+        "ttft": 2.063482480996754
+      },
+      {
+        "case": "code_4k",
+        "timing": "client",
+        "runs": 3,
+        "cached": 0,
+        "text_match": true,
+        "prefill_tps": 1722.0288042924692,
+        "prefill_tps_range": [
+          1720.8247824814025,
+          1726.230133814034
+        ],
+        "decode_tps": 59.325713386788536,
+        "decode_tps_range": [
+          59.206000476633534,
+          59.37120371415425
+        ],
+        "input_tokens": 4248,
+        "ttft": 2.4668576910044067
+      },
+      {
+        "case": "prose_32k",
+        "timing": "client",
+        "runs": 3,
+        "cached": 0,
+        "text_match": true,
+        "prefill_tps": 1824.176256165797,
+        "prefill_tps_range": [
+          1791.2075718466763,
+          1832.7940882179564
+        ],
+        "decode_tps": 48.21549293592063,
+        "decode_tps_range": [
+          48.20499868175582,
+          48.231206812694985
+        ],
+        "input_tokens": 28712,
+        "ttft": 15.739707115993951
+      },
+      {
+        "case": "code_32k",
+        "timing": "client",
+        "runs": 3,
+        "cached": 0,
+        "text_match": true,
+        "prefill_tps": 1807.9332285835762,
+        "prefill_tps_range": [
+          1779.9988139715558,
+          1813.0214391152524
+        ],
+        "decode_tps": 49.40593898269615,
+        "decode_tps_range": [
+          49.399801994082594,
+          49.46280080053097
+        ],
+        "input_tokens": 36165,
+        "ttft": 20.003504238004098
+      },
+      {
+        "case": "prose_128k",
+        "timing": "client",
+        "runs": 3,
+        "cached": 0,
+        "text_match": true,
+        "prefill_tps": 1709.964464968511,
+        "prefill_tps_range": [
+          1676.2733878367264,
+          1718.3181586415024
+        ],
+        "decode_tps": 48.01424770687849,
+        "decode_tps_range": [
+          47.98738052495237,
+          48.03484185686829
+        ],
+        "input_tokens": 115845,
+        "ttft": 67.74702186699142
+      },
+      {
+        "case": "code_128k",
+        "timing": "client",
+        "runs": 3,
+        "cached": 0,
+        "text_match": true,
+        "prefill_tps": 1657.1790614934537,
+        "prefill_tps_range": [
+          1630.0034449735565,
+          1661.7396855611728
+        ],
+        "decode_tps": 52.099502233446174,
+        "decode_tps_range": [
+          52.09262166712094,
+          52.1239538701894
+        ],
+        "input_tokens": 146022,
+        "ttft": 88.11479905400483
+      }
+    ],
+    "overall": {
+      "decode": 48.81071595930839,
+      "prefill": 1715.99663463049,
+      "zero": 18
+    },
+    "waves": [
+      {
+        "concurrency": 2,
+        "end_to_end": 59.56280643820893,
+        "decode": 66.10462955137876,
+        "median_ttft": 3.441018865996739,
+        "min_peak_overlap": 2
+      },
+      {
+        "concurrency": 4,
+        "end_to_end": 71.08950992915423,
+        "decode": 78.19979045599362,
+        "median_ttft": 9.808762445994944,
+        "min_peak_overlap": 4
+      }
+    ],
+    "passed": 12,
+    "total": 12
+  },
+  {
+    "profile": "loom-q4",
+    "quant": "UD-Q4_K_XL",
+    "version": "0.3.0",
+    "runs": {
+      "speed": "20261221T164616.885728Z",
+      "waves": "20261221T160231.336093Z",
+      "tasks": "20261221T160429.123995Z"
+    },
+    "speed": [
+      {
+        "case": "prose_4k",
+        "timing": "client",
+        "runs": 3,
+        "cached": 0,
+        "text_match": true,
+        "prefill_tps": 2857.1098322842504,
+        "prefill_tps_range": [
+          2855.5146172506343,
+          2889.6611207381457
+        ],
+        "decode_tps": 69.09726074686019,
+        "decode_tps_range": [
+          68.5802597095131,
+          69.48036387039207
+        ],
+        "input_tokens": 3378,
+        "ttft": 1.182313666009577
+      },
+      {
+        "case": "code_4k",
+        "timing": "client",
+        "runs": 3,
+        "cached": 0,
+        "text_match": true,
+        "prefill_tps": 2843.4825303149887,
+        "prefill_tps_range": [
+          2784.88332578763,
+          2918.3383955058853
+        ],
+        "decode_tps": 75.81622709854041,
+        "decode_tps_range": [
+          68.18017953909602,
+          75.83929286706068
+        ],
+        "input_tokens": 4248,
+        "ttft": 1.4939427109929966
+      },
+      {
+        "case": "prose_32k",
+        "timing": "client",
+        "runs": 3,
+        "cached": 0,
+        "text_match": true,
+        "prefill_tps": 2895.048929022806,
+        "prefill_tps_range": [
+          2891.5607378521786,
+          2912.0922286702694
+        ],
+        "decode_tps": 65.63130852035245,
+        "decode_tps_range": [
+          65.08650006900407,
+          65.90925067069705
+        ],
+        "input_tokens": 28712,
+        "ttft": 9.917621672007954
+      },
+      {
+        "case": "code_32k",
+        "timing": "client",
+        "runs": 3,
+        "cached": 0,
+        "text_match": true,
+        "prefill_tps": 2940.4840830902886,
+        "prefill_tps_range": [
+          2940.134749814199,
+          2940.895225851431
+        ],
+        "decode_tps": 77.87648017985924,
+        "decode_tps_range": [
+          76.96801622136833,
+          77.88639290839834
+        ],
+        "input_tokens": 36165,
+        "ttft": 12.298995328004821
+      },
+      {
+        "case": "prose_128k",
+        "timing": "client",
+        "runs": 3,
+        "cached": 0,
+        "text_match": true,
+        "prefill_tps": 2706.5656282752193,
+        "prefill_tps_range": [
+          2701.512980467092,
+          2796.976653225176
+        ],
+        "decode_tps": 60.849356164701824,
+        "decode_tps_range": [
+          60.54987944867133,
+          60.971583079021514
+        ],
+        "input_tokens": 115845,
+        "ttft": 42.80147460300941
+      },
+      {
+        "case": "code_128k",
+        "timing": "client",
+        "runs": 3,
+        "cached": 0,
+        "text_match": true,
+        "prefill_tps": 2658.4413622137336,
+        "prefill_tps_range": [
+          2658.0302995581665,
+          2673.1894591088294
+        ],
+        "decode_tps": 71.15560244994529,
+        "decode_tps_range": [
+          70.62612372624811,
+          71.18435907167971
+        ],
+        "input_tokens": 146022,
+        "ttft": 54.92767381500744
+      }
+    ],
+    "overall": {
+      "decode": 70.12643159840275,
+      "prefill": 2850.2961812996195,
+      "zero": 18
+    },
+    "waves": [
+      {
+        "concurrency": 2,
+        "end_to_end": 59.17358095729898,
+        "decode": 106.40147307887223,
+        "median_ttft": 1.8752285780064994,
+        "min_peak_overlap": 2
+      },
+      {
+        "concurrency": 4,
+        "end_to_end": 111.30984835649596,
+        "decode": 125.52073685493801,
+        "median_ttft": 3.855864963501517,
+        "min_peak_overlap": 4
+      }
+    ],
+    "passed": 12,
+    "total": 12
+  }
+]
