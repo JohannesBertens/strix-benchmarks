@@ -1,0 +1,128 @@
+[
+  {
+    "profile": "loom-q8",
+    "quant": "Safetensors Q8_0 + MXFP4",
+    "version": "0.3.0",
+    "runs": {
+      "speed": "20261221T155220.491361Z",
+      "waves": "20261221T155317.555451Z",
+      "tasks": "20261221T155524.041006Z"
+    },
+    "speed": [
+      {
+        "input_tokens": 3378,
+        "prefill_tps": 1848.560562383429,
+        "decode_tps": 65.3868429196838,
+        "ttft": 1.8273677740071435
+      },
+      {
+        "input_tokens": 4248,
+        "prefill_tps": 2576.4483302618555,
+        "decode_tps": 72.94053137635878,
+        "ttft": 1.6487813670100877
+      }
+    ],
+    "waves": [
+      {
+        "concurrency": 2,
+        "end_to_end": 57.586943781391746,
+        "decode": 100.435662342408,
+        "median_ttft": 2.2282830179974553,
+        "min_peak_overlap": 2
+      },
+      {
+        "concurrency": 4,
+        "end_to_end": 105.15440591475114,
+        "decode": 115.00301926768107,
+        "median_ttft": 5.872351051999431,
+        "min_peak_overlap": 4
+      }
+    ],
+    "passed": 12,
+    "total": 12
+  },
+  {
+    "profile": "faf",
+    "quant": "near-native Q8_G64 + MXFP4",
+    "version": "2.1.1",
+    "runs": {
+      "speed": "20261221T155726.649057Z",
+      "waves": "20261221T155812.187805Z",
+      "tasks": "20261221T160054.371438Z"
+    },
+    "speed": [
+      {
+        "input_tokens": 3378,
+        "prefill_tps": 1637.8496070913977,
+        "decode_tps": 47.70666596433711,
+        "ttft": 2.062460426997859
+      },
+      {
+        "input_tokens": 4248,
+        "prefill_tps": 1713.0451951228374,
+        "decode_tps": 59.362712016319605,
+        "ttft": 2.4797944689926226
+      }
+    ],
+    "waves": [
+      {
+        "concurrency": 2,
+        "end_to_end": 59.56280643820893,
+        "decode": 66.10462955137876,
+        "median_ttft": 3.441018865996739,
+        "min_peak_overlap": 2
+      },
+      {
+        "concurrency": 4,
+        "end_to_end": 71.08950992915423,
+        "decode": 78.19979045599362,
+        "median_ttft": 9.808762445994944,
+        "min_peak_overlap": 4
+      }
+    ],
+    "passed": 12,
+    "total": 12
+  },
+  {
+    "profile": "loom-q4",
+    "quant": "UD-Q4_K_XL",
+    "version": "0.3.0",
+    "runs": {
+      "speed": "20261221T160148.304002Z",
+      "waves": "20261221T160231.336093Z",
+      "tasks": "20261221T160429.123995Z"
+    },
+    "speed": [
+      {
+        "input_tokens": 3378,
+        "prefill_tps": 2486.763024109385,
+        "decode_tps": 69.07112528526307,
+        "ttft": 1.3583924029953778
+      },
+      {
+        "input_tokens": 4248,
+        "prefill_tps": 2648.8815273786,
+        "decode_tps": 74.93935180354141,
+        "ttft": 1.6036957319884095
+      }
+    ],
+    "waves": [
+      {
+        "concurrency": 2,
+        "end_to_end": 59.17358095729898,
+        "decode": 106.40147307887223,
+        "median_ttft": 1.8752285780064994,
+        "min_peak_overlap": 2
+      },
+      {
+        "concurrency": 4,
+        "end_to_end": 111.30984835649596,
+        "decode": 125.52073685493801,
+        "median_ttft": 3.855864963501517,
+        "min_peak_overlap": 4
+      }
+    ],
+    "passed": 12,
+    "total": 12
+  }
+]

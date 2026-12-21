@@ -1,0 +1,2 @@
+{"engine": "fastasfuck", "mode": "mtp", "concurrency": 2, "output": 4096, "cached_tokens": 0, "cached_requests": 0, "cache_unreported": 0, "decode": 66.10462955137876, "end_to_end": 59.56280643820893, "median_ttft": 3.441018865996739, "min_peak_overlap": 2, "largest_wave_tokens": 6605}
+{"engine": "fastasfuck", "mode": "mtp", "concurrency": 4, "output": 4096, "cached_tokens": 0, "cached_requests": 0, "cache_unreported": 0, "decode": 78.19979045599362, "end_to_end": 71.08950992915423, "median_ttft": 9.808762445994944, "min_peak_overlap": 4, "largest_wave_tokens": 13198}

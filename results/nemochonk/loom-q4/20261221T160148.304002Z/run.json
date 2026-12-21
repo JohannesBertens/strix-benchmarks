@@ -1,0 +1,73 @@
+{
+  "model": "mistralai/NemoChonk-Nano-95B-A7B-Preview",
+  "profile": "loom-q4",
+  "revision": "10f5c6f8388c971c16585e8dea07d9e18f30bb04",
+  "reasoning_effort": "low",
+  "engine": "loom",
+  "version": "0.3.0",
+  "mode": "mtp",
+  "attached": false,
+  "options": {
+    "QUANT": "UD-Q4_K_XL",
+    "SLOTS": "4",
+    "WAVE_MAX": "4",
+    "PRESET": "chat-1m",
+    "LOOM_MODEL": "$HOME/models/nemochonk/loom-q4",
+    "MODELS": "$HOME/models"
+  },
+  "phases": {
+    "speed": "complete"
+  },
+  "multi_needle": null,
+  "kld_version": null,
+  "speed_protocol": {
+    "timing": "client",
+    "repeats": 1,
+    "short": true,
+    "warmup_requests_per_suite": 1
+  },
+  "telemetry": {
+    "start": {
+      "profile": null,
+      "governor": "powersave",
+      "energy_preference": "balance_performance",
+      "power_limits_w": null,
+      "ryzen_smu_pm_table": null,
+      "core_temp_limit_c": null
+    },
+    "interval_s": 1,
+    "samples": 40,
+    "kernel": "7.3.9-200.fc44.x86_64",
+    "amdgpu_version": null,
+    "ranges": {
+      "k10temp.hwmon4.temp1_input.Tctl.C": [
+        44.75,
+        83.375
+      ],
+      "amdgpu.hwmon3.temp1_input.edge.C": [
+        42.0,
+        78.0
+      ],
+      "amdgpu.hwmon3.freq1_input.sclk.MHz": [
+        601.0,
+        2838.0
+      ],
+      "amdgpu.hwmon3.power1_input.PPT.W": [
+        10.474,
+        150.074
+      ],
+      "amdgpu.hwmon3.power1_average.PPT.W": [
+        10.474,
+        150.074
+      ]
+    },
+    "end": {
+      "profile": null,
+      "governor": "powersave",
+      "energy_preference": "balance_performance",
+      "power_limits_w": null,
+      "ryzen_smu_pm_table": null,
+      "core_temp_limit_c": null
+    }
+  }
+}
