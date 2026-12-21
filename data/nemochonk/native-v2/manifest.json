@@ -1,0 +1,57 @@
+{
+  "model": "mistralai/NemoChonk-Nano-95B-A7B-Preview",
+  "revision": "9cd610c3f4de49ebdaed5ca745acee74757713d6",
+  "llama_cpp": "71cc0a444e7dd81c600c660a3a863158bc7e2ddf",
+  "precision": "BF16 dense, FP32 exceptions, native MXFP4 experts, F32 KV, flash attention disabled",
+  "vocab": 262144,
+  "source": [
+    {
+      "origin": "@checkpoint/consolidated-00001-of-00004.safetensors",
+      "size": 19998636842,
+      "sha256": "f7a6ffbcbe96242076b318ede8d13e9e38564722a32408d8518a8120ba25ba3e"
+    },
+    {
+      "origin": "@checkpoint/consolidated-00002-of-00004.safetensors",
+      "size": 19978548978,
+      "sha256": "6b7d762f3d42c0814af95b8072eeb80cf6fdf84bce5a11872cc76d8d7b5f156e"
+    },
+    {
+      "origin": "@checkpoint/consolidated-00003-of-00004.safetensors",
+      "size": 19998712196,
+      "sha256": "c223213ae9037270e62d21d140c9df7dea0811c7f7cd5586b2cb1eeb59e3e1c5"
+    },
+    {
+      "origin": "@checkpoint/consolidated-00004-of-00004.safetensors",
+      "size": 3314684526,
+      "sha256": "259048d286b6ba23b26c9664336be73976a7d9f296ac975420152c9a26b5bf54"
+    }
+  ],
+  "tokenizer_sha256": "27aeaa4a09f008272de4fb4636d39e11822ac0fe6b6c7431344a191d8f1bb70c",
+  "params_sha256": "71eac6d54e6636845b090254b840e7950992e0be5ff4a0fe0ef5e8fa03b4a297",
+  "gguf_sha256": "d49bca82627ec5f66b38b7f53050ec001466e55caf72606b688fcaa81d41f9e6",
+  "fixture_sha256": "cdf8e9c4eac20fea55d832117bab109c57109405b3b22e0d04217413e42f8c95",
+  "protocol": "nano-native-v2",
+  "windows": [
+    "cb2d78571d0c8fe7dcac389bb16dbbd136dc10ae5f252538a8f519aa2ca94a7a",
+    "f85b2a606b1269172dbbfcb0634c8b19f3ff418926278ca252ef74abaffc4a44",
+    "7decfcb86ef1dc59377b04544e626ee77cef014b1440e9e857806522354338f9",
+    "6bfd530a03502779d22420c546c9f45a7453adf93e402283aac63143867cb3e7",
+    "0aec9fad61031ff6923a0ecba7577c88f7397268fb421ee8d5f17e214228acb8",
+    "4c2586d5651e348da3f5532068c78f84a74bd82e84299abe138f30ba2094a932",
+    "42507f2d8e33b9812b35c2ca70aa0a7b11d53ec4fced651672087c63b3b3d5b2",
+    "214f73d3f4a3489c81000cf70edb9ccdf366f9fc78b4882d2d998569b07903fa",
+    "d166caf7f61f144d8b8e8cdef93a8feab8540d7a504bdf17d029610830db2040",
+    "531498a27f1049d600be808361ea2c65ac676759ae6aa746cd1e858d6fa3f60d",
+    "48f6991de5515116b5da9536f6fa48d3c4a563cfb995de8dcc2eee996a0852ec",
+    "a8e0c8dd249124606b88e4e04ecbf91e9604624fc52e3a93dbbd3c7125e50857",
+    "934d9446e2543f13eb042526c28a71a67ae3ba2b1305845c93640b530f614a10",
+    "788aee42b72d37abe08d65bf6064e31942016a2fce4696c2befad361b0a41e0d",
+    "f94a1353c4987c636fe686b518ee69eee0918184285f3c411d2cf1f021849a9c",
+    "6c28af8aea2b9869b9e2d728500d1650e6a7f621f50d932098522fd21365be95",
+    "845cd38982d586b05d8903f819e2136434c490e308f80329a8affcec281d13af",
+    "b68f571779fc7de55174f2b9ff1606954469e6c8a20537db9f7c02446fc6201e",
+    "adb92661f710ad7a920a41cfbf799b7bf5f902b0f6f4834028d356fcf076097f",
+    "d84ec1da08effd58e00ae93b176d3aeefab4dad4ff065db13ea1f53aa4bffa23"
+  ],
+  "selected_sha256": "aff20420763d6789ff6fb3731c96704e283e4439604c6722c0742ae1b3bfcae6"
+}

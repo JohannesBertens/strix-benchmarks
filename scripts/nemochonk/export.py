@@ -22,6 +22,7 @@ def export(paths):
     for path in paths:
         meta = json.loads((path / "run.json").read_text())
         profile = meta["profile"]
+        (phase,) = meta["phases"]
         engine, quant, revision = NEMO_PROFILES[profile]
         if (
             path.resolve().parent != ROOT / "results/nemochonk" / profile
@@ -29,13 +30,12 @@ def export(paths):
             or meta["engine"] != engine
             or meta["options"]["QUANT"] != quant
             or meta["revision"] != revision
-            or meta["mode"] != "mtp"
-            or meta["reasoning_effort"] != "low"
+            or meta["mode"] != ("ar" if phase == "kld" else "mtp")
+            or (phase != "kld" and meta["reasoning_effort"] != "low")
             or meta["attached"]
             or meta["version"] != ("2.1.1" if profile == "faf" else "0.3.0")
         ):
             raise ValueError(f"unexpected model or configuration in {path}")
-        (phase,) = meta["phases"]
         entry = table.setdefault(
             profile, {"quant": quant, "version": meta["version"], "runs": {}}
         )
@@ -78,6 +78,31 @@ def export(paths):
                 for i, case in enumerate(entry["speed"]):
                     case["ttft"] = median(r["ttft"] for r in samples[i :: len(CASES)])
                 entry["overall"] = rates
+        elif phase == "kld":
+            manifest = ROOT / "data/nemochonk/native-v2/manifest.json"
+            evidence = json.loads((folder / "provenance.json").read_text())
+            kl = json.loads((folder / "scores.json").read_text())
+            if (
+                meta["kld_version"] != "nano-native-v2"
+                or evidence["profile"] != profile
+                or len(evidence["windows"]) != 20
+                or evidence["manifest_sha256"]
+                != hashlib.sha256(manifest.read_bytes()).hexdigest()
+                or kl["fixture_sha256"]
+                != json.loads(manifest.read_text())["fixture_sha256"]
+                or kl["positions"] != 10240
+                or [(r["w"], r["positions"]) for r in kl["windows"]]
+                != [(w, 512) for w in range(20)]
+                or not 0 <= kl["top200_tail_kl"] <= kl["full_kl"] + 1e-10
+                or not 0 <= kl["top1"] <= 1
+                or not 0 <= kl["confident_flips"] <= kl["confident"] <= 10240
+            ):
+                raise ValueError(f"invalid Nano KLD evidence in {path}")
+            entry["kld"] = {
+                key: value
+                for key, value in kl.items()
+                if key not in {"windows", "fixture_sha256"}
+            }
         elif phase == "tasks":
             score = json.loads((folder / "summary.json").read_text())
             answers = rows(folder / "answers.jsonl")

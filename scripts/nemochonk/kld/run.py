@@ -1,0 +1,123 @@
+"""Capture directly from one Nano backend under the shared benchmark lock."""
+
+import json
+import os
+import subprocess as sp
+import sys
+from pathlib import Path
+
+from loom import prepare
+from score import DIGEST, digest, score, windows
+
+CACHE = Path(".cache/nano-kld").resolve()
+ROOT = Path(os.environ.get("MODELS", Path.home() / "models")).resolve() / "nemochonk"
+
+
+def inputs():
+    lines = []
+    for r in windows():
+        ids, positions = r["ids"], r["positions"]
+        fields = [r["w"], len(ids), len(positions), *ids, *positions]
+        lines.append(" ".join(map(str, fields)))
+    return "\n".join(lines) + "\n"
+
+
+def weights(profile):
+    src = ROOT / profile
+    if profile == "faf":
+        if (
+            digest(src / "tekken.json")
+            != "27aeaa4a09f008272de4fb4636d39e11822ac0fe6b6c7431344a191d8f1bb70c"
+        ):
+            raise ValueError("wrong FAF tokenizer")
+        actual = digest(src / "weights_near_native.faf")
+        if actual != "a64ebc695b49a2d37a45ff201d07242a3a2eb77383abdb3e809f41dc44c44450":
+            raise ValueError("wrong FAF pack")
+        return {"weights_near_native.faf": actual}
+    expected = {
+        "loom-q4": "feb1c750e6153a5aa2554e1ece093484b85c6434aedea3d65bf62977019f9731",
+        "loom-q8": "135aaab6d27dfe3fc1c9b135b7f1de7219959d610d2b2cd0b32166c10bc3e55a",
+    }
+    if (
+        digest(src / "model.json") != expected[profile]
+        or digest(src / "tokenizer.json")
+        != "1c01b190d06dd4e57b15eb0fa46f0d4ae6b8c94f047cbb7529801880d126c1ce"
+    ):
+        raise ValueError("wrong Loom card or tokenizer")
+    pattern = "UD-Q4_K_XL/*.gguf" if profile == "loom-q4" else "model*.safetensors"
+    packs = {p.name: digest(p) for p in sorted((src / "parameter").glob(pattern))}
+    if len(packs) != 2:
+        raise ValueError("incomplete pack")
+    if profile == "loom-q4":
+        lock = json.loads((src / "model.json.lock").read_text())
+        if packs != {
+            Path(x["origin"]).name: x["sha256"]
+            for x in lock["files"]
+            if "/UD-Q4_K_XL/" in x["origin"]
+        }:
+            raise ValueError("Q4 hash mismatch")
+    elif packs != {
+        "model-experts.safetensors": "c27fc704868a9a4d27a41c86223156e79ef14085ff6b70221525c9eaf80d5201",
+        "model.safetensors": "d1ac35c4c07a2fa5413baddd3dc763e0412f1439f81bbb1a99d75e747006d307",
+    }:
+        raise ValueError("Q8 hash mismatch")
+    return packs
+
+
+def capture(profile, out):
+    src = ROOT / profile
+    raw = out / "rows"
+    raw.mkdir()
+    if profile == "faf":
+        cmd = [CACHE / "faf", src / "weights_near_native.faf", raw, "2048", "1"]
+    else:
+        pkg = out / "package"
+        prepare(src, pkg)
+        cmd = [
+            "scripts/loom/run.sh",
+            CACHE / "loom",
+            pkg,
+            src / "parameter",
+            raw,
+            "chat-1m",
+            "262144",
+        ]
+    devices = ["/dev/kfd", *Path("/dev/dri").glob("render*")]
+    if sp.run(["fuser", *devices], check=False).returncode != 1:
+        raise RuntimeError("GPU in use")
+    with (out / "capture.log").open("x") as log:
+        sp.run(cmd, check=True, text=True, input=inputs(), stdout=log, stderr=sp.STDOUT)
+    return raw
+
+
+def main(profile, out):
+    ref = CACHE / "ref/teacher"
+    manifest = Path("data/nemochonk/native-v2/manifest.json")
+    meta = json.loads(manifest.read_text())
+    if meta["fixture_sha256"] != DIGEST or len(meta["windows"]) != 20:
+        raise ValueError("wrong reference")
+    for w, expected in enumerate(meta["windows"]):
+        if digest(ref / f"{w}.bin") != expected:
+            raise ValueError(f"reference window {w} mismatch")
+    hashes = weights(profile)
+    raw = capture(profile, out)
+    (out / "provenance.json").write_text(
+        json.dumps(
+            {
+                "profile": profile,
+                "weights": hashes,
+                "manifest_sha256": digest(manifest),
+                "windows": [digest(raw / f"{w}.bin") for w in range(20)],
+            },
+            indent=2,
+        )
+        + "\n"
+    )
+    score(ref, raw, out / "scores.json")
+
+
+if __name__ == "__main__":
+    if sys.argv[1:] == ["--inputs"]:
+        print(inputs(), end="")
+    else:
+        main(sys.argv[1], Path(sys.argv[2]).resolve())

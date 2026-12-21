@@ -797,18 +797,16 @@ def main():
         engine, quant, revision = NEMO_PROFILES[args.nemo]
         if args.engine != engine or args.attached or args.compare_speed:
             parser.error(f"{args.nemo} requires a managed {engine} launch")
-        if args.phase not in ("speed", "waves", "tasks"):
-            parser.error(
-                "NemoChonk supports speed, waves and tasks only. No Nano KLD reference yet."
-            )
+        if args.phase not in ("speed", "waves", "tasks", "kld"):
+            parser.error("NemoChonk supports speed, waves, tasks and kld only.")
         if os.getenv("WAVE_PROFILE", "short") != "short":
             parser.error("NemoChonk uses short chat waves")
         os.environ.update(
             NEMO_PROFILE=args.nemo,
-            MODE="mtp",
+            MODE="ar" if args.phase == "kld" else "mtp",
             QUANT=quant,
             VERSION="2.1.1" if engine == "fastasfuck" else "0.3.0",
-            SLOTS="4",
+            SLOTS="1" if args.phase == "kld" else "4",
             WAVE_MAX="4",
         )
         if engine == "loom":
@@ -932,8 +930,11 @@ def main():
     current = os.getenv("VERSION", profiles[engine]) == profiles[engine]
     supports_v2 = current and engine in V2_ENGINES
     protocol = os.getenv("KLD_VERSION", "v2" if supports_v2 else "v1")
+    nano_kl = bool(args.nemo and args.phase == "kld")
+    if nano_kl:
+        protocol = "nano-native-v2"
     v2 = "kld" in phases and protocol == "v2"
-    if "kld" in phases and protocol not in ("v1", "v2"):
+    if "kld" in phases and not nano_kl and protocol not in ("v1", "v2"):
         parser.error("KLD_VERSION must be v1 or v2")
     if (
         "kld" in phases
@@ -983,6 +984,11 @@ def main():
         for phase in phases:
             if phase == "kld":
                 print(f"{engine} KLD {protocol}", flush=True)
+                if nano_kl:
+                    print(
+                        "Native MXFP4 reference, full KL and top-200 + tail, 20 windows, 10240 positions"
+                    )
+                    continue
                 if v2:
                     print("Full logits, 20 windows, 10240 positions, Transformers BF16")
                     if engine == "libstrix":
@@ -1093,6 +1099,13 @@ def main():
             if "speed" in phases
             else None,
         }
+        if nano_kl:
+            meta.pop("reasoning_effort")
+            meta["options"] = {
+                k: meta["options"][k]
+                for k in ("QUANT", "SLOTS", "PRESET")
+                if k in meta["options"]
+            }
         try:
             with telemetry(dest, meta):
                 for phase in phases:
@@ -1129,6 +1142,14 @@ def main():
                             retrieval(engine, "bench", mode, out, args.multi)
                         elif phase == "speed":
                             speed(engine, mode, out, args.attached, repeats, args.short)
+                        elif nano_kl:
+                            unoccupied()
+                            run(
+                                os.getenv("KLD_PYTHON", ".cache/kld-env/bin/python"),
+                                "scripts/nemochonk/kld/run.py",
+                                args.nemo,
+                                out,
+                            )
                         elif phase == "kld" and v2:
                             python = os.getenv(
                                 "KLD_PYTHON", ".cache/kld-env/bin/python"
@@ -1175,7 +1196,7 @@ def main():
                                     students = collect(engine, mode, out, model)
                                 else:
                                     waves(engine, mode, out, model)
-                        if phase == "kld" and not v2:
+                        if phase == "kld" and not v2 and not nano_kl:
                             score(students, out)
                         meta["phases"][phase] = "complete"
                     except (
