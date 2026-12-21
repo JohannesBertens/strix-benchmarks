@@ -21,6 +21,7 @@ case "$phase" in
       */mbufo/*) ctx=262144 ;;
       *) exit 2 ;;
     esac ;;
+  agents) ctx=65536; slots=4 ;;
   waves) ctx=5120; slots=16 ;;
   coding|soak|reuse) ctx=36864; slots=8 ;;
   reuse64) ctx=69632; slots=8 ;;

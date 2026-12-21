@@ -19,6 +19,12 @@ def percentiles(values):
 def agents(path):
     # Retain only the numeric pool diagnostic from the local launch log.
     pool = path / "pool.json"
+    if not pool.exists() and path.parent.parent.name == "halogen":
+        log = (path / "server.log").read_text()
+        match = re.search(r"kv pool: (\d+) positions,", log)
+        if not match or not re.search(r"df2: /draft.hgn: .*mixed=1 ", log):
+            raise ValueError(f"{path}: expected pool and mixed drafter diagnostics")
+        pool.write_text(json.dumps({"tokens": int(match[1]), "mixed": True}) + "\n")
     if not pool.exists():
         match = re.search(
             r"NOTE kv-pool: (\d+) pages \((\d+) tokens, [0-9.]+ GiB; page=(\d+)\)",
@@ -31,7 +37,10 @@ def agents(path):
             json.dumps({"pages": pages, "tokens": tokens, "page_size": size}) + "\n"
         )
     capacity = json.loads(pool.read_text())
-    if capacity["pages"] * capacity["page_size"] != capacity["tokens"]:
+    if (
+        "pages" in capacity
+        and capacity["pages"] * capacity["page_size"] != capacity["tokens"]
+    ):
         raise ValueError(f"{path}: inconsistent pool size")
     data = json.loads((path / "turns.json").read_text())
     res = data["res"]

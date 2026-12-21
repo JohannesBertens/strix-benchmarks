@@ -35,7 +35,7 @@ VERSIONS = {
     "strix-llama": "b13753",
     "crucible": "0.51.2",
     "gufo": "0.43.0",
-    "halogen": "0.23.10",
+    "halogen": "0.23.11",
     "loom": "0.3.0",
     "libstrix": "0.3.4",
     "libosmos": "0.34.3",
@@ -105,6 +105,25 @@ def endpoint(engine, phase, out, attached):
                 start_new_session=True,
             )
         try:
+            if phase == "agents":
+                # The native client performs readiness on the private engine socket.
+                for _ in range(120):
+                    cid = out / "cid"
+                    if proc.poll() is not None:
+                        raise RuntimeError(f"startup failed: {out}/server.log")
+                    if (
+                        cid.exists()
+                        and cid.read_text().strip()
+                        and not sp.run(
+                            ["podman", "exec", cid.read_text().strip(), "true"],
+                            check=False,
+                            stderr=log,
+                        ).returncode
+                    ):
+                        yield cid.read_text().strip()
+                        return
+                    time.sleep(1)
+                raise TimeoutError("no managed agent container")
             for _ in range(1 if attached else 900):
                 if proc and proc.poll() is not None:
                     raise RuntimeError(f"startup failed: {out}/server.log")
@@ -741,9 +760,11 @@ def main():
         return
     engine = args.engine
     if args.phase == "agents" and (
-        engine != "libosmos" or args.attached or os.getenv("MODE") != "mtp"
+        engine not in {"libosmos", "halogen"}
+        or args.attached
+        or os.getenv("MODE") != "mtp"
     ):
-        parser.error("agents requires managed libosmos with MODE=mtp")
+        parser.error("agents requires managed libosmos or halogen with MODE=mtp")
     if args.phase in TRIALS and (args.attached or engine not in {"loom", "halogen"}):
         parser.error("trials need a managed Loom or Halogen server")
     mode = os.environ.setdefault("MODE", "ar")
@@ -890,8 +911,10 @@ def main():
                     continue
             if phase == "agents":
                 print(
-                    "libosmos native agent_bench, four lanes, eight turns, 65536 context, seed 1"
+                    f"{engine} native agent_bench, four lanes, eight turns, 65536 context, seed 1"
                 )
+                if engine == "halogen":
+                    run(launcher(engine), phase, env=dict(os.environ, PLAN="1"))
             elif phase == "needle" and engine == "crucible":
                 print("crucible-qwen4 gen --ids-file (native retrieval)")
             elif phase == "speed":
@@ -977,7 +1000,20 @@ def main():
                     meta["phases"][phase] = "running"
                     write(dest / "run.json", meta)
                     try:
-                        if phase == "agents":
+                        if phase == "agents" and engine == "halogen":
+                            with (
+                                endpoint(engine, phase, out, False) as cid,
+                                (out / "client.log").open("w") as log,
+                            ):
+                                run(
+                                    PY,
+                                    "scripts/halogen/agents.py",
+                                    out,
+                                    cid,
+                                    stdout=log,
+                                    stderr=sp.STDOUT,
+                                )
+                        elif phase == "agents":
                             unoccupied()
                             with (out / "server.log").open("w") as log:
                                 run(
