@@ -37,6 +37,7 @@ def replay(out, cid):
             "python3",
             "-c",
             Path(__file__).read_text(),
+            os.environ["MODE"],
         ],
         input=json.dumps(plan),
         check=True,
@@ -74,6 +75,7 @@ async def native(plan):
     print(engine.info, file=sys.stderr, flush=True)
     # agent_bench passes no --eos. libosmos tools/serve/cli.c defaults to ID 1.
     eos = [1]
+    drafter = 0 if sys.argv[1] == "ar" else None
     turns, streams = [], {}
     clock = time.monotonic
 
@@ -86,7 +88,9 @@ async def native(plan):
             ids = []
             start = origin if not k else clock()
             done = None
-            async for token, status, _ in engine.generate(prompt, step["max_new"], eos):
+            async for token, status, _ in engine.generate(
+                prompt, step["max_new"], eos, drafter=drafter
+            ):
                 if token is not None:
                     last = clock()
                     if not ids:
@@ -98,6 +102,7 @@ async def native(plan):
             if (
                 not ids
                 or not done
+                or (drafter == 0 and done["drafter"] != 0)
                 or done["reason"] not in ("length", "stop", "eos", "max")
             ):
                 raise RuntimeError("incomplete turn")

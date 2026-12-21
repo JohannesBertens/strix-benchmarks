@@ -1,5 +1,7 @@
 # Strix benchmarks
 
+The [December 21 HT4 refresh](results/reference/20261221T104400Z/report.md) compares Halogen 0.23.11 AR, MTP and mixed drafting on the same HT4 target. MTP reached 134.7 tokens/s for single requests and 255.1 end-to-end tokens/s at 16 clients. All modes share the validated target-only KLD v2 measurement.
+
 The [December 21 four-agent and KLD v2 comparison](results/reference/20261221T081322Z/report.md) measures Halogen 0.23.11 HT4 mixed at 64.1 seconds and libosmos 0.34.3 FP8 at 108.3 seconds. Both reused a prefix on every follow-up. Halogen generated 6.3% fewer tokens. libosmos tracked BF16 more closely across all 10,240 positions.
 
 The [December 20 libosmos and Halogen comparison](results/reference/20261220T224042Z/report.md) measures four eight-turn conversations, independent requests at 2–16 clients and cold prompt speed. On Qwen4 FP8, libosmos 0.34.3 reduced four-agent wall time from 238.1 to 108.3 seconds with all 32 token hashes matching 0.34.2. At 16 independent clients, throughput fell from 142.2 to 137.0 end-to-end tok/s. Halogen HT4 mixed reached 243.3 with 16/16 overlap using raw continuations. See the [release analysis, model differences and reproduction steps](results/reference/20261220T224042Z/method.md).

@@ -1,0 +1,59 @@
+{
+  "engine": "halogen",
+  "version": "0.23.11",
+  "mode": "ar",
+  "attached": false,
+  "options": {
+    "MODELS": "$HOME/models"
+  },
+  "phases": {
+    "agents": "complete"
+  },
+  "multi_needle": null,
+  "kld_version": null,
+  "speed_protocol": null,
+  "telemetry": {
+    "start": {
+      "profile": null,
+      "governor": "powersave",
+      "energy_preference": "balance_performance",
+      "power_limits_w": null,
+      "ryzen_smu_pm_table": null,
+      "core_temp_limit_c": null
+    },
+    "interval_s": 1,
+    "samples": 92,
+    "kernel": "7.3.9-200.fc44.x86_64",
+    "amdgpu_version": null,
+    "ranges": {
+      "k10temp.hwmon4.temp1_input.Tctl.C": [
+        69.0,
+        90.5
+      ],
+      "amdgpu.hwmon3.temp1_input.edge.C": [
+        51.0,
+        93.0
+      ],
+      "amdgpu.hwmon3.freq1_input.sclk.MHz": [
+        883.0,
+        2900.0
+      ],
+      "amdgpu.hwmon3.power1_input.PPT.W": [
+        44.353,
+        152.872
+      ],
+      "amdgpu.hwmon3.power1_average.PPT.W": [
+        44.353,
+        152.872
+      ]
+    },
+    "end": {
+      "profile": null,
+      "governor": "powersave",
+      "energy_preference": "balance_performance",
+      "power_limits_w": null,
+      "ryzen_smu_pm_table": null,
+      "core_temp_limit_c": null
+    }
+  }
+}

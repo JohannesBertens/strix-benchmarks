@@ -1,0 +1,1797 @@
+{
+  "profiles": [
+    {
+      "name": "Halogen HT4 AR",
+      "engine": "halogen",
+      "speed": "20261221T105801.405945Z",
+      "kld": "20261221T081430.759142Z",
+      "version": "0.23.11",
+      "mode": "ar",
+      "quality_mode": "ar",
+      "rates": {
+        "cases": [
+          {
+            "case": "prose_4k",
+            "timing": "client",
+            "runs": 3,
+            "cached": 0,
+            "text_match": true,
+            "prefill_tps": 4455.6793844842,
+            "prefill_tps_range": [
+              4439.908576543223,
+              4463.832637331209
+            ],
+            "decode_tps": 70.01412879062534,
+            "decode_tps_range": [
+              69.88784137252671,
+              70.10733265915543
+            ],
+            "input_tokens": 3669
+          },
+          {
+            "case": "code_4k",
+            "timing": "client",
+            "runs": 3,
+            "cached": 0,
+            "text_match": true,
+            "prefill_tps": 4577.360717626527,
+            "prefill_tps_range": [
+              4551.772832065084,
+              4582.434630486059
+            ],
+            "decode_tps": 70.01602857091197,
+            "decode_tps_range": [
+              68.448183860816,
+              70.04028818334208
+            ],
+            "input_tokens": 5079
+          },
+          {
+            "case": "prose_32k",
+            "timing": "client",
+            "runs": 3,
+            "cached": 0,
+            "text_match": true,
+            "prefill_tps": 4366.0248055873,
+            "prefill_tps_range": [
+              4347.581303185242,
+              4388.9869267293825
+            ],
+            "decode_tps": 69.50735418701895,
+            "decode_tps_range": [
+              69.39640568613268,
+              69.54120124595741
+            ],
+            "input_tokens": 31269
+          },
+          {
+            "case": "code_32k",
+            "timing": "client",
+            "runs": 3,
+            "cached": 0,
+            "text_match": true,
+            "prefill_tps": 4378.192458410955,
+            "prefill_tps_range": [
+              4370.59131171079,
+              4389.1726044036795
+            ],
+            "decode_tps": 69.13032261648308,
+            "decode_tps_range": [
+              69.04824303604232,
+              69.16550365225471
+            ],
+            "input_tokens": 43441
+          },
+          {
+            "case": "prose_128k",
+            "timing": "client",
+            "runs": 3,
+            "cached": 0,
+            "text_match": true,
+            "prefill_tps": 4063.1180632797036,
+            "prefill_tps_range": [
+              4059.365933857931,
+              4065.2534996751315
+            ],
+            "decode_tps": 67.26447875059667,
+            "decode_tps_range": [
+              67.1904837843249,
+              67.31766420555988
+            ],
+            "input_tokens": 126126
+          },
+          {
+            "case": "code_128k",
+            "timing": "client",
+            "runs": 3,
+            "cached": 0,
+            "text_match": true,
+            "prefill_tps": 3949.75684067553,
+            "prefill_tps_range": [
+              3947.3232208935055,
+              3952.763743525608
+            ],
+            "decode_tps": 66.58108163158259,
+            "decode_tps_range": [
+              66.53463746266563,
+              66.65133657913273
+            ],
+            "input_tokens": 175533
+          }
+        ],
+        "decode": 69.31883840175101,
+        "prefill": 4372.108631999127,
+        "zero": 18
+      },
+      "quality": {
+        "protocol": "v2",
+        "mean": 0.06677006103480924,
+        "ci95": [
+          0.059356170404063144,
+          0.07443186928764373
+        ],
+        "top1": 0.8939453125,
+        "positions": 10240
+      }
+    },
+    {
+      "name": "Halogen HT4 MTP",
+      "engine": "halogen",
+      "speed": "20261221T105157.816948Z",
+      "kld": "20261221T081430.759142Z",
+      "version": "0.23.11",
+      "mode": "mtp",
+      "quality_mode": "ar",
+      "rates": {
+        "cases": [
+          {
+            "case": "prose_4k",
+            "timing": "client",
+            "runs": 3,
+            "cached": 0,
+            "text_match": true,
+            "prefill_tps": 4124.463585767549,
+            "prefill_tps_range": [
+              4117.226544976866,
+              4138.7684037327035
+            ],
+            "decode_tps": 99.16733003406921,
+            "decode_tps_range": [
+              99.13269662361706,
+              99.2098647487122
+            ],
+            "input_tokens": 3669
+          },
+          {
+            "case": "code_4k",
+            "timing": "client",
+            "runs": 3,
+            "cached": 0,
+            "text_match": true,
+            "prefill_tps": 4408.097255798635,
+            "prefill_tps_range": [
+              4396.4157067426595,
+              4411.696398254208
+            ],
+            "decode_tps": 178.7906087145397,
+            "decode_tps_range": [
+              165.39046715422754,
+              178.9204515049069
+            ],
+            "input_tokens": 5079
+          },
+          {
+            "case": "prose_32k",
+            "timing": "client",
+            "runs": 3,
+            "cached": 0,
+            "text_match": true,
+            "prefill_tps": 4182.295867472128,
+            "prefill_tps_range": [
+              4174.164155329157,
+              4263.8157811243545
+            ],
+            "decode_tps": 100.76488953485108,
+            "decode_tps_range": [
+              84.61949276595281,
+              100.93991208614449
+            ],
+            "input_tokens": 31269
+          },
+          {
+            "case": "code_32k",
+            "timing": "client",
+            "runs": 3,
+            "cached": 0,
+            "text_match": true,
+            "prefill_tps": 4178.063022994986,
+            "prefill_tps_range": [
+              4171.373855037605,
+              4181.715334078649
+            ],
+            "decode_tps": 169.53496556298802,
+            "decode_tps_range": [
+              134.07924552639656,
+              169.56171487730074
+            ],
+            "input_tokens": 43441
+          },
+          {
+            "case": "prose_128k",
+            "timing": "client",
+            "runs": 3,
+            "cached": 0,
+            "text_match": true,
+            "prefill_tps": 3859.81441172664,
+            "prefill_tps_range": [
+              3855.0005639930628,
+              3868.9983056599986
+            ],
+            "decode_tps": 94.7389880119949,
+            "decode_tps_range": [
+              86.02690784585333,
+              94.83031811478372
+            ],
+            "input_tokens": 126126
+          },
+          {
+            "case": "code_128k",
+            "timing": "client",
+            "runs": 3,
+            "cached": 0,
+            "text_match": true,
+            "prefill_tps": 3743.003500369975,
+            "prefill_tps_range": [
+              3742.600555729945,
+              3743.143023276312
+            ],
+            "decode_tps": 168.5646038969539,
+            "decode_tps_range": [
+              160.22381657458547,
+              168.69807733055012
+            ],
+            "input_tokens": 175533
+          }
+        ],
+        "decode": 134.66474671590248,
+        "prefill": 4151.2633043812675,
+        "zero": 18
+      },
+      "quality": {
+        "protocol": "v2",
+        "mean": 0.06677006103480924,
+        "ci95": [
+          0.059356170404063144,
+          0.07443186928764373
+        ],
+        "top1": 0.8939453125,
+        "positions": 10240
+      }
+    },
+    {
+      "name": "Halogen HT4 mixed",
+      "engine": "halogen",
+      "speed": "20261221T104400.913014Z",
+      "kld": "20261221T081430.759142Z",
+      "version": "0.23.11",
+      "mode": "mtp",
+      "quality_mode": "ar",
+      "rates": {
+        "cases": [
+          {
+            "case": "prose_4k",
+            "timing": "client",
+            "runs": 3,
+            "cached": 0,
+            "text_match": true,
+            "prefill_tps": 4102.5476752614995,
+            "prefill_tps_range": [
+              3111.9324916501614,
+              4112.084945271146
+            ],
+            "decode_tps": 99.21861907824311,
+            "decode_tps_range": [
+              77.49436023078547,
+              99.3964258474077
+            ],
+            "input_tokens": 3669
+          },
+          {
+            "case": "code_4k",
+            "timing": "client",
+            "runs": 3,
+            "cached": 0,
+            "text_match": true,
+            "prefill_tps": 4378.361512609995,
+            "prefill_tps_range": [
+              3845.3520250198244,
+              4395.160110576503
+            ],
+            "decode_tps": 175.88488586251748,
+            "decode_tps_range": [
+              154.33239474176244,
+              175.9443610642256
+            ],
+            "input_tokens": 5079
+          },
+          {
+            "case": "prose_32k",
+            "timing": "client",
+            "runs": 3,
+            "cached": 0,
+            "text_match": true,
+            "prefill_tps": 4446.206062878505,
+            "prefill_tps_range": [
+              4365.022513230114,
+              4457.873634125807
+            ],
+            "decode_tps": 85.69434906381511,
+            "decode_tps_range": [
+              69.64271326587661,
+              92.76314957259886
+            ],
+            "input_tokens": 31269
+          },
+          {
+            "case": "code_32k",
+            "timing": "client",
+            "runs": 3,
+            "cached": 0,
+            "text_match": true,
+            "prefill_tps": 4379.205362018046,
+            "prefill_tps_range": [
+              4325.174632233686,
+              4382.533121627818
+            ],
+            "decode_tps": 162.0055216107193,
+            "decode_tps_range": [
+              132.7830827474764,
+              162.0672603497741
+            ],
+            "input_tokens": 43441
+          },
+          {
+            "case": "prose_128k",
+            "timing": "client",
+            "runs": 3,
+            "cached": 0,
+            "text_match": true,
+            "prefill_tps": 4067.0743810739873,
+            "prefill_tps_range": [
+              4063.4870666139586,
+              4072.5082794761197
+            ],
+            "decode_tps": 96.17752906956899,
+            "decode_tps_range": [
+              72.89582365102696,
+              96.27326064013765
+            ],
+            "input_tokens": 126126
+          },
+          {
+            "case": "code_128k",
+            "timing": "client",
+            "runs": 3,
+            "cached": 0,
+            "text_match": true,
+            "prefill_tps": 4036.0518414373164,
+            "prefill_tps_range": [
+              3960.0817981114656,
+              4050.9769270346237
+            ],
+            "decode_tps": 162.94721535335924,
+            "decode_tps_range": [
+              142.82386361006027,
+              162.96924523772122
+            ],
+            "input_tokens": 175533
+          }
+        ],
+        "decode": 130.6120703444812,
+        "prefill": 4240.454593935747,
+        "zero": 18
+      },
+      "quality": {
+        "protocol": "v2",
+        "mean": 0.06677006103480924,
+        "ci95": [
+          0.059356170404063144,
+          0.07443186928764373
+        ],
+        "top1": 0.8939453125,
+        "positions": 10240
+      }
+    }
+  ],
+  "greedy": [
+    {
+      "name": "Halogen HT4 MTP",
+      "engine": "halogen",
+      "speed": "20261221T105157.816948Z",
+      "ar": "20261221T105801.405945Z",
+      "cases": [
+        {
+          "case": "prose_4k",
+          "input": 3669,
+          "ar_unique": 1,
+          "speculative_unique": 1,
+          "pairs": [
+            {
+              "equal_positions": 128,
+              "first_difference": null
+            },
+            {
+              "equal_positions": 128,
+              "first_difference": null
+            },
+            {
+              "equal_positions": 128,
+              "first_difference": null
+            }
+          ]
+        },
+        {
+          "case": "code_4k",
+          "input": 5079,
+          "ar_unique": 1,
+          "speculative_unique": 1,
+          "pairs": [
+            {
+              "equal_positions": 128,
+              "first_difference": null
+            },
+            {
+              "equal_positions": 128,
+              "first_difference": null
+            },
+            {
+              "equal_positions": 128,
+              "first_difference": null
+            }
+          ]
+        },
+        {
+          "case": "prose_32k",
+          "input": 31269,
+          "ar_unique": 1,
+          "speculative_unique": 1,
+          "pairs": [
+            {
+              "equal_positions": 128,
+              "first_difference": null
+            },
+            {
+              "equal_positions": 128,
+              "first_difference": null
+            },
+            {
+              "equal_positions": 128,
+              "first_difference": null
+            }
+          ]
+        },
+        {
+          "case": "code_32k",
+          "input": 43441,
+          "ar_unique": 1,
+          "speculative_unique": 1,
+          "pairs": [
+            {
+              "equal_positions": 128,
+              "first_difference": null
+            },
+            {
+              "equal_positions": 128,
+              "first_difference": null
+            },
+            {
+              "equal_positions": 128,
+              "first_difference": null
+            }
+          ]
+        },
+        {
+          "case": "prose_128k",
+          "input": 126126,
+          "ar_unique": 1,
+          "speculative_unique": 1,
+          "pairs": [
+            {
+              "equal_positions": 128,
+              "first_difference": null
+            },
+            {
+              "equal_positions": 128,
+              "first_difference": null
+            },
+            {
+              "equal_positions": 128,
+              "first_difference": null
+            }
+          ]
+        },
+        {
+          "case": "code_128k",
+          "input": 175533,
+          "ar_unique": 1,
+          "speculative_unique": 1,
+          "pairs": [
+            {
+              "equal_positions": 128,
+              "first_difference": null
+            },
+            {
+              "equal_positions": 128,
+              "first_difference": null
+            },
+            {
+              "equal_positions": 128,
+              "first_difference": null
+            }
+          ]
+        }
+      ],
+      "proposed": 2268,
+      "accepted": 1449,
+      "acceptance": 0.6388888888888888
+    },
+    {
+      "name": "Halogen HT4 mixed",
+      "engine": "halogen",
+      "speed": "20261221T104400.913014Z",
+      "ar": "20261221T105801.405945Z",
+      "cases": [
+        {
+          "case": "prose_4k",
+          "input": 3669,
+          "ar_unique": 1,
+          "speculative_unique": 1,
+          "pairs": [
+            {
+              "equal_positions": 128,
+              "first_difference": null
+            },
+            {
+              "equal_positions": 128,
+              "first_difference": null
+            },
+            {
+              "equal_positions": 128,
+              "first_difference": null
+            }
+          ]
+        },
+        {
+          "case": "code_4k",
+          "input": 5079,
+          "ar_unique": 1,
+          "speculative_unique": 1,
+          "pairs": [
+            {
+              "equal_positions": 128,
+              "first_difference": null
+            },
+            {
+              "equal_positions": 128,
+              "first_difference": null
+            },
+            {
+              "equal_positions": 128,
+              "first_difference": null
+            }
+          ]
+        },
+        {
+          "case": "prose_32k",
+          "input": 31269,
+          "ar_unique": 1,
+          "speculative_unique": 1,
+          "pairs": [
+            {
+              "equal_positions": 128,
+              "first_difference": null
+            },
+            {
+              "equal_positions": 128,
+              "first_difference": null
+            },
+            {
+              "equal_positions": 128,
+              "first_difference": null
+            }
+          ]
+        },
+        {
+          "case": "code_32k",
+          "input": 43441,
+          "ar_unique": 1,
+          "speculative_unique": 1,
+          "pairs": [
+            {
+              "equal_positions": 128,
+              "first_difference": null
+            },
+            {
+              "equal_positions": 128,
+              "first_difference": null
+            },
+            {
+              "equal_positions": 128,
+              "first_difference": null
+            }
+          ]
+        },
+        {
+          "case": "prose_128k",
+          "input": 126126,
+          "ar_unique": 1,
+          "speculative_unique": 1,
+          "pairs": [
+            {
+              "equal_positions": 128,
+              "first_difference": null
+            },
+            {
+              "equal_positions": 128,
+              "first_difference": null
+            },
+            {
+              "equal_positions": 128,
+              "first_difference": null
+            }
+          ]
+        },
+        {
+          "case": "code_128k",
+          "input": 175533,
+          "ar_unique": 1,
+          "speculative_unique": 1,
+          "pairs": [
+            {
+              "equal_positions": 128,
+              "first_difference": null
+            },
+            {
+              "equal_positions": 128,
+              "first_difference": null
+            },
+            {
+              "equal_positions": 128,
+              "first_difference": null
+            }
+          ]
+        }
+      ],
+      "proposed": 2190,
+      "accepted": 1410,
+      "acceptance": 0.6438356164383562
+    }
+  ],
+  "independent": [
+    {
+      "name": "Halogen HT4 AR",
+      "engine": "halogen",
+      "version": "0.23.11",
+      "runs": {
+        "waves": "halogen/20261221T120715.363520Z"
+      },
+      "waves": [
+        {
+          "engine": "halogen",
+          "mode": "ar",
+          "concurrency": 2,
+          "output": 3818,
+          "cached_tokens": 0,
+          "cached_requests": 0,
+          "cache_unreported": 0,
+          "decode": 100.39843970891332,
+          "end_to_end": 93.27849764184022,
+          "median_ttft": 1.141344278010365,
+          "min_peak_overlap": 2,
+          "largest_wave_tokens": 7389,
+          "ttft": [
+            1.4908468760113465,
+            1.5524368930055061,
+            1.5524368930055061
+          ]
+        },
+        {
+          "engine": "halogen",
+          "mode": "ar",
+          "concurrency": 4,
+          "output": 4096,
+          "cached_tokens": 0,
+          "cached_requests": 0,
+          "cache_unreported": 0,
+          "decode": 141.46849062493163,
+          "end_to_end": 134.89448266860842,
+          "median_ttft": 1.877223617004347,
+          "min_peak_overlap": 4,
+          "largest_wave_tokens": 14777,
+          "ttft": [
+            2.2562202930130297,
+            3.0187764539878117,
+            3.0187764539878117
+          ]
+        },
+        {
+          "engine": "halogen",
+          "mode": "ar",
+          "concurrency": 8,
+          "output": 4096,
+          "cached_tokens": 0,
+          "cached_requests": 0,
+          "cache_unreported": 0,
+          "decode": 179.37814632068526,
+          "end_to_end": 174.08888457582324,
+          "median_ttft": 3.409795828491042,
+          "min_peak_overlap": 8,
+          "largest_wave_tokens": 29554,
+          "ttft": [
+            3.7944644799863454,
+            6.158910029989784,
+            6.158910029989784
+          ]
+        },
+        {
+          "engine": "halogen",
+          "mode": "ar",
+          "concurrency": 16,
+          "output": 8192,
+          "cached_tokens": 0,
+          "cached_requests": 0,
+          "cache_unreported": 0,
+          "decode": 214.6518116687083,
+          "end_to_end": 210.8736966379093,
+          "median_ttft": 6.550164542495622,
+          "min_peak_overlap": 16,
+          "largest_wave_tokens": 59114,
+          "ttft": [
+            6.946728744995198,
+            11.943060527002672,
+            12.788805354997749
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Halogen HT4 MTP",
+      "engine": "halogen",
+      "version": "0.23.11",
+      "runs": {
+        "waves": "halogen/20261221T120516.068485Z"
+      },
+      "waves": [
+        {
+          "engine": "halogen",
+          "mode": "mtp",
+          "concurrency": 2,
+          "output": 3818,
+          "cached_tokens": 0,
+          "cached_requests": 0,
+          "cache_unreported": 0,
+          "decode": 153.1833549595678,
+          "end_to_end": 136.5559700662751,
+          "median_ttft": 1.1955298644970753,
+          "min_peak_overlap": 2,
+          "largest_wave_tokens": 7389,
+          "ttft": [
+            1.5757301690027816,
+            1.6641103989968542,
+            1.6641103989968542
+          ]
+        },
+        {
+          "engine": "halogen",
+          "mode": "mtp",
+          "concurrency": 4,
+          "output": 4096,
+          "cached_tokens": 0,
+          "cached_requests": 0,
+          "cache_unreported": 0,
+          "decode": 187.63307773056798,
+          "end_to_end": 175.71126374055544,
+          "median_ttft": 1.9790819570043823,
+          "min_peak_overlap": 4,
+          "largest_wave_tokens": 14777,
+          "ttft": [
+            2.378432220997638,
+            3.191048263994162,
+            3.191048263994162
+          ]
+        },
+        {
+          "engine": "halogen",
+          "mode": "mtp",
+          "concurrency": 8,
+          "output": 4096,
+          "cached_tokens": 0,
+          "cached_requests": 0,
+          "cache_unreported": 0,
+          "decode": 232.17813858505986,
+          "end_to_end": 221.84025881509692,
+          "median_ttft": 3.7448770760020125,
+          "min_peak_overlap": 8,
+          "largest_wave_tokens": 29554,
+          "ttft": [
+            4.152692057003151,
+            6.6297750789963175,
+            6.6297750789963175
+          ]
+        },
+        {
+          "engine": "halogen",
+          "mode": "mtp",
+          "concurrency": 16,
+          "output": 8192,
+          "cached_tokens": 0,
+          "cached_requests": 0,
+          "cache_unreported": 0,
+          "decode": 261.0208079924709,
+          "end_to_end": 255.0935934799884,
+          "median_ttft": 6.975372624998272,
+          "min_peak_overlap": 16,
+          "largest_wave_tokens": 59114,
+          "ttft": [
+            7.4016349949961295,
+            12.90540643199347,
+            13.810771229007514
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Halogen HT4 mixed",
+      "engine": "halogen",
+      "version": "0.23.11",
+      "runs": {
+        "waves": "halogen/20261221T104949.760729Z"
+      },
+      "waves": [
+        {
+          "engine": "halogen",
+          "mode": "mtp",
+          "concurrency": 2,
+          "output": 3818,
+          "cached_tokens": 0,
+          "cached_requests": 0,
+          "cache_unreported": 0,
+          "decode": 135.23606114461262,
+          "end_to_end": 121.659371012734,
+          "median_ttft": 1.2507507414920838,
+          "min_peak_overlap": 2,
+          "largest_wave_tokens": 7389,
+          "ttft": [
+            1.6114391109877033,
+            1.7640920530102449,
+            1.7640920530102449
+          ]
+        },
+        {
+          "engine": "halogen",
+          "mode": "mtp",
+          "concurrency": 4,
+          "output": 4096,
+          "cached_tokens": 0,
+          "cached_requests": 0,
+          "cache_unreported": 0,
+          "decode": 173.6435804137336,
+          "end_to_end": 163.22225978426593,
+          "median_ttft": 2.026093658998434,
+          "min_peak_overlap": 4,
+          "largest_wave_tokens": 14777,
+          "ttft": [
+            2.436512166998,
+            3.2883032469981117,
+            3.2883032469981117
+          ]
+        },
+        {
+          "engine": "halogen",
+          "mode": "mtp",
+          "concurrency": 8,
+          "output": 4096,
+          "cached_tokens": 0,
+          "cached_requests": 0,
+          "cache_unreported": 0,
+          "decode": 205.7845799156882,
+          "end_to_end": 198.35700825172304,
+          "median_ttft": 3.6700285469996743,
+          "min_peak_overlap": 8,
+          "largest_wave_tokens": 29554,
+          "ttft": [
+            4.087814118000097,
+            6.641841043005115,
+            6.641841043005115
+          ]
+        },
+        {
+          "engine": "halogen",
+          "mode": "mtp",
+          "concurrency": 16,
+          "output": 8192,
+          "cached_tokens": 0,
+          "cached_requests": 0,
+          "cache_unreported": 0,
+          "decode": 235.52133980127297,
+          "end_to_end": 230.62980832364454,
+          "median_ttft": 7.232565402002365,
+          "min_peak_overlap": 16,
+          "largest_wave_tokens": 59114,
+          "ttft": [
+            7.668974002997857,
+            13.080102292005904,
+            14.00623625399021
+          ]
+        }
+      ]
+    }
+  ],
+  "conversations": [
+    {
+      "name": "Halogen HT4 AR",
+      "engine": "halogen",
+      "version": "0.23.11",
+      "run": "halogen/20261221T121053.074822Z",
+      "agents": {
+        "pool": 131072,
+        "wall": 86.46849482800462,
+        "peak": 4,
+        "ttft": [
+          0.40926036299788393,
+          4.768661879003048,
+          7.8054207829991356
+        ],
+        "done": [
+          7.737322536006104,
+          15.619412195999757,
+          16.174346444997354
+        ],
+        "reused": 27,
+        "output": 7379
+      }
+    },
+    {
+      "name": "Halogen HT4 MTP",
+      "engine": "halogen",
+      "version": "0.23.11",
+      "run": "halogen/20261221T120946.498195Z",
+      "agents": {
+        "pool": 131072,
+        "wall": 62.58957872900646,
+        "peak": 4,
+        "ttft": [
+          0.4267314210010227,
+          4.796133983996697,
+          8.46453513400047
+        ],
+        "done": [
+          4.733142578988918,
+          9.399507011010428,
+          11.507364571007201
+        ],
+        "reused": 28,
+        "output": 7229
+      }
+    },
+    {
+      "name": "Halogen HT4 mixed",
+      "engine": "halogen",
+      "version": "0.23.11",
+      "run": "halogen/20261221T081322.503838Z",
+      "agents": {
+        "pool": 131072,
+        "wall": 64.09326594300364,
+        "peak": 4,
+        "ttft": [
+          0.4075043509947136,
+          4.747589750004408,
+          8.337481836002553
+        ],
+        "done": [
+          4.845363186999748,
+          9.288281184999505,
+          11.397544921004737
+        ],
+        "reused": 28,
+        "output": 7229
+      }
+    }
+  ],
+  "repeated": {
+    "long": [
+      {
+        "name": "Halogen HT4 AR",
+        "engine": "halogen",
+        "speed": "20261221T105801.405945Z",
+        "runs": [
+          "20261221T121607.777338Z",
+          "20261221T122831.844751Z",
+          "20261221T124102.818274Z"
+        ],
+        "levels": [
+          {
+            "concurrency": 2,
+            "min_peak_overlap": 2,
+            "output": 49152,
+            "cached_requests": 0,
+            "cache_unreported": 0,
+            "decode": 92.60422816542395,
+            "decode_runs": [
+              92.70111199175767,
+              92.60422816542395,
+              92.26183411761191
+            ],
+            "end_to_end": 79.1132668054899,
+            "end_to_end_runs": [
+              79.52152685633477,
+              79.02299583406798,
+              79.1132668054899
+            ],
+            "median_ttft": 11.357754200500494,
+            "median_ttft_runs": [
+              11.212452084495453,
+              11.39532461550698,
+              11.357754200500494
+            ]
+          },
+          {
+            "concurrency": 4,
+            "min_peak_overlap": 4,
+            "output": 49152,
+            "cached_requests": 0,
+            "cache_unreported": 0,
+            "decode": 111.26338333270222,
+            "decode_runs": [
+              111.26338333270222,
+              110.971028129107,
+              111.3802251796849
+            ],
+            "end_to_end": 101.0595096391027,
+            "end_to_end_runs": [
+              101.07331731659171,
+              100.55672473899496,
+              101.0595096391027
+            ],
+            "median_ttft": 19.311760807497194,
+            "median_ttft_runs": [
+              19.308230384500348,
+              19.718228139499843,
+              19.311760807497194
+            ]
+          },
+          {
+            "concurrency": 8,
+            "min_peak_overlap": 8,
+            "output": 49152,
+            "cached_requests": 0,
+            "cache_unreported": 0,
+            "decode": 128.27379631069635,
+            "decode_runs": [
+              128.27379631069635,
+              127.57982191678275,
+              128.7061941720928
+            ],
+            "end_to_end": 121.27046569927376,
+            "end_to_end_runs": [
+              121.27046569927376,
+              120.41958638245332,
+              121.67416334018068
+            ],
+            "median_ttft": 35.23271089599439,
+            "median_ttft_runs": [
+              35.23271089599439,
+              35.83249400499335,
+              35.04543765600101
+            ]
+          }
+        ]
+      },
+      {
+        "name": "Halogen HT4 MTP",
+        "engine": "halogen",
+        "speed": "20261221T105157.816948Z",
+        "runs": [
+          "20261221T110929.327968Z",
+          "20261221T112958.855620Z",
+          "20261221T115017.212565Z"
+        ],
+        "levels": [
+          {
+            "concurrency": 2,
+            "min_peak_overlap": 2,
+            "output": 49152,
+            "cached_requests": 0,
+            "cache_unreported": 0,
+            "decode": 157.08159742028627,
+            "decode_runs": [
+              156.1783196330155,
+              157.3399064293089,
+              157.08159742028627
+            ],
+            "end_to_end": 121.23262448331278,
+            "end_to_end_runs": [
+              120.73731021156568,
+              121.23262448331278,
+              121.57641488442229
+            ],
+            "median_ttft": 11.743034548009746,
+            "median_ttft_runs": [
+              11.743034548009746,
+              11.794180813005369,
+              11.694995707992348
+            ]
+          },
+          {
+            "concurrency": 4,
+            "min_peak_overlap": 4,
+            "output": 49152,
+            "cached_requests": 0,
+            "cache_unreported": 0,
+            "decode": 160.4172732970293,
+            "decode_runs": [
+              158.93463970395058,
+              160.4172732970293,
+              160.9859675536797
+            ],
+            "end_to_end": 139.47241346210066,
+            "end_to_end_runs": [
+              138.30569899871855,
+              139.47241346210066,
+              139.57688639163197
+            ],
+            "median_ttft": 20.074538871493132,
+            "median_ttft_runs": [
+              20.074538871493132,
+              19.972272840503138,
+              20.11704784200265
+            ]
+          },
+          {
+            "concurrency": 8,
+            "min_peak_overlap": 8,
+            "output": 49152,
+            "cached_requests": 0,
+            "cache_unreported": 0,
+            "decode": 165.90364850130487,
+            "decode_runs": [
+              165.90364850130487,
+              167.0953139630732,
+              165.75310439300108
+            ],
+            "end_to_end": 153.92611850519773,
+            "end_to_end_runs": [
+              153.92611850519773,
+              154.9639209267935,
+              153.8365596283872
+            ],
+            "median_ttft": 37.21963838800002,
+            "median_ttft_runs": [
+              37.17943939649558,
+              37.21963838800002,
+              37.22327219950239
+            ]
+          }
+        ]
+      },
+      {
+        "name": "Halogen HT4 mixed",
+        "engine": "halogen",
+        "speed": "20261221T104400.913014Z",
+        "runs": [
+          "20261221T111546.462532Z",
+          "20261221T113613.756620Z",
+          "20261221T115632.451439Z"
+        ],
+        "levels": [
+          {
+            "concurrency": 2,
+            "min_peak_overlap": 2,
+            "output": 49152,
+            "cached_requests": 0,
+            "cache_unreported": 0,
+            "decode": 93.71755771569164,
+            "decode_runs": [
+              92.2510157638182,
+              93.7344283478827,
+              93.71755771569164
+            ],
+            "end_to_end": 80.20151626706439,
+            "end_to_end_runs": [
+              79.16943053348977,
+              80.28490693556208,
+              80.20151626706439
+            ],
+            "median_ttft": 11.283680947497487,
+            "median_ttft_runs": [
+              11.283680947497487,
+              11.231104774502455,
+              11.294398542500858
+            ]
+          },
+          {
+            "concurrency": 4,
+            "min_peak_overlap": 4,
+            "output": 49152,
+            "cached_requests": 0,
+            "cache_unreported": 0,
+            "decode": 109.60272410824166,
+            "decode_runs": [
+              109.28658041570053,
+              110.06079954788947,
+              109.60272410824166
+            ],
+            "end_to_end": 99.78181564037305,
+            "end_to_end_runs": [
+              99.46975598409472,
+              100.086368321396,
+              99.78181564037305
+            ],
+            "median_ttft": 19.40909406949504,
+            "median_ttft_runs": [
+              19.465687739502755,
+              19.300765401996614,
+              19.40909406949504
+            ]
+          },
+          {
+            "concurrency": 8,
+            "min_peak_overlap": 8,
+            "output": 49152,
+            "cached_requests": 0,
+            "cache_unreported": 0,
+            "decode": 125.58551744097578,
+            "decode_runs": [
+              125.19515915430411,
+              125.58551744097578,
+              125.71421325608361
+            ],
+            "end_to_end": 118.88952291218314,
+            "end_to_end_runs": [
+              118.54311534199732,
+              118.88952291218314,
+              119.01441070579541
+            ],
+            "median_ttft": 35.72686102300213,
+            "median_ttft_runs": [
+              35.98011805200076,
+              35.72686102300213,
+              35.6653651644956
+            ]
+          }
+        ]
+      }
+    ],
+    "control": [
+      {
+        "name": "Halogen HT4 AR",
+        "engine": "halogen",
+        "speed": "20261221T105801.405945Z",
+        "runs": [
+          "20261221T121223.572580Z",
+          "20261221T122447.528605Z",
+          "20261221T123714.642705Z"
+        ],
+        "levels": [
+          {
+            "concurrency": 2,
+            "min_peak_overlap": 2,
+            "output": 12288,
+            "cached_requests": 0,
+            "cache_unreported": 0,
+            "decode": 105.43031899562888,
+            "decode_runs": [
+              105.54027235124899,
+              105.43031899562888,
+              104.52798601449369
+            ],
+            "end_to_end": 98.14796929407828,
+            "end_to_end_runs": [
+              98.24931804747513,
+              98.14796929407828,
+              97.27898742669632
+            ],
+            "median_ttft": 1.131570206998731,
+            "median_ttft_runs": [
+              1.1268860549971578,
+              1.131570206998731,
+              1.1459678759929375
+            ]
+          },
+          {
+            "concurrency": 4,
+            "min_peak_overlap": 4,
+            "output": 12288,
+            "cached_requests": 0,
+            "cache_unreported": 0,
+            "decode": 141.74605614747568,
+            "decode_runs": [
+              141.93343335715764,
+              141.74605614747568,
+              140.27220704725912
+            ],
+            "end_to_end": 135.16119311120337,
+            "end_to_end_runs": [
+              135.34948279946755,
+              135.16119311120337,
+              133.71851071344983
+            ],
+            "median_ttft": 1.8772351514999173,
+            "median_ttft_runs": [
+              1.8700586699997075,
+              1.8772351514999173,
+              1.9062141670001438
+            ]
+          },
+          {
+            "concurrency": 8,
+            "min_peak_overlap": 8,
+            "output": 12288,
+            "cached_requests": 0,
+            "cache_unreported": 0,
+            "decode": 180.70977604711862,
+            "decode_runs": [
+              181.2459716877016,
+              180.70977604711862,
+              179.55515169970195
+            ],
+            "end_to_end": 175.3324444610096,
+            "end_to_end_runs": [
+              175.78180539159032,
+              175.3324444610096,
+              174.19067741369994
+            ],
+            "median_ttft": 3.4496803884976543,
+            "median_ttft_runs": [
+              3.4916887409999617,
+              3.4211400719941594,
+              3.4496803884976543
+            ]
+          }
+        ]
+      },
+      {
+        "name": "Halogen HT4 MTP",
+        "engine": "halogen",
+        "speed": "20261221T105157.816948Z",
+        "runs": [
+          "20261221T110405.223382Z",
+          "20261221T112434.896630Z",
+          "20261221T114455.820917Z"
+        ],
+        "levels": [
+          {
+            "concurrency": 2,
+            "min_peak_overlap": 2,
+            "output": 12288,
+            "cached_requests": 0,
+            "cache_unreported": 0,
+            "decode": 194.14861896363198,
+            "decode_runs": [
+              193.8200059192003,
+              194.14861896363198,
+              194.25097693916322
+            ],
+            "end_to_end": 169.71551525343997,
+            "end_to_end_runs": [
+              169.2394658578907,
+              169.82396512541308,
+              169.71551525343997
+            ],
+            "median_ttft": 1.1914963945018826,
+            "median_ttft_runs": [
+              1.2129765945064719,
+              1.1914963945018826,
+              1.1882627205050085
+            ]
+          },
+          {
+            "concurrency": 4,
+            "min_peak_overlap": 4,
+            "output": 12288,
+            "cached_requests": 0,
+            "cache_unreported": 0,
+            "decode": 233.15990471101512,
+            "decode_runs": [
+              232.7012436514436,
+              235.48558039505264,
+              233.15990471101512
+            ],
+            "end_to_end": 214.8888056396017,
+            "end_to_end_runs": [
+              214.14519986788187,
+              215.8136823108127,
+              214.8888056396017
+            ],
+            "median_ttft": 2.0208377044982626,
+            "median_ttft_runs": [
+              2.0208377044982626,
+              2.046894429498934,
+              2.0009287205029977
+            ]
+          },
+          {
+            "concurrency": 8,
+            "min_peak_overlap": 8,
+            "output": 12288,
+            "cached_requests": 0,
+            "cache_unreported": 0,
+            "decode": 272.9423909118432,
+            "decode_runs": [
+              268.4949504374603,
+              272.9423909118432,
+              273.7650715799131
+            ],
+            "end_to_end": 260.06813990224543,
+            "end_to_end_runs": [
+              256.07067015949787,
+              260.06813990224543,
+              260.0852255280079
+            ],
+            "median_ttft": 3.6420109699975,
+            "median_ttft_runs": [
+              3.6405868489964632,
+              3.6420109699975,
+              3.68246093000198
+            ]
+          }
+        ]
+      },
+      {
+        "name": "Halogen HT4 mixed",
+        "engine": "halogen",
+        "speed": "20261221T104400.913014Z",
+        "runs": [
+          "20261221T110521.161176Z",
+          "20261221T112550.455064Z",
+          "20261221T114611.598436Z"
+        ],
+        "levels": [
+          {
+            "concurrency": 2,
+            "min_peak_overlap": 2,
+            "output": 12288,
+            "cached_requests": 0,
+            "cache_unreported": 0,
+            "decode": 194.36427497749938,
+            "decode_runs": [
+              194.36427497749938,
+              194.28181140260222,
+              195.5049001823409
+            ],
+            "end_to_end": 169.6978814223784,
+            "end_to_end_runs": [
+              169.6281747940436,
+              169.6978814223784,
+              170.59257306645074
+            ],
+            "median_ttft": 1.2037391749909148,
+            "median_ttft_runs": [
+              1.2037391749909148,
+              1.198396332503762,
+              1.2049403050041292
+            ]
+          },
+          {
+            "concurrency": 4,
+            "min_peak_overlap": 4,
+            "output": 12288,
+            "cached_requests": 0,
+            "cache_unreported": 0,
+            "decode": 233.4916234087039,
+            "decode_runs": [
+              233.4916234087039,
+              233.92976943252742,
+              232.5311923784901
+            ],
+            "end_to_end": 214.96699266158743,
+            "end_to_end_runs": [
+              214.96699266158743,
+              215.41132927145512,
+              214.20378297121712
+            ],
+            "median_ttft": 2.02269070949842,
+            "median_ttft_runs": [
+              2.0282607249973807,
+              2.0198652375038364,
+              2.02269070949842
+            ]
+          },
+          {
+            "concurrency": 8,
+            "min_peak_overlap": 8,
+            "output": 12288,
+            "cached_requests": 0,
+            "cache_unreported": 0,
+            "decode": 275.0633233485523,
+            "decode_runs": [
+              275.0633233485523,
+              275.23432521848997,
+              272.6039470241329
+            ],
+            "end_to_end": 261.88143062168206,
+            "end_to_end_runs": [
+              261.88143062168206,
+              262.09007097171985,
+              259.6919466073765
+            ],
+            "median_ttft": 3.769342747502378,
+            "median_ttft_runs": [
+              3.801364682498388,
+              3.769342747502378,
+              3.673101159503858
+            ]
+          }
+        ]
+      }
+    ],
+    "chat": [
+      {
+        "name": "Halogen HT4 AR",
+        "engine": "halogen",
+        "speed": "20261221T105801.405945Z",
+        "runs": [
+          "20261221T121415.364691Z",
+          "20261221T122641.501674Z",
+          "20261221T123909.496656Z"
+        ],
+        "levels": [
+          {
+            "concurrency": 2,
+            "min_peak_overlap": 2,
+            "output": 11454,
+            "cached_requests": 0,
+            "cache_unreported": 0,
+            "decode": 100.15553649573513,
+            "decode_runs": [
+              100.15553649573513,
+              100.35331736439662,
+              99.27420226078694
+            ],
+            "end_to_end": 93.03659791064044,
+            "end_to_end_runs": [
+              93.03659791064044,
+              93.22410678001799,
+              92.21176158857159
+            ],
+            "median_ttft": 1.1474678224985837,
+            "median_ttft_runs": [
+              1.1474678224985837,
+              1.1408731210030965,
+              1.1559311570017599
+            ]
+          },
+          {
+            "concurrency": 4,
+            "min_peak_overlap": 4,
+            "output": 12288,
+            "cached_requests": 0,
+            "cache_unreported": 0,
+            "decode": 141.19529921136512,
+            "decode_runs": [
+              141.27442585491616,
+              141.19529921136512,
+              139.72215384579565
+            ],
+            "end_to_end": 134.63323995828412,
+            "end_to_end_runs": [
+              134.7030358172908,
+              134.63323995828412,
+              133.1840241401724
+            ],
+            "median_ttft": 1.8845327564995387,
+            "median_ttft_runs": [
+              1.8845327564995387,
+              1.8763780719964416,
+              1.9211540719988989
+            ]
+          },
+          {
+            "concurrency": 8,
+            "min_peak_overlap": 8,
+            "output": 12288,
+            "cached_requests": 0,
+            "cache_unreported": 0,
+            "decode": 179.1488098207682,
+            "decode_runs": [
+              179.1488098207682,
+              179.263414716826,
+              177.31405528047085
+            ],
+            "end_to_end": 173.81476132664756,
+            "end_to_end_runs": [
+              173.81476132664756,
+              173.9540621370713,
+              172.0382593663022
+            ],
+            "median_ttft": 3.4265227380019496,
+            "median_ttft_runs": [
+              3.4265227380019496,
+              3.4068059964993154,
+              3.4730567804945167
+            ]
+          }
+        ]
+      },
+      {
+        "name": "Halogen HT4 MTP",
+        "engine": "halogen",
+        "speed": "20261221T105157.816948Z",
+        "runs": [
+          "20261221T110638.610171Z",
+          "20261221T112707.899392Z",
+          "20261221T114727.046335Z"
+        ],
+        "levels": [
+          {
+            "concurrency": 2,
+            "min_peak_overlap": 2,
+            "output": 11454,
+            "cached_requests": 0,
+            "cache_unreported": 0,
+            "decode": 152.19622577602647,
+            "decode_runs": [
+              152.19622577602647,
+              152.19467679755132,
+              153.30083935534995
+            ],
+            "end_to_end": 135.74038119245296,
+            "end_to_end_runs": [
+              135.74038119245296,
+              135.69218154294788,
+              136.4512019260084
+            ],
+            "median_ttft": 1.196522851503687,
+            "median_ttft_runs": [
+              1.1917958664926118,
+              1.196522851503687,
+              1.1991400350016193
+            ]
+          },
+          {
+            "concurrency": 4,
+            "min_peak_overlap": 4,
+            "output": 12288,
+            "cached_requests": 0,
+            "cache_unreported": 0,
+            "decode": 186.56420706105925,
+            "decode_runs": [
+              186.56420706105925,
+              185.50812462647644,
+              186.85980926592183
+            ],
+            "end_to_end": 174.7932269067397,
+            "end_to_end_runs": [
+              174.7932269067397,
+              173.7920953886054,
+              175.03972916922103
+            ],
+            "median_ttft": 1.9916955019943998,
+            "median_ttft_runs": [
+              1.9996129130013287,
+              1.9916955019943998,
+              1.9894050735019846
+            ]
+          },
+          {
+            "concurrency": 8,
+            "min_peak_overlap": 8,
+            "output": 12288,
+            "cached_requests": 0,
+            "cache_unreported": 0,
+            "decode": 233.4119418789959,
+            "decode_runs": [
+              233.4119418789959,
+              231.32358829431556,
+              234.79027385482908
+            ],
+            "end_to_end": 223.99052358923345,
+            "end_to_end_runs": [
+              223.99052358923345,
+              222.09028384523324,
+              225.3039155869767
+            ],
+            "median_ttft": 3.6227232000019285,
+            "median_ttft_runs": [
+              3.6155784365037107,
+              3.640899204001471,
+              3.6227232000019285
+            ]
+          }
+        ]
+      },
+      {
+        "name": "Halogen HT4 mixed",
+        "engine": "halogen",
+        "speed": "20261221T104400.913014Z",
+        "runs": [
+          "20261221T110803.865589Z",
+          "20261221T112833.456635Z",
+          "20261221T114851.985567Z"
+        ],
+        "levels": [
+          {
+            "concurrency": 2,
+            "min_peak_overlap": 2,
+            "output": 11454,
+            "cached_requests": 0,
+            "cache_unreported": 0,
+            "decode": 152.97881244001343,
+            "decode_runs": [
+              153.21807986793888,
+              152.97881244001343,
+              152.81165067498898
+            ],
+            "end_to_end": 135.96244241071247,
+            "end_to_end_runs": [
+              135.7199359353478,
+              135.96244241071247,
+              136.07553662387147
+            ],
+            "median_ttft": 1.2049233945072046,
+            "median_ttft_runs": [
+              1.2398309689961025,
+              1.2049233945072046,
+              1.20367156399152
+            ]
+          },
+          {
+            "concurrency": 4,
+            "min_peak_overlap": 4,
+            "output": 12288,
+            "cached_requests": 0,
+            "cache_unreported": 0,
+            "decode": 185.67985969946056,
+            "decode_runs": [
+              186.1607156565144,
+              185.67985969946056,
+              185.10197048258115
+            ],
+            "end_to_end": 173.87935165917358,
+            "end_to_end_runs": [
+              174.25437636433054,
+              173.87935165917358,
+              173.3474482842213
+            ],
+            "median_ttft": 2.012349181510217,
+            "median_ttft_runs": [
+              2.013332124995941,
+              2.012349181510217,
+              2.0022523250008817
+            ]
+          },
+          {
+            "concurrency": 8,
+            "min_peak_overlap": 8,
+            "output": 12288,
+            "cached_requests": 0,
+            "cache_unreported": 0,
+            "decode": 232.35661333062814,
+            "decode_runs": [
+              231.87034654800215,
+              232.35661333062814,
+              235.26654577283156
+            ],
+            "end_to_end": 222.921065333673,
+            "end_to_end_runs": [
+              222.43293972092434,
+              222.921065333673,
+              225.67790682024756
+            ],
+            "median_ttft": 3.667952724499628,
+            "median_ttft_runs": [
+              3.721137643995462,
+              3.667952724499628,
+              3.6572458735026885
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "matching_turns": {
+    "ar_vs_mtp": 28,
+    "ar_vs_mixed": 28,
+    "mtp_vs_mixed": 32
+  }
+}

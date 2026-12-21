@@ -762,9 +762,12 @@ def main():
     if args.phase == "agents" and (
         engine not in {"libosmos", "halogen"}
         or args.attached
-        or os.getenv("MODE") != "mtp"
+        or (
+            os.getenv("MODE") != "mtp"
+            and not (engine == "halogen" and os.getenv("MODE") == "ar")
+        )
     ):
-        parser.error("agents requires managed libosmos or halogen with MODE=mtp")
+        parser.error("agents requires managed libosmos MTP or Halogen AR/MTP")
     if args.phase in TRIALS and (args.attached or engine not in {"loom", "halogen"}):
         parser.error("trials need a managed Loom or Halogen server")
     mode = os.environ.setdefault("MODE", "ar")

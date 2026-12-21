@@ -22,9 +22,11 @@ def agents(path):
     if not pool.exists() and path.parent.parent.name == "halogen":
         log = (path / "server.log").read_text()
         match = re.search(r"kv pool: (\d+) positions,", log)
-        if not match or not re.search(r"df2: /draft.hgn: .*mixed=1 ", log):
-            raise ValueError(f"{path}: expected pool and mixed drafter diagnostics")
-        pool.write_text(json.dumps({"tokens": int(match[1]), "mixed": True}) + "\n")
+        mixed = bool(re.search(r"df2: /draft.hgn: .*mixed=1 ", log))
+        options = json.loads((path.parent / "run.json").read_text())["options"]
+        if not match or mixed != (options.get("HALOGEN_DF2_FILE", "none") != "none"):
+            raise ValueError(f"{path}: inconsistent pool or drafter diagnostics")
+        pool.write_text(json.dumps({"tokens": int(match[1]), "mixed": mixed}) + "\n")
     if not pool.exists():
         match = re.search(
             r"NOTE kv-pool: (\d+) pages \((\d+) tokens, [0-9.]+ GiB; page=(\d+)\)",
