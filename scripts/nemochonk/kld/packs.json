@@ -1,0 +1,15 @@
+{
+  "crucible": {
+    "consolidated-00001-of-00004.safetensors": "f7a6ffbcbe96242076b318ede8d13e9e38564722a32408d8518a8120ba25ba3e",
+    "consolidated-00002-of-00004.safetensors": "6b7d762f3d42c0814af95b8072eeb80cf6fdf84bce5a11872cc76d8d7b5f156e",
+    "consolidated-00003-of-00004.safetensors": "c223213ae9037270e62d21d140c9df7dea0811c7f7cd5586b2cb1eeb59e3e1c5",
+    "consolidated-00004-of-00004.safetensors": "259048d286b6ba23b26c9664336be73976a7d9f296ac975420152c9a26b5bf54"
+  },
+  "libosmos": {
+    "m5-nano-00001-of-00004.gguf": "012663bf56cf09a22b5656bfec372a9e0a90e3a0a3800528f122a3ce34ae53ce",
+    "m5-nano-00002-of-00004.gguf": "2fee9bb0908b2eb9ef5c9a5279d54be730745621843a7468e1290412bef080ea",
+    "m5-nano-00003-of-00004.gguf": "342db44aa3f4d421716e4d0597deedb02636111412d56566b7b18c7553bfdaed",
+    "m5-nano-00004-of-00004.gguf": "411c53aee08f85b00625e3be94d92a832674cef5ee09bdde6befee56b32c020d",
+    "m5-nano-dense-q8.gguf": "55ab2fe14a50bb9efc18ecbca05eaf3a27af48300517553a209398701d49ba2d"
+  }
+}

@@ -4,7 +4,7 @@ The teacher runs Mistral's original Nano Preview tensors through a pinned llama.
 
 ## Reproduce
 
-Start with the three [installed profiles](../README.md) and their verified source shards. Allow an additional 55 GiB for GGUF and 70 GiB for the seven raw captures. Use Python 3.12 with CPU torch 2.15.0, numpy 2.5.5, tokenizers 0.23.3, transformers 5.27.1, safetensors 0.8.0 and the pinned converter's Python dependencies. Run from the repository root on an idle Strix Halo. The build script pins llama.cpp, FAF and the Gufo embed headers. Gufo's 0.42.0 container supplies the Loom embed library.
+Start with the [installed profiles](../README.md) and their verified source shards. Allow an additional 55 GiB for GGUF and 70 GiB for the seven raw captures. Use Python 3.12 with CPU torch 2.15.0, numpy 2.5.5, tokenizers 0.23.3, transformers 5.27.1, safetensors 0.8.0 and the pinned converter's Python dependencies. Run from the repository root on an idle Strix Halo. The build script pins llama.cpp, FAF and the Gufo embed headers. Gufo's 0.42.0 container supplies the Loom embed library.
 
 ```bash
 set -euo pipefail
@@ -40,12 +40,25 @@ scripts/loom/benchmark.sh kld --nemo loom-q4
 
 Each run records profile, revision, weight and reference hashes, window metrics and aggregate scores in `results/nemochonk/<profile>/<UTC stamp>/`. Raw student matrices and launch logs stay local. The offline probes use one active sequence and disable speculation. FAF uses BF16 activations, Q8 KV, fast attention and half-U GDP. Loom uses a temporary copy with session and prefix caches disabled. It consumes each gold prefix incrementally, bypasses the approximate candidate screen and exports all Q8 head logits. Argmax must match the greedy sampler. These scores describe target distributions before chat sampling. They include backend and execution differences, so they cannot isolate the effect of weight precision alone.
 
+## Additional engine probes
+
+Use the [Nano installation steps](../README.md) first. Use the same HIP development image and Rust toolchain as the Qwen Gufo probe. The Gufo build uses an isolated archive of the release sources. Override `GUFO_BUILD_IMAGE` if needed.
+
+```bash
+git clone --branch v0.44.0 --depth 1 https://github.com/gufo-org/gufo .cache/gufo-0.44.0
+bash scripts/nemochonk/kld/build-gufo.sh
+bash scripts/nemochonk/kld/build-extra.sh
+scripts/nemochonk/suite.sh gufo:kld crucible:kld libosmos:kld
+```
+
+Gufo reads all rows from its native prefill and selects the row before each target. Crucible advances the packed network through each successive gold prefix with Target and Commit. Libosmos loads the same Q8 overlay as the server and requests the selected logits from the Mistral 5 forward pass with MTP disabled. Each probe writes exactly 512 rows of 262,144 FP32 logits per window to the shared scorer. The Gufo target uses the Loom Q4 lock. The other targets use [pinned weight hashes](packs.json).
+
 ## Metric
 
 Reconstruct the same 20 WikiText windows as Qwen4 from prompt plus continuation. Encode with original Tekken without special tokens, verifying round trips through both Loom tokenizers. The FAF Tekken file matches the original hash. Direct ID input avoids differences in how engines split text. For each of 512 evenly spaced positions p per window, logits after IDs [0, p) predict ID p. The first position is 256. Windows have independent state.
 
 Normalize all logits in float64. Full KL is the mean of sum(P log(P/Q)) in nats, with teacher P and student Q. The Qwen-style lower bound retains the teacher's 200 largest entries and one complement bucket, with ties resolved by ascending token ID. Compute top-1 agreement over the entire vocabulary, count flips at a teacher gap of at least two nats, and report perplexity using the actual held-out token even in the tail. The 95% intervals resample complete windows 10,000 times with seed zero. The same indices support paired differences. Tokenizers and teachers differ across models.
 
-To check whether backend ranking depends on teacher execution, retain the two raw control directories and all three student captures. Run `.cache/kld-env/bin/python scripts/nemochonk/kld/sensitivity.py NEW_REPORT.json LOOM_Q8_RUN FAF_RUN LOOM_Q4_RUN`. Pass the directories containing run.json. Differences are left minus right in nats. A negative value favors the left profile.
+To check whether backend ranking depends on teacher execution, retain the two raw control directories and the student captures. Run `.cache/kld-env/bin/python scripts/nemochonk/kld/sensitivity.py NEW_REPORT.json LOOM_Q8_RUN FAF_RUN LOOM_Q4_RUN`. Append CRUCIBLE_RUN GUFO_RUN LIBOSMOS_RUN for the six-profile analysis. Pass the directories containing run.json. Differences are left minus right in nats. A negative value favors the left profile.
 
 The pinned UD-Q4_K_XL target shards contain 394 Q8_0 tensors, 56 MXFP4 tensors and 598 FP32 tensors. The package name identifies the distribution. This benchmark does not measure a change to dense Q4 weights. Check the inventory with `PYTHONPATH=.cache/nano-llama/gguf-py .cache/kld-env/bin/python scripts/nemochonk/kld/inventory.py`.

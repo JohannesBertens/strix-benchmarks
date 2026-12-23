@@ -23,12 +23,17 @@ def request(args, prompt, limit):
         "stream": True,
         "stream_options": {"include_usage": True},
     }
-    if os.getenv("MUSE_ENGINE") or args.engine in (
-        "loom",
-        "fastasfuck",
-        "strix-qwen4",
-        "brane",
-        "libosmos",
+    if (
+        os.getenv("NEMO_PROFILE")
+        or os.getenv("MUSE_ENGINE")
+        or args.engine
+        in (
+            "loom",
+            "fastasfuck",
+            "strix-qwen4",
+            "brane",
+            "libosmos",
+        )
     ):
         route = "/v1/chat/completions"
         body.update(messages=[{"role": "user", "content": prompt}], top_p=1)

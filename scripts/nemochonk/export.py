@@ -8,7 +8,7 @@ from pathlib import Path
 from statistics import median
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "common"))
-from benchmark import NEMO, NEMO_PROFILES, ROOT, cached_tokens, rows
+from benchmark import NEMO, NEMO_PROFILES, NEMO_VERSIONS, ROOT, cached_tokens, rows
 from matrix import CASES, speed
 from nano import message
 
@@ -18,6 +18,8 @@ INPUT_COUNTS = [n + 15 for n in (3363, 4233, 28697, 36150, 115830, 146007)]
 
 def export(paths):
     table = {}
+    packs = json.loads((Path(__file__).parent / "kld/packs.json").read_text())
+    weights = {}
     fixtures = ROOT / "data/nemochonk/tasks.json"
     for path in paths:
         meta = json.loads((path / "run.json").read_text())
@@ -33,7 +35,7 @@ def export(paths):
             or meta["mode"] != ("ar" if phase == "kld" else "mtp")
             or (phase != "kld" and meta["reasoning_effort"] != "low")
             or meta["attached"]
-            or meta["version"] != ("2.1.1" if profile == "faf" else "0.3.0")
+            or meta["version"] != NEMO_VERSIONS[engine]
         ):
             raise ValueError(f"unexpected model or configuration in {path}")
         entry = table.setdefault(
@@ -81,6 +83,9 @@ def export(paths):
         elif phase == "kld":
             manifest = ROOT / "data/nemochonk/native-v2/manifest.json"
             evidence = json.loads((folder / "provenance.json").read_text())
+            weights[profile] = evidence["weights"]
+            if profile in packs and weights[profile] != packs[profile]:
+                raise ValueError(f"unexpected weights in {path}")
             kl = json.loads((folder / "scores.json").read_text())
             if (
                 meta["kld_version"] != "nano-native-v2"
@@ -118,7 +123,11 @@ def export(paths):
         elif phase == "waves":
             waves = rows(folder / "waves.jsonl")
             if [r["wave"] for r in waves] != list("ABCDEF") or any(
-                r["model"] != NEMO for r in waves
+                r["model"] != NEMO
+                or r["engine"] != engine
+                or r["mode"] != "mtp"
+                or r["api"] != "chat"
+                for r in waves
             ):
                 raise ValueError("unexpected chat waves")
             from scores import score as pool
@@ -138,6 +147,12 @@ def export(paths):
             ]
         else:
             raise ValueError(phase)
+    if (
+        "gufo" in weights
+        and "loom-q4" in weights
+        and weights["gufo"] != weights["loom-q4"]
+    ):
+        raise ValueError("Gufo and Loom Q4 target shards differ")
     return [dict(profile=p, **table[p]) for p in NEMO_PROFILES if p in table]
 
 
@@ -145,7 +160,18 @@ if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("paths", nargs="+", type=Path)
     parser.add_argument("--output", required=True, type=Path)
-    args = parser.parse_args()
-    args.output.write_text(
-        json.dumps(export(args.paths), indent=2, allow_nan=False) + "\n"
+    parser.add_argument(
+        "--dashboard", action="store_true", help="require all six full profiles"
     )
+    args = parser.parse_args()
+    profiles = export(args.paths)
+    if args.dashboard and (
+        len(profiles) != len(NEMO_PROFILES)
+        or any(
+            set(p["runs"]) != {"speed", "tasks", "waves", "kld"}
+            or p.get("overall", {}).get("zero") != 18
+            for p in profiles
+        )
+    ):
+        parser.error("dashboard requires every full phase")
+    args.output.write_text(json.dumps(profiles, indent=2, allow_nan=False) + "\n")

@@ -95,6 +95,18 @@ for phase in ("speed", "waves", "tasks"):
     )
     if ("--chunk 8191" in plan) != (phase == "speed"):
         sys.exit(f"unexpected FAF Nano chunk setting for {phase}")
+for engine, marker in {
+    "gufo": "--mtp-model",
+    "crucible": "--conversation-cache-mib 0",
+    "libosmos": "osmos-api",
+}.items():
+    for phase in ("speed", "tasks", "waves"):
+        plan = subprocess.check_output(
+            [f"scripts/{engine}/benchmark.sh", phase, "--nemo", engine, "--plan"],
+            env=env, text=True,
+        )
+        if marker not in plan or "mistralai/NemoChonk-Nano-95B-A7B-Preview" not in plan:
+            sys.exit(f"unexpected {engine} Nano launch for {phase}")
 for engine in VERSIONS:
     plan = subprocess.check_output(
         [f"scripts/{engine}/benchmark.sh", "--plan"], env=env, text=True

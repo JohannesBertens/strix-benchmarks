@@ -22,7 +22,28 @@ def inputs():
     return "\n".join(lines) + "\n"
 
 
+def pack(profile):
+    if profile == "crucible":
+        return ROOT / "source"
+    if profile == "libosmos":
+        return ROOT / "libosmos/nemochonk-nano"
+    if profile == "gufo":
+        return next(
+            (ROOT / "loom-q4/parameter/UD-Q4_K_XL").glob("*00001-of-00002.gguf")
+        )
+    raise ValueError(profile)
+
+
 def weights(profile):
+    if profile == "gufo":
+        return weights("loom-q4")
+    if profile in ("libosmos", "crucible"):
+        expected = json.loads(Path(__file__).with_name("packs.json").read_text())[
+            profile
+        ]
+        if any(digest(pack(profile) / name) != sha for name, sha in expected.items()):
+            raise ValueError("unexpected weight checksum")
+        return expected
     src = ROOT / profile
     if profile == "faf":
         if (
@@ -68,7 +89,9 @@ def capture(profile, out):
     src = ROOT / profile
     raw = out / "rows"
     raw.mkdir()
-    if profile == "faf":
+    if profile in ("gufo", "crucible", "libosmos"):
+        cmd = [CACHE / profile, pack(profile), raw]
+    elif profile == "faf":
         cmd = [CACHE / "faf", src / "weights_near_native.faf", raw, "2048", "1"]
     else:
         pkg = out / "package"

@@ -7,6 +7,7 @@ version=${VERSION:-0.34.3}
 case "$version" in
   0.34.2) commit=0d26ae1a5aec7403983f8a56d9cc62835c3009b7 ;;
   0.34.3) commit=ca882b33276eda59a88920c48b9050d5fe2d4267 ;;
+  0.35.5) commit=b355dd54c791ee381acc7af85a9c0b2aecfbbab2 ;;
   *) echo "Unsupported libosmos version: $version" >&2; exit 2 ;;
 esac
 src=${OSMOS_SRC:-$PWD/.cache/libosmos-${version//./}}

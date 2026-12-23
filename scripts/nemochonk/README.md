@@ -1,6 +1,6 @@
 # NemoChonk Nano Preview
 
-The published speed table uses the full six-prompt suite. The three targets use MTP, greedy chat and low reasoning effort. These are separate from the Qwen4 rankings. The Loom packages use the same chat-1m preset with four rows. FAF uses its Mistral 5 template and four slots with disk prompt caching disabled. FAF uses an explicit 1,024-token thinking budget so its automatic answer reservation cannot consume the 16-token warm-up. The outer generation limits remain 16 for warm-up, 128 for speed, 512 for waves and 1,024 for tasks. Serving is local on port 18088. Check GPU users, free unified memory and the port before each launch.
+The published speed table uses the full six-prompt suite. All six profiles use MTP, greedy chat and low reasoning effort. These are separate from the Qwen4 rankings. The Loom packages use the same chat-1m preset with four rows. FAF uses its Mistral 5 template and four slots with disk prompt caching disabled. FAF uses an explicit 1,024-token thinking budget so its automatic answer reservation cannot consume the 16-token warm-up. The outer generation limits remain 16 for warm-up, 128 for speed, 512 for waves and 1,024 for tasks. Serving is local on port 18088. Check GPU users, free unified memory and the port before each launch.
 
 ## Prepare
 
@@ -18,6 +18,24 @@ echo "a64ebc695b49a2d37a45ff201d07242a3a2eb77383abdb3e809f41dc44c44450  $root/fa
 loom-fetch "huggingface:loom-fun/$name-loom:chat-1m@10f5c6f8388c971c16585e8dea07d9e18f30bb04" --output="$root/loom-q4"
 ```
 
+### Gufo, Crucible and libosmos
+
+Use the original Nano Preview model throughout. Gufo 0.44.0 shares the two Unsloth target shards and Q8 MTP sidecar already installed with Loom Q4. Crucible 0.51.2 packs the original Mistral shards into its default 4.41 bpw representation during loading. Libosmos 0.35.5 uses the pinned four-shard GGUF and Q8 dense overlay with inline MTP. Its loader retains 154 projection tensors at base precision. Reserve about 100 GiB beyond the existing profiles and reference for the libosmos files, builds and three full logit captures.
+
+```bash
+set -euo pipefail
+root=${MODELS:-$HOME/models}/nemochonk
+hf download mistralai/NemoChonk-Nano-95B-A7B-Preview params.json tekken.json consolidated.safetensors.index.json \
+  --revision 9cd610c3f4de49ebdaed5ca745acee74757713d6 --local-dir "$root/source"
+podman pull ghcr.io/gufo-org/toolboxes/gufo-runtime:0.44.0
+bash scripts/crucible/install.sh
+(cd .cache/crucible-v0.51.2 && tar xzf crucible-v0.51.2-linux-x86_64-gfx1151.tar.gz libcrucible_nemochonk.so && ln -sfn ../libcrucible_nemochonk.so lib/libcrucible_nemochonk.so)
+VERSION=0.35.5 bash scripts/libosmos/build.sh
+(cd .cache/libosmos-0355 && python3 tools/install/osmos_install.py nemochonk-nano --q8-dense --models "$root/libosmos" --no-build --yes)
+```
+
+All three serve four slots with 262,144 configured context tokens. Gufo disables its RAM cache, Crucible sets the conversation cache to zero and libosmos disables retained slots. Each speed response must explicitly report zero cached tokens. The published figures include engine-specific packing, templates and runtime behavior.
+
 ## Measure
 
 ```bash
@@ -26,6 +44,10 @@ for profile in loom-q8 faf loom-q4; do
   if [[ $profile == faf ]]; then engine=fastasfuck; fi
   scripts/$engine/benchmark.sh speed --nemo "$profile"
 done
+
+# First check the two short prompts. Prepare the native probes below before kld.
+scripts/nemochonk/suite.sh {crucible,gufo,libosmos}:screen
+scripts/nemochonk/suite.sh {crucible,gufo,libosmos}:{speed,waves,tasks,kld}
 ```
 
 Run from the repository root with `set -e`. Append `--plan` to preview launches. Use `--short` only for a one-launch 4K screen. Run `waves` and `tasks` separately with the same profile when those measurements need refreshing.
@@ -41,4 +63,4 @@ Preserve failures and retry individual phases. Each run goes to `results/nemocho
 - Tasks use the twelve frozen questions in data/nemochonk/tasks.json. Only a stopped answer matching after outer whitespace removal passes. This tests instruction following and basic correctness. A tie is inconclusive.
 - KLD uses the [native Nano reference](kld/README.md) and 10,240 held-out positions per pack. Compare KL only within one model and protocol.
 
-For the dashboard, pass explicit completed full speed, waves, tasks and KLD directories to `.venv/bin/python scripts/nemochonk/export.py --output ../jreb-web-apps/apps/strix-halo-status/src/nemochonk.json RUN_DIR ...`. The export excludes host paths, logs and response text. Run the site tests and build before publishing.
+For the dashboard, pass explicit completed full speed, waves, tasks and KLD directories to `.venv/bin/python scripts/nemochonk/export.py --dashboard --output ../jreb-web-apps/apps/strix-halo-status/src/nemochonk.json RUN_DIR ...`. The export excludes host paths, logs and response text. Run the site tests and build before publishing.

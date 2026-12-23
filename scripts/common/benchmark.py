@@ -68,7 +68,21 @@ OFFLINE = {"libosmos", "mbufo", "loom", "halogen"}
 
 NEMO = "mistralai/NemoChonk-Nano-95B-A7B-Preview"
 QWEN = "Qwen4-35B-A3B"
+NEMO_VERSIONS = {
+    "loom": "0.3.0",
+    "fastasfuck": "2.1.1",
+    "gufo": "0.44.0",
+    "libosmos": "0.35.5",
+    "crucible": "0.51.2",
+}
 NEMO_PROFILES = {
+    "gufo": ("gufo", "UD-Q4_K_XL", "10f5c6f8388c971c16585e8dea07d9e18f30bb04"),
+    "libosmos": (
+        "libosmos",
+        "Q8 dense + MXFP4",
+        "6871c8b93e49c12b3d68784932810b76f7abe18a",
+    ),
+    "crucible": ("crucible", "4.41 bpw", "9cd610c3f4de49ebdaed5ca745acee74757713d6"),
     "loom-q8": (
         "loom",
         "Safetensors Q8_0 + MXFP4",
@@ -820,7 +834,7 @@ def main():
             NEMO_PROFILE=args.nemo,
             MODE="ar" if args.phase == "kld" else "mtp",
             QUANT=quant,
-            VERSION="2.1.1" if engine == "fastasfuck" else "0.3.0",
+            VERSION=NEMO_VERSIONS[engine],
             SLOTS="1" if args.phase == "kld" else "4",
             WAVE_MAX="4",
         )
@@ -833,7 +847,7 @@ def main():
                     / args.nemo
                 ),
             )
-        else:
+        elif engine == "fastasfuck":
             os.environ["FAF_CONFIG"] = "scripts/nemochonk/faf.conf"
         print(NEMO, args.nemo, quant, revision, flush=True)
     if args.short and (args.phase != "speed" or args.compare_speed):
@@ -861,7 +875,7 @@ def main():
         parser.error("trials need a managed Loom or Halogen server")
     mode = os.environ.setdefault("MODE", "ar")
     os.environ.setdefault("MODELS", str(Path.home() / "models"))
-    if engine in (
+    if not args.nemo and engine in (
         "gufo",
         "llama.cpp",
         "paoai",
@@ -897,7 +911,7 @@ def main():
                 mode, "vision-" + mode
             ),
         )
-    if engine == "libosmos":
+    if engine == "libosmos" and not args.nemo:
         version = os.getenv("VERSION", profiles[engine])
         os.environ.setdefault(
             "OSMOS_SRC", str(ROOT / ".cache" / ("libosmos-" + version.replace(".", "")))

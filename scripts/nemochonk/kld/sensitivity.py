@@ -45,7 +45,10 @@ def paired(values, profiles):
 
 def main(out, paths):
     profiles = [path.parent.name for path in paths]
-    if sorted(profiles) != ["faf", "loom-q4", "loom-q8"]:
+    if sorted(profiles) not in (
+        ["faf", "loom-q4", "loom-q8"],
+        ["crucible", "faf", "gufo", "libosmos", "loom-q4", "loom-q8"],
+    ):
         raise ValueError(profiles)
     scores = []
     for path in paths:
