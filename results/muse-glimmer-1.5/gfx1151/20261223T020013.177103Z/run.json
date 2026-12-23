@@ -1,0 +1,61 @@
+{
+  "model": "meta-models/Muse-Glimmer-1.5-30B",
+  "engine": "gfx1151",
+  "version": "59b7165+4bf73a8a",
+  "mode": "dflash2",
+  "repository": "unsloth/Muse-Glimmer-1.5-30B-GGUF",
+  "revision": "3fd47b689ebdc2e160b537717cae869a85e1811a",
+  "quant": "UD-Q4_K_XL",
+  "phases": {
+    "speed": "complete"
+  },
+  "screen": false,
+  "sha256": "638bff03d01a73b9a6efb869f8044e629f42664e947d1fc41956cdc192d584fa",
+  "draft_sha256": "06617fd223cfaaa9ced6eb06d926a63e28b91f3ddfe9601de39933203f0e4be9",
+  "commit": "59b716523f1ba73be12a9f0f51eb4c072b7fa523",
+  "library": "fc6f6cddccfc6b94a903ee50f528f3b82ce5496059d0d8a17b6bd224f6371789",
+  "telemetry": {
+    "start": {
+      "profile": null,
+      "governor": "powersave",
+      "energy_preference": "balance_performance",
+      "power_limits_w": null,
+      "ryzen_smu_pm_table": null,
+      "core_temp_limit_c": null
+    },
+    "interval_s": 1,
+    "samples": 3873,
+    "kernel": "7.3.9-200.fc44.x86_64",
+    "amdgpu_version": null,
+    "ranges": {
+      "k10temp.hwmon4.temp1_input.Tctl.C": [
+        52.625,
+        87.625
+      ],
+      "amdgpu.hwmon3.temp1_input.edge.C": [
+        43.0,
+        89.0
+      ],
+      "amdgpu.hwmon3.freq1_input.sclk.MHz": [
+        601.0,
+        2892.0
+      ],
+      "amdgpu.hwmon3.power1_input.PPT.W": [
+        8.475,
+        154.608
+      ],
+      "amdgpu.hwmon3.power1_average.PPT.W": [
+        8.475,
+        154.608
+      ]
+    },
+    "end": {
+      "profile": null,
+      "governor": "powersave",
+      "energy_preference": "balance_performance",
+      "power_limits_w": null,
+      "ryzen_smu_pm_table": null,
+      "core_temp_limit_c": null
+    }
+  }
+}
