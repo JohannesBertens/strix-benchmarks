@@ -4,9 +4,9 @@ import torch
 from score import VOCAB, K
 
 
-def project(doc, pos, lp, fixture, teacher=None):
-    if lp.shape != (VOCAB,):
-        raise ValueError(f"expected {VOCAB} logits, received {lp.shape}")
+def project(doc, pos, lp, fixture, teacher=None, *, vocab=VOCAB):
+    if lp.shape != (vocab,):
+        raise ValueError(f"expected {vocab} logits, received {lp.shape}")
     # Stable sort breaks ties by ascending token ID.
     ids = (
         lp.argsort(descending=True, stable=True)[:K]

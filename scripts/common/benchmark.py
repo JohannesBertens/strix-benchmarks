@@ -84,6 +84,10 @@ NEMO_PROFILES = {
 
 
 def launcher(engine):
+    if os.getenv("MUSE_ENGINE"):
+        if os.environ["MUSE_ENGINE"] != engine:
+            raise ValueError("Muse engine mismatch")
+        return "scripts/muse/start.sh"
     if os.getenv("NEMO_PROFILE"):
         return "scripts/nemochonk/start.sh"
     if engine in ARCHIVED:
@@ -159,9 +163,16 @@ def endpoint(engine, phase, out, attached):
                 raise TimeoutError("no model available on " + BASE)
             write(out / "models.json", models)
             advertised = [item.get("id") for item in models["data"]]
-            if os.getenv("NEMO_PROFILE"):
+            if os.getenv("MUSE_ENGINE"):
+                from muse import MODEL
+
+                if advertised != [MODEL]:
+                    raise RuntimeError(f"expected only {MODEL}, got {advertised}")
+            elif os.getenv("NEMO_PROFILE"):
                 if advertised != [NEMO]:
                     raise RuntimeError(f"expected only {NEMO}, got {advertised}")
+            elif "muse-glimmer" in str(advertised[0]).lower():
+                raise RuntimeError("Muse requires its own driver")
             elif "nemochonk" in str(advertised[0]).lower():
                 raise RuntimeError("NemoChonk requires --nemo")
             if proc:
@@ -220,6 +231,10 @@ def endpoint(engine, phase, out, attached):
 
 
 def extra(engine, mode):
+    if os.getenv("MUSE_ENGINE"):
+        from muse import options
+
+        return options(engine)
     if os.getenv("NEMO_PROFILE"):
         options = {"reasoning_effort": "low", "top_p": 1, "top_k": 1}
         if engine == "fastasfuck":
@@ -292,7 +307,7 @@ def speed(engine, mode, out, attached, repeats, short):
         ):
             raise RuntimeError(f"missing or mismatched speed requests: {path}")
         for r in results:
-            if os.getenv("NEMO_PROFILE") and (
+            if (os.getenv("NEMO_PROFILE") or os.getenv("MUSE_ENGINE")) and (
                 r["output_tokens"] != 128 or cached_tokens(r) != 0
             ):
                 raise RuntimeError(
@@ -509,7 +524,7 @@ def waves(engine, mode, out, model):
         "strix-qwen4": "chat-raw",
         "libosmos": "chat",
     }.get(engine, "raw")
-    if os.getenv("NEMO_PROFILE"):
+    if os.getenv("NEMO_PROFILE") or os.getenv("MUSE_ENGINE"):
         api = "chat"
     path = out / "waves.jsonl"
     run(

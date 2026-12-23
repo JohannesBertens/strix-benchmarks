@@ -1,0 +1,26 @@
+{
+  "code_128k": {
+    "tokens": 145359,
+    "sha256": "7596a7b830cee8a1b33d4fbc2f759f32265cf486ca7ffb9ebaa31e6772cdcffa"
+  },
+  "code_32k": {
+    "tokens": 35990,
+    "sha256": "a7aaa420fd9123b33d97ce601d3c227c41597dbd867eb9f7b55e710b36cf3227"
+  },
+  "code_4k": {
+    "tokens": 4213,
+    "sha256": "e000a698bc5c8a64af21b4bdfb1a35cb81fa05db84a2b68a9de547569418ac55"
+  },
+  "prose_128k": {
+    "tokens": 112531,
+    "sha256": "cd28faf76cb45ef082628e13481bef42467bc7f6bd898fd8376dcd4c1ea76b11"
+  },
+  "prose_32k": {
+    "tokens": 27889,
+    "sha256": "4be137b9ab185f7f188da3f7a6d01e81611f46eabe3db09307066444c1e02d72"
+  },
+  "prose_4k": {
+    "tokens": 3273,
+    "sha256": "2c40a1795a1faca4d4baec2d64a00afec384bb79c284e10ef48676844a1d03bd"
+  }
+}

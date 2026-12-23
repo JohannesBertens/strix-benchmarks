@@ -1,6 +1,6 @@
 # Strix benchmarks
 
-Qwen4-35B-A3B remains the default in `results/<engine>/<UTC timestamp>/`. The [NemoChonk Nano 95B A7B Preview screen](scripts/nemochonk/README.md) compares Loom Safetensors Q8 + MXFP4, FAF near-native and Loom UD-Q4_K_XL in `results/nemochonk/<profile>/<UTC timestamp>/`. Each model has its own dashboard tab. The historical reports below cover Qwen4.
+Qwen4-35B-A3B remains the default in `results/<engine>/<UTC timestamp>/`. The [NemoChonk Nano 95B A7B Preview screen](scripts/nemochonk/README.md) compares Loom Safetensors Q8 + MXFP4, FAF near-native and Loom UD-Q4_K_XL in `results/nemochonk/<profile>/<UTC timestamp>/`. The [Muse-Glimmer 1.5 comparison](scripts/muse/README.md) runs five engines against a separate BF16 reference in `data/muse-glimmer-1.5/` and stores evidence in `results/muse-glimmer-1.5/<engine>/<UTC timestamp>/`. Each model has its own dashboard tab. The historical reports below cover Qwen4.
 
 The [December 21 HT4 refresh](results/reference/20261221T104400Z/report.md) compares Halogen 0.23.11 AR, MTP and mixed drafting on the same HT4 target. MTP reached 134.7 tokens/s for single requests and 255.1 end-to-end tokens/s at 16 clients. All modes share the validated target-only KLD v2 measurement.
 

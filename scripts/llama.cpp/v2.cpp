@@ -3,16 +3,20 @@
 #include <fstream>
 #include <iostream>
 #include <string>
+#ifndef EXPECTED_VOCAB
+#define EXPECTED_VOCAB 248320
+#endif
 
 int main(int argc, char **argv) {
-    if (argc != 3) return 2;
+    const bool selected = argc == 4 && std::string(argv[3]) == "--positions";
+    if (!selected && argc != 3) return 2;
     llama_backend_init();
     auto mp = llama_model_default_params();
     mp.n_gpu_layers = 99;
     auto *model = llama_model_load_from_file(argv[1], mp);
     if (!model) return 3;
     int vocab = llama_vocab_n_tokens(llama_model_get_vocab(model));
-    if (vocab != 248320) {
+    if (vocab != EXPECTED_VOCAB) {
         std::cerr << "Unexpected vocabulary " << vocab << '\n';
         return 4;
     }
@@ -39,7 +43,12 @@ int main(int argc, char **argv) {
         if (llama_process(ctx, LLAMA_PROCESS_TYPE_DECODE, batch) != 0) return 9;
         std::ofstream out(std::string(argv[2]) + "/window-" + std::to_string(window) + ".bin",
                           std::ios::binary);
-        for (int i = 0; i < count; ++i) {
+        int rows = count;
+        if (selected && (!(std::cin >> rows) || rows < 1 || rows > count)) return 8;
+        for (int j = 0; j < rows; ++j) {
+            int pos = j + 1;
+            if (selected && (!(std::cin >> pos) || pos < 1 || pos >= count)) return 8;
+            const int i = pos - 1;
             const float *row = llama_get_logits_ith(ctx, i);
             if (!row || !out.write(reinterpret_cast<const char *>(row), vocab * sizeof(float))) return 10;
         }

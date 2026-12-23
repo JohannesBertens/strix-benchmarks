@@ -5,6 +5,12 @@
 #include <stdlib.h>
 #include <string.h>
 #include <time.h>
+#ifndef VOCAB
+#define VOCAB 262144
+#endif
+#ifndef STRIDE
+#define STRIDE VOCAB
+#endif
 #define CHECK(call)                                                            \
   do {                                                                         \
     if ((call) != 0) {                                                         \
@@ -33,7 +39,7 @@ int main(int argc, char **argv) {
   loom_text_embed_logits_info(e, &info);
   fprintf(stderr, "width %u enabled %u slots %u\n", info.width, info.enabled,
           info.max_rows);
-  if (!info.enabled || info.width != 262144 || info.max_rows != 1)
+  if (!info.enabled || info.width != STRIDE || info.max_rows != 1)
     return 1;
   loom_text_embed_info_t model;
   loom_text_embed_info(e, &model);
@@ -47,13 +53,13 @@ int main(int argc, char **argv) {
   int32_t ids[32768];
   CHECK(
       loom_text_embed_chat_prepare(e, body, strlen(body), ids, 32768, &n, &r));
-  static float x[262144];
+  static float x[STRIDE];
   unsigned idx, len, count;
   while (scanf("%u%u%u", &idx, &len, &count) == 3) {
     if (!len || len > 2048 || count > 512)
       return 2;
     for (unsigned j = 0; j < len; j++)
-      if (scanf("%d", ids + j) != 1 || ids[j] < 0 || ids[j] >= 262144)
+      if (scanf("%d", ids + j) != 1 || ids[j] < 0 || ids[j] >= VOCAB)
         return 2;
     char path[80];
     snprintf(path, sizeof(path), "/out/%u.bin", idx);
@@ -67,12 +73,12 @@ int main(int argc, char **argv) {
       if (scanf("%u", &pos) != 1 || pos <= prev || pos >= len)
         return 2;
       CHECK(loom_text_embed_row_prefill(e, 0, ids + prev, pos - prev));
-      CHECK(loom_text_embed_row_logits(e, 0, x, 262144, &n));
-      if (n != 262144)
+      CHECK(loom_text_embed_row_logits(e, 0, x, STRIDE, &n));
+      if (n != STRIDE)
         return 1;
       int token = loom_text_embed_row_token(e, 0);
       unsigned best = 0;
-      for (unsigned j = 0; j < n; j++) {
+      for (unsigned j = 0; j < VOCAB; j++) {
         if (!isfinite(x[j]))
           return 1;
         if (x[j] > x[best])
@@ -80,8 +86,8 @@ int main(int argc, char **argv) {
       }
       fprintf(stderr, "%u %u %d %u %d %f\n", idx, pos, token, best, ids[pos],
               x[best]);
-      if (token < 0 || token >= 262144 || x[token] != x[best] || x[best] == 0 ||
-          fwrite(x, 4, n, f) != n)
+      if (token < 0 || token >= VOCAB || x[token] != x[best] || x[best] == 0 ||
+          fwrite(x, 4, VOCAB, f) != VOCAB)
         return 1;
       prev = pos;
     }

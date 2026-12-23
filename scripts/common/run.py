@@ -37,8 +37,8 @@ def main():
     parser.add_argument("--input-ids", action="store_true")
     args = parser.parse_args()
     fixtures = json.loads((HERE / "prompts.json").read_text())
-    nano = bool(os.getenv("NEMO_PROFILE"))
-    counts = {} if nano else json.loads((HERE / "token-counts.json").read_text())
+    native_chat = bool(os.getenv("NEMO_PROFILE") or os.getenv("MUSE_ENGINE"))
+    counts = {} if native_chat else json.loads((HERE / "token-counts.json").read_text())
     limit = 512
     if args.continuation:
         from long_waves import SIZES, prompts
@@ -97,7 +97,9 @@ def main():
                 key if key in counts else f"A{lane % 4}"
             )  # G lanes 4-7 count as their fixture's
             expected = (
-                None if nano else (input_tokens if args.continuation else counts[ck])
+                None
+                if native_chat
+                else (input_tokens if args.continuation else counts[ck])
             )
             if expected is not None and expected + limit > (
                 36864 if args.continuation else 5000
@@ -117,7 +119,10 @@ def main():
             row["start"] = time.monotonic() - origin
             try:
                 with urllib.request.urlopen(
-                    req, timeout=600 if args.continuation else 300
+                    req,
+                    timeout=900
+                    if os.getenv("MUSE_ENGINE")
+                    else (600 if args.continuation else 300),
                 ) as response:
                     for line in response:
                         if not line.startswith(b"data:"):
@@ -168,7 +173,7 @@ def main():
                     )
                 if (
                     not pieces
-                    or (nano and (row["input"] or 0) <= 0)
+                    or (native_chat and (row["input"] or 0) <= 0)
                     or not (0 < (row["output"] or 0) <= limit)
                     or (
                         not args.continuation
