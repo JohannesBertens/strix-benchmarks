@@ -1,0 +1,2 @@
+{"engine": "crucible", "mode": "mtp", "concurrency": 2, "output": 4096, "cached_tokens": 0, "cached_requests": 0, "cache_unreported": 0, "decode": 85.23271512765419, "end_to_end": 77.32319627938023, "median_ttft": 2.37376937699446, "min_peak_overlap": 2, "largest_wave_tokens": 6605}
+{"engine": "crucible", "mode": "mtp", "concurrency": 4, "output": 4096, "cached_tokens": 0, "cached_requests": 0, "cache_unreported": 0, "decode": 98.6326089562297, "end_to_end": 92.85051728257848, "median_ttft": 4.5314772769925185, "min_peak_overlap": 4, "largest_wave_tokens": 13198}

@@ -1,0 +1,241 @@
+{
+  "positions": 10240,
+  "full_kl": 0.015209374756857835,
+  "top200_tail_kl": 0.014550786342285108,
+  "top1": 0.939453125,
+  "confident": 4370,
+  "confident_flips": 2,
+  "reference_ppl": 5.954931839530178,
+  "ppl": 6.016667841612893,
+  "windows": [
+    {
+      "w": 0,
+      "positions": 512,
+      "full_kl": 0.009839699047333238,
+      "top200_tail_kl": 0.009240843229864654,
+      "top1": 0.958984375,
+      "confident": 293,
+      "confident_flips": 0,
+      "reference_ppl": 4.0114874806147,
+      "ppl": 4.040277108157993
+    },
+    {
+      "w": 1,
+      "positions": 512,
+      "full_kl": 0.01683972291527816,
+      "top200_tail_kl": 0.016389783331263338,
+      "top1": 0.94921875,
+      "confident": 228,
+      "confident_flips": 0,
+      "reference_ppl": 7.189101115895288,
+      "ppl": 7.397888113149084
+    },
+    {
+      "w": 2,
+      "positions": 512,
+      "full_kl": 0.01647619859596473,
+      "top200_tail_kl": 0.015688928920006305,
+      "top1": 0.916015625,
+      "confident": 152,
+      "confident_flips": 0,
+      "reference_ppl": 10.14194408203692,
+      "ppl": 10.227247534872838
+    },
+    {
+      "w": 3,
+      "positions": 512,
+      "full_kl": 0.018042991945721044,
+      "top200_tail_kl": 0.017233473566190618,
+      "top1": 0.93359375,
+      "confident": 171,
+      "confident_flips": 0,
+      "reference_ppl": 7.757282799388008,
+      "ppl": 7.774201900761709
+    },
+    {
+      "w": 4,
+      "positions": 512,
+      "full_kl": 0.01654494286597993,
+      "top200_tail_kl": 0.016035083757720933,
+      "top1": 0.9296875,
+      "confident": 241,
+      "confident_flips": 0,
+      "reference_ppl": 4.523043325829802,
+      "ppl": 4.557499935469841
+    },
+    {
+      "w": 5,
+      "positions": 512,
+      "full_kl": 0.013647016030772917,
+      "top200_tail_kl": 0.013480327111119975,
+      "top1": 0.921875,
+      "confident": 254,
+      "confident_flips": 1,
+      "reference_ppl": 3.539571434757201,
+      "ppl": 3.548679604676688
+    },
+    {
+      "w": 6,
+      "positions": 512,
+      "full_kl": 0.017665254512023627,
+      "top200_tail_kl": 0.016776110008686385,
+      "top1": 0.935546875,
+      "confident": 182,
+      "confident_flips": 0,
+      "reference_ppl": 8.332508123595485,
+      "ppl": 8.443913208402593
+    },
+    {
+      "w": 7,
+      "positions": 512,
+      "full_kl": 0.013304717708774273,
+      "top200_tail_kl": 0.012994373047623924,
+      "top1": 0.92578125,
+      "confident": 257,
+      "confident_flips": 0,
+      "reference_ppl": 3.8475137862150977,
+      "ppl": 3.8854984152253627
+    },
+    {
+      "w": 8,
+      "positions": 512,
+      "full_kl": 0.014313793152844069,
+      "top200_tail_kl": 0.013540606182509202,
+      "top1": 0.94140625,
+      "confident": 171,
+      "confident_flips": 0,
+      "reference_ppl": 10.227488917409572,
+      "ppl": 10.367613746995131
+    },
+    {
+      "w": 9,
+      "positions": 512,
+      "full_kl": 0.026704831165179424,
+      "top200_tail_kl": 0.02553589664549285,
+      "top1": 0.94140625,
+      "confident": 264,
+      "confident_flips": 0,
+      "reference_ppl": 5.651573129702119,
+      "ppl": 5.840747816385053
+    },
+    {
+      "w": 10,
+      "positions": 512,
+      "full_kl": 0.014692727880934842,
+      "top200_tail_kl": 0.014216404453047836,
+      "top1": 0.953125,
+      "confident": 187,
+      "confident_flips": 0,
+      "reference_ppl": 5.812187692712752,
+      "ppl": 5.8625119969611506
+    },
+    {
+      "w": 11,
+      "positions": 512,
+      "full_kl": 0.011367728703049983,
+      "top200_tail_kl": 0.010889829865111516,
+      "top1": 0.94921875,
+      "confident": 193,
+      "confident_flips": 0,
+      "reference_ppl": 5.518889210099329,
+      "ppl": 5.52634861468146
+    },
+    {
+      "w": 12,
+      "positions": 512,
+      "full_kl": 0.014542646929106458,
+      "top200_tail_kl": 0.013306249483569815,
+      "top1": 0.931640625,
+      "confident": 157,
+      "confident_flips": 0,
+      "reference_ppl": 13.262141471794681,
+      "ppl": 13.458926935188769
+    },
+    {
+      "w": 13,
+      "positions": 512,
+      "full_kl": 0.017836644411583058,
+      "top200_tail_kl": 0.016696019847437193,
+      "top1": 0.927734375,
+      "confident": 181,
+      "confident_flips": 1,
+      "reference_ppl": 7.734106895118677,
+      "ppl": 7.674597404947326
+    },
+    {
+      "w": 14,
+      "positions": 512,
+      "full_kl": 0.015360140874779549,
+      "top200_tail_kl": 0.014892806896631326,
+      "top1": 0.939453125,
+      "confident": 232,
+      "confident_flips": 0,
+      "reference_ppl": 5.8749784888347065,
+      "ppl": 5.9031698366876215
+    },
+    {
+      "w": 15,
+      "positions": 512,
+      "full_kl": 0.015414163270282118,
+      "top200_tail_kl": 0.014859701866029772,
+      "top1": 0.939453125,
+      "confident": 212,
+      "confident_flips": 0,
+      "reference_ppl": 5.459569805209551,
+      "ppl": 5.571358209725014
+    },
+    {
+      "w": 16,
+      "positions": 512,
+      "full_kl": 0.012316211993316731,
+      "top200_tail_kl": 0.011876658075363509,
+      "top1": 0.958984375,
+      "confident": 239,
+      "confident_flips": 0,
+      "reference_ppl": 4.651906759524284,
+      "ppl": 4.657653366123908
+    },
+    {
+      "w": 17,
+      "positions": 512,
+      "full_kl": 0.016220011290275123,
+      "top200_tail_kl": 0.01554467966360341,
+      "top1": 0.927734375,
+      "confident": 206,
+      "confident_flips": 0,
+      "reference_ppl": 6.139857342174698,
+      "ppl": 6.234860146976641
+    },
+    {
+      "w": 18,
+      "positions": 512,
+      "full_kl": 0.010068950837853512,
+      "top200_tail_kl": 0.00961787915839421,
+      "top1": 0.9609375,
+      "confident": 314,
+      "confident_flips": 0,
+      "reference_ppl": 3.101104035377457,
+      "ppl": 3.154050498530137
+    },
+    {
+      "w": 19,
+      "positions": 512,
+      "full_kl": 0.012989101006103908,
+      "top200_tail_kl": 0.012200071736035389,
+      "top1": 0.947265625,
+      "confident": 236,
+      "confident_flips": 0,
+      "reference_ppl": 4.9976270603305055,
+      "ppl": 5.020639817270896
+    }
+  ],
+  "fixture_sha256": "cdf8e9c4eac20fea55d832117bab109c57109405b3b22e0d04217413e42f8c95",
+  "full_kl_ci95": [
+    0.013754657211876693,
+    0.016874909881303333
+  ],
+  "top200_tail_kl_ci95": [
+    0.013157704447625877,
+    0.016142073320110473
+  ]
+}
