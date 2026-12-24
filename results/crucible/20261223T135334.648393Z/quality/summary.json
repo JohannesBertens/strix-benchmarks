@@ -1,0 +1,46 @@
+{
+  "ifeval": {
+    "completed": 541,
+    "correct": 429,
+    "accuracy": 0.7929759704251387,
+    "truncated": 9,
+    "invalid": 0,
+    "seconds": 2388.636283292348,
+    "strict_instructions": 0.8525179856115108,
+    "strict_prompts": 0.7929759704251387,
+    "loose_instructions": 0.8776978417266187,
+    "loose_prompts": 0.8243992606284658
+  },
+  "humaneval_plus": {
+    "completed": 164,
+    "correct": 146,
+    "accuracy": 0.8902439024390244,
+    "truncated": 0,
+    "invalid": 0,
+    "seconds": 238.1577250250266
+  },
+  "gpqa_diamond": {
+    "completed": 198,
+    "correct": 131,
+    "accuracy": 0.6616161616161617,
+    "truncated": 2,
+    "invalid": 7,
+    "seconds": 712.130109435966
+  },
+  "math500": {
+    "completed": 500,
+    "correct": 469,
+    "accuracy": 0.938,
+    "truncated": 5,
+    "invalid": 0,
+    "seconds": 1693.3233893600118
+  },
+  "mmlu_pro": {
+    "completed": 700,
+    "correct": 523,
+    "accuracy": 0.7471428571428571,
+    "truncated": 7,
+    "invalid": 18,
+    "seconds": 1560.6853381281544
+  }
+}

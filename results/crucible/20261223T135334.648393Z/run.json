@@ -1,0 +1,28 @@
+{
+  "engine": "crucible",
+  "version": "0.45.1",
+  "mode": "dflash2",
+  "model": "Qwen4-35B-A3B EXL3 4.0bpw",
+  "phases": {
+    "quality": "complete"
+  },
+  "counts": {
+    "ifeval": 541,
+    "humaneval_plus": 164,
+    "gpqa_diamond": 198,
+    "math500": 500,
+    "mmlu_pro": 700
+  },
+  "limits": {
+    "ifeval": 2048,
+    "humaneval_plus": 2048,
+    "gpqa_diamond": 4096,
+    "math500": 4096,
+    "mmlu_pro": 2048
+  },
+  "temperature": 0,
+  "concurrency": 1,
+  "script": "c7217ab6bc492e41d4080ea31a04e2dd05b8401d058e0e40aa4ea6523057e21a",
+  "fixtures": "56ea3b7da36bec4fa0c44a590f93ec2c2598b180600101e941cf07b0c2af0fe8",
+  "elapsed_seconds": 6626.614707702014
+}
