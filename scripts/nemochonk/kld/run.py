@@ -13,6 +13,18 @@ CACHE = Path(".cache/nano-kld").resolve()
 ROOT = Path(os.environ.get("MODELS", Path.home() / "models")).resolve() / "nemochonk"
 
 
+CIRU = {
+    "ciru-masterclass": (
+        "1871aeaba29f937a071f6c3da84a461485258a14d55999c2583877eeed1929e6",
+        "f61812646ce8a2edae7a78bb42ef4e3ad1ec7d1dfcd1cc06b4da0713bd1a6815",
+    ),
+    "ciru-crown": (
+        "a0ae5abbaac2c6138377c3d473a7956117ad79d1cd5c801079b4feb9ec428428",
+        "11a10fd3922b7d58017db27dcfd9582e22b3c4dab0a4aa585be172b5e7c9b24a",
+    ),
+}
+
+
 def inputs():
     lines = []
     for r in windows():
@@ -45,6 +57,18 @@ def weights(profile):
             raise ValueError("unexpected weight checksum")
         return expected
     src = ROOT / profile
+    if profile in CIRU:
+        lock = src / "model.json.lock"
+        if (digest(src / "model.json"), digest(lock)) != CIRU[profile]:
+            raise ValueError("unexpected Ciru manifest")
+        hashes = {}
+        for item in json.loads(lock.read_text())["files"]:
+            name = item["origin"]
+            if digest(src / name) != item["sha256"]:
+                raise ValueError(f"Ciru asset mismatch: {name}")
+            if name.startswith("parameter/"):
+                hashes[Path(name).name] = item["sha256"]
+        return hashes
     if profile == "faf":
         if (
             digest(src / "tekken.json")
@@ -88,14 +112,16 @@ def weights(profile):
 def capture(profile, out):
     src = ROOT / profile
     raw = out / "rows"
-    raw.mkdir()
+    if scratch := os.getenv("NANO_KLD_SCRATCH"):
+        raw = Path(scratch).resolve() / profile / out.parent.name / "rows"
+    raw.mkdir(parents=True)
     if profile in ("gufo", "crucible", "libosmos"):
         cmd = [CACHE / profile, pack(profile), raw]
     elif profile == "faf":
         cmd = [CACHE / "faf", src / "weights_near_native.faf", raw, "2048", "1"]
     else:
         pkg = out / "package"
-        prepare(src, pkg)
+        prepare(src, pkg, ciru=profile in CIRU)
         cmd = [
             "scripts/loom/run.sh",
             CACHE / "loom",
@@ -129,6 +155,15 @@ def main(profile, out):
             {
                 "profile": profile,
                 "weights": hashes,
+                **(
+                    {
+                        "adapter": "Gufo 0.42.0 Loom embed",
+                        "head": "native llm.logits",
+                        "draft_depth": 0,
+                    }
+                    if profile in CIRU
+                    else {}
+                ),
                 "manifest_sha256": digest(manifest),
                 "windows": [digest(raw / f"{w}.bin") for w in range(20)],
             },

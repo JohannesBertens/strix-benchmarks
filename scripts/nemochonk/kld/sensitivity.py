@@ -1,13 +1,14 @@
 """Recompute full KL against both alternate teacher captures, paired by window."""
 
 import json
+import os
 import sys
 from concurrent.futures import ThreadPoolExecutor
 from itertools import combinations
 from pathlib import Path
 
 import numpy as np
-from score import DIGEST, normalize, rows, windows
+from score import DIGEST, digest, normalize, rows, windows
 
 
 def evaluate(teachers, students, start):
@@ -46,6 +47,7 @@ def paired(values, profiles):
 def main(out, paths):
     profiles = [path.parent.name for path in paths]
     if sorted(profiles) not in (
+        ["ciru-crown", "ciru-masterclass", "loom-q4"],
         ["faf", "loom-q4", "loom-q8"],
         ["crucible", "faf", "gufo", "libosmos", "loom-q4", "loom-q8"],
     ):
@@ -61,6 +63,20 @@ def main(out, paths):
         ):
             raise ValueError(path)
         scores.append([x["full_kl"] for x in result["windows"]])
+    captures = []
+    for path in paths:
+        raw = path / "kld/rows"
+        if not raw.exists() and os.getenv("NANO_KLD_SCRATCH"):
+            raw = (
+                Path(os.environ["NANO_KLD_SCRATCH"])
+                / path.parent.name
+                / path.name
+                / "rows"
+            )
+        expected = json.loads((path / "kld/provenance.json").read_text())["windows"]
+        if [digest(raw / f"{w}.bin") for w in range(20)] != expected:
+            raise ValueError(f"capture digest mismatch: {path}")
+        captures.append(raw)
     controls = ["chunk", "batch"]
     ref = Path(".cache/nano-kld/ref")
     values = []
@@ -68,7 +84,7 @@ def main(out, paths):
         for record in windows():
             w = record["w"]
             teachers = [rows(ref / label, w) for label in controls]
-            students = [rows(path / "kld/rows", w) for path in paths]
+            students = [rows(path, w) for path in captures]
             jobs = [
                 pool.submit(evaluate, teachers, students, i) for i in range(0, 512, 16)
             ]

@@ -88,6 +88,29 @@ with TemporaryDirectory() as work:
         )
         if "/package/model.json" not in plan or "3 independent launches" not in plan:
             sys.exit(f"{profile}: expected fresh Loom speed packages")
+for name in ("masterclass", "crown"):
+    profile = f"ciru-{name}"
+    plan = subprocess.check_output(
+        ["scripts/loom/benchmark.sh", "speed", "--nemo", profile, "--plan"],
+        env=env,
+        text=True,
+    )
+    kl_plan = subprocess.check_output(
+        ["scripts/loom/benchmark.sh", "kld", "--nemo", profile, "--plan"],
+        env=env,
+        text=True,
+    )
+    if "nano-native-v2" not in kl_plan or "10240 positions" not in kl_plan:
+        sys.exit(f"{profile}: incorrect KLD protocol")
+    for part in (
+        "3 independent launches",
+        ".cache/loom-ciru5/bin/loom-serve",
+        f"--preset={name}-dsa-mtp2-1m-c8",
+        "prefix_cache_capacity=0",
+        "session_cache_capacity=0",
+    ):
+        if part not in plan:
+            sys.exit(f"{profile}: missing {part}")
 for phase in ("speed", "waves", "tasks"):
     plan = subprocess.check_output(
         ["scripts/fastasfuck/benchmark.sh", phase, "--nemo", "faf", "--plan"],

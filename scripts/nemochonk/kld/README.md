@@ -62,3 +62,20 @@ Normalize all logits in float64. Full KL is the mean of sum(P log(P/Q)) in nats,
 To check whether backend ranking depends on teacher execution, retain the two raw control directories and the student captures. Run `.cache/kld-env/bin/python scripts/nemochonk/kld/sensitivity.py NEW_REPORT.json LOOM_Q8_RUN FAF_RUN LOOM_Q4_RUN`. Append CRUCIBLE_RUN GUFO_RUN LIBOSMOS_RUN for the six-profile analysis. Pass the directories containing run.json. Differences are left minus right in nats. A negative value favors the left profile.
 
 The pinned UD-Q4_K_XL target shards contain 394 Q8_0 tensors, 56 MXFP4 tensors and 598 FP32 tensors. The package name identifies the distribution. This benchmark does not measure a change to dense Q4 weights. Check the inventory with `PYTHONPATH=.cache/nano-llama/gguf-py .cache/kld-env/bin/python scripts/nemochonk/kld/inventory.py`.
+
+## Ciru targets
+
+Install the two [pinned packages](../README.md#ciru-masterclass-and-crown-speed-profiles) and prepare the native teacher and Gufo 0.42.0 Loom embed probe above. The speed phase uses the bundled Ciru serving binary. The KLD phase uses the same Gufo embed ABI as the original Loom Nano captures. This measures the target in the offline execution path. It does not evaluate draft quality or chat sampling.
+
+```bash
+scripts/loom/benchmark.sh kld --nemo ciru-masterclass
+scripts/loom/benchmark.sh kld --nemo ciru-crown
+```
+
+The driver checks the model card and lock digests, then verifies each listed asset. It creates a private single-row copy of the chat preset with draft depth zero, no prefix or session cache, 32,768 context tokens and a 2,048-token prefill capacity. The Ciru programs include a native full-head FP32 export via llm.logits. The probe checks the sampler's argmax against all 262,144 logits at each selected position. Each 20-window capture requires 10 GiB of raw space. Set NANO_KLD_SCRATCH to a local scratch directory to store raw rows under PROFILE/RUN/rows there. Leave this variable set for the sensitivity check.
+
+For paired 95% intervals, run the following with the three completed run directories and a new output file. This checks student digests and repeats full KL with both alternate teachers.
+
+```bash
+.cache/kld-env/bin/python scripts/nemochonk/kld/sensitivity.py OUTPUT.json LOOM_Q4_RUN MASTERCLASS_RUN CROWN_RUN
+```

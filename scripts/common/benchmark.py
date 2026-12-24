@@ -76,6 +76,16 @@ NEMO_VERSIONS = {
     "crucible": "0.51.2",
 }
 NEMO_PROFILES = {
+    "ciru-masterclass": (
+        "loom",
+        "Ciru MASTERCLASS G4/G6U + MXFP4",
+        "0183f980622f8db3940572bc015f226555812320",
+    ),
+    "ciru-crown": (
+        "loom",
+        "Ciru CROWN G7U + MXFP4",
+        "ab41654ce6319ac88e3bea49949cfce7f084a76a",
+    ),
     "gufo": ("gufo", "UD-Q4_K_XL", "10f5c6f8388c971c16585e8dea07d9e18f30bb04"),
     "libosmos": (
         "libosmos",
@@ -824,6 +834,9 @@ def main():
         parser.error("tasks requires --nemo")
     if args.nemo:
         engine, quant, revision = NEMO_PROFILES[args.nemo]
+        ciru = args.nemo.startswith("ciru-")
+        if ciru and args.phase not in ("speed", "kld"):
+            parser.error("NemoChonk Ciru profiles support speed and kld")
         if args.engine != engine or args.attached or args.compare_speed:
             parser.error(f"{args.nemo} requires a managed {engine} launch")
         if args.phase not in ("speed", "waves", "tasks", "kld"):
@@ -834,13 +847,17 @@ def main():
             NEMO_PROFILE=args.nemo,
             MODE="ar" if args.phase == "kld" else "mtp",
             QUANT=quant,
-            VERSION=NEMO_VERSIONS[engine],
-            SLOTS="1" if args.phase == "kld" else "4",
+            VERSION="0.3.0+ciru.5"
+            if ciru and args.phase == "speed"
+            else NEMO_VERSIONS[engine],
+            SLOTS="1" if args.phase == "kld" else ("8" if ciru else "4"),
             WAVE_MAX="4",
         )
         if engine == "loom":
             os.environ.update(
-                PRESET="chat-1m",
+                PRESET=f"{args.nemo[5:]}-dsa-mtp2-1m-c8"
+                if ciru and args.phase == "speed"
+                else "chat-1m",
                 LOOM_MODEL=str(
                     Path(os.getenv("MODELS", Path.home() / "models"))
                     / "nemochonk"

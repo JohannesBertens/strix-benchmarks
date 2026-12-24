@@ -1,6 +1,6 @@
 # NemoChonk Nano Preview
 
-The published speed table uses the full six-prompt suite. All six profiles use MTP, greedy chat and low reasoning effort. These are separate from the Qwen4 rankings. The Loom packages use the same chat-1m preset with four rows. FAF uses its Mistral 5 template and four slots with disk prompt caching disabled. FAF uses an explicit 1,024-token thinking budget so its automatic answer reservation cannot consume the 16-token warm-up. The outer generation limits remain 16 for warm-up, 128 for speed, 512 for waves and 1,024 for tasks. Serving is local on port 18088. Check GPU users, free unified memory and the port before each launch.
+The published speed table uses the full six-prompt suite. All eight profiles use MTP, greedy chat and low reasoning effort. These are separate from the Qwen4 rankings. The original Loom Q4 and Q8 packages use the same chat-1m preset with four rows. FAF uses its Mistral 5 template and four slots with disk prompt caching disabled. FAF uses an explicit 1,024-token thinking budget so its automatic answer reservation cannot consume the 16-token warm-up. The outer generation limits remain 16 for warm-up, 128 for speed, 512 for waves and 1,024 for tasks. Serving is local on port 18088. Check GPU users, free unified memory and the port before each launch.
 
 ## Prepare
 
@@ -52,15 +52,43 @@ scripts/nemochonk/suite.sh {crucible,gufo,libosmos}:{speed,waves,tasks,kld}
 
 Run from the repository root with `set -e`. Append `--plan` to preview launches. Use `--short` only for a one-launch 4K screen. Run `waves` and `tasks` separately with the same profile when those measurements need refreshing.
 
-Each full speed phase launches three fresh servers. Each launch warms up once, then runs the prose and code fixtures at 4K, 32K and 128K in that order. For both Loom profiles, `start.sh` builds a disposable `speed/run-N/package/model.json` with `prefix_cache_capacity=0` and `session_cache_capacity=0` on the chat-1m preset. It links the tokenizer, programs and parameters without editing the installed package. The copies stay local. FAF 2.1.1 keeps a GPU prefix index even with disk caching off. Its [prefill loop](https://github.com/Cheblan/faf/blob/2.1.1/serve/engine.cpp#L1497-L1498) publishes page-aligned chunks. The speed launcher uses `--chunk 8191` to avoid those boundaries on these six prompts. The default 8,192-token chunks reused 16,384 prose tokens and 24,576 code tokens on the two longest requests. The waves and tasks phases keep their original settings. Check setup with `.venv/bin/python scripts/common/verify.py`.
+Each full speed phase launches three fresh servers. Each launch warms up once, then runs the prose and code fixtures at 4K, 32K and 128K in that order. For Loom Q4 and Q8, `start.sh` builds a disposable `speed/run-N/package/model.json` with `prefix_cache_capacity=0` and `session_cache_capacity=0` on the chat-1m preset. It links the tokenizer, programs and parameters without editing the installed package. The copies stay local. FAF 2.1.1 keeps a GPU prefix index even with disk caching off. Its [prefill loop](https://github.com/Cheblan/faf/blob/2.1.1/serve/engine.cpp#L1497-L1498) publishes page-aligned chunks. The speed launcher uses `--chunk 8191` to avoid those boundaries on these six prompts. The default 8,192-token chunks reused 16,384 prose tokens and 24,576 code tokens on the two longest requests. The waves and tasks phases keep their original settings. Check setup with `.venv/bin/python scripts/common/verify.py`.
 
 All 18 timed requests must report zero cached tokens and exactly 128 generated tokens. The exporter checks prompt hashes, input counts, launch order and ranges against the raw responses. For each metric the dashboard shows the median of three launches per prompt, then the median of the six prompt medians.
 
-Preserve failures and retry individual phases. Each run goes to `results/nemochonk/<profile>/<UTC timestamp>/`. The client checks the advertised ID and sends it in each request. The profile and pinned package revision distinguish the two Loom conversions even though both advertise the same upstream model.
+Preserve failures and retry individual phases. Each run goes to `results/nemochonk/<profile>/<UTC timestamp>/`. The client checks the advertised ID and sends it in each request. The profile and pinned package revision distinguish the Loom conversions even though they advertise the same upstream model.
 
 - Speed uses the original user text with Qwen chat markers removed. Fixture names describe Qwen sizes. Use the actual prompt counts, prompt hashes and client streaming timings in speed.jsonl. A missing cache count disqualifies a Nano speed run.
 - Waves use the four original message bodies with lane prefixes and 512-token caps. Inspect min_peak_overlap and cache reporting in scores.jsonl. No Qwen tokenizer or token counts apply.
 - Tasks use the twelve frozen questions in data/nemochonk/tasks.json. Only a stopped answer matching after outer whitespace removal passes. This tests instruction following and basic correctness. A tie is inconclusive.
 - KLD uses the [native Nano reference](kld/README.md) and 10,240 held-out positions per pack. Compare KL only within one model and protocol.
 
-For the dashboard, pass explicit completed full speed, waves, tasks and KLD directories to `.venv/bin/python scripts/nemochonk/export.py --dashboard --output ../jreb-web-apps/apps/strix-halo-status/src/nemochonk.json RUN_DIR ...`. The export excludes host paths, logs and response text. Run the site tests and build before publishing.
+For the dashboard, pass completed speed and KLD directories for all eight profiles plus waves and tasks directories for the six original profiles to `.venv/bin/python scripts/nemochonk/export.py --dashboard --output ../jreb-web-apps/apps/strix-halo-status/src/nemochonk.json RUN_DIR ...`. The export excludes host paths, logs and response text. Run the site tests and build before publishing.
+
+## Ciru MASTERCLASS and CROWN speed profiles
+
+Ciru publishes these under Mistral 5 Nano. The [MASTERCLASS](https://huggingface.co/ciruai/Mistral-5-Nano-95B-A7B-Ciru-MASTERCLASS/tree/0183f980622f8db3940572bc015f226555812320) and [CROWN](https://huggingface.co/ciruai/Mistral-5-Nano-95B-A7B-Ciru-CROWN/tree/ab41654ce6319ac88e3bea49949cfce7f084a76a) manifests identify the same NemoChonk Preview source. Both use native MXFP4 experts. MASTERCLASS uses G4/G6U dense weights and CROWN uses G7U. Each pack is roughly 55 GiB. Keep them outside Git. The identical experts, vision, base and proposal files can share storage after checksum verification.
+
+From the project root, download the pinned releases and install their common runtime separately from stock Loom.
+
+```bash
+set -euo pipefail
+root=${MODELS:-$HOME/models}/nemochonk
+hf download ciruai/Mistral-5-Nano-95B-A7B-Ciru-MASTERCLASS --revision 0183f980622f8db3940572bc015f226555812320 --local-dir "$root/ciru-masterclass"
+hf download ciruai/Mistral-5-Nano-95B-A7B-Ciru-CROWN --revision ab41654ce6319ac88e3bea49949cfce7f084a76a --local-dir "$root/ciru-crown"
+(cd "$root/ciru-masterclass/engine" && sha256sum -c SHA256SUMS)
+uv venv --python 3.12 .cache/loom-ciru5
+uv pip install --python .cache/loom-ciru5/bin/python --no-deps "$root"/ciru-masterclass/engine/hrx_loom-0.3.0+ciru.5-*.whl
+.cache/loom-ciru5/bin/loom-serve --version
+scripts/loom/benchmark.sh speed --nemo ciru-masterclass --plan
+scripts/loom/benchmark.sh speed --nemo ciru-crown --plan
+```
+
+With a reserved idle GPU and free port 18088, run each profile separately.
+
+```bash
+scripts/loom/benchmark.sh speed --nemo ciru-masterclass
+scripts/loom/benchmark.sh speed --nemo ciru-crown
+```
+
+The two profiles support speed and [offline KLD](kld/README.md#ciru-targets). Speed runs use Ciru's respective dsa-mtp2-1m-c8 presets with eight configured rows and one request in flight. A temporary package checks the origin and advertised pack name, aliases the served ID to the common NemoChonk ID and disables prefix and session caches. The driver requires 128 generated tokens and zero reported cached tokens on each measured request. Find the 18 samples and six medians under results/nemochonk/<profile>/<UTC>/speed/. The speed phase does not measure KLD or concurrent waves.

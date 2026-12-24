@@ -29,20 +29,30 @@ PYOS
       -v "$root/loom-q4/parameter:/models:ro" ghcr.io/gufo-org/toolboxes/gufo-runtime:0.44.0 \
       gufo serve --host 0.0.0.0 --port 8080 llm --model "/models/UD-Q4_K_XL/${model#*/}-UD-Q4_K_XL-00001-of-00002.gguf" \
       --speculative mtp --mtp-model "/models/mtp-${model#*/}-Q8_0.gguf" --sessions 4 --context 262144 --served-model-name "$model" --cache-ram-bytes off ;;
-  loom-q8|loom-q4)
+  loom-q8|loom-q4|ciru-masterclass|ciru-crown)
+    server=loom-serve
+    preset=chat-1m
+    memory=110000000000
+    if [[ $NEMO_PROFILE == ciru-* ]]; then
+      [[ $phase == speed ]] || exit 2
+      server=$PWD/.cache/loom-ciru5/bin/loom-serve
+      preset=${NEMO_PROFILE#ciru-}-dsa-mtp2-1m-c8
+      memory=104000000000
+      if [[ $NEMO_PROFILE == ciru-crown ]]; then memory=105000000000; fi
+    fi
     package=$root/$NEMO_PROFILE
     if [[ $phase == speed ]]; then
       cold=${OUT:-$PWD/results/nemochonk/$NEMO_PROFILE/manual-$$}/package
       if [[ ${PLAN:-0} == 1 ]]; then
-        echo "Temporary chat-1m card for $NEMO_PROFILE: prefix_cache_capacity=0 session_cache_capacity=0"
+        echo "Temporary $preset card for $NEMO_PROFILE: prefix_cache_capacity=0 session_cache_capacity=0"
       else
-        python3 scripts/nemochonk/prepare.py "$package" "$cold"
+        python3 scripts/nemochonk/prepare.py "$package" "$cold" "$preset"
       fi
       package=$cold
     fi
-    launch loom-serve --model="$package/model.json" --preset=chat-1m \
+    launch "$server" --model="$package/model.json" --preset="$preset" \
       '--device=amdgpu://?completion_spin_ns=4294967295' --pool_backing=elastic \
-      --memory_bytes=110000000000 --workers=8 --listen=127.0.0.1:18088 ;;
+      --memory_bytes="$memory" --workers=8 --listen=127.0.0.1:18088 ;;
   faf)
     # FAF 2.1.1 publishes GPU prefixes at page-aligned chunk boundaries
     # even with disk caching off. Keep the six speed prompts cold.

@@ -26,6 +26,8 @@ def export(paths):
         profile = meta["profile"]
         (phase,) = meta["phases"]
         engine, quant, revision = NEMO_PROFILES[profile]
+        ciru = profile.startswith("ciru-")
+        version = "0.3.0+ciru.5" if ciru else NEMO_VERSIONS[engine]
         if (
             path.resolve().parent != ROOT / "results/nemochonk" / profile
             or meta["model"] != NEMO
@@ -35,11 +37,11 @@ def export(paths):
             or meta["mode"] != ("ar" if phase == "kld" else "mtp")
             or (phase != "kld" and meta["reasoning_effort"] != "low")
             or meta["attached"]
-            or meta["version"] != NEMO_VERSIONS[engine]
+            or meta["version"] != (NEMO_VERSIONS[engine] if phase == "kld" else version)
         ):
             raise ValueError(f"unexpected model or configuration in {path}")
         entry = table.setdefault(
-            profile, {"quant": quant, "version": meta["version"], "runs": {}}
+            profile, {"quant": quant, "version": version, "runs": {}}
         )
         if phase in entry["runs"] or meta["phases"][phase] != "complete":
             raise ValueError(f"duplicate or incomplete phase in {path}")
@@ -84,6 +86,10 @@ def export(paths):
             manifest = ROOT / "data/nemochonk/native-v2/manifest.json"
             evidence = json.loads((folder / "provenance.json").read_text())
             weights[profile] = evidence["weights"]
+            if ciru and (
+                evidence["head"] != "native llm.logits" or evidence["draft_depth"] != 0
+            ):
+                raise ValueError(f"unexpected Ciru capture in {path}")
             if profile in packs and weights[profile] != packs[profile]:
                 raise ValueError(f"unexpected weights in {path}")
             kl = json.loads((folder / "scores.json").read_text())
@@ -161,14 +167,21 @@ if __name__ == "__main__":
     parser.add_argument("paths", nargs="+", type=Path)
     parser.add_argument("--output", required=True, type=Path)
     parser.add_argument(
-        "--dashboard", action="store_true", help="require all six full profiles"
+        "--dashboard",
+        action="store_true",
+        help="validate all eight profiles and applicable phases",
     )
     args = parser.parse_args()
     profiles = export(args.paths)
     if args.dashboard and (
         len(profiles) != len(NEMO_PROFILES)
         or any(
-            set(p["runs"]) != {"speed", "tasks", "waves", "kld"}
+            set(p["runs"])
+            != (
+                {"speed", "kld"}
+                if p["profile"].startswith("ciru-")
+                else {"speed", "tasks", "waves", "kld"}
+            )
             or p.get("overall", {}).get("zero") != 18
             for p in profiles
         )

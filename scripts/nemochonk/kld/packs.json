@@ -1,4 +1,19 @@
 {
+  "ciru-crown": {
+    "nemochonk-base.safetensors": "7c512c23fc6e87b12535e435ac57d9f2783acf1695513e273fbb217bcff0479f",
+    "nemochonk-blk40-g4.safetensors": "5e1b82fb26fe1d78ef61912c1adcf2f8756951ab86da04df472fdf663a1b08f4",
+    "nemochonk-crown-dense.safetensors": "cdd4fda05545be067b5906e3df373da77dbcfb62473a282ef01616403a27611d",
+    "nemochonk-mx.safetensors": "dbfec0acef5feb7c29fdac54bb63047514677769ac133a174a0a29334ae52572",
+    "nemochonk-phead128k-g4.safetensors": "ac86feb3e672873ee9a04dedfe9ca312f4b26e64785b30eb75b2047a3be6b1c4",
+    "nemochonk-vision.safetensors": "7785f94a532bfcd1c393066e844884de722f7ee0fd2975565d21664ed578a552"
+  },
+  "ciru-masterclass": {
+    "nemochonk-base.safetensors": "7c512c23fc6e87b12535e435ac57d9f2783acf1695513e273fbb217bcff0479f",
+    "nemochonk-masterclass-v2-dense.safetensors": "a6c25a3ad64ca93ff9d0045ef8a58c51d5eb4e143366761ad62271f4c0d96966",
+    "nemochonk-mx.safetensors": "dbfec0acef5feb7c29fdac54bb63047514677769ac133a174a0a29334ae52572",
+    "nemochonk-phead128k-g4.safetensors": "ac86feb3e672873ee9a04dedfe9ca312f4b26e64785b30eb75b2047a3be6b1c4",
+    "nemochonk-vision.safetensors": "7785f94a532bfcd1c393066e844884de722f7ee0fd2975565d21664ed578a552"
+  },
   "crucible": {
     "consolidated-00001-of-00004.safetensors": "f7a6ffbcbe96242076b318ede8d13e9e38564722a32408d8518a8120ba25ba3e",
     "consolidated-00002-of-00004.safetensors": "6b7d762f3d42c0814af95b8072eeb80cf6fdf84bce5a11872cc76d8d7b5f156e",

@@ -6,13 +6,20 @@ import sys
 from pathlib import Path
 
 
-def prepare(src, dst):
+def prepare(src, dst, *, ciru=False):
     dst.mkdir(parents=True)
     shutil.copytree(src / "program", dst / "program")
     shutil.copyfile(src / "tokenizer.json", dst / "tokenizer.json")
     card = json.loads((src / "model.json").read_text())
-    card["model"]["origin"]["llm.logits"] = False
-    preset = card["presets"]["chat-1m"]
+    if ciru:
+        # Ciru ships an opt-in FP32 export of the full target projection.
+        for name in ("llm_config.json", "weights.loom"):
+            shutil.copyfile(src / name, dst / name)
+        card["variants"]["gguf"]["services"]["chat"]["config"]["llm.logits"] = True
+        preset = card["presets"]["chat"]
+    else:
+        card["model"]["origin"]["llm.logits"] = False
+        preset = card["presets"]["chat-1m"]
     card["presets"] = {"chat-1m": preset}
     preset["execution"].update(
         rows=1,
@@ -25,6 +32,9 @@ def prepare(src, dst):
         continuation_epochs=1,
     )
     (dst / "model.json").write_text(json.dumps(card, indent=2))
+
+    if ciru:
+        return
 
     def edit(file, old, new):
         path = dst / "program" / file
