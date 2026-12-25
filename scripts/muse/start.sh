@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 source "$(dirname "$0")/../common/env.sh"
 root=$models/muse-glimmer-1.5/loom
-if [[ $phase == speed ]]; then ctx=262144; slots=1; elif [[ $MUSE_ENGINE == loom ]]; then slots=4; else slots=16; fi
+if [[ $phase == speed ]]; then ctx=262144; slots=${QUALITY_SLOTS:-1}; elif [[ $MUSE_ENGINE == loom ]]; then slots=4; else slots=16; fi
 if [[ $MUSE_ENGINE == loom ]]; then
     pkg=${OUT:-$PWD/.cache/muse15/plan}/package
     if [[ ${PLAN:-0} != 1 ]]; then

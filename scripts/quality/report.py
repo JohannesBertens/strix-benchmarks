@@ -5,7 +5,7 @@ import json
 import time
 from pathlib import Path
 
-from run import COUNTS, bench, summarize
+from run import bench, summarize
 
 
 def report(root, wait):
@@ -30,7 +30,7 @@ def report(root, wait):
         "| Benchmark | Scored / planned | Correct | Accuracy | Truncated |",
         "|---|---:|---:|---:|---:|",
     ]
-    for name, count in COUNTS.items():
+    for name, count in meta["counts"].items():
         path = phase / (name + ".jsonl")
         rows = bench.rows(path) if path.exists() else []
         if len({r["id"] for r in rows}) != len(rows) or len(rows) > count:

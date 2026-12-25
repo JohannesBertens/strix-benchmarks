@@ -16,6 +16,7 @@ import sys
 import time
 import urllib.request
 import zipfile
+from concurrent.futures import FIRST_COMPLETED, ThreadPoolExecutor, wait
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
@@ -178,22 +179,38 @@ def score(k, x, answer):
     return {"correct": bool(m and m[1].upper() == x), "invalid": not m}
 
 
-def request(model, k, prompt, options):
+EFFORT = {"qwen4": "xhigh", "nemochonk": "max", "muse": "xhigh"}
+CONTEXT = {"qwen4": 262144, "nemochonk": 1048576, "muse": 262144}
+
+
+def post(route, body, timeout):
+    req = urllib.request.Request(
+        bench.BASE + route,
+        json.dumps(body).encode(),
+        {"Content-Type": "application/json"},
+    )
+    with urllib.request.urlopen(req, timeout=timeout) as response:
+        return json.load(response)
+
+
+def request(model, k, prompt, options, full=None):
     body = dict(
         model=model,
         messages=[{"role": "user", "content": prompt}],
         temperature=0,
-        max_tokens=LIMITS[k],
         stream=False,
         **options,
     )
-    req = urllib.request.Request(
-        bench.BASE + "/v1/chat/completions",
-        json.dumps(body).encode(),
-        {"Content-Type": "application/json"},
-    )
-    with urllib.request.urlopen(req, timeout=600) as response:
-        return json.load(response)
+    if not full:
+        body["max_tokens"] = LIMITS[k]
+    elif full == "qwen4":
+        tokens = post("/v1/tokenize", body, None)["tokens"]
+        body["max_tokens"] = CONTEXT[full] - len(tokens) + 1
+    elif full == "nemochonk":
+        count = post("/v1/chat/completions/input_tokens", body, None)["input_tokens"]
+        body["max_tokens"] = CONTEXT[full] - count
+    # libosmos gives an omitted max_tokens all remaining context.
+    return post("/v1/chat/completions", body, None if full else 600)
 
 
 def summarize(rows):
@@ -215,6 +232,172 @@ def summarize(rows):
     return stats
 
 
+SHORT = {k: COUNTS[k] for k in ("ifeval", "humaneval_plus", "gpqa_diamond")}
+
+
+BASELINE = Path("results/reference/20261223T160326Z/quality.json")
+
+
+def baseline_path(profile):
+    runs = json.loads(BASELINE.read_text())["runs"]
+    return Path(runs[list(EFFORT).index(profile)]["source"]).parents[1]
+
+
+def misses(profile, tasks):
+    root = baseline_path(profile)
+    meta = json.loads((root / "run.json").read_text())
+    if (
+        meta["phases"]["quality"] != "complete"
+        or meta.get("profile", "qwen4") != profile
+        or meta["fixtures"] != digest((HERE / "checksums").read_text())
+        or meta["limits"] != LIMITS
+    ):
+        raise ValueError(f"baseline mismatch: {root}")
+    result = {}
+    for k, items in tasks.items():
+        rows = bench.rows(root / "quality" / (k + ".jsonl"))
+        result[k] = []
+        for item, row in zip(items, rows, strict=True):
+            if (item[0], digest(item[1])) != (row["id"], row["prompt_sha256"]):
+                raise ValueError(f"baseline prompt mismatch: {k}")
+            if not row["correct"] or row["finish"] == "length":
+                result[k].append(item)
+    return result
+
+
+def origin(path, meta):
+    return {
+        "response": str(path.relative_to(ROOT) if path.is_absolute() else path),
+        "response_sha256": hashlib.sha256(path.read_bytes()).hexdigest(),
+        "effort": meta.get("options", {}).get("reasoning_effort", "off"),
+        "limits": meta["limits"],
+        "concurrency": meta["concurrency"],
+    }
+
+
+def reuse(paths, tasks, meta):
+    saved = {k: {} for k in tasks}
+    for path in paths:
+        previous = json.loads((path / "run.json").read_text())
+        if previous["phases"]["quality"] not in ("failed", "complete") or any(
+            previous.get(k) != meta.get(k)
+            for k in (
+                "fixtures",
+                "limits",
+                "temperature",
+                "profile",
+                "revision",
+                "engine",
+                "model",
+                "version",
+                "mode",
+                "options",
+            )
+        ):
+            raise ValueError(f"incompatible run {path}")
+        for k, items in tasks.items():
+            source = path / "quality" / (k + ".jsonl")
+            if not source.exists():
+                continue
+            expected = {uid: digest(prompt) for uid, prompt, _ in items}
+            for i, row in enumerate(bench.rows(source)):
+                uid = row["id"]
+                if uid not in expected:
+                    continue
+                if row["prompt_sha256"] != expected[uid]:
+                    raise ValueError(f"prompt changed for {k} {uid}")
+                if "origin" not in row:
+                    if previous["concurrency"] != 1 or previous.get("retry_of"):
+                        raise ValueError("untraceable legacy response")
+                    row["origin"] = origin(
+                        path / "quality" / "work" / f"{k}-{i}.json", previous
+                    )
+                o = row["origin"]
+                if (
+                    o["effort"] != meta["options"].get("reasoning_effort", "off")
+                    or o["limits"] != meta["limits"]
+                    or hashlib.sha256(Path(o["response"]).read_bytes()).hexdigest()
+                    != o["response_sha256"]
+                ):
+                    raise ValueError(f"source mismatch for {k} {uid}")
+                if uid in saved[k] and saved[k][uid]["origin"] != o:
+                    raise ValueError(f"conflicting answers for {k} {uid}")
+                saved[k][uid] = row
+    return {k: list(rows.values()) for k, rows in saved.items()}
+
+
+def collect(model, k, items, meta, full, previous, work):
+    jobs = meta["concurrency"]
+    saved = {r["id"] for r in previous}
+    yield from previous
+
+    def infer(index, prompt, width):
+        begin = time.monotonic()
+        response = request(model, k, prompt, meta["options"], full)
+        end = time.monotonic()
+        file = work / f"{k}-{index}.json"
+        bench.write(file, response)
+        return (
+            begin,
+            end,
+            response["choices"][0],
+            response.get("usage"),
+            origin(file, meta),
+            width,
+        )
+
+    remaining = [(i, item) for i, item in enumerate(items) if item[0] not in saved]
+    # Three distinct single-client samples per sizeable task. Never
+    # repeat a prompt for calibration. Then keep two requests in flight.
+    n = 3 if jobs == 2 and len(remaining) >= 20 else 0
+    with ThreadPoolExecutor(max_workers=jobs) as pool:
+        for width, group in [(1, remaining[:n]), (jobs, remaining[n:])]:
+            todo = iter(group)
+            pending = {}
+
+            def fill(todo=todo, pending=pending, width=width):
+                while len(pending) < width:
+                    job = next(todo, None)
+                    if job is None:
+                        return
+                    index, (uid, prompt, x) = job
+                    pending[pool.submit(infer, index, prompt, width)] = (uid, prompt, x)
+
+            fill()
+            while pending:
+                done, _ = wait(pending, return_when=FIRST_COMPLETED)
+                for future in done:
+                    uid, prompt, x = pending.pop(future)
+                    begin, end, c, usage, source, clients = future.result()
+                    if width > 1:
+                        fill()
+                    answer = (
+                        (c["message"].get("content") or "")
+                        .split("</think>")[-1]
+                        .strip()
+                    )
+                    if not answer and not full and c["finish_reason"] != "length":
+                        raise ValueError(f"empty response {k} {uid}")
+                    row = dict(
+                        id=uid,
+                        prompt_sha256=digest(prompt),
+                        finish=c["finish_reason"],
+                        usage=usage,
+                        **score(k, x, answer),
+                    )
+                    row["seconds"] = time.monotonic() - begin
+                    if full or jobs > 1:
+                        row.update(
+                            started=begin,
+                            ended=end,
+                            capture=work.parents[1].name,
+                            origin=source,
+                            clients=clients,
+                        )
+                    yield row
+                    fill()
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument(
@@ -230,12 +413,51 @@ def main():
     parser.add_argument(
         "--profile", choices=["qwen4", "nemochonk", "muse"], default="qwen4"
     )
+    effort = parser.add_mutually_exclusive_group()
+    effort.add_argument(
+        "--low-unlimited",
+        action="store_true",
+        help="Low reasoning with all remaining context",
+    )
+    effort.add_argument(
+        "--max-thinking",
+        action="store_true",
+        help="Highest effort and full available context",
+    )
+    parser.add_argument(
+        "--short", action="store_true", help="IFEval, HumanEval+ and GPQA Diamond only"
+    )
+    parser.add_argument("--jobs", choices=[1, 2], type=int, default=1)
+    parser.add_argument(
+        "--misses",
+        action="store_true",
+        help="Retry incorrect or length-limited baseline responses",
+    )
+    parser.add_argument(
+        "--reuse",
+        type=Path,
+        action="append",
+        default=[],
+        help="Reuse matching completed answers, repeatable",
+    )
+    parser.add_argument(
+        "--plan",
+        action="store_true",
+        help="Validate reuse and count remaining requests without inference",
+    )
     args = parser.parse_args()
+    counts = SHORT if args.short else COUNTS
+    os.environ["QUALITY_SLOTS"] = str(args.jobs)
+    full = args.profile if args.max_thinking or args.low_unlimited else None
     os.chdir(ROOT)
     random.seed(42)
-    tasks = load()
+    loaded = load()
+    tasks = {k: loaded[k] for k in counts}
+    if args.misses:
+        tasks = misses(args.profile, tasks)
+        counts = {k: len(v) for k, v in tasks.items()}
     if args.check:
-        x = tasks["humaneval_plus"][0][2]
+        x = loaded["humaneval_plus"][0][2]
         assert code_score(x, x["prompt"] + x["canonical_solution"])
         assert not code_score(x, "def has_close_elements(*args): return False")
         assert score("math500", "1/2", r"\boxed{0.5}")["correct"]
@@ -243,7 +465,7 @@ def main():
         assert not score("gpqa_diamond", "C", "Answer: A")["correct"]
         for _, _, x in tasks["ifeval"]:
             score("ifeval", x, "Example.")
-        print(COUNTS)
+        print(counts)
         return
     if any(
         os.getenv(v) for v in ("MUSE_ENGINE", "NEMO_PROFILE", "PLAN", "CRUCIBLE_MODEL")
@@ -282,7 +504,9 @@ def main():
         # Quality uses the lowest supported effort, independently of speed.
         options["reasoning_effort"] = "low"
     if args.profile == "qwen4":
-        options["chat_template_kwargs"] = {"enable_thinking": False}
+        options["chat_template_kwargs"] = {"enable_thinking": bool(full)}
+    if full:
+        options["reasoning_effort"] = "low" if args.low_unlimited else EFFORT[full]
     meta = {
         "engine": engine,
         "version": version,
@@ -292,34 +516,31 @@ def main():
         "options": options,
         "profile": args.profile,
         "phases": {"quality": "running"},
-        "counts": COUNTS,
-        "limits": LIMITS,
+        "counts": counts,
+        "limits": {"context": CONTEXT[full]} if full else LIMITS,
         "temperature": 0,
-        "concurrency": 1,
+        "concurrency": args.jobs,
         "script": digest(HERE.joinpath("run.py").read_text()),
         "fixtures": digest(HERE.joinpath("checksums").read_text()),
     }
-    old = {}
+    if args.misses:
+        meta["selection"] = "incorrect_or_length"
+        meta["baseline"] = str(baseline_path(args.profile))
     if args.retry:
         previous = json.loads((args.retry / "run.json").read_text())
-        if previous["phases"]["quality"] != "failed" or any(
-            previous[k] != meta[k]
-            for k in (
-                "fixtures",
-                "limits",
-                "counts",
-                "model",
-                "version",
-                "mode",
-                "options",
-            )
-        ):
-            raise ValueError("incompatible failed run")
+        if previous["phases"]["quality"] != "failed":
+            raise ValueError("retry requires a failed run")
+        args.reuse.append(args.retry)
         meta["retry_of"] = args.retry.name
-        for k in tasks:
-            path = args.retry / "quality" / (k + ".jsonl")
-            if path.exists():
-                old[k] = bench.rows(path)
+        meta["previous_seconds"] = (
+            previous.get("previous_seconds", 0) + previous["elapsed_seconds"]
+        )
+    old = reuse(args.reuse, tasks, meta)
+    meta["reused"] = {k: len(rows) for k, rows in old.items()}
+    todo = {k: counts[k] - len(old[k]) for k in tasks}
+    if args.plan or not any(todo.values()):
+        print(json.dumps({"reused": meta["reused"], "remaining": todo}))
+        return
     with (ROOT / "results/.lock").open("a") as lock:
         fcntl.flock(lock, fcntl.LOCK_EX | fcntl.LOCK_NB)
         bench.unoccupied()
@@ -342,33 +563,15 @@ def main():
                 for k, items in tasks.items():
                     rows = []
                     with (out / (k + ".jsonl")).open("x", buffering=1) as log:
-                        for index, (uid, prompt, x) in enumerate(items):
-                            if index < len(old.get(k, [])):
-                                row = old[k][index]
-                                if row["id"] != uid or row["prompt_sha256"] != digest(
-                                    prompt
-                                ):
-                                    raise ValueError("retry input mismatch")
-                            else:
-                                begin = time.monotonic()
-                                response = request(model, k, prompt, options)
-                                bench.write(work / f"{k}-{index}.json", response)
-                                c = response["choices"][0]
-                                answer = (
-                                    (c["message"].get("content") or "")
-                                    .split("</think>")[-1]
-                                    .strip()
-                                )
-                                if not answer and c["finish_reason"] != "length":
-                                    raise ValueError(f"empty response {k} {uid}")
-                                row = dict(
-                                    id=uid,
-                                    prompt_sha256=digest(prompt),
-                                    finish=c["finish_reason"],
-                                    usage=response.get("usage"),
-                                    **score(k, x, answer),
-                                )
-                                row["seconds"] = time.monotonic() - begin
+                        for row in collect(
+                            model,
+                            k,
+                            items,
+                            meta,
+                            full,
+                            old.get(k, []),
+                            work,
+                        ):
                             log.write(json.dumps(row) + "\n")
                             rows.append(row)
                             if (

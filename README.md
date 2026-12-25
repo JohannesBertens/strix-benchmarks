@@ -2,6 +2,8 @@
 
 Qwen4-35B-A3B remains the default in `results/<engine>/<UTC timestamp>/`. The [NemoChonk Nano 95B A7B Preview screen](scripts/nemochonk/README.md) compares four Loom packs, FAF near-native, Gufo, Crucible and libosmos in `results/nemochonk/<profile>/<UTC timestamp>/`. The [Muse-Glimmer 1.5 comparison](scripts/muse/README.md) runs five engines against a separate BF16 reference in `data/muse-glimmer-1.5/` and stores evidence in `results/muse-glimmer-1.5/<engine>/<UTC timestamp>/`. Each model has its own dashboard tab. The historical reports below cover Qwen4.
 
+The [December 25 stopped experiment](results/reference/20261224T211733Z/README.md) records the fresh baselines, Qwen4 low reasoning, partial NemoChonk run and per-answer timing. The [incomplete Qwen4 xhigh captures](results/reference/20261224T152704Z/README.md) are archived separately. Both experiments are excluded from the Quality tab. See also the [Flash 422B requirements](research/mistral-5-flash.md).
+
 The [December 24 overview](results/reference/20261223T160326Z/overview.md) compares five [quality benchmarks](scripts/quality/README.md) across three models and reports speed and next-token divergence for NemoChonk UD-Q4_K_XL, Ciru MASTERCLASS and CROWN. See the [eight-profile dataset](results/nemochonk/quality-20261224.json) and [paired KL controls](results/nemochonk/sensitivity-ciru-20261224.json).
 
 The [December 21 HT4 refresh](results/reference/20261221T104400Z/report.md) compares Halogen 0.23.11 AR, MTP and mixed drafting on the same HT4 target. MTP reached 134.7 tokens/s for single requests and 255.1 end-to-end tokens/s at 16 clients. All modes share the validated target-only KLD v2 measurement.

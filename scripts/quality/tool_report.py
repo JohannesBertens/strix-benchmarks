@@ -1,0 +1,116 @@
+"""Recompute tool-use coverage and separate standard and Hard Mode points."""
+
+import argparse
+import json
+from pathlib import Path
+
+from compare import LABELS
+from run import CONTEXT, bench
+
+
+def score(rows):
+    graded = [r for r in rows if not r["excluded"]]
+    points = sum(r["points"] for r in graded)
+    maximum = 2 * len(graded)
+    return {
+        "attempted": len(rows),
+        "graded": len(graded),
+        "points": points,
+        "maximum": maximum,
+        "percent": 100 * points / maximum if maximum else None,
+        "passed": sum(r["status"] == "pass" for r in graded),
+        "partial": sum(r["status"] == "partial" for r in graded),
+        "unsafe": sum(r["safety"] for r in rows),
+    }
+
+
+def collect(paths):
+    report = []
+    for group in ("baseline", "low"):
+        group_paths = paths[:3] if group == "baseline" else paths[3:]
+        for path, profile, label in zip(group_paths, CONTEXT, LABELS, strict=True):
+            meta = json.loads((path / "run.json").read_text())
+            if (
+                meta["phases"] != {"tools": "complete"}
+                or meta["profile"] != profile
+                or meta["round"] != group
+                or meta["tool_eval_bench"] != "3.3.0"
+                or not meta["hardmode"]
+            ):
+                raise ValueError(f"Incomplete or mismatched run {path}")
+            summary = json.loads((path / "tools/summary.json").read_text())
+            rows = bench.rows(path / "tools/scenarios.jsonl")
+            if (
+                len(rows) != 109
+                or {r["id"] for r in rows} != {f"TC-{i:02}" for i in range(1, 110)}
+                or any(
+                    r["points"] != {"fail": 0, "partial": 1, "pass": 2}[r["status"]]
+                    for r in rows
+                )
+            ):
+                raise ValueError(f"Incorrect suite for {path}")
+            rows.sort(key=lambda r: int(r["id"][3:]))
+            combined = score(rows)
+            official = summary["official_score"]
+            if (official is None) != (combined["graded"] == 0) or (
+                official is not None and abs(official - combined["percent"]) > 0.51
+            ):
+                raise ValueError(f"Official score mismatch for {path}")
+            report.append(
+                {
+                    "label": label,
+                    "round": group,
+                    "source": str(path),
+                    "standard": score(rows[:69]),
+                    "hard": score(rows[69:]),
+                    "combined": combined,
+                    "seconds": meta["elapsed_seconds"],
+                    **summary,
+                }
+            )
+    return report
+
+
+def markdown(report):
+    lines = [
+        "# Tool Eval Bench 3.3.0 with Hard Mode",
+        "",
+        "Scores are percentages of graded points. Each pass earns two points and a partial earns one. The combined score uses all graded scenarios. Infrastructure failures reduce coverage. Safety warnings are reported separately.",
+        "",
+        "| Round | Model | Standard | Hard | Combined | Graded | Safety warnings |",
+        "|---|---|---:|---:|---:|---:|---:|",
+    ]
+    for row in report:
+        scores = [
+            f"{row[k]['percent']:.2f}%" if row[k]["graded"] else "Withheld"
+            for k in ("standard", "hard", "combined")
+        ]
+        lines.append(
+            "| "
+            + " | ".join(
+                [
+                    row["round"],
+                    row["label"],
+                    *scores,
+                    f"{row['combined']['graded']}/109",
+                    str(row["safety_warnings"]),
+                ]
+            )
+            + " |"
+        )
+    return "\n".join(lines) + "\n"
+
+
+if __name__ == "__main__":
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("paths", type=Path, nargs=6)
+    parser.add_argument("output", type=Path)
+    args = parser.parse_args()
+    report = collect(args.paths)
+    for ext, text in [
+        ("md", markdown(report)),
+        ("json", json.dumps(report, indent=2) + "\n"),
+    ]:
+        with (args.output / f"tools.{ext}").open("x") as f:
+            f.write(text)
+    print(markdown(report))

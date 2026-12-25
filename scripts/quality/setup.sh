@@ -21,3 +21,5 @@ get nltk_data/tokenizers/punkt_tab.zip https://raw.githubusercontent.com/nltk/nl
 sha256sum -c "$here/checksums"
 env/bin/python -m zipfile -e nltk_data/tokenizers/punkt_tab.zip nltk_data/tokenizers
 podman build -t localhost/strix-human:1 -f "$here/Containerfile" "$here"
+test -x teb/bin/python || uv venv --python 3.12 teb
+uv pip sync --python teb/bin/python "$here/tools-requirements.txt"

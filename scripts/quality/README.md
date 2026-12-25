@@ -40,3 +40,120 @@ Each capture has its own quality/ under results/nemochonk/loom-q4/ or results/mu
 The pair script writes results/reference/<batch-UTC>/quality.md after validating both captures against Qwen4. To rebuild in a new directory, run `python3 scripts/quality/compare.py QWEN_RUN NEMO_RUN MUSE_RUN DESTINATION`. The inputs are run directories containing run.json. Verification checks completion, item IDs, prompt hashes, dataset manifest, generation limits, counts and recalculated summaries. Per-task percentages and the equal-weight mean describe the configurations, including their different reasoning settings.
 
 The comparison also writes quality.json for the dashboard. It contains each task count, correct totals, elapsed time, truncations and links to the source summaries. Only completed runs with matching IDs and prompt hashes are accepted.
+
+## Maximum reasoning and targeted retries
+
+**Incomplete and excluded from the Quality tab.** The [December 24 Qwen4 xhigh experiment](../../results/reference/20261224T152704Z/README.md) stopped after 244 distinct answers. The repository retains both partial captures for audit and reuse. Neither other model started at maximum effort. The dashboard requires complete, comparable runs.
+
+Run `scripts/quality/max-thinking.sh` with an idle, authorized GPU. This uses all
+five tests and selects each model's incorrect **or** length-limited answers
+from the December 23 baseline. The union includes 410 Qwen4, 285 NemoChonk
+and 249 Muse-Glimmer answers. The script runs one server at a time. Qwen4 uses
+xhigh, NemoChonk max and Muse-Glimmer xhigh. The prompts, temperature,
+graders and HumanEval+ sandbox limits stay fixed.
+
+There is no per-task generation cap or completion timeout in this mode.
+Crucible tokenizes the formatted prompt and uses the remaining 262,144
+positions, including its final predicted token. Loom counts chat input
+against 1,048,576 positions. libosmos uses the remaining 262,144-token context
+when the request omits max_tokens. Generation can still hit a context limit.
+The report counts length finishes. Only the final answer is graded.
+
+For one profile run
+`.cache/quality/env/bin/python scripts/quality/run.py --profile qwen4 --max-thinking --misses --jobs 2`.
+Add `--plan` for counts only. Add `--retry FAILED_RUN` for an interrupted
+run. QWEN_RETRY supplies the first failed capture to the batch script.
+The existing --short option restricts the suite to IFEval, HumanEval+
+and GPQA Diamond. The batch script leaves all five enabled.
+
+### Timing and score interpretation
+
+The driver calibrates with three distinct single-client prompts for tasks
+with at least 20 outstanding retries. It then continuously refills two
+client slots. Grading runs on the main thread. Each row records actual
+request times and offered concurrency. Reused serial answers have no timing
+interval. To inspect completion counts and throughput during a run use
+`python3 scripts/quality/report.py RUN` and
+`python3 scripts/quality/batching.py RUN`. The latter measures completed
+requests only. Client overlap does not establish simultaneous GPU execution.
+The estimated throughput ratio uses single-client rates for the same tasks
+and different questions. Long reasoning traces can strongly affect it.
+
+The batch writes quality-delta.md, quality-delta.json and max-answers.jsonl
+to results/reference/<batch-UTC>/. The comparison pairs IDs and prompt hashes.
+Hybrid accuracy replaces all selected answers, including previously correct
+truncations. It carries forward all other baseline grades. This deliberately
+selective retry cannot estimate maximum-effort accuracy across all prompts.
+A full comparison also changes effort, output limits and concurrency together.
+
+### Reuse without regenerating answers
+
+Keep the original run folders including ignored quality/work/ responses.
+Each maximum-effort row links to its original response and SHA256. The index
+includes the original profile, model, options, effort, context, concurrency,
+test, question ID, prompt hash, outcome and token usage. For the original
+Qwen4 baseline the index restores the launch settings from the original runner.
+Build an additional index using `python3 scripts/quality/ledger.py OUTPUT RUN ...`.
+Include interrupted runs too, so completed answers outside the selected subset
+can be used later. The index deduplicates by original response path.
+
+Use `scripts/quality/resume-max.sh results/reference/BATCH/max-answers.jsonl`
+to check remaining counts without inference. Append `--run` to fill the gaps
+when authorized. To resume just one model use --max-thinking --jobs 2 and
+repeat `--reuse RUN` for every compatible source directory. The loader checks
+the model, engine, fixture, prompt and saved response hashes, rejects
+conflicting duplicates and issues requests only for missing IDs. Reuse
+accepts complete or interrupted captures after the source process exits.
+
+## Fresh baseline and low reasoning
+
+Run `scripts/quality/baseline-low.sh` to generate six full captures. The first
+three use the original generation caps with Qwen4 off and the other models
+on low. The next three use `--low-unlimited` for all models, with no request
+timeout or per-task token budget. Physical context limits and native answer
+reservations still apply. The model order is Qwen4, NemoChonk, Muse-Glimmer
+in both rounds. Each test starts with three single-client prompts for rate
+calibration, then uses two client slots. Every prompt runs once per round.
+HumanEval+ retains its independent sandbox limits for executing generated code.
+
+Pass the original .cache/quality/<batch-UTC> directory as the sole argument
+to resume after a failed capture. The driver skips completed captures and
+checks the failed capture before reusing scored IDs. Raw responses remain in
+the original work directories. The two rounds never reuse each other's answers.
+
+The final results/reference/<batch-UTC>/ directory contains baseline-low.md,
+baseline-low.json and answers.jsonl. Rebuild with
+`python3 scripts/quality/paired.py BASE_QWEN BASE_NEMO BASE_MUSE LOW_QWEN LOW_NEMO LOW_MUSE NEW_DESTINATION`.
+The analysis checks all response hashes, summary counts, prompt alignment,
+effort and token budgets. Qwen4 changes both effort and budget, while the
+other two models change only the budget. Batching speed estimates use
+different prompts for calibration and concurrent generation.
+
+## Tool Eval Bench with Hard Mode
+
+[Tool use research](../../research/tool-eval-bench.md). Run setup.sh to
+install Tool Eval Bench 3.3.0 in an isolated Python 3.12 environment. After
+the baseline-low.sh batch finishes, run
+`scripts/quality/tools.sh .cache/quality/BATCH` with that batch's directory.
+Use the same argument to resume. Completed tool captures are skipped, and
+a failed tool phase starts again in a new directory. No raw text, headers,
+server metadata or credentials from the library's report belong in Git.
+The local work directory retains the full report and scenario traces.
+
+The driver starts a fresh server for each matched configuration, with the
+same reasoning options as the corresponding quality run. It calls the pinned
+Python API on the local OpenAI chat endpoint, with simulated tools only,
+no external judge, no engine probe, seed 42, temperature zero, two clients,
+one trial, fixed reference date 2026-03-20 and the original scenario turn
+limits (eight by default, with scenario overrides). Standard TC-01 through
+TC-69 and Hard Mode TC-70 through TC-109 run together.
+
+The baseline uses the package's per-turn defaults (4,096 tokens with
+thinking off or 16,384 with thinking enabled) and a 600-second HTTP timeout.
+For low reasoning, a local adapter removes the HTTP timeout and replaces
+per-turn caps with remaining context. The ungraded warmup is unchanged.
+Scenario turn limits still prevent endless tool loops. The harness writes
+one tools/scenarios.jsonl per capture and tools.json plus tools.md in the
+batch report directory. Infrastructure failures are excluded by the official
+grader. Check graded counts and the safety rating before comparing scores.
+Tool scores are separate from the five-task mean.
