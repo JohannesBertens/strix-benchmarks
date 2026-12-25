@@ -1,0 +1,117 @@
+{
+  "ifeval": {
+    "solo": {
+      "count": 3,
+      "tokens": 5239,
+      "peak": 1,
+      "active_seconds": 47.79725042800419,
+      "paired_fraction": 0.0,
+      "tokens_per_second": 109.60881542530099
+    },
+    "batch": {
+      "count": 538,
+      "tokens": 1222970,
+      "peak": 2,
+      "active_seconds": 6751.056980140973,
+      "paired_fraction": 0.9982674044414418,
+      "tokens_per_second": 181.15237415378212
+    },
+    "observed_ratio": 1.6527171966130632
+  },
+  "humaneval_plus": {
+    "solo": {
+      "count": 3,
+      "tokens": 510,
+      "peak": 1,
+      "active_seconds": 2.454309844004456,
+      "paired_fraction": 0.0,
+      "tokens_per_second": 207.79772417319697
+    },
+    "batch": {
+      "count": 161,
+      "tokens": 54859,
+      "peak": 2,
+      "active_seconds": 254.7965849270695,
+      "paired_fraction": 0.9723107391608273,
+      "tokens_per_second": 215.30508352654064
+    },
+    "observed_ratio": 1.0361282077713536
+  },
+  "gpqa_diamond": {
+    "solo": {
+      "count": 3,
+      "tokens": 1444,
+      "peak": 1,
+      "active_seconds": 9.220331256045029,
+      "paired_fraction": 0.0,
+      "tokens_per_second": 156.61042536332798
+    },
+    "batch": {
+      "count": 195,
+      "tokens": 3250006,
+      "peak": 2,
+      "active_seconds": 17371.378038015973,
+      "paired_fraction": 0.9638159996314051,
+      "tokens_per_second": 187.08970542737615
+    },
+    "observed_ratio": 1.194618461659483
+  },
+  "math500": {
+    "solo": {
+      "count": 3,
+      "tokens": 1202,
+      "peak": 1,
+      "active_seconds": 5.13392912002746,
+      "paired_fraction": 0.0,
+      "tokens_per_second": 234.1286706337642
+    },
+    "batch": {
+      "count": 497,
+      "tokens": 661510,
+      "peak": 2,
+      "active_seconds": 3059.4393322230317,
+      "paired_fraction": 0.9321220443019194,
+      "tokens_per_second": 216.2193553023774
+    },
+    "observed_ratio": 0.9235065262066882
+  },
+  "mmlu_pro": {
+    "solo": {
+      "count": 3,
+      "tokens": 549,
+      "peak": 1,
+      "active_seconds": 4.198238050972577,
+      "paired_fraction": 0.0,
+      "tokens_per_second": 130.76914489706388
+    },
+    "batch": {
+      "count": 697,
+      "tokens": 1853052,
+      "peak": 2,
+      "active_seconds": 9178.41172028496,
+      "paired_fraction": 0.9507134551854307,
+      "tokens_per_second": 201.89244680586947
+    },
+    "observed_ratio": 1.5438844305726014
+  },
+  "matched_task_ratio": 1.3428776990245415,
+  "overall": {
+    "solo": {
+      "count": 15,
+      "tokens": 8944,
+      "peak": 1,
+      "active_seconds": 68.80405869905371,
+      "paired_fraction": 0.0,
+      "tokens_per_second": 129.9923313989471
+    },
+    "batch": {
+      "count": 2088,
+      "tokens": 7042397,
+      "peak": 2,
+      "active_seconds": 36615.08265559201,
+      "paired_fraction": 0.9642945332091654,
+      "tokens_per_second": 192.3359580051216
+    },
+    "observed_ratio": 1.47959464943237
+  }
+}

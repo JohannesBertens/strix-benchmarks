@@ -1,0 +1,42 @@
+{
+  "engine": "loom",
+  "version": "0.3.0",
+  "mode": "mtp",
+  "model": "mistralai/NemoChonk-Nano-95B-A7B-Preview UD-Q4_K_XL",
+  "revision": "10f5c6f8388c971c16585e8dea07d9e18f30bb04",
+  "options": {
+    "reasoning_effort": "low",
+    "top_p": 1,
+    "top_k": 1
+  },
+  "profile": "nemochonk",
+  "phases": {
+    "quality": "complete"
+  },
+  "counts": {
+    "ifeval": 541,
+    "humaneval_plus": 164,
+    "gpqa_diamond": 198,
+    "math500": 500,
+    "mmlu_pro": 700
+  },
+  "limits": {
+    "ifeval": 2048,
+    "humaneval_plus": 2048,
+    "gpqa_diamond": 4096,
+    "math500": 4096,
+    "mmlu_pro": 2048
+  },
+  "temperature": 0,
+  "concurrency": 2,
+  "script": "4f099b8311b97a02c06f57205257bf43fe68ed7807a8e33020cfa2f54ad9f9a4",
+  "fixtures": "56ea3b7da36bec4fa0c44a590f93ec2c2598b180600101e941cf07b0c2af0fe8",
+  "reused": {
+    "ifeval": 0,
+    "humaneval_plus": 0,
+    "gpqa_diamond": 0,
+    "math500": 0,
+    "mmlu_pro": 0
+  },
+  "elapsed_seconds": 11624.421255538007
+}

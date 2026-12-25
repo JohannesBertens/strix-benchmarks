@@ -1,0 +1,35 @@
+{
+  "engine": "crucible",
+  "version": "0.45.1",
+  "mode": "dflash2",
+  "model": "Qwen4-35B-A3B EXL3 4.0bpw",
+  "revision": null,
+  "options": {
+    "spec": 7,
+    "presence_penalty": 0,
+    "chat_template_kwargs": {
+      "enable_thinking": true
+    },
+    "reasoning_effort": "xhigh"
+  },
+  "profile": "qwen4",
+  "phases": {
+    "quality": "failed"
+  },
+  "counts": {
+    "ifeval": 541,
+    "humaneval_plus": 164,
+    "gpqa_diamond": 198,
+    "math500": 500,
+    "mmlu_pro": 700
+  },
+  "limits": {
+    "context": 262144
+  },
+  "temperature": 0,
+  "concurrency": 1,
+  "script": "5ffb27c435108228ec29b44539e2be3cb1f5d3ed477cee8b3ca2199ed8b89ac5",
+  "fixtures": "56ea3b7da36bec4fa0c44a590f93ec2c2598b180600101e941cf07b0c2af0fe8",
+  "error": "SystemExit",
+  "elapsed_seconds": 2245.2648675669916
+}
