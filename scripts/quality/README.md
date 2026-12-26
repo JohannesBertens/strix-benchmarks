@@ -215,3 +215,30 @@ one tools/scenarios.jsonl per capture and tools.json plus tools.md in the
 batch report directory. Infrastructure failures are excluded by the official
 grader. Check graded counts and the safety rating before comparing scores.
 Tool scores are separate from the five-task mean.
+
+## Flash tool-use comparison
+
+Use the single-request decode leader in each published speed comparison. Prepare
+the [Mistral](../flash/README.md), [Qwen3.8](../flash-next/README.md) and
+[Hy4.1](../hy41/README.md) weights and runtimes first. Restore archived weights
+to the SSD. Use the Tool Eval environment installed by setup.sh. From the root,
+run these separately on an idle GPU. Capture paths print on the first line.
+
+```bash
+python=.cache/quality/teb/bin/python
+"$python" scripts/quality/flash_tools.py masterclass
+"$python" scripts/quality/flash_tools.py halogen
+"$python" scripts/quality/flash_tools.py fitq2
+"$python" scripts/quality/tool_report.py --flash MASTERCLASS_RUN HALOGEN_RUN FITQ2_RUN results/reference/BATCH
+```
+
+All three use one client because the measured Loom card has one row.
+The standard 69 scenarios allow 2,048 tokens per turn and the 40 Hard Mode
+scenarios allow 4,096. Use temperature zero, seed 42, mock tools, a 180-second
+inactivity timeout and scenario-specific turn limits. MASTERCLASS and Halogen
+request low effort. WarpGrid v0.12.0 renders Hy4.1 reasoning as high or off, so
+use high with the same per-turn caps. The WarpGrid speed-only prefix override
+is disabled during tool use. The scores compare these deployed configurations
+with different reasoning policies. They do not measure throughput or contribute
+to the five-task accuracy mean. Publish run.json, tools/scenarios.jsonl and
+tools/summary.json only. Keep traces in tools/work local.

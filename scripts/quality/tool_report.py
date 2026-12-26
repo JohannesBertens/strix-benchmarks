@@ -24,11 +24,18 @@ def score(rows):
     }
 
 
-def collect(paths, bounded=False):
+def collect(paths, bounded=False, flash=False):
+    profiles, labels = CONTEXT, LABELS
+    if flash:
+        from flash_tools import CONFIGS
+
+        profiles = CONFIGS
+        labels = ("Mistral 5 Flash", "Qwen3.8 Flash-Next", "Hy4.1 Flash")
+        bounded = True
     report = []
     for group in ("bounded",) if bounded else ("baseline", "low"):
         group_paths = paths[:3] if group != "low" else paths[3:]
-        for path, profile, label in zip(group_paths, CONTEXT, LABELS, strict=True):
+        for path, profile, label in zip(group_paths, profiles, labels, strict=True):
             meta = json.loads((path / "run.json").read_text())
             if (
                 meta["phases"] != {"tools": "complete"}
@@ -49,9 +56,29 @@ def collect(paths, bounded=False):
                 )
             ):
                 raise ValueError(f"Incorrect suite for {path}")
+            effort = CONFIGS[profile][2] if flash else "low"
+            if flash:
+                family = CONFIGS[profile][0]
+                folder = Path("results") / family
+                speed = json.loads((folder / "speed.json").read_text())
+                best = max(speed, key=lambda row: row["decode"])
+                source = folder / profile / best["run"]
+                prior = json.loads((source / "run.json").read_text())
+                if (
+                    best["profile"] != profile
+                    or meta["source"] != str(source)
+                    or meta["concurrency"] != 1
+                    or meta["temperature"] != 0
+                    or meta["seed"] != 42
+                    or any(meta.get(k) != prior.get(k) for k in (
+                        "version", "model", "engine", "mode", "revision",
+                        "digest", "binary_sha256", "wheel_sha256", "sources",
+                    ))
+                ):
+                    raise ValueError(f"Unexpected Flash configuration {path}")
             if bounded and (
                 meta["limits"] != TOOL_LIMITS
-                or meta["options"]["reasoning_effort"] != "low"
+                or meta["options"]["reasoning_effort"] != effort
                 or any(r["max_tokens_per_turn"] != tool_cap(r["id"]) for r in rows)
             ):
                 raise ValueError("Tool budgets differ")
@@ -72,6 +99,12 @@ def collect(paths, bounded=False):
                     "combined": combined,
                     "seconds": meta["elapsed_seconds"],
                     **summary,
+                    **({
+                        "effort": effort,
+                        "profile": profile,
+                        "engine": meta["engine"],
+                        "concurrency": meta["concurrency"],
+                    } if flash else {}),
                 }
             )
     return report
@@ -109,10 +142,14 @@ def markdown(report):
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("paths", type=Path, nargs=6)
+    parser.add_argument("--flash", action="store_true")
+    parser.add_argument("paths", type=Path, nargs="+")
     parser.add_argument("output", type=Path)
     args = parser.parse_args()
-    report = collect(args.paths)
+    if len(args.paths) != (3 if args.flash else 6):
+        parser.error("Expected three Flash captures or six legacy captures")
+    report = collect(args.paths, flash=args.flash)
+    args.output.mkdir(parents=True, exist_ok=True)
     for ext, text in [
         ("md", markdown(report)),
         ("json", json.dumps(report, indent=2) + "\n"),

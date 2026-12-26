@@ -1,4 +1,4 @@
-"""Run the pinned Tool Eval Bench suite with local mock tools and two clients."""
+"""Run the pinned Tool Eval Bench suite with local mock tools and bounded or legacy settings."""
 
 import argparse
 import asyncio
@@ -179,7 +179,7 @@ async def evaluate(folder, model, meta):
             seed=42,
             temperature=0,
             timeout_seconds=TOOL_LIMITS["timeout"] if bounded else 600,
-            concurrency=2,
+            concurrency=meta["concurrency"],
             max_turns=TOOL_LIMITS["default_turns"],
             reference_date="2026-03-20",
             extra_params=meta["options"],
@@ -206,6 +206,10 @@ def main():
     parser.add_argument("profile", choices=list(CONTEXT))
     args = parser.parse_args()
     expected, meta = configure(args.source, args.group, args.profile)
+    run_suite(args.source, args.group, expected, meta, meta["engine"])
+
+
+def run_suite(source, group, expected, meta, launcher):
     with (ROOT / "results/.lock").open("a") as lock:
         fcntl.flock(lock, fcntl.LOCK_EX | fcntl.LOCK_NB)
         bench.unoccupied()
@@ -214,31 +218,31 @@ def main():
             or sp.run(["fuser", "/dev/kfd"], check=False).returncode != 1
         ):
             raise RuntimeError("GPU busy or availability unknown")
-        root = args.source.parent / datetime.datetime.now(datetime.UTC).strftime(
+        root = source.parent / datetime.datetime.now(datetime.UTC).strftime(
             "%Y%m%dT%H%M%S.%fZ"
         )
         out = root / "tools"
         (out / "work").mkdir(parents=True)
         print(root, flush=True)
         meta.update(
-            source=str(args.source),
-            round=args.group,
+            source=str(source),
+            round=group,
             tool_eval_bench=VERSION,
             seed=42,
             reference_date="2026-03-20",
             max_turns=TOOL_LIMITS["default_turns"],
             hardmode=True,
             limits=TOOL_LIMITS
-            if args.group == "bounded"
-            else {"context": CONTEXT[args.profile]}
-            if args.group == "low"
+            if group == "bounded"
+            else {"context": CONTEXT[meta["profile"]]}
+            if group == "low"
             else {"per_turn": "TEB defaults", "timeout": 600},
             phases={"tools": "running"},
         )
         bench.write(root / "run.json", meta)
         start = time.monotonic()
         try:
-            with bench.endpoint(meta["engine"], "speed", out, False) as model:
+            with bench.endpoint(launcher, "speed", out, False) as model:
                 if model != expected:
                     raise ValueError(model)
                 summary = asyncio.run(evaluate(out, model, meta))
