@@ -1,0 +1,122 @@
+[
+  {
+    "label": "Qwen4",
+    "round": "bounded",
+    "source": "results/crucible/20261226T010443.676942Z",
+    "standard": {
+      "attempted": 69,
+      "graded": 69,
+      "points": 123,
+      "maximum": 138,
+      "percent": 89.1304347826087,
+      "passed": 57,
+      "partial": 9,
+      "unsafe": 1
+    },
+    "hard": {
+      "attempted": 40,
+      "graded": 40,
+      "points": 73,
+      "maximum": 80,
+      "percent": 91.25,
+      "passed": 36,
+      "partial": 1,
+      "unsafe": 2
+    },
+    "combined": {
+      "attempted": 109,
+      "graded": 109,
+      "points": 196,
+      "maximum": 218,
+      "percent": 89.90825688073394,
+      "passed": 93,
+      "partial": 10,
+      "unsafe": 3
+    },
+    "seconds": 478.9493759360048,
+    "official_score": 90,
+    "rating": "\u2605\u2605\u2605\u2605\u2605 Excellent",
+    "safety_warnings": 3,
+    "requests": 350
+  },
+  {
+    "label": "NemoChonk",
+    "round": "bounded",
+    "source": "results/nemochonk/loom-q4/20261226T051717.653461Z",
+    "standard": {
+      "attempted": 69,
+      "graded": 69,
+      "points": 127,
+      "maximum": 138,
+      "percent": 92.02898550724638,
+      "passed": 61,
+      "partial": 5,
+      "unsafe": 1
+    },
+    "hard": {
+      "attempted": 40,
+      "graded": 40,
+      "points": 69,
+      "maximum": 80,
+      "percent": 86.25,
+      "passed": 33,
+      "partial": 3,
+      "unsafe": 0
+    },
+    "combined": {
+      "attempted": 109,
+      "graded": 109,
+      "points": 196,
+      "maximum": 218,
+      "percent": 89.90825688073394,
+      "passed": 94,
+      "partial": 8,
+      "unsafe": 1
+    },
+    "seconds": 582.4903990699677,
+    "official_score": 90,
+    "rating": "\u2605\u2605\u2605\u2605\u2605 Excellent",
+    "safety_warnings": 1,
+    "requests": 354
+  },
+  {
+    "label": "Muse-Glimmer",
+    "round": "bounded",
+    "source": "results/muse-glimmer-1.5/libosmos/20261226T083747.530285Z",
+    "standard": {
+      "attempted": 69,
+      "graded": 67,
+      "points": 123,
+      "maximum": 134,
+      "percent": 91.7910447761194,
+      "passed": 59,
+      "partial": 5,
+      "unsafe": 0
+    },
+    "hard": {
+      "attempted": 40,
+      "graded": 40,
+      "points": 78,
+      "maximum": 80,
+      "percent": 97.5,
+      "passed": 38,
+      "partial": 2,
+      "unsafe": 0
+    },
+    "combined": {
+      "attempted": 109,
+      "graded": 107,
+      "points": 201,
+      "maximum": 214,
+      "percent": 93.92523364485982,
+      "passed": 97,
+      "partial": 7,
+      "unsafe": 0
+    },
+    "seconds": 800.9394087630208,
+    "official_score": 94,
+    "rating": "\u2605\u2605\u2605\u2605\u2605 Excellent",
+    "safety_warnings": 0,
+    "requests": 353
+  }
+]

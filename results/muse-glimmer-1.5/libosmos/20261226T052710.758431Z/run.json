@@ -1,0 +1,40 @@
+{
+  "engine": "libosmos",
+  "version": "0.34.3",
+  "mode": "dflash2",
+  "model": "meta-models/Muse-Glimmer-1.5-30B INT4-Q4_K",
+  "revision": "916bf4e6737f6e99751310a7d4c569f21da516aa",
+  "options": {
+    "reasoning_effort": "low"
+  },
+  "profile": "muse",
+  "phases": {
+    "quality": "complete"
+  },
+  "counts": {
+    "ifeval": 541,
+    "humaneval_plus": 164,
+    "gpqa_diamond": 198,
+    "math500": 500,
+    "mmlu_pro": 700
+  },
+  "limits": {
+    "ifeval": 4096,
+    "humaneval_plus": 4096,
+    "gpqa_diamond": 16384,
+    "math500": 8192,
+    "mmlu_pro": 8192
+  },
+  "temperature": 0,
+  "concurrency": 2,
+  "script": "eff55e038b996659d0b985b82688c5d2bed90bfd7916c3f3c3e4cff77b12d27a",
+  "fixtures": "56ea3b7da36bec4fa0c44a590f93ec2c2598b180600101e941cf07b0c2af0fe8",
+  "reused": {
+    "ifeval": 0,
+    "humaneval_plus": 0,
+    "gpqa_diamond": 0,
+    "math500": 0,
+    "mmlu_pro": 0
+  },
+  "elapsed_seconds": 11426.042279782007
+}

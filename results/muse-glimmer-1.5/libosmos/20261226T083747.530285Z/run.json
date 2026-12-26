@@ -1,0 +1,30 @@
+{
+  "engine": "libosmos",
+  "version": "0.34.3",
+  "mode": "dflash2",
+  "model": "meta-models/Muse-Glimmer-1.5-30B INT4-Q4_K",
+  "profile": "muse",
+  "revision": "916bf4e6737f6e99751310a7d4c569f21da516aa",
+  "options": {
+    "reasoning_effort": "low"
+  },
+  "concurrency": 2,
+  "temperature": 0,
+  "source": "results/muse-glimmer-1.5/libosmos/20261226T052710.758431Z",
+  "round": "bounded",
+  "tool_eval_bench": "3.3.0",
+  "seed": 42,
+  "reference_date": "2026-03-20",
+  "max_turns": 8,
+  "hardmode": true,
+  "limits": {
+    "standard": 2048,
+    "hard": 4096,
+    "timeout": 180,
+    "default_turns": 8
+  },
+  "phases": {
+    "tools": "complete"
+  },
+  "elapsed_seconds": 800.9394087630208
+}

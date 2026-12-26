@@ -1,0 +1,57 @@
+{
+  "tasks": [
+    "IFEval strict",
+    "HumanEval+",
+    "GPQA Diamond",
+    "MATH-500",
+    "MMLU-Pro subset"
+  ],
+  "counts": [
+    541,
+    164,
+    198,
+    500,
+    700
+  ],
+  "runs": [
+    {
+      "label": "Qwen4",
+      "source": "results/crucible/20261225T215938.376250Z/quality/summary.json",
+      "elapsed": "3:04:55",
+      "correct": [
+        453,
+        147,
+        164,
+        486,
+        565
+      ],
+      "truncated": 9
+    },
+    {
+      "label": "NemoChonk",
+      "source": "results/nemochonk/loom-q4/20261226T011253.214824Z/quality/summary.json",
+      "elapsed": "4:04:14",
+      "correct": [
+        469,
+        149,
+        170,
+        489,
+        587
+      ],
+      "truncated": 37
+    },
+    {
+      "label": "Muse-Glimmer",
+      "source": "results/muse-glimmer-1.5/libosmos/20261226T052710.758431Z/quality/summary.json",
+      "elapsed": "3:10:26",
+      "correct": [
+        491,
+        155,
+        161,
+        487,
+        572
+      ],
+      "truncated": 4
+    }
+  ]
+}
