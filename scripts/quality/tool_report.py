@@ -5,7 +5,7 @@ import json
 from pathlib import Path
 
 from compare import LABELS
-from run import CONTEXT, bench
+from run import CONTEXT, TOOL_LIMITS, bench, tool_cap
 
 
 def score(rows):
@@ -24,10 +24,10 @@ def score(rows):
     }
 
 
-def collect(paths):
+def collect(paths, bounded=False):
     report = []
-    for group in ("baseline", "low"):
-        group_paths = paths[:3] if group == "baseline" else paths[3:]
+    for group in ("bounded",) if bounded else ("baseline", "low"):
+        group_paths = paths[:3] if group != "low" else paths[3:]
         for path, profile, label in zip(group_paths, CONTEXT, LABELS, strict=True):
             meta = json.loads((path / "run.json").read_text())
             if (
@@ -49,6 +49,12 @@ def collect(paths):
                 )
             ):
                 raise ValueError(f"Incorrect suite for {path}")
+            if bounded and (
+                meta["limits"] != TOOL_LIMITS
+                or meta["options"]["reasoning_effort"] != "low"
+                or any(r["max_tokens_per_turn"] != tool_cap(r["id"]) for r in rows)
+            ):
+                raise ValueError("Tool budgets differ")
             rows.sort(key=lambda r: int(r["id"][3:]))
             combined = score(rows)
             official = summary["official_score"]

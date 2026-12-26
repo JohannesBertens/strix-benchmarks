@@ -8,11 +8,22 @@ import json
 import os
 import subprocess as sp
 import time
+from contextvars import ContextVar
 from pathlib import Path
 from unittest.mock import patch
 
 import tool_eval_bench
-from run import CONTEXT, COUNTS, LIMITS, ROOT, bench, post
+from run import (
+    BOUNDED,
+    CONTEXT,
+    COUNTS,
+    LIMITS,
+    ROOT,
+    TOOL_LIMITS,
+    bench,
+    post,
+    tool_cap,
+)
 from tool_eval_bench.adapters import factory
 from tool_eval_bench.api import run_benchmark
 from tool_eval_bench.evals.scenarios import ALL_SCENARIOS_WITH_HARDMODE
@@ -24,13 +35,18 @@ SCENARIOS = list(ALL_SCENARIOS_WITH_HARDMODE)
 def configure(source, group, profile):
     meta = json.loads((source / "run.json").read_text())
     low = group == "low"
+    expected_limits = (
+        BOUNDED
+        if group == "bounded"
+        else ({"context": CONTEXT[profile]} if low else LIMITS)
+    )
     if (
         meta["phases"] != {"quality": "complete"}
         or meta["profile"] != profile
         or meta["counts"] != COUNTS
-        or meta["limits"] != ({"context": CONTEXT[profile]} if low else LIMITS)
+        or meta["limits"] != expected_limits
         or meta["options"].get("reasoning_effort", "off")
-        != ("off" if profile == "qwen4" and not low else "low")
+        != ("off" if profile == "qwen4" and group == "baseline" else "low")
         or meta["temperature"] != 0
         or meta["concurrency"] != 2
     ):
@@ -78,6 +94,11 @@ async def evaluate(folder, model, meta):
     profile = meta["profile"]
     low = meta["round"] == "low"
     prepared = 0
+    bounded = meta["round"] == "bounded"
+    current = ContextVar("current_scenario")
+
+    async def start(scenario, index, total):
+        current.set(scenario.id)
 
     class LocalAdapter(factory.OpenAICompatibleAdapter):
         async def _execute_chat(self, **kw):
@@ -87,7 +108,10 @@ async def evaluate(folder, model, meta):
             body = kw["payload"]
             # Keep the unscored single-token warmup intact.
             if body.get("max_tokens") != 1:
-                if low:
+                if bounded:
+                    body.pop("max_completion_tokens", None)
+                    body["max_tokens"] = tool_cap(current.get())
+                elif low:
                     kw["timeout_seconds"] = None
                     body.pop("max_tokens", None)
                     body.pop("max_completion_tokens", None)
@@ -127,6 +151,8 @@ async def evaluate(folder, model, meta):
             "seconds": result.duration_seconds,
             "completion_tokens": result.completion_tokens,
         }
+        if bounded:
+            row["max_tokens_per_turn"] = tool_cap(scenario.id)
         results.append(row)
         with (folder / "scenarios.jsonl").open("a") as f:
             f.write(json.dumps(row) + "\n")
@@ -152,13 +178,14 @@ async def evaluate(folder, model, meta):
             scenarios=SCENARIOS,
             seed=42,
             temperature=0,
-            timeout_seconds=600,
+            timeout_seconds=TOOL_LIMITS["timeout"] if bounded else 600,
             concurrency=2,
-            max_turns=8,
+            max_turns=TOOL_LIMITS["default_turns"],
             reference_date="2026-03-20",
             extra_params=meta["options"],
             persist=False,
             probe_engine=False,
+            on_scenario_start=start,
             on_scenario_result=record,
         )
     bench.write(folder / "work" / "report.json", report)
@@ -175,7 +202,7 @@ async def evaluate(folder, model, meta):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("source", type=Path)
-    parser.add_argument("group", choices=["baseline", "low"])
+    parser.add_argument("group", choices=["baseline", "low", "bounded"])
     parser.add_argument("profile", choices=list(CONTEXT))
     args = parser.parse_args()
     expected, meta = configure(args.source, args.group, args.profile)
@@ -199,9 +226,11 @@ def main():
             tool_eval_bench=VERSION,
             seed=42,
             reference_date="2026-03-20",
-            max_turns=8,
+            max_turns=TOOL_LIMITS["default_turns"],
             hardmode=True,
-            limits={"context": CONTEXT[args.profile]}
+            limits=TOOL_LIMITS
+            if args.group == "bounded"
+            else {"context": CONTEXT[args.profile]}
             if args.group == "low"
             else {"per_turn": "TEB defaults", "timeout": 600},
             phases={"tools": "running"},

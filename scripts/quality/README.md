@@ -11,7 +11,65 @@ scripts/quality/setup.sh
 
 The check uses CPU and Podman only. The run takes results/.lock and checks port 18088, card0 activity and /dev/kfd. It reuses the shared managed speed launch for its single slot and stops only that server. Allow several hours. Use a persistent terminal. For a failed run, inspect run.json, quality/server.log and the last local response, then supply `--retry results/crucible/<failed-UTC>`. A new capture reuses the scored prefix for unchanged inputs. Retry only with unchanged grading. For a new protocol start fresh.
 
-## Protocol
+## Recommended three-model run with bounded low reasoning
+
+From the repository root, preview the estimate with Python 3. For execution,
+install the three speed profiles described below and run `scripts/quality/setup.sh`
+to prepare both Python environments. Use an authorized idle GPU.
+
+```bash
+scripts/quality/bounded.sh --plan
+scripts/quality/bounded.sh --run
+# After a failure, inspect the capture and use the batch path printed at startup
+scripts/quality/bounded.sh --resume .cache/quality/BATCH
+```
+
+Run Qwen4, NemoChonk Loom UD-Q4_K_XL and Muse-Glimmer libosmos sequentially.
+Each model gets 2,103 questions followed by Tool Eval Bench 3.3.0 on a fresh
+server. Use low effort with thinking enabled, temperature zero and two clients.
+Each of the five tasks begins with three single-client samples for the batching
+comparison. Generation limits include reasoning and final output.
+
+| Task | Cases per model | Generated tokens per answer |
+|---|---:|---:|
+| IFEval | 541 | 4,096 |
+| HumanEval+ | 164 | 4,096 |
+| GPQA Diamond | 198 | 16,384 |
+| MATH-500 | 500 | 8,192 |
+| MMLU-Pro subset | 700 | 8,192 |
+| Tool Eval standard | 69 | 2,048 per turn |
+| Tool Eval Hard Mode | 40 | 4,096 per turn |
+
+The five tasks use a 600-second HTTP timeout. Tool requests use a 180-second
+HTTP inactivity timeout. Tool scenarios retain their own turn limits, eight
+by default and up to 16 with overrides. Report tool scores separately and
+check infrastructure failures before comparing models.
+
+Resume skips completed captures, reuses validated answers from a failed
+quality phase and restarts a failed tool phase in a new capture. Find the
+comparison in `results/reference/BATCH/` with `quality.md`, `tools.md`,
+their JSON counterparts and `answers.jsonl` for answer provenance.
+
+The preview uses measured two-client task durations and token counts from
+the December captures. It clips Qwen4's low outputs and assumes previously
+truncated answers consume half the extra allowance for the central estimate.
+The short and long cases use zero and all of the extra allowance. Tool timing
+is unmeasured. Budget three turns of 400 tokens each at 75% of observed
+throughput, varying from two turns of 200 to five of 800. Allow two minutes
+per model for startup and transitions. These estimates exclude setup and retries.
+
+To inspect optional retries for a completed bounded quality capture, replace
+RESULTS_RUN with its directory and select the corresponding profile.
+
+```bash
+.cache/quality/env/bin/python scripts/quality/run.py --profile qwen4 --jobs 2 --retry-length RESULTS_RUN --plan
+```
+
+Remove `--plan` to rerun only answers ending in `length` at twice the task
+limit. This creates a separate diagnostic capture and preserves the original
+grades. Tool scenarios are excluded from this retry.
+
+## Original single-client protocol
 
 One zero-shot greedy chat request per item, temperature zero, spec 7, thinking disabled by request, one slot. See run.py for exact prompts. This local regression protocol differs from vendor few-shot and repeated sampling results. Actual token use can differ from the research estimates.
 
@@ -150,7 +208,7 @@ TC-69 and Hard Mode TC-70 through TC-109 run together.
 
 The baseline uses the package's per-turn defaults (4,096 tokens with
 thinking off or 16,384 with thinking enabled) and a 600-second HTTP timeout.
-For low reasoning, a local adapter removes the HTTP timeout and replaces
+For the older unlimited low run, a local adapter removes the HTTP timeout and replaces
 per-turn caps with remaining context. The ungraded warmup is unchanged.
 Scenario turn limits still prevent endless tool loops. The harness writes
 one tools/scenarios.jsonl per capture and tools.json plus tools.md in the

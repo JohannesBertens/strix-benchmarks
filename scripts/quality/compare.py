@@ -6,7 +6,7 @@ import json
 import os
 from pathlib import Path
 
-from run import COUNTS, LIMITS, bench, summarize
+from run import BOUNDED, COUNTS, LIMITS, bench, summarize
 
 LABELS = ["Qwen4", "NemoChonk", "Muse-Glimmer"]
 TASKS = ["IFEval strict", "HumanEval+", "GPQA Diamond", "MATH-500", "MMLU-Pro subset"]
@@ -16,7 +16,7 @@ def duration(seconds):
     return str(datetime.timedelta(seconds=round(seconds)))
 
 
-def compare(paths, destination):
+def compare(paths, destination, bounded=False):
     reference = {}
     scores = []
     runs = []
@@ -24,10 +24,10 @@ def compare(paths, destination):
         meta = json.loads((path / "run.json").read_text())
         if (
             meta["phases"]["quality"] != "complete"
-            or meta["limits"] != LIMITS
+            or meta["limits"] != (BOUNDED if bounded else LIMITS)
             or meta["counts"] != COUNTS
             or meta["temperature"] != 0
-            or meta["concurrency"] != 1
+            or meta["concurrency"] != (2 if bounded else 1)
         ):
             raise ValueError(f"{path} incomplete or incompatible")
         phase = path / "quality"
@@ -35,6 +35,10 @@ def compare(paths, destination):
         for task, count in COUNTS.items():
             rows = bench.rows(phase / f"{task}.jsonl")
             ids = [(r["id"], r["prompt_sha256"]) for r in rows]
+            if bounded:
+                ids.sort()
+                if any(r["usage"]["completion_tokens"] > BOUNDED[task] for r in rows):
+                    raise ValueError(f"{path} output limit exceeded for {task}")
             if (
                 len(rows) != count
                 or len({i for i, _ in ids}) != count
@@ -50,6 +54,11 @@ def compare(paths, destination):
         raise ValueError("Check dataset hashes and profile order")
     if any(r["options"]["reasoning_effort"] != "low" for r in runs[1:]):
         raise ValueError("Both comparison runs require low reasoning effort")
+    if bounded and (
+        runs[0]["options"].get("reasoning_effort") != "low"
+        or runs[0]["options"]["chat_template_kwargs"]["enable_thinking"] is not True
+    ):
+        raise ValueError("Qwen4 requires low reasoning")
     lines = [
         "# Local model quality on Strix Halo",
         "",
@@ -77,7 +86,9 @@ def compare(paths, destination):
         lines.append("| " + title + " | " + " | ".join(key(s) for s in scores) + " |")
     lines.append(
         "| Wall time | "
-        + " | ".join(duration(r["elapsed_seconds"]) for r in runs)
+        + " | ".join(
+            duration(r["elapsed_seconds"] + r.get("previous_seconds", 0)) for r in runs
+        )
         + " |"
     )
     lines.extend(["", "## Run evidence", ""])
@@ -91,9 +102,16 @@ def compare(paths, destination):
             "",
             "## Interpretation",
             "",
-            "Qwen4 requested thinking off. NemoChonk and Muse-Glimmer both used their lowest reasoning effort (low). The same token caps include reasoning. Truncated answers remain in the denominator. The comparison includes model, quantization, template and engine differences.",
+            "All models used low reasoning with two client slots and task-specific generation limits. Reasoning counts toward the limits. Truncated answers remain in the denominator. Tool Eval Bench is scored separately."
+            if bounded
+            else "Qwen4 requested thinking off. NemoChonk and Muse-Glimmer both used their lowest reasoning effort (low). The same token caps include reasoning. Truncated answers remain in the denominator. The comparison includes model, quantization, template and engine differences.",
             "",
-            "IFEval uses strict prompt compliance. MMLU-Pro includes 50 fixed questions from each of 14 subjects. The mean gives each benchmark equal weight. Total correct gives each question equal weight. Wall time includes startup and grading. All requests were serial. No KLD measurements were taken.",
+            "IFEval uses strict prompt compliance. MMLU-Pro includes 50 fixed questions from each of 14 subjects. The mean gives each benchmark equal weight. Total correct gives each question equal weight. Wall time includes startup and grading."
+            + (
+                ""
+                if bounded
+                else " All requests were serial. No KLD measurements were taken."
+            ),
             "",
             "## Truncated answers",
             "",
@@ -120,7 +138,9 @@ def compare(paths, destination):
                 "source": (
                     path.resolve().relative_to(bench.ROOT) / "quality/summary.json"
                 ).as_posix(),
-                "elapsed": duration(meta["elapsed_seconds"]),
+                "elapsed": duration(
+                    meta["elapsed_seconds"] + meta.get("previous_seconds", 0)
+                ),
                 "correct": [summary[k]["correct"] for k in COUNTS],
                 "truncated": sum(summary[k]["truncated"] for k in COUNTS),
             }

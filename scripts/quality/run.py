@@ -1,4 +1,4 @@
-"""One serial, greedy quality evaluation. Run from the repository root."""
+"""One greedy quality evaluation. Run from the repository root."""
 
 import argparse
 import csv
@@ -39,6 +39,20 @@ LIMITS = {
     "math500": 4096,
     "mmlu_pro": 2048,
 }
+BOUNDED = {
+    "ifeval": 4096,
+    "humaneval_plus": 4096,
+    "gpqa_diamond": 16384,
+    "math500": 8192,
+    "mmlu_pro": 8192,
+}
+TOOL_LIMITS = {"standard": 2048, "hard": 4096, "timeout": 180, "default_turns": 8}
+
+
+def tool_cap(scenario_id):
+    return TOOL_LIMITS["standard" if int(scenario_id[3:]) <= 69 else "hard"]
+
+
 IMAGE = "localhost/strix-human:1"
 
 
@@ -193,7 +207,7 @@ def post(route, body, timeout):
         return json.load(response)
 
 
-def request(model, k, prompt, options, full=None):
+def request(model, k, prompt, options, full=None, limits=None):
     body = dict(
         model=model,
         messages=[{"role": "user", "content": prompt}],
@@ -202,7 +216,7 @@ def request(model, k, prompt, options, full=None):
         **options,
     )
     if not full:
-        body["max_tokens"] = LIMITS[k]
+        body["max_tokens"] = (limits or LIMITS)[k]
     elif full == "qwen4":
         tokens = post("/v1/tokenize", body, None)["tokens"]
         body["max_tokens"] = CONTEXT[full] - len(tokens) + 1
@@ -333,7 +347,7 @@ def collect(model, k, items, meta, full, previous, work):
 
     def infer(index, prompt, width):
         begin = time.monotonic()
-        response = request(model, k, prompt, meta["options"], full)
+        response = request(model, k, prompt, meta["options"], full, meta["limits"])
         end = time.monotonic()
         file = work / f"{k}-{index}.json"
         bench.write(file, response)
@@ -386,7 +400,7 @@ def collect(model, k, items, meta, full, previous, work):
                         **score(k, x, answer),
                     )
                     row["seconds"] = time.monotonic() - begin
-                    if full or jobs > 1:
+                    if full or jobs > 1 or meta["limits"] != LIMITS:
                         row.update(
                             started=begin,
                             ended=end,
@@ -414,6 +428,16 @@ def main():
         "--profile", choices=["qwen4", "nemochonk", "muse"], default="qwen4"
     )
     effort = parser.add_mutually_exclusive_group()
+    effort.add_argument(
+        "--bounded",
+        action="store_true",
+        help="Low effort with the recommended per-task budgets",
+    )
+    effort.add_argument(
+        "--retry-length",
+        type=Path,
+        help="Separate double-budget pass for length finishes from a bounded run",
+    )
     effort.add_argument(
         "--low-unlimited",
         action="store_true",
@@ -446,6 +470,9 @@ def main():
         help="Validate reuse and count remaining requests without inference",
     )
     args = parser.parse_args()
+    bounded = args.bounded or args.retry_length is not None
+    if args.retry_length and (args.short or args.misses or args.check):
+        parser.error("--retry-length requires an unfiltered bounded source")
     counts = SHORT if args.short else COUNTS
     os.environ["QUALITY_SLOTS"] = str(args.jobs)
     full = args.profile if args.max_thinking or args.low_unlimited else None
@@ -504,7 +531,9 @@ def main():
         # Quality uses the lowest supported effort, independently of speed.
         options["reasoning_effort"] = "low"
     if args.profile == "qwen4":
-        options["chat_template_kwargs"] = {"enable_thinking": bool(full)}
+        options["chat_template_kwargs"] = {"enable_thinking": bool(full) or bounded}
+    if bounded:
+        options["reasoning_effort"] = "low"
     if full:
         options["reasoning_effort"] = "low" if args.low_unlimited else EFFORT[full]
     meta = {
@@ -517,12 +546,54 @@ def main():
         "profile": args.profile,
         "phases": {"quality": "running"},
         "counts": counts,
-        "limits": {"context": CONTEXT[full]} if full else LIMITS,
+        "limits": {"context": CONTEXT[full]}
+        if full
+        else (BOUNDED if bounded else LIMITS),
         "temperature": 0,
         "concurrency": args.jobs,
         "script": digest(HERE.joinpath("run.py").read_text()),
         "fixtures": digest(HERE.joinpath("checksums").read_text()),
     }
+    if args.retry_length:
+        base = args.retry_length
+        original = json.loads((base / "run.json").read_text())
+        if original["phases"] != {"quality": "complete"} or any(
+            original.get(k) != meta[k]
+            for k in (
+                "engine",
+                "model",
+                "profile",
+                "revision",
+                "version",
+                "mode",
+                "limits",
+                "counts",
+                "temperature",
+                "options",
+                "fixtures",
+            )
+        ):
+            raise ValueError("Incompatible bounded source")
+        filtered = {}
+        for task, items in tasks.items():
+            rows = bench.rows(base / "quality" / f"{task}.jsonl")
+            by_id = {r["id"]: r for r in rows}
+            if (
+                len(rows) != len(items)
+                or len(by_id) != len(items)
+                or any(
+                    by_id[i]["prompt_sha256"] != digest(prompt)
+                    for i, prompt, _ in items
+                )
+            ):
+                raise ValueError("Source prompt mismatch")
+            selected = [item for item in items if by_id[item[0]]["finish"] == "length"]
+            if selected:
+                filtered[task] = selected
+        tasks = filtered
+        meta["counts"] = counts = {k: len(v) for k, v in tasks.items()}
+        meta["limits"] = {k: 2 * v for k, v in BOUNDED.items()}
+        meta["length_retry_of"] = str(base)
     if args.misses:
         meta["selection"] = "incorrect_or_length"
         meta["baseline"] = str(baseline_path(args.profile))
@@ -539,7 +610,17 @@ def main():
     meta["reused"] = {k: len(rows) for k, rows in old.items()}
     todo = {k: counts[k] - len(old[k]) for k in tasks}
     if args.plan or not any(todo.values()):
-        print(json.dumps({"reused": meta["reused"], "remaining": todo}))
+        print(
+            json.dumps(
+                {
+                    "profile": args.profile,
+                    "options": options,
+                    "limits": meta["limits"],
+                    "reused": meta["reused"],
+                    "remaining": todo,
+                }
+            )
+        )
         return
     with (ROOT / "results/.lock").open("a") as lock:
         fcntl.flock(lock, fcntl.LOCK_EX | fcntl.LOCK_NB)
