@@ -5,6 +5,8 @@ Qwen4-35B-A3B remains the default in `results/<engine>/<UTC timestamp>/`. The [N
 The [Mistral 5 Flash 422B A24B speed results](results/mistral-5-flash/speed.json) compare [Ciru MASTERCLASS and CROWN](scripts/flash/README.md) with Loom MTP-3. Across six prompt medians, MASTERCLASS reached 25.37 decode and 458.07 prefill tokens/s. CROWN reached 21.19 and 454.87 respectively. Both completed three cold launches per prompt. CROWN used smaller memory slabs and available memory fell to 517 MiB. See also the [Qwen3.8 Flash-Next engine research](research/qwen3.8-flash-next.md).
 The [Qwen3.8 Flash-Next results](results/qwen3.8-flash-next/speed.json) compare [three configurations](scripts/flash-next/README.md). Halogen led with 82.18 decode and 2,063.43 prefill tokens/s. Crucible reached 73.79 and 2,015.68, and Gufo reached 63.32 and 2,050.23 respectively.
 
+The [Hy4.1 Flash results](results/hy41/speed.json) reached 49.62 decode and 885.95 prefill tokens/s with [WarpGrid v0.12.0 FITQ 2.0](scripts/hy41/README.md). One active client used a server configured with four 262,144-token slots. The longest measured input had 146,670 tokens.
+
 
 The [December 26 quality comparison](results/reference/20261225T215937Z/quality.md) covers 2,103 prompts per model at low reasoning with two clients. [Tool Eval Bench with Hard Mode](results/reference/20261225T215937Z/tools.md) is scored separately. Server errors excluded TC-44 and TC-45 for Muse-Glimmer. See the [run instructions](scripts/quality/README.md) for generation limits and scoring.
 
