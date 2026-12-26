@@ -1,0 +1,80 @@
+{
+  "model": "mistral-5-flash-422b-crown",
+  "engine": "loom",
+  "mode": "mtp",
+  "version": "0.3.0+ciru.6",
+  "wheel_sha256": "01ab758a8f9e39e75f27671274b4e3176e28f4e18eb3a23091f36a8e20861d1b",
+  "text_only": true,
+  "rows": 1,
+  "context": 196608,
+  "prefill_capacity": 1024,
+  "draft_depth": 3,
+  "weight_slab_mib": 64,
+  "state_slab_mib": 8,
+  "profile": "crown",
+  "revision": "c088aac60233e0d3760c7696c4a5a92414811cbb",
+  "reasoning_effort": "low",
+  "phases": {
+    "speed": "complete"
+  },
+  "speed_protocol": {
+    "timing": "client",
+    "repeats": 3,
+    "short": false,
+    "warmup_requests_per_suite": 1,
+    "prefix_cache_capacity": 0,
+    "session_cache_capacity": 0
+  },
+  "telemetry": {
+    "start": {
+      "profile": null,
+      "governor": "powersave",
+      "energy_preference": "balance_performance",
+      "power_limits_w": null,
+      "ryzen_smu_pm_table": null,
+      "core_temp_limit_c": null
+    },
+    "interval_s": 1,
+    "samples": 2509,
+    "kernel": "7.3.9-200.fc44.x86_64",
+    "amdgpu_version": null,
+    "ranges": {
+      "k10temp.hwmon4.temp1_input.Tctl.C": [
+        42.75,
+        97.625
+      ],
+      "amdgpu.hwmon3.temp1_input.edge.C": [
+        41.0,
+        93.0
+      ],
+      "amdgpu.hwmon3.freq1_input.sclk.MHz": [
+        600.0,
+        2899.0
+      ],
+      "amdgpu.hwmon3.power1_input.PPT.W": [
+        9.911,
+        158.773
+      ],
+      "amdgpu.hwmon3.power1_average.PPT.W": [
+        9.911,
+        158.773
+      ]
+    },
+    "end": {
+      "profile": null,
+      "governor": "powersave",
+      "energy_preference": "balance_performance",
+      "power_limits_w": null,
+      "ryzen_smu_pm_table": null,
+      "core_temp_limit_c": null
+    }
+  },
+  "memory": {
+    "swap_start_bytes": 3091841024,
+    "swap_peak_bytes": 5207744512,
+    "available_min_bytes": 542523392,
+    "gtt_peak_bytes": 116586024960,
+    "vram_peak_bytes": 244482048
+  },
+  "elapsed_seconds": 2510.0866798149655
+}
