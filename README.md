@@ -3,6 +3,8 @@
 Qwen4-35B-A3B remains the default in `results/<engine>/<UTC timestamp>/`. The [NemoChonk Nano 95B A7B Preview screen](scripts/nemochonk/README.md) compares four Loom packs, FAF near-native, Gufo, Crucible and libosmos in `results/nemochonk/<profile>/<UTC timestamp>/`. The [Muse-Glimmer 1.5 comparison](scripts/muse/README.md) runs five engines against a separate BF16 reference in `data/muse-glimmer-1.5/` and stores evidence in `results/muse-glimmer-1.5/<engine>/<UTC timestamp>/`. Each model has its own dashboard tab. The historical reports below cover Qwen4.
 
 The [Mistral 5 Flash 422B A24B speed results](results/mistral-5-flash/speed.json) compare [Ciru MASTERCLASS and CROWN](scripts/flash/README.md) with Loom MTP-3. Across six prompt medians, MASTERCLASS reached 25.37 decode and 458.07 prefill tokens/s. CROWN reached 21.19 and 454.87 respectively. Both completed three cold launches per prompt. CROWN used smaller memory slabs and available memory fell to 517 MiB. See also the [Qwen3.8 Flash-Next engine research](research/qwen3.8-flash-next.md).
+The [Qwen3.8 Flash-Next results](results/qwen3.8-flash-next/speed.json) compare [three configurations](scripts/flash-next/README.md). Halogen led with 82.18 decode and 2,063.43 prefill tokens/s. Crucible reached 73.79 and 2,015.68, and Gufo reached 63.32 and 2,050.23 respectively.
+
 
 The [December 26 quality comparison](results/reference/20261225T215937Z/quality.md) covers 2,103 prompts per model at low reasoning with two clients. [Tool Eval Bench with Hard Mode](results/reference/20261225T215937Z/tools.md) is scored separately. Server errors excluded TC-44 and TC-45 for Muse-Glimmer. See the [run instructions](scripts/quality/README.md) for generation limits and scoring.
 
