@@ -11,6 +11,7 @@ htmlcov/
 
 # Host-specific configuration, credentials and editor state
 .env
+/MINI-BACKUP.local.md
 .env.*
 !.env.example
 *.pem
