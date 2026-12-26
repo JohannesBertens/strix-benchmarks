@@ -37,7 +37,8 @@ def profile(path, key):
             "repeats": 3,
             "warmup_requests_per_suite": 1,
             "prompt": "raw",
-            "context": 262144,
+            "launches_per_repeat": 3 if key == "crucible" else 1,
+            "context": 196608 if key == "crucible" else 262144,
         }
     ):
         raise ValueError(f"Unmatched full run {path}")

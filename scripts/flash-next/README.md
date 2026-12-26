@@ -22,7 +22,11 @@ profile=crucible
 
 Repeat with halogen and gufo. Default weights live under ~/models/qwen3.8-flash-next/PROFILE. Set MODELS to change the parent before setup and measurement. Run one profile at a time with the GPU and port 18088 idle. Inspect each short screen before continuing to 32K and 128K. Check the engine logs for the active drafter and run.json for memory pressure. Keep failed attempts and launch a fresh capture for retries.
 
-The common streaming client sends the original Qwen prompts to the raw completions route, preserving the empty thinking block. Each of three fresh launches receives one warm-up, then six single-client requests covering prose and code at 4K, 32K and 128K. Use the actual input counts for timing. Zero reported cache reuse and all 128 generated tokens are required for every measured row. Prefill divides input tokens by time to first streamed text. Decode divides 127 by the elapsed time between first and last text. Each prompt shows the median and range across launches. The overall rate is the median of those six medians.
+The common streaming client sends the original Qwen prompts to the raw completions route, preserving the empty thinking block. The suite covers prose and code at 4K, 32K and 128K with three independent repeats. Each server receives one warm-up. Crucible uses nine launches, one per size and repeat, to prevent its paged KV pool from sharing prefixes across sizes. The standard schedule for the other engines uses one launch per repeat, with all six prompts per launch.
+
+Crucible uses one stream, 196,608 context capacity, a 4,096-token prefill batch, the n-gram table on the host, a 2 GiB admission reserve and disabled vision, slot checkpoints, slot resume, host snapshots and prompt lookup. The server can keep GPU state briefly after the process exits, so the runner waits for GTT to return below 1 GiB between launches. The rejected shared-prefix captures are excluded from the comparison.
+
+Use the actual input counts for timing. Zero reported cache reuse and all 128 generated tokens are required for every measured row. Prefill divides input tokens by time to first streamed text. Decode divides 127 by the elapsed time between first and last text. Each prompt shows the median and range across launches. The overall rate is the median of those six medians.
 
 Evidence goes to results/qwen3.8-flash-next/PROFILE/UTC. Preserve the private launcher logs locally. From three full captures, generate the site input with the following command.
 

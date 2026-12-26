@@ -34,7 +34,8 @@ def main():
             "repeats": 1 if args.short else 3,
             "warmup_requests_per_suite": 1,
             "prompt": "raw",
-            "context": 262144,
+            "launches_per_repeat": 3 if profile == "crucible" and not args.short else 1,
+            "context": 196608 if profile == "crucible" else 262144,
         },
     }
     execute(args, meta, "flash-next", FAMILY)

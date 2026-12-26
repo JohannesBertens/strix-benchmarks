@@ -5,10 +5,12 @@ model=qwen3.8-flash-next
 root=$models/$model/${NEXT_ENGINE:?}
 case "$NEXT_ENGINE" in
   crucible)
+    export CRUCIBLE_PLE_HOST=1
+    ctx=196608
     bin=$PWD/.cache/crucible-v0.58.2
     launch "$bin/crucible" serve "$root" --no-update-check --engine "$bin/lib/libcrucible_flashnext.so" \
-      --host 127.0.0.1 --port 18088 --model-id "$model" --ctx "$ctx" --prefill 4096 --conversation-cache-mib 0 \
-      --streams 1 --fit off --lookup 0 --default-thinking off ;;
+      --host 127.0.0.1 --port 18088 --model-id "$model" --ctx "$ctx" --prefill 4096 --memory-reserve-gib 2 --no-vision --conversation-cache-mib 0 \
+      --streams 1 --fit off --slot-checkpoints 0 --slot-resume 0 --lookup 0 --default-thinking off ;;
   halogen)
     launch "${gpu[@]}" -p 127.0.0.1:18088:8731 -v "$root:/models:ro" -v "$root/tokenizer:/tokenizer:ro" \
       -e HALOGEN_ARCH=gfx1151 -e HALOGEN_CHECKPOINT=/models/qwen38-flash-next-ht43.hgn -e HALOGEN_TOKENIZER=/tokenizer \

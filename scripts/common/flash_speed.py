@@ -15,10 +15,11 @@ def summarize(path, meta, sizes, transform, allowed_overhead, details):
         (n, name) for n in range(1, 4) for name in sizes
     ]:
         raise ValueError(f"Missing repeats {path}")
+    launches = meta["speed_protocol"].get("launches_per_repeat", 1)
     warm = bench.rows(path / "speed/warmup.jsonl")
     if [
         r["repeat"] for r in warm if r.get("case") == "warmup" and not r.get("error")
-    ] != [1, 2, 3]:
+    ] != [n for n in (1, 2, 3) for _ in range(launches)]:
         raise ValueError("Missing warm-up")
     cases = []
     overhead = set()

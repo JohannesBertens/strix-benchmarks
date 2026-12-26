@@ -317,25 +317,47 @@ def speed(engine, mode, out, attached, repeats, short):
     path = out / "speed.jsonl"
     groups = {}
     for index in range(1, repeats + 1):
-        trial = out / f"run-{index}"
-        trial.mkdir()
-        with endpoint(engine, "speed", trial, attached) as model:
-            run(
-                PY,
-                "scripts/common/bench-speed.py",
-                out,
-                "--model",
-                model,
-                "--engine",
-                client,
-                "--base",
-                BASE,
-                "--repeat",
-                str(index),
-                *(["--short"] if short else []),
-                "--extra-json",
-                json.dumps(extra(client, mode)),
-            )
+        # Flash-Next shares prefix checkpoints across sizes even with the
+        # host snapshot cache disabled. Give each size its own cold server.
+        isolate = engine == "flash-next" and client == "crucible" and not short
+        for size in ("4k", "32k", "128k") if isolate else ("",):
+            trial = out / (f"run-{index}-{size}" if size else f"run-{index}")
+            trial.mkdir()
+            if isolate:
+                # The driver may still be releasing the previous HIP arena
+                # after the worker exits. Wait before the next UMA fit check.
+                for _ in range(90):
+                    if (
+                        int(
+                            Path(
+                                "/sys/class/drm/card0/device/mem_info_gtt_used"
+                            ).read_text()
+                        )
+                        < 2**30
+                    ):
+                        break
+                    time.sleep(1)
+                else:
+                    raise RuntimeError("Previous GPU allocation still resident")
+                time.sleep(3)
+            with endpoint(engine, "speed", trial, attached) as model:
+                run(
+                    PY,
+                    "scripts/common/bench-speed.py",
+                    out,
+                    "--model",
+                    model,
+                    "--engine",
+                    client,
+                    "--base",
+                    BASE,
+                    "--repeat",
+                    str(index),
+                    *(["--short"] if short else []),
+                    *(["--size", size] if size else []),
+                    "--extra-json",
+                    json.dumps(extra(client, mode)),
+                )
         results = [r for r in rows(path) if r["repeat"] == index]
         names = [r["case"] for r in results]
         if (

@@ -143,6 +143,7 @@ def main():
     parser.add_argument("--engine", default="raw")
     parser.add_argument("--extra-json", type=json.loads, default="{}")
     parser.add_argument("--repeat", type=int)
+    parser.add_argument("--size", choices=("4k", "32k", "128k"))
     parser.add_argument("--short", action="store_true", help="only run the 4k cases")
     args = parser.parse_args()
     # Older standalone clients take a JSONL filename and use an attached server.
@@ -156,6 +157,14 @@ def main():
     if standalone and (measured.exists() or warmup.exists()):
         raise FileExistsError("choose a fresh speed capture path")
     cases = CASES[:2] if args.short else CASES
+    if args.size:
+        if (
+            args.short
+            or args.model != "qwen3.8-flash-next"
+            or args.engine != "crucible"
+        ):
+            parser.error("--size requires a full Crucible Flash-Next suite")
+        cases = tuple(c for c in CASES if c.endswith("_" + args.size))
     for name in ("warmup", *cases):
         warm = name == "warmup"
         prompt = WARMUP if warm else Path("data/speed", name + ".txt").read_text()
