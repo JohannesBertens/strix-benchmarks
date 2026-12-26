@@ -192,6 +192,20 @@ def endpoint(engine, phase, out, attached):
 
                 if advertised != [MODEL]:
                     raise RuntimeError(f"expected only {MODEL}, got {advertised}")
+            elif engine == "hy41":
+                if advertised != ["Hy4.1-flash-FITQ2"]:
+                    raise RuntimeError(f"Unexpected WarpGrid model {advertised}")
+            elif engine == "flash-next":
+                stock = "qwen3.8-flash-next"
+                if advertised[0] != stock or set(advertised) - {
+                    stock,
+                    stock + "-prime",
+                }:
+                    raise RuntimeError(f"Expected stock Flash-Next, got {advertised}")
+            elif engine == "flash":
+                expected = "mistral-5-flash-422b-" + os.environ["FLASH_PROFILE"]
+                if advertised != [expected]:
+                    raise RuntimeError(f"expected only {expected}, got {advertised}")
             elif os.getenv("NEMO_PROFILE"):
                 if advertised != [NEMO]:
                     raise RuntimeError(f"expected only {NEMO}, got {advertised}")
@@ -259,7 +273,7 @@ def extra(engine, mode):
         from muse import options
 
         return options(engine)
-    if os.getenv("NEMO_PROFILE"):
+    if engine == "flash" or os.getenv("NEMO_PROFILE"):
         options = {"reasoning_effort": "low", "top_p": 1, "top_k": 1}
         if engine == "fastasfuck":
             # FAF reserves answer space even on the 16-token warm-up. Leave
@@ -299,6 +313,7 @@ SPEED_REPEATS = 3
 
 
 def speed(engine, mode, out, attached, repeats, short):
+    client = os.environ["NEXT_ENGINE"] if engine == "flash-next" else engine
     path = out / "speed.jsonl"
     groups = {}
     for index in range(1, repeats + 1):
@@ -312,14 +327,14 @@ def speed(engine, mode, out, attached, repeats, short):
                 "--model",
                 model,
                 "--engine",
-                engine,
+                client,
                 "--base",
                 BASE,
                 "--repeat",
                 str(index),
                 *(["--short"] if short else []),
                 "--extra-json",
-                json.dumps(extra(engine, mode)),
+                json.dumps(extra(client, mode)),
             )
         results = [r for r in rows(path) if r["repeat"] == index]
         names = [r["case"] for r in results]
@@ -331,9 +346,11 @@ def speed(engine, mode, out, attached, repeats, short):
         ):
             raise RuntimeError(f"missing or mismatched speed requests: {path}")
         for r in results:
-            if (os.getenv("NEMO_PROFILE") or os.getenv("MUSE_ENGINE")) and (
-                r["output_tokens"] != 128 or cached_tokens(r) != 0
-            ):
+            if (
+                engine in {"flash", "flash-next", "hy41"}
+                or os.getenv("NEMO_PROFILE")
+                or os.getenv("MUSE_ENGINE")
+            ) and (r["output_tokens"] != 128 or cached_tokens(r) != 0):
                 raise RuntimeError(
                     f"{r['case']}: expected 128 output tokens and zero reported cache reuse"
                 )

@@ -29,6 +29,8 @@ def request(args, prompt, limit):
         or args.engine
         in (
             "loom",
+            "flash",
+            "hy41",
             "fastasfuck",
             "strix-qwen4",
             "brane",
@@ -38,7 +40,7 @@ def request(args, prompt, limit):
         route = "/v1/chat/completions"
         body.update(messages=[{"role": "user", "content": prompt}], top_p=1)
         if (
-            args.engine != "libosmos"
+            args.engine not in ("libosmos", "flash")
             and not os.getenv("NEMO_PROFILE")
             and not os.getenv("MUSE_ENGINE")
         ):
@@ -168,10 +170,12 @@ def main():
 
             prompt = body(name, prompt)
             row["prompt_sha256"] = hashlib.sha256(prompt.encode()).hexdigest()
-        if os.getenv("NEMO_PROFILE") and not warm:
+        if (args.engine in {"flash", "hy41"} or os.getenv("NEMO_PROFILE")) and not warm:
             from nano import message
 
             prompt = message(prompt)
+            row["prompt_sha256"] = hashlib.sha256(prompt.encode()).hexdigest()
+        if args.model == "qwen3.8-flash-next" and not warm:
             row["prompt_sha256"] = hashlib.sha256(prompt.encode()).hexdigest()
         path = warmup if warm else measured
         with path.open("a") as log:

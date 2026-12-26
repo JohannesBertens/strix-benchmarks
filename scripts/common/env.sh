@@ -9,7 +9,7 @@ if [[ $phase == --plan ]];then PLAN=1;phase=${2:-speed};fi
 case "$mode" in
   ar|mtp) ;;
   auto) case "$launcher" in */loom/*|*/superroc/*) ;; *) exit 2;; esac ;;
-  dflash2) case "$launcher" in */muse/*|*/gufo/*|*/crucible/*|*/mbufo/*|*/loom/*|*/snailgufo/*|*/llama.cpp/*|*/gfx1151/*|*/hon6/*|*/strix-llama/*) ;; *) exit 2;; esac ;;
+  dflash2) case "$launcher" in */muse/*|*/gufo/*|*/crucible/*|*/mbufo/*|*/loom/*|*/flash-next/*|*/snailgufo/*|*/llama.cpp/*|*/gfx1151/*|*/hon6/*|*/strix-llama/*) ;; *) exit 2;; esac ;;
   *) echo "Unsupported MODE: $mode" >&2;exit 2 ;;
 esac
 ctx=262144

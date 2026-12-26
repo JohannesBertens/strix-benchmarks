@@ -1,6 +1,6 @@
 # Mistral 5 Flash 422B A24B on Strix Halo
 
-Feasibility review, December 25, 2026. No Flash weights were downloaded or benchmarked.
+The December 25 feasibility review below predates installation. On December 26 both releases were downloaded and verified. See the [speed protocol](../scripts/flash/README.md) for the text-only settings used on this machine.
 
 | Pack | Pinned release | Repository size | Publisher’s memory budget | Served ID |
 |---|---|---:|---:|---|

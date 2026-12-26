@@ -101,7 +101,7 @@ def check_clients(root):
         thread = threading.Thread(target=server.serve_forever)
         thread.start()
         try:
-            for engine in VERSIONS:
+            for engine in (*VERSIONS, "flash"):
                 server.requests = []
                 dest = Path(work) / engine
                 dest.mkdir()
@@ -130,6 +130,7 @@ def check_clients(root):
                     128
                 ] * len(samples)
                 chat = engine in (
+                    "flash",
                     "libosmos",
                     "loom",
                     "fastasfuck",
@@ -141,6 +142,9 @@ def check_clients(root):
                     assert path == route and req["stream"], (engine, path)
                     assert ("messages" in req) == chat
                     assert req["stream_options"]["include_usage"]
+                    if engine == "flash":
+                        assert req["reasoning_effort"] == "low" and req["top_k"] == 1
+                        assert "<|im_" not in req["messages"][0]["content"]
                     if engine == "crucible":
                         assert req["spec"] == 7 and "cache_persist" not in req
                     if engine == "libosmos":
@@ -148,7 +152,7 @@ def check_clients(root):
             for profile, (engine, _, _) in NEMO_PROFILES.items():
                 with patch.dict(os.environ, NEMO_PROFILE=profile):
                     server.requests = []
-                    dest = Path(work) / profile
+                    dest = Path(work) / f"nano-{profile}"
                     dest.mkdir()
                     subprocess.run(
                         [
