@@ -45,6 +45,7 @@ def main():
         "context": 262144,
         "prefill_capacity": 2048,
         "kv": "fp8",
+        "slot_prefix_matching": False,
         "draft_k": 4,
         "phases": {"speed": "running"},
         "speed_protocol": {
