@@ -192,6 +192,9 @@ def endpoint(engine, phase, out, attached):
 
                 if advertised != [MODEL]:
                     raise RuntimeError(f"expected only {MODEL}, got {advertised}")
+            elif engine == "htr":
+                if advertised != ["deepseek-v4.1-flash"]:
+                    raise RuntimeError(f"Unexpected HTR model {advertised}")
             elif engine == "hy41":
                 if advertised != ["Hy4.1-flash-FITQ2"]:
                     raise RuntimeError(f"Unexpected WarpGrid model {advertised}")
@@ -217,6 +220,14 @@ def endpoint(engine, phase, out, attached):
                 time.sleep(3)
                 if proc.poll() is not None:
                     raise RuntimeError("engine exited during startup")
+            if engine == "htr" and proc:
+                ready = (out / "server.log").read_text(errors="replace")
+                if not any(
+                    "Engine ready" in line and "layers=40 " in line
+                    and "dspark=ON" in line and "engram=ON" in line
+                    for line in ready.splitlines()
+                ):
+                    raise RuntimeError("Missing complete HTR model, draft or Engram")
             # Some servers advertise their model before the worker is loaded.
             for _ in range(360):
                 if proc and proc.poll() is not None:
@@ -369,7 +380,7 @@ def speed(engine, mode, out, attached, repeats, short):
             raise RuntimeError(f"missing or mismatched speed requests: {path}")
         for r in results:
             if (
-                engine in {"flash", "flash-next", "hy41"}
+                engine in {"flash", "flash-next", "hy41", "htr"}
                 or os.getenv("NEMO_PROFILE")
                 or os.getenv("MUSE_ENGINE")
             ) and (r["output_tokens"] != 128 or cached_tokens(r) != 0):

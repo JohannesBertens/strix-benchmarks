@@ -31,6 +31,7 @@ def request(args, prompt, limit):
             "loom",
             "flash",
             "hy41",
+            "htr",
             "fastasfuck",
             "strix-qwen4",
             "brane",
@@ -179,7 +180,7 @@ def main():
 
             prompt = body(name, prompt)
             row["prompt_sha256"] = hashlib.sha256(prompt.encode()).hexdigest()
-        if (args.engine in {"flash", "hy41"} or os.getenv("NEMO_PROFILE")) and not warm:
+        if (args.engine in {"flash", "hy41", "htr"} or os.getenv("NEMO_PROFILE")) and not warm:
             from nano import message
 
             prompt = message(prompt)
