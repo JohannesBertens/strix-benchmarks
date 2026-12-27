@@ -29,8 +29,11 @@ def collect(paths, bounded=False, flash=False):
     if flash:
         from flash_tools import CONFIGS
 
-        profiles = CONFIGS
-        labels = ("Mistral 5 Flash", "Qwen3.8 Flash-Next", "Hy4.1 Flash")
+        if len(paths) == 1:
+            profiles, labels = ("htr-155",), ("DeepSeek V4.1 Flash",)
+        else:
+            profiles = ("masterclass", "halogen", "fitq2")
+            labels = ("Mistral 5 Flash", "Qwen3.8 Flash-Next", "Hy4.1 Flash")
         bounded = True
     report = []
     for group in ("bounded",) if bounded else ("baseline", "low"):
@@ -146,8 +149,8 @@ if __name__ == "__main__":
     parser.add_argument("paths", type=Path, nargs="+")
     parser.add_argument("output", type=Path)
     args = parser.parse_args()
-    if len(args.paths) != (3 if args.flash else 6):
-        parser.error("Expected three Flash captures or six legacy captures")
+    if len(args.paths) not in ((1, 3) if args.flash else (6,)):
+        parser.error("Expected one HTR, three Flash or six legacy captures")
     report = collect(args.paths, flash=args.flash)
     args.output.mkdir(parents=True, exist_ok=True)
     for ext, text in [

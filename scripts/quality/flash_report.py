@@ -25,7 +25,7 @@ def prompts(rows):
 
 
 def validate(path, profile, reference, selection=None):
-    label, clients = PROFILES[profile]
+    label, clients = ("DeepSeek V4.1 Flash", 1) if profile == "htr-155" else PROFILES[profile]
     family, _, effort = CONFIGS[profile]
     meta = json.loads((path / "run.json").read_text())
     folder = Path("results") / family
@@ -145,16 +145,17 @@ def export(paths, destination):
     )
     selection = select(strata(load(), CACHE)) if light else None
     counts = [len(selection[k]) if selection else COUNTS[k] for k in COUNTS]
+    profiles = ["htr-155"] if len(paths) == 1 else PROFILES
     runs = [
         validate(p, profile, reference, selection)
-        for p, profile in zip(paths, PROFILES, strict=True)
+        for p, profile in zip(paths, profiles, strict=True)
     ]
     payload = {"tasks": TASKS, "counts": counts, "runs": runs}
     if light:
         payload["selection"] = "strix-light-v1/0"
         payload["full_runs"] = [
             validate(p, profile, reference)
-            for p, profile, row in zip(paths, PROFILES, runs, strict=True)
+            for p, profile, row in zip(paths, profiles, runs, strict=True)
             if row["capture_count"] == sum(COUNTS.values())
         ]
         runs.extend(rescore_baseline(m, reference, selection) for m in baseline)
@@ -214,7 +215,7 @@ def export(paths, destination):
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("paths", type=Path, nargs=3)
+    parser.add_argument("paths", type=Path, nargs="+")
     parser.add_argument("destination", type=Path)
     args = parser.parse_args()
     export(args.paths, args.destination)

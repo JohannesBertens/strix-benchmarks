@@ -16,6 +16,7 @@ CONFIGS = {
     "masterclass": ("mistral-5-flash", "flash", "low"),
     "halogen": ("qwen3.8-flash-next", "flash-next", "low"),
     "fitq2": ("hy41", "hy41", "high"),
+    "htr-155": ("deepseek-1214", "htr", "low"),
 }
 
 
@@ -48,12 +49,18 @@ def configure(profile):
         if speed["digest"] != PROFILES[profile]["digest"]:
             raise ValueError("Halogen digest changed")
         os.environ.update(NEXT_ENGINE=profile, NEXT_DIGEST=speed["digest"])
+    elif profile == "htr-155":
+        binary = ROOT / ".cache/htr/HTR-Loom-Serve-DeepSeek-v0.0.6-linux-x86_64-gfx1151/build/dsv41-loom-serve"
+        with binary.open("rb") as f:
+            if hashlib.file_digest(f, "sha256").hexdigest() != speed["binary_sha256"]:
+                raise ValueError("HTR binary changed")
+        os.environ["HTR_CONTEXT"] = str(speed["context"])
     else:
         os.environ["STRIX_TOOL_EVAL"] = "1"
         with (ROOT / ".cache/warpgrid/src/warpgrid").open("rb") as f:
             if hashlib.file_digest(f, "sha256").hexdigest() != speed["binary_sha256"]:
                 raise ValueError("WarpGrid binary changed")
-    os.environ["MODE"] = speed["mode"] if profile != "fitq2" else "ar"
+    os.environ["MODE"] = speed["mode"] if profile not in ("fitq2", "htr-155") else "ar"
     meta = {k: speed[k] for k in (
         "engine", "model", "profile", "mode", "version", "revision", "digest",
         "sources", "binary_sha256", "wheel_sha256", "quant",

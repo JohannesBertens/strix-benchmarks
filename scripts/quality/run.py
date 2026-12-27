@@ -731,7 +731,7 @@ def main():
             ) as model:
                 if model != expected:
                     raise ValueError(model)
-                if args.profile == "masterclass":
+                if args.profile in ("masterclass", "htr-155"):
                     ready = time.monotonic()
                     reply = post(
                         "/v1/chat/completions",
@@ -746,7 +746,7 @@ def main():
                         1800,
                     )
                     if not reply.get("choices"):
-                        raise RuntimeError("Loom failed the unscored readiness request")
+                        raise RuntimeError("Server failed the unscored readiness request")
                     meta["readiness_seconds"] = time.monotonic() - ready
                 for k, items in tasks.items():
                     rows = []
