@@ -1,0 +1,50 @@
+{
+  "engine": "warpgrid",
+  "version": "0.12.0",
+  "mode": "dfly2.1",
+  "model": "Hy4.1-flash-FITQ2",
+  "revision": "767c77fedac6bdad567366017affad228492f202",
+  "options": {
+    "reasoning_effort": "high"
+  },
+  "profile": "fitq2",
+  "phases": {
+    "quality": "complete"
+  },
+  "counts": {
+    "ifeval": 50,
+    "humaneval_plus": 40,
+    "gpqa_diamond": 30,
+    "math500": 60,
+    "mmlu_pro": 70
+  },
+  "limits": {
+    "ifeval": 4096,
+    "humaneval_plus": 4096,
+    "gpqa_diamond": 16384,
+    "math500": 8192,
+    "mmlu_pro": 8192
+  },
+  "temperature": 0,
+  "concurrency": 2,
+  "script": "c105dc020f3801e4ba5c5bec9fb7eb0e786fc98397f249d42bd61e36071d8aa1",
+  "fixtures": "56ea3b7da36bec4fa0c44a590f93ec2c2598b180600101e941cf07b0c2af0fe8",
+  "binary_sha256": "93426995a050e1914330f61fabc2234e7139cb0e2308b44bc1f5d600ec4bb108",
+  "quant": "FITQ 2.0 3.05 bpw",
+  "speed_source": "results/hy41/fitq2/20261226T221836.336955Z",
+  "http_timeout_seconds": {
+    "gpqa_diamond": 1200
+  },
+  "selection": "strix-light-v1/0",
+  "selection_sha256": "fadb41522e0c46b38e61bd732232589a8842af42467f2d3b866e6bbb68391ada",
+  "retry_of": "20261227T171850.136435Z",
+  "previous_seconds": 7770.659307538997,
+  "reused": {
+    "ifeval": 50,
+    "humaneval_plus": 40,
+    "gpqa_diamond": 20,
+    "math500": 0,
+    "mmlu_pro": 0
+  },
+  "elapsed_seconds": 7113.1122517880285
+}

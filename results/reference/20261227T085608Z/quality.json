@@ -1,0 +1,133 @@
+{
+  "tasks": [
+    "IFEval strict",
+    "HumanEval+",
+    "GPQA Diamond",
+    "MATH-500",
+    "MMLU-Pro subset"
+  ],
+  "counts": [
+    50,
+    40,
+    30,
+    60,
+    70
+  ],
+  "runs": [
+    {
+      "label": "Qwen3.8 Flash-Next",
+      "source": "results/qwen3.8-flash-next/halogen/20261227T085608.422537Z/quality/summary.json",
+      "capture_count": 2103,
+      "elapsed": "7:03:18",
+      "correct": [
+        45,
+        36,
+        24,
+        60,
+        58
+      ],
+      "truncated": 0,
+      "effort": "low",
+      "clients": 1
+    },
+    {
+      "label": "Hy4.1 Flash",
+      "source": "results/hy41/fitq2/20261227T181125.495301Z/quality/summary.json",
+      "capture_count": 250,
+      "elapsed": "4:08:04",
+      "correct": [
+        30,
+        20,
+        22,
+        59,
+        58
+      ],
+      "truncated": 31,
+      "effort": "high",
+      "clients": 2
+    },
+    {
+      "label": "Mistral 5 Flash",
+      "source": "results/mistral-5-flash/masterclass/20261227T201014.437518Z/quality/summary.json",
+      "capture_count": 250,
+      "elapsed": "1:25:32",
+      "correct": [
+        46,
+        36,
+        24,
+        59,
+        61
+      ],
+      "truncated": 1,
+      "effort": "low",
+      "clients": 1
+    },
+    {
+      "label": "Qwen4",
+      "source": "results/crucible/20261225T215938.376250Z/quality/summary.json",
+      "elapsed": "3:04:55",
+      "correct": [
+        44,
+        33,
+        22,
+        59,
+        56
+      ],
+      "truncated": 0,
+      "capture_count": 2103,
+      "clients": 2,
+      "effort": "low"
+    },
+    {
+      "label": "NemoChonk",
+      "source": "results/nemochonk/loom-q4/20261226T011253.214824Z/quality/summary.json",
+      "elapsed": "4:04:14",
+      "correct": [
+        41,
+        33,
+        27,
+        60,
+        58
+      ],
+      "truncated": 5,
+      "capture_count": 2103,
+      "clients": 2,
+      "effort": "low"
+    },
+    {
+      "label": "Muse-Glimmer",
+      "source": "results/muse-glimmer-1.5/libosmos/20261226T052710.758431Z/quality/summary.json",
+      "elapsed": "3:10:26",
+      "correct": [
+        43,
+        35,
+        23,
+        59,
+        56
+      ],
+      "truncated": 0,
+      "capture_count": 2103,
+      "clients": 2,
+      "effort": "low"
+    }
+  ],
+  "selection": "strix-light-v1/0",
+  "full_runs": [
+    {
+      "label": "Qwen3.8 Flash-Next",
+      "source": "results/qwen3.8-flash-next/halogen/20261227T085608.422537Z/quality/summary.json",
+      "capture_count": 2103,
+      "elapsed": "7:03:18",
+      "correct": [
+        475,
+        155,
+        172,
+        487,
+        583
+      ],
+      "truncated": 4,
+      "effort": "low",
+      "clients": 1
+    }
+  ]
+}

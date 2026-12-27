@@ -1,0 +1,48 @@
+{
+  "engine": "loom",
+  "version": "0.3.0+ciru.6",
+  "mode": "mtp",
+  "model": "mistral-5-flash-422b-masterclass",
+  "revision": "081809e855bba5e539ce3500359c3c168c9f922e",
+  "options": {
+    "reasoning_effort": "low"
+  },
+  "profile": "masterclass",
+  "phases": {
+    "quality": "complete"
+  },
+  "counts": {
+    "ifeval": 50,
+    "humaneval_plus": 40,
+    "gpqa_diamond": 30,
+    "math500": 60,
+    "mmlu_pro": 70
+  },
+  "limits": {
+    "ifeval": 4096,
+    "humaneval_plus": 4096,
+    "gpqa_diamond": 16384,
+    "math500": 8192,
+    "mmlu_pro": 8192
+  },
+  "temperature": 0,
+  "concurrency": 1,
+  "script": "d220ade5897c4b08cb381216a043da0406cc823d86206102201de2c734b00b60",
+  "fixtures": "56ea3b7da36bec4fa0c44a590f93ec2c2598b180600101e941cf07b0c2af0fe8",
+  "wheel_sha256": "01ab758a8f9e39e75f27671274b4e3176e28f4e18eb3a23091f36a8e20861d1b",
+  "speed_source": "results/mistral-5-flash/masterclass/20261226T162233.635529Z",
+  "http_timeout_seconds": {
+    "gpqa_diamond": 1200
+  },
+  "selection": "strix-light-v1/0",
+  "selection_sha256": "fadb41522e0c46b38e61bd732232589a8842af42467f2d3b866e6bbb68391ada",
+  "reused": {
+    "ifeval": 0,
+    "humaneval_plus": 0,
+    "gpqa_diamond": 0,
+    "math500": 0,
+    "mmlu_pro": 0
+  },
+  "readiness_seconds": 51.88180658395868,
+  "elapsed_seconds": 5132.0225859100465
+}
