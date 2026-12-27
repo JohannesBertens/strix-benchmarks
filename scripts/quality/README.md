@@ -248,3 +248,38 @@ waits for one unscored 16-token chat request before starting Tool Eval on
 Loom. Its 1,800-second startup timeout applies only to readiness. The first
 attempt timed out before the first two scenarios received a response. That
 interrupted capture is excluded. The replacement run starts from TC-01.
+
+## Flash five-task suite
+
+Use the same installed fixtures, sandbox and weight preparation as above.
+The drivers read the three published speed comparisons and check that each
+selected profile still leads its family on decode. Run from the project root.
+
+```bash
+.cache/quality/env/bin/python scripts/quality/run.py --check
+scripts/quality/flash.sh --plan
+scripts/quality/flash.sh --run
+# Resume the batch directory printed on the first line after a failed phase.
+scripts/quality/flash.sh --resume .cache/quality/BATCH
+```
+
+| Order | Profile | Runtime | Reasoning | Clients |
+|---|---|---|---|---:|
+| 1 | halogen | Qwen3.8 Flash-Next HT43 | low | 1 |
+| 2 | fitq2 | Hy4.1 Flash WarpGrid FITQ 2.0 | high | 2 |
+| 3 | masterclass | Mistral 5 Flash Loom MASTERCLASS | low | 1 |
+
+The order is sequential. Halogen has one KV slot and Loom uses a single
+row. WarpGrid uses two clients after three serial samples per task. Check
+`quality/batching.json` for actual client overlap. Hy4.1 supports high or
+disabled reasoning. The other models use low, matching the tool comparison.
+Loom waits for one ungraded readiness request and its private card permits
+the full 16,384-token GPQA budget.
+
+The 2,103 prompts per model use the bounded token limits above and temperature
+zero. Graded rows record the response digest, settings, original capture,
+token usage and finish reason. Leave the local work directories in place for
+recovery. A failed phase can reuse verified answers. The report checks
+the prompt IDs and hashes against the earlier bounded suite, then writes
+`quality.md`, `quality.json` and `answers.jsonl` under `results/reference/BATCH/`.
+Publish only sanitized run metadata, scores, summaries and the response index.

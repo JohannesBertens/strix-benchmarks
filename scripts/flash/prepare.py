@@ -1,5 +1,6 @@
 """Disable cache reuse on a private card for each server launch."""
 
+import os
 import hashlib
 import json
 import sys
@@ -23,7 +24,7 @@ execution.update(
     rows=1,
     prefill_capacity=1024,
     context_capacity=196608,
-    max_tokens=4096,
+    max_tokens=16384 if os.getenv("FLASH_QUALITY") == "1" else 4096,
 )
 # Text-only speed never calls the independent Pixtral image component.
 source = card["programs"]["source"]

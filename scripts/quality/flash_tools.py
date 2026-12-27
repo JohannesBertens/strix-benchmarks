@@ -7,7 +7,7 @@ import os
 import sys
 from pathlib import Path
 
-from tools import ROOT, run_suite
+ROOT = Path(__file__).resolve().parents[2]
 
 sys.path.insert(0, str(ROOT / "scripts/flash-next"))
 from profiles import PROFILES
@@ -25,6 +25,13 @@ def main():
     profile = parser.parse_args().profile
     if any(os.getenv(k) for k in ("MUSE_ENGINE", "NEMO_PROFILE", "PLAN", "FULL_HEAD")):
         parser.error("Unset conflicting engine overrides")
+    from tools import run_suite
+
+    source, meta, launcher = configure(profile)
+    run_suite(source, "bounded", meta["model"], meta, launcher)
+
+
+def configure(profile):
     family, launcher, effort = CONFIGS[profile]
     folder = Path("results") / family
     comparison = json.loads((folder / "speed.json").read_text())
@@ -52,7 +59,7 @@ def main():
         "sources", "binary_sha256", "wheel_sha256", "quant",
     ) if k in speed}
     meta.update(concurrency=1, temperature=0, options={"reasoning_effort": effort})
-    run_suite(source, "bounded", speed["model"], meta, launcher)
+    return source, meta, launcher
 
 
 if __name__ == "__main__":

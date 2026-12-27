@@ -305,6 +305,7 @@ def reuse(paths, tasks, meta):
                 "model",
                 "version",
                 "mode",
+                "speed_source",
                 "options",
             )
         ):
@@ -413,6 +414,8 @@ def collect(model, k, items, meta, full, previous, work):
 
 
 def main():
+    from flash_tools import CONFIGS, configure
+
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument(
         "--check",
@@ -425,7 +428,7 @@ def main():
         help="failed run directory, preserve and reuse scored cases",
     )
     parser.add_argument(
-        "--profile", choices=["qwen4", "nemochonk", "muse"], default="qwen4"
+        "--profile", choices=["qwen4", "nemochonk", "muse", *CONFIGS], default="qwen4"
     )
     effort = parser.add_mutually_exclusive_group()
     effort.add_argument(
@@ -471,6 +474,11 @@ def main():
     )
     args = parser.parse_args()
     bounded = args.bounded or args.retry_length is not None
+    flash = args.profile in CONFIGS
+    if flash and (not args.bounded or args.short or args.misses or args.retry_length):
+        parser.error("Flash requires the complete --bounded suite")
+    if flash and args.jobs > 1 and args.profile != "fitq2":
+        parser.error("The tested Halogen and Loom packs each have one slot")
     if args.retry_length and (args.short or args.misses or args.check):
         parser.error("--retry-length requires an unfiltered bounded source")
     counts = SHORT if args.short else COUNTS
@@ -498,7 +506,16 @@ def main():
         os.getenv(v) for v in ("MUSE_ENGINE", "NEMO_PROFILE", "PLAN", "CRUCIBLE_MODEL")
     ):
         raise ValueError("unset conflicting launcher overrides")
-    if args.profile == "nemochonk":
+    if flash:
+        source, config, launcher = configure(args.profile)
+        engine, mode = config["engine"], config["mode"]
+        expected = label = config["model"]
+        version = config["version"]
+        revision = config.get("revision") or next(iter(config["sources"].values()))
+        folder = source.parent.relative_to("results")
+        if args.profile == "masterclass":
+            os.environ["FLASH_QUALITY"] = "1"
+    elif args.profile == "nemochonk":
         engine, quant, revision = bench.NEMO_PROFILES["loom-q4"]
         mode = "mtp"
         os.environ.update(
@@ -526,13 +543,13 @@ def main():
         version = "0.45.1"
         label = "Qwen4-35B-A3B EXL3 4.0bpw"
         revision = None
-    options = bench.extra(engine, mode)
+    options = config["options"] if flash else bench.extra(engine, mode)
     if args.profile == "muse":
         # Quality uses the lowest supported effort, independently of speed.
         options["reasoning_effort"] = "low"
     if args.profile == "qwen4":
         options["chat_template_kwargs"] = {"enable_thinking": bool(full) or bounded}
-    if bounded:
+    if bounded and not flash:
         options["reasoning_effort"] = "low"
     if full:
         options["reasoning_effort"] = "low" if args.low_unlimited else EFFORT[full]
@@ -554,6 +571,8 @@ def main():
         "script": digest(HERE.joinpath("run.py").read_text()),
         "fixtures": digest(HERE.joinpath("checksums").read_text()),
     }
+    if flash:
+        meta.update(config, concurrency=args.jobs, speed_source=str(source))
     if args.retry_length:
         base = args.retry_length
         original = json.loads((base / "run.json").read_text())
@@ -638,9 +657,18 @@ def main():
         start = time.monotonic()
         summary = {}
         try:
-            with bench.endpoint(engine, "speed", out, False) as model:
+            with bench.endpoint(launcher if flash else engine, "speed", out, False) as model:
                 if model != expected:
                     raise ValueError(model)
+                if args.profile == "masterclass":
+                    ready = time.monotonic()
+                    reply = post("/v1/chat/completions", {
+                        "model": model, "messages": [{"role": "user", "content": "Hello"}],
+                        "max_tokens": 16, "temperature": 0, "stream": False, **options,
+                    }, 1800)
+                    if not reply.get("choices"):
+                        raise RuntimeError("Loom failed the unscored readiness request")
+                    meta["readiness_seconds"] = time.monotonic() - ready
                 for k, items in tasks.items():
                     rows = []
                     with (out / (k + ".jsonl")).open("x", buffering=1) as log:
