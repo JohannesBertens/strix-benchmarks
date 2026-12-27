@@ -245,6 +245,25 @@ def run_suite(source, group, expected, meta, launcher):
             with bench.endpoint(launcher, "speed", out, False) as model:
                 if model != expected:
                     raise ValueError(model)
+                if launcher == "flash":
+                    # Loom advertises health before lazy loading its 100+ GiB pack.
+                    ready = time.monotonic()
+                    reply = post(
+                        "/v1/chat/completions",
+                        {
+                            "model": model,
+                            "messages": [{"role": "user", "content": "Hello"}],
+                            "max_tokens": 16,
+                            "temperature": 0,
+                            "stream": False,
+                            **meta["options"],
+                        },
+                        1800,
+                    )
+                    if not reply.get("choices"):
+                        raise RuntimeError("Loom failed the unscored readiness request")
+                    meta["readiness_seconds"] = time.monotonic() - ready
+                    print("Loom readiness complete", flush=True)
                 summary = asyncio.run(evaluate(out, model, meta))
             bench.write(out / "summary.json", summary)
             meta["phases"]["tools"] = "complete"

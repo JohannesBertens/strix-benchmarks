@@ -242,3 +242,9 @@ is disabled during tool use. The scores compare these deployed configurations
 with different reasoning policies. They do not measure throughput or contribute
 to the five-task accuracy mean. Publish run.json, tools/scenarios.jsonl and
 tools/summary.json only. Keep traces in tools/work local.
+
+Loom can serve health checks during weight loading. The Flash tool runner
+waits for one unscored 16-token chat request before starting Tool Eval on
+Loom. Its 1,800-second startup timeout applies only to readiness. The first
+attempt timed out before the first two scenarios received a response. That
+interrupted capture is excluded. The replacement run starts from TC-01.
