@@ -1,0 +1,34 @@
+{
+  "engine": "halogen",
+  "model": "qwen3.8-flash-next",
+  "profile": "halogen",
+  "mode": "mtp",
+  "version": "0.24.2",
+  "digest": "sha256:5ae3e6ddc246bc04defd8dd66355b4efb27ad9f33f4a71b79fa793316bf1250c",
+  "sources": {
+    "peonist-ai/halogen-qwen3.8-flash-next": "4bc204779b61bee95684b5a833dc15f01bd38575"
+  },
+  "quant": "HT43 + R2 HT4",
+  "concurrency": 1,
+  "temperature": 0,
+  "options": {
+    "reasoning_effort": "low"
+  },
+  "source": "results/qwen3.8-flash-next/halogen/20261226T201411.708996Z",
+  "round": "bounded",
+  "tool_eval_bench": "3.3.0",
+  "seed": 42,
+  "reference_date": "2026-03-20",
+  "max_turns": 8,
+  "hardmode": true,
+  "limits": {
+    "standard": 2048,
+    "hard": 4096,
+    "timeout": 180,
+    "default_turns": 8
+  },
+  "phases": {
+    "tools": "complete"
+  },
+  "elapsed_seconds": 1305.8150959330378
+}
