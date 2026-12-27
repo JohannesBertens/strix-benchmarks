@@ -16,6 +16,9 @@ for profile in "${profiles[@]}"; do
     jobs=1
     if [[ $profile == fitq2 ]]; then jobs=2; fi
     args=(scripts/quality/run.py --profile "$profile" --bounded --jobs "$jobs")
+    if [[ -n ${work:-} && -f $work/light-$profile ]]; then
+        args+=(--light)
+    fi
     if [[ ${1:---plan} == --plan ]]; then
         "$py" "${args[@]}" --plan
         continue

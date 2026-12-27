@@ -472,11 +472,14 @@ def main():
         action="store_true",
         help="Validate reuse and count remaining requests without inference",
     )
+    parser.add_argument("--light", action="store_true", help="Fixed 250-prompt stratified Flash screen")
     args = parser.parse_args()
     bounded = args.bounded or args.retry_length is not None
     flash = args.profile in CONFIGS
+    if args.light and not flash:
+        parser.error("--light requires a Flash configuration")
     if flash and (not args.bounded or args.short or args.misses or args.retry_length):
-        parser.error("Flash requires the complete --bounded suite")
+        parser.error("Flash requires --bounded and all five tasks")
     if flash and args.jobs > 1 and args.profile != "fitq2":
         parser.error("The tested Halogen and Loom packs each have one slot")
     if args.retry_length and (args.short or args.misses or args.check):
@@ -488,6 +491,17 @@ def main():
     random.seed(42)
     loaded = load()
     tasks = {k: loaded[k] for k in counts}
+    if args.light:
+        from light_study import select, strata
+
+        selected = select(strata(loaded, CACHE))
+        tasks = {
+            k: [item for item in items if item[0] in selected[k]]
+            for k, items in tasks.items()
+        }
+        counts = {k: len(v) for k, v in tasks.items()}
+        if counts != {k: len(v) for k, v in selected.items()} or sum(counts.values()) != 250:
+            raise ValueError("Unexpected light prompt selection")
     if args.misses:
         tasks = misses(args.profile, tasks)
         counts = {k: len(v) for k, v in tasks.items()}
@@ -573,6 +587,9 @@ def main():
     }
     if flash:
         meta.update(config, concurrency=args.jobs, speed_source=str(source))
+    if args.light:
+        meta["selection"] = "strix-light-v1/0"
+        meta["selection_sha256"] = digest(json.dumps(selected, sort_keys=True))
     if args.retry_length:
         base = args.retry_length
         original = json.loads((base / "run.json").read_text())

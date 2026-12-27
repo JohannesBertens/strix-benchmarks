@@ -283,3 +283,24 @@ recovery. A failed phase can reuse verified answers. The report checks
 the prompt IDs and hashes against the earlier bounded suite, then writes
 `quality.md`, `quality.json` and `answers.jsonl` under `results/reference/BATCH/`.
 Publish only sanitized run metadata, scores, summaries and the response index.
+
+### Matched 250-question screen
+
+The [sampling study](../../research/quality-light.md) defines a fixed subset
+of the full suite. Create a mixed batch from the project root as follows.
+
+```bash
+work=.cache/quality/$(date -u +%Y%m%dT%H%M%SZ)
+mkdir "$work"
+touch "$work/flash" "$work/light-fitq2" "$work/light-masterclass"
+scripts/quality/flash.sh --resume "$work"
+```
+
+Each `light-PROFILE` marker selects the 250-prompt screen for that profile.
+Set the markers before launching that profile and leave them in place when
+resuming. Halogen runs all 2,103 prompts in this example. The report uses only
+its matching 250 responses for the three-way comparison. `sample.json` records
+the selected IDs. The source summaries and answer index retain all graded
+answers. To complete a light capture later, run the same bounded profile
+without `--light` and pass `--reuse PATH_TO_CAPTURE`. The reuse check reads
+the original responses, so keep the ignored work directories.
