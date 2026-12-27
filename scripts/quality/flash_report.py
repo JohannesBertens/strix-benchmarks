@@ -111,9 +111,35 @@ def validate(path, profile, reference, selection=None):
     }
 
 
+def rescore_baseline(model, reference, selection):
+    phase = Path(model["source"]).parent
+    meta = json.loads((phase.parent / "run.json").read_text())
+    if meta["limits"] != BOUNDED or meta["phases"] != {"quality": "complete"}:
+        raise ValueError(f"Unexpected reference settings for {phase}")
+    correct = []
+    truncated = 0
+    for task, ids in selection.items():
+        rows = bench.rows(phase / f"{task}.jsonl")
+        if prompts(rows) != prompts(bench.rows(reference / f"{task}.jsonl")):
+            raise ValueError(f"Unmatched reference prompts for {phase}")
+        selected = [r for r in rows if r["id"] in ids]
+        if len(selected) != len(ids):
+            raise ValueError(f"Incomplete sample for {phase}")
+        correct.append(sum(r["correct"] for r in selected))
+        truncated += sum(r["finish"] == "length" for r in selected)
+    return {
+        **model,
+        "correct": correct,
+        "truncated": truncated,
+        "capture_count": sum(COUNTS.values()),
+        "clients": meta["concurrency"],
+        "effort": meta["options"]["reasoning_effort"],
+    }
+
+
 def export(paths, destination):
-    baseline = json.loads(REFERENCE.read_text())["runs"][0]
-    reference = Path(baseline["source"]).parent
+    baseline = json.loads(REFERENCE.read_text())["runs"]
+    reference = Path(baseline[0]["source"]).parent
     light = any(
         json.loads((p / "run.json").read_text()).get("selection") for p in paths
     )
@@ -126,8 +152,16 @@ def export(paths, destination):
     payload = {"tasks": TASKS, "counts": counts, "runs": runs}
     if light:
         payload["selection"] = "strix-light-v1/0"
+        payload["full_runs"] = [
+            validate(p, profile, reference)
+            for p, profile, row in zip(paths, PROFILES, runs, strict=True)
+            if row["capture_count"] == sum(COUNTS.values())
+        ]
+        runs.extend(rescore_baseline(m, reference, selection) for m in baseline)
     lines = [
-        "# Flash 250-prompt screen" if light else "# Flash task accuracy on Strix Halo",
+        "# Matched 250-prompt screen"
+        if light
+        else "# Flash task accuracy on Strix Halo",
         "",
         (
             "Scores cover the same fixed 250 prompts. For full captures, only the matching IDs count. "

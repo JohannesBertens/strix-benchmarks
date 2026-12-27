@@ -304,3 +304,16 @@ the selected IDs. The source summaries and answer index retain all graded
 answers. To complete a light capture later, run the same bounded profile
 without `--light` and pass `--reuse PATH_TO_CAPTURE`. The reuse check reads
 the original responses, so keep the ignored work directories.
+
+For the light suite the GPQA HTTP timeout is 1,200 seconds. A two-client
+WarpGrid request can take over 600 seconds to reach the original 16,384-token
+cap. Other quality tasks retain the 600-second timeout. The cap and grader
+are unchanged. After a timeout, retry checks the selection hash and settings
+before scoring any saved but ungraded response. The original timing of such
+a response is unavailable. It contributes to accuracy and token counts in
+the answer index and is excluded from active-time and overlap calculations.
+
+For a mixed screen, the report also rescores the three December 25 bounded
+captures on the same IDs. The `runs` array covers the matched sample.
+`full_runs` contains only new captures that completed all 2,103 prompts.
+The original summaries retain full-capture totals and timings.

@@ -207,7 +207,7 @@ def post(route, body, timeout):
         return json.load(response)
 
 
-def request(model, k, prompt, options, full=None, limits=None):
+def request(model, k, prompt, options, full=None, limits=None, timeout=600):
     body = dict(
         model=model,
         messages=[{"role": "user", "content": prompt}],
@@ -224,7 +224,7 @@ def request(model, k, prompt, options, full=None, limits=None):
         count = post("/v1/chat/completions/input_tokens", body, None)["input_tokens"]
         body["max_tokens"] = CONTEXT[full] - count
     # libosmos gives an omitted max_tokens all remaining context.
-    return post("/v1/chat/completions", body, None if full else 600)
+    return post("/v1/chat/completions", body, None if full else timeout)
 
 
 def summarize(rows):
@@ -236,7 +236,7 @@ def summarize(rows):
         "accuracy": correct / n,
         "truncated": sum(r["finish"] == "length" for r in rows),
         "invalid": sum(r.get("invalid", False) for r in rows),
-        "seconds": sum(r["seconds"] for r in rows),
+        "seconds": sum(r["seconds"] for r in rows if r["seconds"] is not None),
     }
     if "strict" in rows[0]:
         for key in ("strict", "loose"):
@@ -341,6 +341,42 @@ def reuse(paths, tasks, meta):
     return {k: list(rows.values()) for k, rows in saved.items()}
 
 
+def recover_saved(path, previous, tasks, old, meta):
+    """Retry a timed-out grader on its saved response, without inventing timestamps."""
+    if (
+        previous.get("error") not in {"TimeoutExpired", "TimeoutError"}
+        or not meta.get("selection_sha256")
+        or previous.get("selection_sha256") != meta["selection_sha256"]
+        or previous["concurrency"] != meta["concurrency"]
+    ):
+        return
+    for task in tasks:
+        graded = {r["id"] for r in old[task]}
+        for i, (uid, prompt, x) in enumerate(tasks[task]):
+            file = path / "quality/work" / f"{task}-{i}.json"
+            if uid in graded or not file.exists():
+                continue
+            reply = json.loads(file.read_text())
+            if reply["model"] != meta["model"]:
+                raise ValueError("Unexpected saved response model")
+            c = reply["choices"][0]
+            answer = (c["message"].get("content") or "").split("</think>")[-1].strip()
+            old[task].append(
+                dict(
+                    id=uid,
+                    prompt_sha256=digest(prompt),
+                    finish=c["finish_reason"],
+                    usage=reply["usage"],
+                    origin=origin(file, previous),
+                    capture=path.name,
+                    seconds=None,
+                    timing_unavailable=True,
+                    clients=1 if i < 3 else previous["concurrency"],
+                    **score(task, x, answer),
+                )
+            )
+
+
 def collect(model, k, items, meta, full, previous, work):
     jobs = meta["concurrency"]
     saved = {r["id"] for r in previous}
@@ -348,7 +384,15 @@ def collect(model, k, items, meta, full, previous, work):
 
     def infer(index, prompt, width):
         begin = time.monotonic()
-        response = request(model, k, prompt, meta["options"], full, meta["limits"])
+        response = request(
+            model,
+            k,
+            prompt,
+            meta["options"],
+            full,
+            meta["limits"],
+            meta.get("http_timeout_seconds", {}).get(k, 600),
+        )
         end = time.monotonic()
         file = work / f"{k}-{index}.json"
         bench.write(file, response)
@@ -472,7 +516,9 @@ def main():
         action="store_true",
         help="Validate reuse and count remaining requests without inference",
     )
-    parser.add_argument("--light", action="store_true", help="Fixed 250-prompt stratified Flash screen")
+    parser.add_argument(
+        "--light", action="store_true", help="Fixed 250-prompt stratified Flash screen"
+    )
     args = parser.parse_args()
     bounded = args.bounded or args.retry_length is not None
     flash = args.profile in CONFIGS
@@ -500,7 +546,10 @@ def main():
             for k, items in tasks.items()
         }
         counts = {k: len(v) for k, v in tasks.items()}
-        if counts != {k: len(v) for k, v in selected.items()} or sum(counts.values()) != 250:
+        if (
+            counts != {k: len(v) for k, v in selected.items()}
+            or sum(counts.values()) != 250
+        ):
             raise ValueError("Unexpected light prompt selection")
     if args.misses:
         tasks = misses(args.profile, tasks)
@@ -588,6 +637,7 @@ def main():
     if flash:
         meta.update(config, concurrency=args.jobs, speed_source=str(source))
     if args.light:
+        meta["http_timeout_seconds"] = {"gpqa_diamond": 1200}
         meta["selection"] = "strix-light-v1/0"
         meta["selection_sha256"] = digest(json.dumps(selected, sort_keys=True))
     if args.retry_length:
@@ -643,6 +693,8 @@ def main():
             previous.get("previous_seconds", 0) + previous["elapsed_seconds"]
         )
     old = reuse(args.reuse, tasks, meta)
+    if args.retry and args.light:
+        recover_saved(args.retry, previous, tasks, old, meta)
     meta["reused"] = {k: len(rows) for k, rows in old.items()}
     todo = {k: counts[k] - len(old[k]) for k in tasks}
     if args.plan or not any(todo.values()):
@@ -674,15 +726,25 @@ def main():
         start = time.monotonic()
         summary = {}
         try:
-            with bench.endpoint(launcher if flash else engine, "speed", out, False) as model:
+            with bench.endpoint(
+                launcher if flash else engine, "speed", out, False
+            ) as model:
                 if model != expected:
                     raise ValueError(model)
                 if args.profile == "masterclass":
                     ready = time.monotonic()
-                    reply = post("/v1/chat/completions", {
-                        "model": model, "messages": [{"role": "user", "content": "Hello"}],
-                        "max_tokens": 16, "temperature": 0, "stream": False, **options,
-                    }, 1800)
+                    reply = post(
+                        "/v1/chat/completions",
+                        {
+                            "model": model,
+                            "messages": [{"role": "user", "content": "Hello"}],
+                            "max_tokens": 16,
+                            "temperature": 0,
+                            "stream": False,
+                            **options,
+                        },
+                        1800,
+                    )
                     if not reply.get("choices"):
                         raise RuntimeError("Loom failed the unscored readiness request")
                     meta["readiness_seconds"] = time.monotonic() - ready

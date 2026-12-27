@@ -37,7 +37,16 @@ def measure(rows):
 
 
 def batching(rows):
-    solo, batch = [measure([r for r in rows if r.get("clients") == n]) for n in (1, 2)]
+    solo, batch = [
+        measure(
+            [
+                r
+                for r in rows
+                if r.get("clients") == n and not r.get("timing_unavailable")
+            ]
+        )
+        for n in (1, 2)
+    ]
     a, b = solo["tokens_per_second"], batch["tokens_per_second"]
     return {"solo": solo, "batch": batch, "observed_ratio": b / a if a and b else None}
 
