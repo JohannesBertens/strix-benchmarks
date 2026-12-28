@@ -51,6 +51,7 @@ case "$phase" in
         test ! -e "$out/score.json"
         "$py" scripts/reference/native.py "$out/teacher/raw.jsonl" "$out/faf" --dumps "$out/work/faf"
         "$py" scripts/reference/score.py "$out/teacher/raw.jsonl" "faf=$out/faf/raw.jsonl" > "$out/score.json.part"
-        mv "$out/score.json.part" "$out/score.json" ;;
+        mv "$out/score.json.part" "$out/score.json"
+        "$py" scripts/flash-next/verify_score.py "$out" ;;
     *) exit 2 ;;
 esac
