@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 source "$(dirname "$0")/../common/env.sh"
-[[ $phase == speed || ( $phase == waves && $ALT_PROFILE == faf ) ]]
+[[ $phase == speed || ( $phase == waves && ( $ALT_PROFILE == faf || $ALT_PROFILE == ds-loom ) ) ]]
 base=$PWD/.cache/next3
 case ${ALT_PROFILE:?} in
   hy-osmos)
@@ -19,6 +19,7 @@ case ${ALT_PROFILE:?} in
       --total-slots "$slots" --prefix-index off --prompt-cache off --vision off --uncensor off ;;
   ds-loom)
     export BUILD_DIR=$base/DeepSeek-V4.1-Flash-1214-Strix-Halo-loom/build-target
+    if [[ $phase == waves ]]; then export BUILD_DIR=$BUILD_DIR-waves; fi
     export PREPARE=0 FOREGROUND=1 HOST=127.0.0.1 PORT=18088
     export LOG_DIR=$PWD/${OUT:-.} MEMORY_BYTES=118000000000 MIN_FREE_GIB=107
     export MEMGUARD_FLOOR_GIB=2 MEMGUARD_HARD_GIB=1.5

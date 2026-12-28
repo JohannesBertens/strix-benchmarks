@@ -64,4 +64,4 @@ profile=hy-osmos
 
 ## Replaying the published Flash pages
 
-Run `.venv/bin/python scripts/common/check_flash.py` from the repository root to regenerate the saved single-request exports for Mistral, Qwen3.8, Hy4.1 and DeepSeek into a temporary directory. This compares all ten profiles against the committed JSON without starting any servers. The [Flash Next load and KL protocol](../flash-next/README.md#concurrent-requests) reuses the FAF release and binary checks. Hy4.1 and DeepSeek retain their original single-client launchers.
+Run `.venv/bin/python scripts/common/check_flash.py` from the repository root to regenerate the saved single-request exports for Mistral, Qwen3.8, Hy4.1 and DeepSeek into a temporary directory. This compares all ten profiles against the committed JSON without starting any servers. The [Flash Next load and KL protocol](../flash-next/README.md#concurrent-requests) reuses the FAF release and binary checks. DeepSeek also has a [four-row speed follow-up](../htr/README.md#deepseek-concurrent-speed-follow-up). Use the waves argument for the separate Loom package. The default continues to build the single-client baseline.

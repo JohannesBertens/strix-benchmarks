@@ -5,7 +5,7 @@ import json
 from pathlib import Path
 from statistics import median
 import sys
-from profiles import FAMILY
+from profiles import FAMILY, DEEPSEEK, DS_FAMILY, ds_settings, ds_tokenizer
 from series import REPEATS
 from benchmark import rows, extra
 from long_waves import hashes, SIZES
@@ -31,13 +31,17 @@ def validate(folder, expected, workload, prompts):
         context=36864 if workload in SIZES else 8192,
         phases={"waves": "complete"},
     )
-    for key in [
-        "quant",
-        "sources",
-        "version",
-        "digest" if engine != "faf" else "build",
-    ]:
-        required[key] = expected[key]
+    if engine in DEEPSEEK:
+        required.update(ds_settings(engine, workload))
+        mode = required["mode"]
+    else:
+        for key in [
+            "quant",
+            "sources",
+            "version",
+            "digest" if engine != "faf" else "build",
+        ]:
+            required[key] = expected[key]
     if any(meta.get(k) != v for k, v in required.items()):
         raise ValueError(f"{folder}: profile mismatch")
     path = folder / "waves/waves.jsonl"
@@ -57,7 +61,14 @@ def validate(folder, expected, workload, prompts):
             w["model"],
             w["concurrency"],
             w["peak_overlap"],
-        ) != (engine, mode, "raw", FAMILY, len(WAVES[key]), peak):
+        ) != (
+            engine,
+            mode,
+            required.get("api", "raw"),
+            required["model"],
+            len(WAVES[key]),
+            peak,
+        ):
             raise ValueError(f"{path}: wrong engine or overlap")
         if prompts:
             for r in req:
@@ -74,16 +85,22 @@ def validate(folder, expected, workload, prompts):
     return levels
 
 
-def report():
-    profiles = json.loads((BASE / "speed.json").read_text()) + json.loads(
-        (BASE / "faf/speed.json").read_text()
+def report(deepseek=False):
+    base = Path("results") / DS_FAMILY if deepseek else BASE
+    alt = "ds-loom" if deepseek else "faf"
+    profiles = json.loads((base / "speed.json").read_text()) + json.loads(
+        (base / alt / "speed.json").read_text()
     )
     result = []
     for workload, n in REPEATS.items():
-        prompts = hashes(workload) if workload in SIZES else None
+        prompts = (
+            hashes(workload, ds_tokenizer() if deepseek else "data/tokenizer.json")
+            if workload in SIZES
+            else None
+        )
         for p in profiles:
             paths = []
-            for path in sorted((BASE / p["profile"]).glob("*/run.json")):
+            for path in sorted((base / p["profile"]).glob("*/run.json")):
                 meta = json.loads(path.read_text())
                 if (
                     meta.get("workload") == workload
@@ -125,7 +142,8 @@ def report():
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("output", type=Path)
+    parser.add_argument("--deepseek", action="store_true")
     args = parser.parse_args()
-    table = report()
+    table = report(args.deepseek)
     with args.output.open("x") as f:
         print(json.dumps(table, indent=2, allow_nan=False), file=f)

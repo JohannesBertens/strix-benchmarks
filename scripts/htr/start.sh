@@ -1,6 +1,7 @@
 #!/usr/bin/env bash
 source "$(dirname "$0")/../common/env.sh"
-[[ $phase == speed ]]
+[[ $phase == speed || $phase == waves ]]
+if [[ $phase == waves ]]; then slots=4; export HTR_CONTEXT=36864; fi
 bin=$PWD/.cache/htr/HTR-Loom-Serve-DeepSeek-v0.0.6-linux-x86_64-gfx1151/build
 root=$models/deepseek-1214/htr-155
 if [[ ${PLAN:-0} != 1 ]]; then
@@ -10,5 +11,5 @@ if [[ ${PLAN:-0} != 1 ]]; then
 fi
 export DSV41_CED_TAIL=0
 launch stdbuf -oL "$bin/dsv41-loom-serve" --model "$root" --kernels "$bin" --engram-meta "$bin/engram_meta.bin" \
-    --host 127.0.0.1 --port 18088 --max-seqs 1 --max-seq-len "${HTR_CONTEXT:-196608}" \
+    --host 127.0.0.1 --port 18088 --max-seqs "$slots" --max-seq-len "${HTR_CONTEXT:-196608}" \
     --max-prefill-t 2048 --dspark-k 5 --engram-cache-mib 1024 --prefix-cache-mib 0 --no-kv-cache

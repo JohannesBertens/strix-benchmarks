@@ -1,4 +1,4 @@
-"""Resume the three-launch Flash Next matrix without replacing existing captures."""
+"""Resume the Flash Next or DeepSeek matrix without replacing existing captures."""
 
 import argparse
 import json
@@ -6,7 +6,7 @@ from pathlib import Path
 import subprocess as sp
 import sys
 import time
-from profiles import FAMILY, PROFILES
+from profiles import FAMILY, PROFILES, DEEPSEEK, DS_FAMILY
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "common"))
 from benchmark import unoccupied, ROOT
@@ -16,10 +16,15 @@ REPEATS = {"control": 3, "short": 1, "chat": 3, "32k": 3}
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("profile", choices=["faf", *PROFILES])
+    parser.add_argument("profile", choices=["faf", *PROFILES, *DEEPSEEK])
     parser.add_argument("--workload", choices=REPEATS, action="append")
     args = parser.parse_args()
-    base = ROOT / "results" / FAMILY / args.profile
+    base = (
+        ROOT
+        / "results"
+        / (DS_FAMILY if args.profile in DEEPSEEK else FAMILY)
+        / args.profile
+    )
     failed = []
     for workload in args.workload or REPEATS:
         complete = []

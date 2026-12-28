@@ -34,22 +34,25 @@ def main():
     parser.add_argument("--extra-json", default="{}")
     parser.add_argument("--waves", default="ABCDEF")
     parser.add_argument("--continuation", choices=["32k", "control"])
+    parser.add_argument("--wave-tokenizer", default="data/tokenizer.json")
     parser.add_argument("--input-ids", action="store_true")
     args = parser.parse_args()
     fixtures = json.loads((HERE / "prompts.json").read_text())
-    native_chat = bool(os.getenv("NEMO_PROFILE") or os.getenv("MUSE_ENGINE"))
+    native_chat = (
+        args.api == "chat" and args.engine in ("htr-155", "ds-loom")
+    ) or bool(os.getenv("NEMO_PROFILE") or os.getenv("MUSE_ENGINE"))
     counts = {} if native_chat else json.loads((HERE / "token-counts.json").read_text())
     limit = 512
     if args.continuation:
         from long_waves import SIZES, prompts
         from long_waves import prompt as continuation
 
-        extended = prompts(args.continuation)
+        extended = prompts(args.continuation, args.wave_tokenizer)
         input_tokens, limit = SIZES[args.continuation]
     if args.input_ids:
         from tokenizers import Tokenizer
 
-        tokenizer = Tokenizer.from_file(str(Path("data/tokenizer.json")))
+        tokenizer = Tokenizer.from_file(args.wave_tokenizer)
     failed = False
     for wave in args.waves:
         lanes = WAVES[wave]
@@ -121,7 +124,7 @@ def main():
                 with urllib.request.urlopen(
                     req,
                     timeout=900
-                    if os.getenv("MUSE_ENGINE")
+                    if os.getenv("MUSE_ENGINE") or args.engine in ("htr-155", "ds-loom")
                     else (600 if args.continuation else 300),
                 ) as response:
                     for line in response:

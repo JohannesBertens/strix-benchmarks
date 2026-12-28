@@ -13,10 +13,10 @@ def prompt(key, text):
     return f"Run {key}.\n" + text
 
 
-def prompts(profile="32k"):
+def prompts(profile="32k", tokenizer_path="data/tokenizer.json"):
     from tokenizers import Tokenizer
 
-    tokenizer = Tokenizer.from_file("data/tokenizer.json")
+    tokenizer = Tokenizer.from_file(str(tokenizer_path))
     fixtures = json.loads(Path("data/waves/prompts.json").read_text())
     result = []
     for i, fixture in enumerate(fixtures):
@@ -43,12 +43,12 @@ def prompts(profile="32k"):
     return result
 
 
-def hashes(profile="32k"):
+def hashes(profile="32k", tokenizer_path="data/tokenizer.json"):
     from run import WAVES
     from tokenizers import Tokenizer
 
-    tokenizer = Tokenizer.from_file("data/tokenizer.json")
-    fixtures = prompts(profile)
+    tokenizer = Tokenizer.from_file(str(tokenizer_path))
+    fixtures = prompts(profile, tokenizer_path)
     result = {}
     for wave in "ABCDEFG":
         for lane in WAVES[wave]:

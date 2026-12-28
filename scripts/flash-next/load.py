@@ -1,4 +1,4 @@
-"""Measure Flash Next using the shared Qwen4 wave fixtures and scoring."""
+"""Measure Flash Next or DeepSeek using the shared Qwen4 wave fixtures and scoring."""
 
 import argparse
 import datetime
@@ -10,7 +10,15 @@ import subprocess as sp
 import sys
 import time
 
-from profiles import FAMILY, PROFILES, ROOT
+from profiles import (
+    FAMILY,
+    PROFILES,
+    ROOT,
+    DEEPSEEK,
+    DS_FAMILY,
+    ds_settings,
+    ds_tokenizer,
+)
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "alternatives"))
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
@@ -22,7 +30,7 @@ from run import bench, memory
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("profile", choices=[*PROFILES, "faf"])
+    parser.add_argument("profile", choices=[*PROFILES, "faf", *DEEPSEEK])
     parser.add_argument("workload", choices=["control", "short", "32k", "chat"])
     parser.add_argument("--plan", action="store_true")
     args = parser.parse_args()
@@ -31,7 +39,34 @@ def main():
     os.chdir(bench.ROOT)
     engine, workload = args.profile, args.workload
     adapter = "alternatives" if engine == "faf" else "flash-next"
-    if engine == "faf":
+    family = DS_FAMILY if engine in DEEPSEEK else FAMILY
+    if engine in DEEPSEEK:
+        adapter = "htr" if engine == "htr-155" else "alternatives"
+        meta = ds_settings(engine, workload)
+        mode = meta["mode"]
+        if not args.plan:
+            import hashlib
+
+            source = json.loads(
+                (
+                    Path("results") / family / engine / meta["speed"] / "run.json"
+                ).read_text()
+            )
+            if engine == "htr-155":
+                from htr.measure import BINARY
+
+                if (
+                    hashlib.sha256(BINARY.read_bytes()).hexdigest()
+                    != source["binary_sha256"]
+                ):
+                    raise ValueError("HTR binary mismatch")
+            else:
+                verify_build(engine, meta)
+                pkg = Path(
+                    ".cache/next3/DeepSeek-V4.1-Flash-1214-Strix-Halo-loom/build-target-waves/pkg/model.json"
+                )
+                meta["package_sha256"] = hashlib.sha256(pkg.read_bytes()).hexdigest()
+    elif engine == "faf":
         meta = {
             k: v
             for k, v in CONFIGS["faf"].items()
@@ -46,11 +81,11 @@ def main():
     slots = 16 if workload == "short" else 8
     ctx = 36864 if workload in ("control", "32k") else 8192
     os.environ.update(
-        ALT_MODEL=FAMILY,
+        ALT_MODEL=meta.get("model", FAMILY),
         ALT_PROFILE=engine,
         NEXT_ENGINE=engine,
         NEXT_DIGEST=meta.get("digest", ""),
-        MODE=mode,
+        MODE="ar" if engine in DEEPSEEK else mode,
         WAVE_MAX=str(slots),
         NEXT_CTX=str(ctx),
     )
@@ -58,19 +93,19 @@ def main():
     if workload in ("control", "32k"):
         options["ignore_eos"] = True
     meta.update(
-        model=FAMILY,
+        model=meta.get("model", FAMILY),
         engine=engine,
         mode=mode,
         workload=workload,
-        slots=slots,
-        context=ctx,
-        options=options,
+        slots=meta.get("slots", slots),
+        context=meta.get("context", ctx),
+        options=meta.get("options", options),
         phases={"waves": "running"},
     )
     if args.plan:
         bench.run(bench.launcher(adapter), "waves", env=dict(os.environ, PLAN="1"))
         return
-    if not (ROOT / engine).is_dir():
+    if engine not in DEEPSEEK and not (ROOT / engine).is_dir():
         raise FileNotFoundError(ROOT / engine)
     with Path("results/.lock").open("a") as lock:
         fcntl.flock(lock, fcntl.LOCK_EX | fcntl.LOCK_NB)
@@ -83,7 +118,7 @@ def main():
             raise RuntimeError("GPU busy")
         dest = (
             Path("results")
-            / FAMILY
+            / family
             / engine
             / datetime.datetime.now(datetime.UTC).strftime("%Y%m%dT%H%M%S.%fZ")
         )
@@ -111,7 +146,12 @@ def main():
                     "--mode",
                     mode,
                     "--api",
-                    "raw",
+                    meta.get("api", "raw"),
+                    *(
+                        ["--wave-tokenizer", ds_tokenizer()]
+                        if engine in DEEPSEEK
+                        else []
+                    ),
                     "--waves",
                     "ABCDEFGH"[: 8 if slots == 16 else 7],
                     *(
@@ -122,7 +162,7 @@ def main():
                     "--out",
                     path,
                     "--extra-json",
-                    json.dumps(options),
+                    json.dumps(meta["options"]),
                 )
                 with (out / "scores.jsonl").open("w") as f:
                     bench.run(bench.PY, "scripts/common/scores.py", path, stdout=f)

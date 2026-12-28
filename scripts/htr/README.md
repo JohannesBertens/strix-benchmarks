@@ -27,3 +27,21 @@ scripts/quality/htr.sh --run
 The runner verifies the speed capture and runtime hash. It uses that same context, one client, temperature zero and low reasoning. Each server gets an unscored readiness request. The [fixed 250 prompts](../../research/quality-light.md) run first. Tool Eval Bench 3.3.0 follows with 69 standard scenarios and 40 Hard Mode scenarios, capped at 2,048 and 4,096 tokens per turn respectively. These are separate scores. Check graded coverage and exclusions before comparing models.
 
 The first line identifies the batch directory. Use `scripts/quality/htr.sh --resume .cache/quality/BATCH` after diagnosing a failed phase. It skips completed captures, reuses saved light answers and restarts a failed tool suite in a new capture. Reports go to `results/reference/BATCH/`. Keep raw responses and launcher logs local.
+
+## DeepSeek concurrent speed follow-up
+
+Use the existing HTR and [Loom target-only](../alternatives/README.md) packs with the shared [wave protocol](../flash-next/README.md#concurrent-requests). Restore one pack at a time to the local SSD and check the GPU and port before starting. The original single-client results remain the baselines. Both packs have the same tokenizer. The driver validates its SHA-256 before building matched continuations.
+
+```bash
+.venv/bin/python scripts/flash-next/load.py htr-155 control --plan
+.venv/bin/python scripts/flash-next/series.py htr-155
+# After restoring the Loom pack
+scripts/alternatives/prepare-loom.sh waves
+.venv/bin/python scripts/flash-next/load.py ds-loom chat --plan
+.venv/bin/python scripts/flash-next/series.py ds-loom
+.venv/bin/python scripts/flash-next/load_report.py --deepseek /tmp/deepseek-load.json
+```
+
+HTR keeps exact prefill, Engram and DSpark-5 with four 36,864-token slots. Loom uses a separate four-row package with a shared pool of 147,456 tokens, target-only decoding and no prefix cache. The existing one-row build remains available. These allocations limit memory use on 128 GB. C8 and C16 measure offered load including queueing. Inspect each launch's minimum peak stream overlap before interpreting throughput.
+
+Run three launches per matched workload and three for original chat. Independent uses one launch through 16 clients. Original chat and independent use the native chat API with low reasoning and the shared prompt bodies. For the matched control and long runs, the raw API must report exactly 3,182/512 and 32,768/2,048 input/output tokens respectively. The 900-second socket timeout allows for queued prefills. A missing API, early termination or invalid count leaves the corresponding series unavailable. The report validates prompt hashes, overlap, timing scores and cache reporting. It skips incomplete series. Inspect failed captures before retrying only the affected workload with `series.py PROFILE --workload WORKLOAD`. The output is speed evidence only.

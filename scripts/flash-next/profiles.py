@@ -35,3 +35,49 @@ PROFILES = {
         },
     },
 }
+
+
+DEEPSEEK = ("htr-155", "ds-loom")
+DS_FAMILY = "deepseek-1214"
+
+
+def ds_tokenizer():
+    import hashlib
+
+    for path in [
+        ROOT.parent / DS_FAMILY / "htr-155/tokenizer.json",
+        ROOT.parent / "ds41-1214/DeepSeek-V4.1-Flash-1214-One-DGX-Spark/tokenizer.json",
+    ]:
+        if path.exists():
+            if (
+                hashlib.sha256(path.read_bytes()).hexdigest()
+                != "c90dfa01249db1be4245780a052ede752e1361c612ac6d08e2bdada7d599476b"
+            ):
+                raise ValueError(f"Unexpected DeepSeek tokenizer {path}")
+            return path
+    raise FileNotFoundError("DeepSeek tokenizer.json")
+
+
+def ds_settings(engine, workload):
+    import json
+
+    base = Path("results") / DS_FAMILY / engine
+    summary = json.loads(
+        ((base if engine == "ds-loom" else base.parent) / "speed.json").read_text()
+    )[0]
+    source = json.loads((base / summary["run"] / "run.json").read_text())
+    if source["phases"]["speed"] != "complete" or source["profile"] != engine:
+        raise ValueError("Invalid DeepSeek baseline")
+    matched = workload in ("control", "32k")
+    return dict(
+        model=source["model"],
+        mode=source["mode"],
+        version=source["version"],
+        quant=source["quant"],
+        build=source["build"],
+        speed=summary["run"],
+        slots=4,
+        context=36864 if engine == "htr-155" else 147456,
+        api="raw" if matched else "chat",
+        options={"ignore_eos": True} if matched else {"reasoning_effort": "low"},
+    )
