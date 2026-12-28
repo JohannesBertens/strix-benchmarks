@@ -1,0 +1,15 @@
+{
+  "revision": "812d96e10a0dd82b69d749e68693698cf6c36daa",
+  "transformers": "5.27.1",
+  "torch": "2.14.0+rocm10.1.0",
+  "fixture": "a23bc905a1ecd43ea0d5f71bb9bd074052a4261b35f1b0c1815212cf276200fe",
+  "dtype": "bfloat16",
+  "device": "AMD Radeon 8060S Graphics",
+  "attention": "eager",
+  "experts": "eager",
+  "status": "complete",
+  "use_cache": false,
+  "batch": 20,
+  "positions": 10240,
+  "raw": "8b5cb1b9337baae6599f45efc1472d1706297364a82af8cfbc889e30e3040630"
+}
