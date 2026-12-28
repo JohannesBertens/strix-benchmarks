@@ -17,24 +17,22 @@ BASE = Path("results") / FAMILY
 def validate(folder, expected, workload, prompts):
     meta = json.loads((folder / "run.json").read_text())
     engine = expected["profile"]
-    mode = "mtp" if engine == "faf" else expected["mode"]
-    options = extra(engine, mode)
-    if workload in SIZES:
-        options["ignore_eos"] = True
-    required = dict(
-        engine=engine,
-        model=FAMILY,
-        mode=mode,
-        workload=workload,
-        slots=16 if workload == "short" else 8,
-        options=options,
-        context=36864 if workload in SIZES else 8192,
-        phases={"waves": "complete"},
-    )
+    required = dict(engine=engine, workload=workload, phases={"waves": "complete"})
     if engine in DEEPSEEK:
         required.update(ds_settings(engine, workload))
         mode = required["mode"]
     else:
+        mode = "mtp" if engine == "faf" else expected["mode"]
+        options = extra(engine, mode)
+        if workload in SIZES:
+            options["ignore_eos"] = True
+        required.update(
+            model=FAMILY,
+            mode=mode,
+            slots=16 if workload == "short" else 8,
+            options=options,
+            context=36864 if workload in SIZES else 8192,
+        )
         for key in [
             "quant",
             "sources",
