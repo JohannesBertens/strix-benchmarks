@@ -1,0 +1,81 @@
+{
+  "family": "deepseek-1214",
+  "model": "DeepSeek-V4.1-Flash-1214",
+  "engine": "loom",
+  "version": "0.3.0",
+  "build": "15c1246d47763fabeed4217196fb4fcf0bf16299",
+  "mode": "ar",
+  "quant": "Mia EXL3 1.55 bpw",
+  "context": 196608,
+  "sources": {
+    "Mia-AiLab/DeepSeek-V4.1-Flash-1214-One-DGX-Spark": "79cfc0c795b7a4035e0ea4f74bc79d8fd47cb7a0",
+    "deepseek-ai/DeepSeek-V4.1-Flash-1214": "1589ebaad349c28fa53ee02584ff0b48c1728522"
+  },
+  "profile": "ds-loom",
+  "slots": 1,
+  "phases": {
+    "speed": "complete"
+  },
+  "speed_protocol": {
+    "timing": "client",
+    "short": false,
+    "repeats": 3,
+    "warmup_requests_per_suite": 1,
+    "clients": 1
+  },
+  "binaries": {
+    "DeepSeek-V4.1-Flash-1214-Strix-Halo-loom/.venv-loom/bin/loom-serve": "1db8c4d0cdf4787af6a685dd945802eb559e15e3948a931b446fb6a6570fa71d"
+  },
+  "telemetry": {
+    "start": {
+      "profile": null,
+      "governor": "powersave",
+      "energy_preference": "balance_performance",
+      "power_limits_w": null,
+      "ryzen_smu_pm_table": null,
+      "core_temp_limit_c": null
+    },
+    "interval_s": 1,
+    "samples": 1500,
+    "kernel": "7.3.9-200.fc44.x86_64",
+    "amdgpu_version": null,
+    "ranges": {
+      "k10temp.hwmon4.temp1_input.Tctl.C": [
+        40.375,
+        96.25
+      ],
+      "amdgpu.hwmon3.temp1_input.edge.C": [
+        38.0,
+        92.0
+      ],
+      "amdgpu.hwmon3.freq1_input.sclk.MHz": [
+        600.0,
+        2896.0
+      ],
+      "amdgpu.hwmon3.power1_input.PPT.W": [
+        10.606,
+        156.57
+      ],
+      "amdgpu.hwmon3.power1_average.PPT.W": [
+        10.606,
+        156.57
+      ]
+    },
+    "end": {
+      "profile": null,
+      "governor": "powersave",
+      "energy_preference": "balance_performance",
+      "power_limits_w": null,
+      "ryzen_smu_pm_table": null,
+      "core_temp_limit_c": null
+    }
+  },
+  "memory": {
+    "swap_start_bytes": 4232425472,
+    "swap_peak_bytes": 5685170176,
+    "available_min_bytes": 2508640256,
+    "gtt_peak_bytes": 114635145216,
+    "vram_peak_bytes": 246394880
+  },
+  "elapsed_seconds": 1500.8676390100736
+}

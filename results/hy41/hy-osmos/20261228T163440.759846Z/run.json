@@ -1,0 +1,82 @@
+{
+  "family": "hy41",
+  "model": "hy4.1-flash",
+  "engine": "libosmos",
+  "version": "0.38.5",
+  "build": "ae50f259f433c5466e4290ad36b15805247ec34c",
+  "mode": "dfly2.1",
+  "quant": "lossless INT4",
+  "context": 262144,
+  "sources": {
+    "mrsirg97-rgb/Hy4.1-flash-INT4-GGUF": "6a27b5d0360639f0283f84d18f6e5531cb1b6013",
+    "tencent/Hy4.1-flash": "e08355106a4203e212bc512c809912a28d2509ff"
+  },
+  "profile": "hy-osmos",
+  "slots": 1,
+  "phases": {
+    "speed": "complete"
+  },
+  "speed_protocol": {
+    "timing": "client",
+    "short": false,
+    "repeats": 3,
+    "warmup_requests_per_suite": 1,
+    "clients": 1
+  },
+  "binaries": {
+    "libosmos/bin/osmos-api": "e499e9ae8499fe44dbde6c4d7c2af1c238adcf3b6562875134bb980bf02ccf6c",
+    "libosmos/bin/osmos-serve": "370277f0653980a9ec712eb900de688729ce18ab3f009d97ed15515732864267"
+  },
+  "telemetry": {
+    "start": {
+      "profile": null,
+      "governor": "powersave",
+      "energy_preference": "balance_performance",
+      "power_limits_w": null,
+      "ryzen_smu_pm_table": null,
+      "core_temp_limit_c": null
+    },
+    "interval_s": 1,
+    "samples": 1712,
+    "kernel": "7.3.9-200.fc44.x86_64",
+    "amdgpu_version": null,
+    "ranges": {
+      "k10temp.hwmon4.temp1_input.Tctl.C": [
+        39.625,
+        95.375
+      ],
+      "amdgpu.hwmon3.temp1_input.edge.C": [
+        37.0,
+        89.0
+      ],
+      "amdgpu.hwmon3.freq1_input.sclk.MHz": [
+        600.0,
+        2897.0
+      ],
+      "amdgpu.hwmon3.power1_input.PPT.W": [
+        10.967,
+        152.084
+      ],
+      "amdgpu.hwmon3.power1_average.PPT.W": [
+        10.967,
+        152.084
+      ]
+    },
+    "end": {
+      "profile": null,
+      "governor": "powersave",
+      "energy_preference": "balance_performance",
+      "power_limits_w": null,
+      "ryzen_smu_pm_table": null,
+      "core_temp_limit_c": null
+    }
+  },
+  "memory": {
+    "swap_start_bytes": 3687989248,
+    "swap_peak_bytes": 3700441088,
+    "available_min_bytes": 5938896896,
+    "gtt_peak_bytes": 15998705664,
+    "vram_peak_bytes": 170233856
+  },
+  "elapsed_seconds": 1712.7459247040097
+}
