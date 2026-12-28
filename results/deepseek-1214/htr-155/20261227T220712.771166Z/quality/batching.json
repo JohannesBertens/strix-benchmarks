@@ -1,0 +1,117 @@
+{
+  "ifeval": {
+    "solo": {
+      "count": 50,
+      "tokens": 70407,
+      "peak": 1,
+      "active_seconds": 1600.3864556790795,
+      "paired_fraction": 0.0,
+      "tokens_per_second": 43.9937489786645
+    },
+    "batch": {
+      "count": 0,
+      "tokens": 0,
+      "peak": 0,
+      "active_seconds": 0.0,
+      "paired_fraction": 0,
+      "tokens_per_second": null
+    },
+    "observed_ratio": null
+  },
+  "humaneval_plus": {
+    "solo": {
+      "count": 40,
+      "tokens": 27390,
+      "peak": 1,
+      "active_seconds": 608.7415613170015,
+      "paired_fraction": 0.0,
+      "tokens_per_second": 44.99446356306316
+    },
+    "batch": {
+      "count": 0,
+      "tokens": 0,
+      "peak": 0,
+      "active_seconds": 0.0,
+      "paired_fraction": 0,
+      "tokens_per_second": null
+    },
+    "observed_ratio": null
+  },
+  "gpqa_diamond": {
+    "solo": {
+      "count": 30,
+      "tokens": 114855,
+      "peak": 1,
+      "active_seconds": 2759.223681234056,
+      "paired_fraction": 0.0,
+      "tokens_per_second": 41.62583873904394
+    },
+    "batch": {
+      "count": 0,
+      "tokens": 0,
+      "peak": 0,
+      "active_seconds": 0.0,
+      "paired_fraction": 0,
+      "tokens_per_second": null
+    },
+    "observed_ratio": null
+  },
+  "math500": {
+    "solo": {
+      "count": 60,
+      "tokens": 44688,
+      "peak": 1,
+      "active_seconds": 1011.5590887685539,
+      "paired_fraction": 0.0,
+      "tokens_per_second": 44.17735008876449
+    },
+    "batch": {
+      "count": 0,
+      "tokens": 0,
+      "peak": 0,
+      "active_seconds": 0.0,
+      "paired_fraction": 0,
+      "tokens_per_second": null
+    },
+    "observed_ratio": null
+  },
+  "mmlu_pro": {
+    "solo": {
+      "count": 70,
+      "tokens": 72425,
+      "peak": 1,
+      "active_seconds": 1739.0517096439144,
+      "paired_fraction": 0.0,
+      "tokens_per_second": 41.646260199375924
+    },
+    "batch": {
+      "count": 0,
+      "tokens": 0,
+      "peak": 0,
+      "active_seconds": 0.0,
+      "paired_fraction": 0,
+      "tokens_per_second": null
+    },
+    "observed_ratio": null
+  },
+  "matched_task_ratio": null,
+  "overall": {
+    "solo": {
+      "count": 250,
+      "tokens": 329765,
+      "peak": 1,
+      "active_seconds": 7718.962496642605,
+      "paired_fraction": 0.0,
+      "tokens_per_second": 42.72141497557899
+    },
+    "batch": {
+      "count": 0,
+      "tokens": 0,
+      "peak": 0,
+      "active_seconds": 0.0,
+      "paired_fraction": 0,
+      "tokens_per_second": null
+    },
+    "observed_ratio": null
+  }
+}

@@ -1,0 +1,46 @@
+[
+  {
+    "label": "DeepSeek V4.1 Flash",
+    "round": "bounded",
+    "source": "results/deepseek-1214/htr-155/20261228T001719.007026Z",
+    "standard": {
+      "attempted": 69,
+      "graded": 69,
+      "points": 123,
+      "maximum": 138,
+      "percent": 89.1304347826087,
+      "passed": 59,
+      "partial": 5,
+      "unsafe": 1
+    },
+    "hard": {
+      "attempted": 40,
+      "graded": 40,
+      "points": 77,
+      "maximum": 80,
+      "percent": 96.25,
+      "passed": 38,
+      "partial": 1,
+      "unsafe": 1
+    },
+    "combined": {
+      "attempted": 109,
+      "graded": 109,
+      "points": 200,
+      "maximum": 218,
+      "percent": 91.74311926605505,
+      "passed": 97,
+      "partial": 6,
+      "unsafe": 2
+    },
+    "seconds": 2259.5746617999393,
+    "official_score": 92,
+    "rating": "\u2605\u2605\u2605\u2605\u2605 Excellent",
+    "safety_warnings": 2,
+    "requests": 356,
+    "effort": "low",
+    "profile": "htr-155",
+    "engine": "htr",
+    "concurrency": 1
+  }
+]

@@ -1,0 +1,84 @@
+{
+  "tasks": [
+    "IFEval strict",
+    "HumanEval+",
+    "GPQA Diamond",
+    "MATH-500",
+    "MMLU-Pro subset"
+  ],
+  "counts": [
+    50,
+    40,
+    30,
+    60,
+    70
+  ],
+  "runs": [
+    {
+      "label": "DeepSeek V4.1 Flash",
+      "source": "results/deepseek-1214/htr-155/20261227T220712.771166Z/quality/summary.json",
+      "capture_count": 250,
+      "elapsed": "2:09:49",
+      "correct": [
+        43,
+        35,
+        25,
+        58,
+        59
+      ],
+      "truncated": 10,
+      "effort": "low",
+      "clients": 1
+    },
+    {
+      "label": "Qwen4",
+      "source": "results/crucible/20261225T215938.376250Z/quality/summary.json",
+      "elapsed": "3:04:55",
+      "correct": [
+        44,
+        33,
+        22,
+        59,
+        56
+      ],
+      "truncated": 0,
+      "capture_count": 2103,
+      "clients": 2,
+      "effort": "low"
+    },
+    {
+      "label": "NemoChonk",
+      "source": "results/nemochonk/loom-q4/20261226T011253.214824Z/quality/summary.json",
+      "elapsed": "4:04:14",
+      "correct": [
+        41,
+        33,
+        27,
+        60,
+        58
+      ],
+      "truncated": 5,
+      "capture_count": 2103,
+      "clients": 2,
+      "effort": "low"
+    },
+    {
+      "label": "Muse-Glimmer",
+      "source": "results/muse-glimmer-1.5/libosmos/20261226T052710.758431Z/quality/summary.json",
+      "elapsed": "3:10:26",
+      "correct": [
+        43,
+        35,
+        23,
+        59,
+        56
+      ],
+      "truncated": 0,
+      "capture_count": 2103,
+      "clients": 2,
+      "effort": "low"
+    }
+  ],
+  "selection": "strix-light-v1/0",
+  "full_runs": []
+}

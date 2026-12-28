@@ -1,0 +1,33 @@
+{
+  "engine": "htr",
+  "model": "deepseek-v4.1-flash",
+  "profile": "htr-155",
+  "mode": "dspark-5",
+  "version": "0.0.6",
+  "revision": "ff555c9b8d3b523340a3944e177021de6d183d67",
+  "binary_sha256": "9af18bbe24790064a1231e323cf3a57732efd81dbd14ebc08f43dce09d90f5ca",
+  "quant": "HTR-W1.1 1.55 bpw",
+  "concurrency": 1,
+  "temperature": 0,
+  "options": {
+    "reasoning_effort": "low"
+  },
+  "source": "results/deepseek-1214/htr-155/20261227T213745.670016Z",
+  "round": "bounded",
+  "tool_eval_bench": "3.3.0",
+  "seed": 42,
+  "reference_date": "2026-03-20",
+  "max_turns": 8,
+  "hardmode": true,
+  "limits": {
+    "standard": 2048,
+    "hard": 4096,
+    "timeout": 180,
+    "default_turns": 8
+  },
+  "phases": {
+    "tools": "complete"
+  },
+  "readiness_seconds": 0.5133667690679431,
+  "elapsed_seconds": 2259.5746617999393
+}

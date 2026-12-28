@@ -1,0 +1,49 @@
+{
+  "engine": "htr",
+  "version": "0.0.6",
+  "mode": "dspark-5",
+  "model": "deepseek-v4.1-flash",
+  "revision": "ff555c9b8d3b523340a3944e177021de6d183d67",
+  "options": {
+    "reasoning_effort": "low"
+  },
+  "profile": "htr-155",
+  "phases": {
+    "quality": "complete"
+  },
+  "counts": {
+    "ifeval": 50,
+    "humaneval_plus": 40,
+    "gpqa_diamond": 30,
+    "math500": 60,
+    "mmlu_pro": 70
+  },
+  "limits": {
+    "ifeval": 4096,
+    "humaneval_plus": 4096,
+    "gpqa_diamond": 16384,
+    "math500": 8192,
+    "mmlu_pro": 8192
+  },
+  "temperature": 0,
+  "concurrency": 1,
+  "script": "d220ade5897c4b08cb381216a043da0406cc823d86206102201de2c734b00b60",
+  "fixtures": "56ea3b7da36bec4fa0c44a590f93ec2c2598b180600101e941cf07b0c2af0fe8",
+  "binary_sha256": "9af18bbe24790064a1231e323cf3a57732efd81dbd14ebc08f43dce09d90f5ca",
+  "quant": "HTR-W1.1 1.55 bpw",
+  "speed_source": "results/deepseek-1214/htr-155/20261227T213745.670016Z",
+  "http_timeout_seconds": {
+    "gpqa_diamond": 1200
+  },
+  "selection": "strix-light-v1/0",
+  "selection_sha256": "fadb41522e0c46b38e61bd732232589a8842af42467f2d3b866e6bbb68391ada",
+  "reused": {
+    "ifeval": 0,
+    "humaneval_plus": 0,
+    "gpqa_diamond": 0,
+    "math500": 0,
+    "mmlu_pro": 0
+  },
+  "readiness_seconds": 0.6347289369441569,
+  "elapsed_seconds": 7789.134462510934
+}
