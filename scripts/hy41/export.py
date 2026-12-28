@@ -8,17 +8,9 @@ from pathlib import Path
 from measure import MODEL, REVISION
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "common"))
+from flash_sizes import HY41 as SIZES
 from flash_speed import summarize
 from nano import message
-
-SIZES = {
-    "prose_4k": 3317,
-    "code_4k": 4249,
-    "prose_32k": 28257,
-    "code_32k": 36308,
-    "prose_128k": 114038,
-    "code_128k": 146649,
-}
 
 
 def main():

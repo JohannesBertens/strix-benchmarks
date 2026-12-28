@@ -8,16 +8,8 @@ from pathlib import Path
 from profiles import FAMILY, PROFILES
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "common"))
+from flash_sizes import FLASH_NEXT as SIZES
 from flash_speed import summarize
-
-SIZES = {
-    "prose_4k": 3669,
-    "code_4k": 5079,
-    "prose_32k": 31269,
-    "code_32k": 43441,
-    "prose_128k": 126126,
-    "code_128k": 175533,
-}
 
 
 def profile(path, key):

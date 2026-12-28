@@ -6,19 +6,10 @@ import sys
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "common"))
+from flash_sizes import DEEPSEEK as SIZES
 from flash_speed import summarize
 from measure import REVISION, configuration
 from nano import message
-
-# Token counts using the pinned tokenizer, before the server's chat template.
-SIZES = {
-    "prose_4k": 3313,
-    "code_4k": 4307,
-    "prose_32k": 28258,
-    "code_32k": 36786,
-    "prose_128k": 114021,
-    "code_128k": 148571,
-}
 
 
 def main():

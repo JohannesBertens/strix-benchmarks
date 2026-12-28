@@ -192,6 +192,9 @@ def endpoint(engine, phase, out, attached):
 
                 if advertised != [MODEL]:
                     raise RuntimeError(f"expected only {MODEL}, got {advertised}")
+            elif engine == "alternatives":
+                if advertised != [os.environ["ALT_MODEL"]]:
+                    raise RuntimeError(f"Unexpected model {advertised}")
             elif engine == "htr":
                 if advertised != ["deepseek-v4.1-flash"]:
                     raise RuntimeError(f"Unexpected HTR model {advertised}")
@@ -325,6 +328,8 @@ SPEED_REPEATS = 3
 
 def speed(engine, mode, out, attached, repeats, short):
     client = os.environ["NEXT_ENGINE"] if engine == "flash-next" else engine
+    if engine == "alternatives":
+        client = os.environ["ALT_PROFILE"]
     path = out / "speed.jsonl"
     groups = {}
     for index in range(1, repeats + 1):
@@ -351,6 +356,15 @@ def speed(engine, mode, out, attached, repeats, short):
                 else:
                     raise RuntimeError("Previous GPU allocation still resident")
                 time.sleep(3)
+            # FAF closes streamed connections without address reuse. Wait for
+            # TIME_WAIT sockets between launches, never interfere with a listener.
+            if engine == "alternatives" and client == "faf":
+                for _ in range(75):
+                    try:
+                        unoccupied()
+                        break
+                    except OSError:
+                        time.sleep(1)
             with endpoint(engine, "speed", trial, attached) as model:
                 run(
                     PY,
@@ -380,7 +394,7 @@ def speed(engine, mode, out, attached, repeats, short):
             raise RuntimeError(f"missing or mismatched speed requests: {path}")
         for r in results:
             if (
-                engine in {"flash", "flash-next", "hy41", "htr"}
+                engine in {"flash", "flash-next", "hy41", "htr", "alternatives"}
                 or os.getenv("NEMO_PROFILE")
                 or os.getenv("MUSE_ENGINE")
             ) and (r["output_tokens"] != 128 or cached_tokens(r) != 0):

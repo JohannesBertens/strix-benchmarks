@@ -1,0 +1,26 @@
+#!/usr/bin/env bash
+source "$(dirname "$0")/../common/env.sh"
+[[ $phase == speed ]]
+base=$PWD/.cache/next3
+case ${ALT_PROFILE:?} in
+  hy-osmos)
+    bin=$base/libosmos/bin
+    cfg=$models/osmos/hy4.1-flash/osmos.json
+    if [[ ${PLAN:-0} != 1 ]]; then
+      jq -e '.served_name="hy4.1-flash" | .parallel=1 | .max_context=262144 | .slots.keep=false | select(.drafter and .picks)' "$cfg" > "$OUT/config.json"
+    fi
+    launch "$bin/osmos-api" --config "${OUT:-.}/config.json" --port 18088 --host 127.0.0.1 --engine "$bin/osmos-serve" ;;
+  faf)
+    pack=$models/qwen3.8-flash-next/faf
+    launch "$base/rpm/usr/bin/faf-server" --config "$base/rpm/etc/faf/faf-server.qwen3.8-flash-next.conf" \
+      --weights "$pack/weights.faf" --ngram "$pack/ngram.table" --tokenizer "$pack/tokenizer.json" \
+      --host 127.0.0.1 --port 18088 --model-id qwen3.8-flash-next --capacity 262144 --total-capacity 262144 \
+      --total-slots 1 --prefix-index off --prompt-cache off --vision off --uncensor off ;;
+  ds-loom)
+    export BUILD_DIR=$base/DeepSeek-V4.1-Flash-1214-Strix-Halo-loom/build-target
+    export PREPARE=0 FOREGROUND=1 HOST=127.0.0.1 PORT=18088
+    export LOG_DIR=$PWD/${OUT:-.} MEMORY_BYTES=118000000000 MIN_FREE_GIB=107
+    export MEMGUARD_FLOOR_GIB=2 MEMGUARD_HARD_GIB=1.5
+    launch bash "$base/DeepSeek-V4.1-Flash-1214-Strix-Halo-loom/start.sh" ;;
+  *) exit 2 ;;
+esac
