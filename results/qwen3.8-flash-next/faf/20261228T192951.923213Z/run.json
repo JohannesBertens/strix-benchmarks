@@ -1,0 +1,77 @@
+{
+  "engine": "faf",
+  "version": "2.3.1",
+  "build": "e7e5cb43eb62c95a057e257b47dcedd1bd185c5f",
+  "quant": "stock FAF Q6/Q4/Q8",
+  "sources": {
+    "Cheblan/Qwen3.8-Flash-Next-faf": "b11c238a94c90b24ae9547ffa4c0dbcf852aa682"
+  },
+  "rpm_sha256": "cd659b064bb3c7e8160c48d2d0566d812477d00e8b18fe82951e72ceb33ecdc9",
+  "binaries": {
+    "rpm/usr/bin/faf-server": "8972d2e8e2d28859a6d55236476080e0c0029d2d2979114a09d522dfb0dd30f2",
+    "rpm/etc/faf/faf-server.qwen3.8-flash-next.conf": "c0c5fa329f7a03aae1b4f7d4d105af9752cbd630970de6c69a63124cbbe98afc"
+  },
+  "model": "qwen3.8-flash-next",
+  "mode": "mtp",
+  "workload": "chat",
+  "slots": 8,
+  "context": 8192,
+  "options": {
+    "cache_prompt": false
+  },
+  "phases": {
+    "waves": "complete"
+  },
+  "telemetry": {
+    "start": {
+      "profile": null,
+      "governor": "powersave",
+      "energy_preference": "balance_performance",
+      "power_limits_w": null,
+      "ryzen_smu_pm_table": null,
+      "core_temp_limit_c": null
+    },
+    "interval_s": 1,
+    "samples": 193,
+    "kernel": "7.3.9-200.fc44.x86_64",
+    "amdgpu_version": null,
+    "ranges": {
+      "k10temp.hwmon4.temp1_input.Tctl.C": [
+        41.0,
+        97.625
+      ],
+      "amdgpu.hwmon3.temp1_input.edge.C": [
+        36.0,
+        88.0
+      ],
+      "amdgpu.hwmon3.freq1_input.sclk.MHz": [
+        600.0,
+        2897.0
+      ],
+      "amdgpu.hwmon3.power1_input.PPT.W": [
+        13.891,
+        154.676
+      ],
+      "amdgpu.hwmon3.power1_average.PPT.W": [
+        13.891,
+        154.676
+      ]
+    },
+    "end": {
+      "profile": null,
+      "governor": "powersave",
+      "energy_preference": "balance_performance",
+      "power_limits_w": null,
+      "ryzen_smu_pm_table": null,
+      "core_temp_limit_c": null
+    }
+  },
+  "memory": {
+    "swap_start_bytes": 3951226880,
+    "swap_peak_bytes": 4192571392,
+    "available_min_bytes": 30122991616,
+    "gtt_peak_bytes": 83250626560,
+    "vram_peak_bytes": 157831168
+  },
+  "elapsed_seconds": 191.7244962019613
+}

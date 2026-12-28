@@ -47,5 +47,52 @@
         "cache_unreported": 0
       }
     ]
+  },
+  {
+    "profile": "faf",
+    "workload": "chat",
+    "runs": [
+      "20261228T192951.923213Z",
+      "20261228T193408.999839Z",
+      "20261228T193830.890671Z"
+    ],
+    "levels": [
+      {
+        "concurrency": 2,
+        "decode": 91.77222088113822,
+        "end_to_end": 74.49669215001198,
+        "median_ttft": 3.4286766874720342,
+        "overlap": [
+          2,
+          2,
+          2
+        ],
+        "cache_unreported": 0
+      },
+      {
+        "concurrency": 4,
+        "decode": 87.00009707369455,
+        "end_to_end": 79.19404613053706,
+        "median_ttft": 11.921531337546185,
+        "overlap": [
+          3,
+          3,
+          4
+        ],
+        "cache_unreported": 0
+      },
+      {
+        "concurrency": 8,
+        "decode": 100.51212915461517,
+        "end_to_end": 89.68686873732773,
+        "median_ttft": 24.349481980956625,
+        "overlap": [
+          8,
+          6,
+          7
+        ],
+        "cache_unreported": 0
+      }
+    ]
   }
 ]
