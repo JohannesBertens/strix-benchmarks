@@ -2,7 +2,7 @@
 
 [Candidate selection and published comparisons](../../research/qwen3.8-flash-next.md) · [Pinned runtime and weight sources](profiles.py)
 
-This single-user test covers stock Qwen3.8-Flash-Next text inference on a Ryzen AI Max+ 395 with 128 GB unified RAM. Each row represents a whole configuration. Differences in quantization and drafting affect throughput.
+This suite covers stock Qwen3.8-Flash-Next text inference on a Ryzen AI Max+ 395 with 128 GB unified RAM. Each row represents a whole configuration. Differences in quantization and drafting affect throughput.
 
 | Profile | Engine and pack | Drafting |
 |---|---|---|
@@ -34,4 +34,45 @@ Evidence goes to results/qwen3.8-flash-next/PROFILE/UTC. Preserve the private la
 .venv/bin/python scripts/flash-next/export.py CRUCIBLE_RUN HALOGEN_RUN GUFO_RUN OUTPUT.json
 ```
 
-KLD is outside this speed suite.
+The fourth pack is [FAF 2.3.1 with the stock Q6/Q4/Q8 weights](../alternatives/README.md). Its speed export lives at `results/qwen3.8-flash-next/faf/speed.json`. All previous speed exports retain their original paths and format.
+
+## Concurrent requests
+
+Use the repository Python environment and a free GPU. Run one engine at a time. The driver locks the benchmark workspace, checks port 18088, GPU users and utilization, and monitors memory. An unmapped or missing result on the site reads `na`. A slot count alone establishes no throughput.
+
+```bash
+.venv/bin/python scripts/flash-next/load.py faf control --plan
+.venv/bin/python scripts/flash-next/series.py faf
+.venv/bin/python scripts/flash-next/series.py halogen
+.venv/bin/python scripts/flash-next/series.py crucible
+.venv/bin/python scripts/flash-next/series.py gufo
+.venv/bin/python scripts/flash-next/load_report.py /tmp/flash-next-load.json
+```
+
+| Workload argument | Site selection | Input and output | Offered clients | Launches |
+|---|---|---|---|---|
+| control | Short matched control | 3,182 in, exactly 512 out | 2, 4, 8 | 3 |
+| 32k | Long | 32,768 in, exactly 2,048 out | 2, 4, 8 | 3 |
+| chat | Original chat | Qwen-formatted raw prompts, up to 512 out | 2, 4, 8 | 3 |
+| short | Independent clients | Same chat fixtures, up to 512 out | 2, 4, 8, 16 | 1 |
+
+The shared Qwen4 client sends four C2 waves, two C4 waves and one C8 wave. Independent adds one C16 wave. Both matched workloads request a 36,864-token context per client. The chat and independent workloads request 8,192 to accommodate the FAF prefill chunk. The native four-agent replay requires a compatible streaming token client with per-agent state. HTTP waves do not supply those measurements.
+
+For a failed phase, inspect the saved run.json, server.log and waves.jsonl. After resolving the issue use `series.py faf --workload control` with the corresponding engine and workload. The series driver waits for port release and skips complete launches. The individual load.py command always requests one new launch. Keep failed attempts. Some servers accept ignore_eos and still terminate early. The report rejects short continuations, known cache hits, incorrect prompt hashes and ambiguous sets of runs.
+
+The report recomputes each launch using scripts/common/scores.py. Aggregate decode excludes one token per stream and spans first to last text per wave. End-to-end includes all tokens and request overhead. First-text time is the median request latency at that load. For each launch the overlap figure is the minimum across waves of the peak number of simultaneously decoding streams. The site shows launch medians and the individual overlap counts. Unreported cache counters remain unknown.
+
+## KL v2
+
+The Qwen4 BF16 scores cannot be reused. Use the Qwen3.8 teacher at revision `812d96e10a0dd82b69d749e68693698cf6c36daa`. The snapshot takes about 360 GB. The native F32 files need another 19 GB. The downloader validates file digests and can wait for disk space before requesting additional shards. Use the ROCm image and Transformers 5.27.1 overlay from [the reference setup](../reference/rocm.sh), and the CPU scoring environment in .cache/kld-env. The build helper uses the release source, clang and local ROCm libraries. On the measured host the SDK lacked headers, so it uses headers from the pinned ROCm image.
+
+```bash
+.venv/bin/python scripts/flash-next/reference_weights.py --wait
+scripts/flash-next/build-logits.sh
+id=$(date -u +%Y%m%dT%H%M%SZ)
+scripts/flash-next/kld.sh teacher "$id"
+scripts/flash-next/kld.sh faf "$id"
+scripts/flash-next/kld.sh score "$id"
+```
+
+The two GPU phases may run in either order. The teacher checks that each complete window has the original token IDs. It streams one BF16 decoder layer at a time across the batch of right-padded windows. The n-gram lookup reads the corresponding rows from the 128 shards in concatenation order. Only causal prefixes before the original target positions contribute. The student uses the release dump_logits tool with the same n-gram table, YaRN factor, Q8 KV and precision options as the deployed FAF pack. Raw dumps stay under the ignored work directory. The shared native projector verifies the IDs and dimensions and scores the teacher's 200 selected IDs plus remaining probability mass. Publish only validated captures with all 10,240 positions across 20 windows. Keep other engines at `na` until their own native logits are available.

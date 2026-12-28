@@ -63,6 +63,27 @@ FILES = {
 }
 
 
+def verify_build(profile, meta):
+    repo, *files = FILES[profile]
+    if repo is None:
+        rpm = BASE / "rpm/faf-2.3.1-1.x86_64.rpm"
+        with rpm.open("rb") as f:
+            sha = hashlib.file_digest(f, "sha256").hexdigest()
+        if sha != "cd659b064bb3c7e8160c48d2d0566d812477d00e8b18fe82951e72ceb33ecdc9":
+            raise ValueError("Unexpected FAF RPM")
+        meta["rpm_sha256"] = sha
+    else:
+        head = subprocess.check_output(
+            ["git", "-C", BASE / repo, "rev-parse", "HEAD"], text=True
+        )
+        if head.strip() != meta["build"]:
+            raise ValueError("Unexpected source revision")
+    meta["binaries"] = {}
+    for file in files:
+        with (BASE / file).open("rb") as f:
+            meta["binaries"][file] = hashlib.file_digest(f, "sha256").hexdigest()
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("profile", choices=CONFIGS)
@@ -84,27 +105,7 @@ def main():
     )
     os.environ.update(MODE="ar", ALT_PROFILE=args.profile, ALT_MODEL=meta["model"])
     if not args.plan:
-        repo, *files = FILES[args.profile]
-        if repo is None:
-            rpm = BASE / "rpm/faf-2.3.1-1.x86_64.rpm"
-            with rpm.open("rb") as f:
-                sha = hashlib.file_digest(f, "sha256").hexdigest()
-            if (
-                sha
-                != "cd659b064bb3c7e8160c48d2d0566d812477d00e8b18fe82951e72ceb33ecdc9"
-            ):
-                raise ValueError("Unexpected FAF RPM")
-            meta["rpm_sha256"] = sha
-        else:
-            head = subprocess.check_output(
-                ["git", "-C", BASE / repo, "rev-parse", "HEAD"], text=True
-            )
-            if head.strip() != meta["build"]:
-                raise ValueError("Unexpected source revision")
-        meta["binaries"] = {}
-        for file in files:
-            with (BASE / file).open("rb") as f:
-                meta["binaries"][file] = hashlib.file_digest(f, "sha256").hexdigest()
+        verify_build(args.profile, meta)
     execute(args, meta, "alternatives", meta["family"])
 
 

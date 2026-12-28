@@ -61,3 +61,7 @@ profile=hy-osmos
 .venv/bin/python scripts/alternatives/measure.py "$profile"
 .venv/bin/python scripts/alternatives/export.py FULL_RUN OUTPUT.json
 ```
+
+## Replaying the published Flash pages
+
+Run `.venv/bin/python scripts/common/check_flash.py` from the repository root to regenerate the saved single-request exports for Mistral, Qwen3.8, Hy4.1 and DeepSeek into a temporary directory. This compares all ten profiles against the committed JSON without starting any servers. The [Flash Next load and KL protocol](../flash-next/README.md#concurrent-requests) reuses the FAF release and binary checks. Hy4.1 and DeepSeek retain their original single-client launchers.

@@ -6,6 +6,8 @@ The [Mistral 5 Flash 422B A24B speed results](results/mistral-5-flash/speed.json
 
 The [Qwen3.8 Flash-Next results](results/qwen3.8-flash-next/speed.json) compare [three configurations](scripts/flash-next/README.md). Halogen led with 82.18 decode and 2,063.43 prefill tokens/s. Crucible reached 73.79 and 2,015.68, and Gufo reached 63.32 and 2,050.23 respectively.
 
+The [additional speed runs](research/alternative-speed-20261228.md) cover Qwen3.8 FAF, Hy4.1 libosmos and DeepSeek Loom. Recompute all ten Flash speed profiles from saved requests with `.venv/bin/python scripts/common/check_flash.py`. See the [Flash Next concurrency and KL instructions](scripts/flash-next/README.md#concurrent-requests) for the corresponding Qwen4 workloads.
+
 The [Hy4.1 Flash results](results/hy41/speed.json) reached 49.62 decode and 885.95 prefill tokens/s with [WarpGrid v0.12.0 FITQ 2.0](scripts/hy41/README.md). One active client used a server configured with four 262,144-token slots. The longest measured input had 146,670 tokens.
 
 The [December 27 Tool Eval comparison](results/reference/20261227T021829Z/tools.md) covers 69 Standard and 40 Hard Mode scenarios per configuration. Mistral 5 Flash MASTERCLASS on Loom scored 92.66%, Qwen3.8 Flash-Next on Halogen 88.53%, and Hy4.1 Flash on WarpGrid 88.07%. All 327 scenarios were graded. The first two used low reasoning and Hy4.1 used high. See the [single-client protocol](scripts/quality/README.md#flash-tool-use-comparison).

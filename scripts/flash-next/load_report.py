@@ -1,0 +1,131 @@
+"""Recompute complete, matched wave series from immutable client streams."""
+
+import argparse
+import json
+from pathlib import Path
+from statistics import median
+import sys
+from profiles import FAMILY
+from series import REPEATS
+from benchmark import rows, extra
+from long_waves import hashes, SIZES
+from scores import score, WAVES
+
+BASE = Path("results") / FAMILY
+
+
+def validate(folder, expected, workload, prompts):
+    meta = json.loads((folder / "run.json").read_text())
+    engine = expected["profile"]
+    mode = "mtp" if engine == "faf" else expected["mode"]
+    options = extra(engine, mode)
+    if workload in SIZES:
+        options["ignore_eos"] = True
+    required = dict(
+        engine=engine,
+        model=FAMILY,
+        mode=mode,
+        workload=workload,
+        slots=16 if workload == "short" else 8,
+        options=options,
+        context=36864 if workload in SIZES else 8192,
+        phases={"waves": "complete"},
+    )
+    for key in [
+        "quant",
+        "sources",
+        "version",
+        "digest" if engine != "faf" else "build",
+    ]:
+        required[key] = expected[key]
+    if any(meta.get(k) != v for k, v in required.items()):
+        raise ValueError(f"{folder}: profile mismatch")
+    path = folder / "waves/waves.jsonl"
+    waves = rows(path)
+    if [r["wave"] for r in waves] != list(
+        "ABCDEFGH" if workload == "short" else "ABCDEFG"
+    ):
+        raise ValueError(f"{path}: wrong waves")
+    for w in waves:
+        key = w["wave"]
+        req = w["requests"]
+        peak = max(sum(s["first"] <= r["first"] <= s["last"] for s in req) for r in req)
+        if (
+            w["engine"],
+            w["mode"],
+            w["api"],
+            w["model"],
+            w["concurrency"],
+            w["peak_overlap"],
+        ) != (engine, mode, "raw", FAMILY, len(WAVES[key]), peak):
+            raise ValueError(f"{path}: wrong engine or overlap")
+        if prompts:
+            for r in req:
+                if (
+                    r["prompt_sha256"] != prompts[key + str(r["lane"])]
+                    or (r["input"], r["output"]) != SIZES[workload]
+                ):
+                    raise ValueError(f"{path}: unmatched continuation")
+    levels = list(score(path))
+    if levels != rows(folder / "waves/scores.jsonl") or any(
+        s["cached_requests"] for s in levels
+    ):
+        raise ValueError(f"{path}: score or cache mismatch")
+    return levels
+
+
+def report():
+    profiles = json.loads((BASE / "speed.json").read_text()) + json.loads(
+        (BASE / "faf/speed.json").read_text()
+    )
+    result = []
+    for workload, n in REPEATS.items():
+        prompts = hashes(workload) if workload in SIZES else None
+        for p in profiles:
+            paths = []
+            for path in sorted((BASE / p["profile"]).glob("*/run.json")):
+                meta = json.loads(path.read_text())
+                if (
+                    meta.get("workload") == workload
+                    and meta["phases"].get("waves") == "complete"
+                ):
+                    paths.append(path.parent)
+            if len(paths) < n:
+                continue
+            if len(paths) > n:
+                raise ValueError(f"Ambiguous series: {paths}")
+            captures = [validate(path, p, workload, prompts) for path in paths]
+            levels = []
+            for group in zip(*captures, strict=True):
+                metrics = {
+                    k: median(r[k] for r in group)
+                    for k in ("decode", "end_to_end", "median_ttft")
+                }
+                levels.append(
+                    dict(
+                        concurrency=group[0]["concurrency"],
+                        **metrics,
+                        overlap=[r["min_peak_overlap"] for r in group],
+                        cache_unreported=sum(r["cache_unreported"] for r in group),
+                    )
+                )
+            result.append(
+                dict(
+                    profile=p["profile"],
+                    workload={"short": "independent", "32k": "long"}.get(
+                        workload, workload
+                    ),
+                    runs=[path.name for path in paths],
+                    levels=levels,
+                )
+            )
+    return result
+
+
+if __name__ == "__main__":
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("output", type=Path)
+    args = parser.parse_args()
+    table = report()
+    with args.output.open("x") as f:
+        print(json.dumps(table, indent=2, allow_nan=False), file=f)

@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 source "$(dirname "$0")/../common/env.sh"
-[[ $phase == speed ]]
+[[ $phase == speed || ( $phase == waves && $ALT_PROFILE == faf ) ]]
 base=$PWD/.cache/next3
 case ${ALT_PROFILE:?} in
   hy-osmos)
@@ -11,11 +11,12 @@ case ${ALT_PROFILE:?} in
     fi
     launch "$bin/osmos-api" --config "${OUT:-.}/config.json" --port 18088 --host 127.0.0.1 --engine "$bin/osmos-serve" ;;
   faf)
+    if [[ $phase == waves ]]; then slots=${WAVE_MAX:?}; ctx=${NEXT_CTX:?}; fi
     pack=$models/qwen3.8-flash-next/faf
     launch "$base/rpm/usr/bin/faf-server" --config "$base/rpm/etc/faf/faf-server.qwen3.8-flash-next.conf" \
       --weights "$pack/weights.faf" --ngram "$pack/ngram.table" --tokenizer "$pack/tokenizer.json" \
-      --host 127.0.0.1 --port 18088 --model-id qwen3.8-flash-next --capacity 262144 --total-capacity 262144 \
-      --total-slots 1 --prefix-index off --prompt-cache off --vision off --uncensor off ;;
+      --host 127.0.0.1 --port 18088 --model-id qwen3.8-flash-next --capacity "$ctx" --total-capacity "$((slots*ctx))" \
+      --total-slots "$slots" --prefix-index off --prompt-cache off --vision off --uncensor off ;;
   ds-loom)
     export BUILD_DIR=$base/DeepSeek-V4.1-Flash-1214-Strix-Halo-loom/build-target
     export PREPARE=0 FOREGROUND=1 HOST=127.0.0.1 PORT=18088
