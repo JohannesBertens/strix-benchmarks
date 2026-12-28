@@ -1,0 +1,51 @@
+[
+  {
+    "profile": "faf",
+    "workload": "independent",
+    "runs": [
+      "20261228T192352.758998Z"
+    ],
+    "levels": [
+      {
+        "concurrency": 2,
+        "decode": 79.59572518086901,
+        "end_to_end": 69.35379661587842,
+        "median_ttft": 3.015213952981867,
+        "overlap": [
+          2
+        ],
+        "cache_unreported": 0
+      },
+      {
+        "concurrency": 4,
+        "decode": 78.63083443563875,
+        "end_to_end": 73.5883083932691,
+        "median_ttft": 13.626070229511242,
+        "overlap": [
+          3
+        ],
+        "cache_unreported": 0
+      },
+      {
+        "concurrency": 8,
+        "decode": 97.27102789335814,
+        "end_to_end": 87.13423870801353,
+        "median_ttft": 25.06445828091819,
+        "overlap": [
+          7
+        ],
+        "cache_unreported": 0
+      },
+      {
+        "concurrency": 16,
+        "decode": 104.02756111935096,
+        "end_to_end": 95.54837953190439,
+        "median_ttft": 50.93021329649491,
+        "overlap": [
+          12
+        ],
+        "cache_unreported": 0
+      }
+    ]
+  }
+]
