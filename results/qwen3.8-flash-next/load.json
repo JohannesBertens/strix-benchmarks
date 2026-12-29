@@ -523,5 +523,52 @@
         "cache_unreported": 0
       }
     ]
+  },
+  {
+    "profile": "gufo",
+    "workload": "long",
+    "runs": [
+      "20261229T135825.474774Z",
+      "20261229T141339.877444Z",
+      "20261229T142851.890330Z"
+    ],
+    "levels": [
+      {
+        "concurrency": 2,
+        "decode": 66.15974993196589,
+        "end_to_end": 52.41185329040256,
+        "median_ttft": 26.80680368549656,
+        "overlap": [
+          2,
+          2,
+          2
+        ],
+        "cache_unreported": 0
+      },
+      {
+        "concurrency": 4,
+        "decode": 67.93022295339583,
+        "end_to_end": 59.66200160730427,
+        "median_ttft": 50.49485335050849,
+        "overlap": [
+          4,
+          4,
+          4
+        ],
+        "cache_unreported": 0
+      },
+      {
+        "concurrency": 8,
+        "decode": 65.32678076989625,
+        "end_to_end": 61.250767665558534,
+        "median_ttft": 102.47407265601214,
+        "overlap": [
+          5,
+          5,
+          5
+        ],
+        "cache_unreported": 0
+      }
+    ]
   }
 ]
