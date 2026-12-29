@@ -49,6 +49,55 @@
     ]
   },
   {
+    "profile": "hy-osmos",
+    "workload": "independent",
+    "runs": [
+      "20261229T192135.202110Z"
+    ],
+    "levels": [
+      {
+        "concurrency": 2,
+        "decode": 33.952339299116744,
+        "end_to_end": 30.26006735672922,
+        "median_ttft": 5.941677329479717,
+        "overlap": [
+          2
+        ],
+        "cache_unreported": 0
+      },
+      {
+        "concurrency": 4,
+        "decode": 40.04872599293665,
+        "end_to_end": 37.50840471751451,
+        "median_ttft": 10.036493088991847,
+        "overlap": [
+          4
+        ],
+        "cache_unreported": 0
+      },
+      {
+        "concurrency": 8,
+        "decode": 39.714326799945525,
+        "end_to_end": 38.442494772421234,
+        "median_ttft": 35.18949653144227,
+        "overlap": [
+          4
+        ],
+        "cache_unreported": 0
+      },
+      {
+        "concurrency": 16,
+        "decode": 37.7421044716124,
+        "end_to_end": 37.19560494927091,
+        "median_ttft": 92.47629399399739,
+        "overlap": [
+          4
+        ],
+        "cache_unreported": 0
+      }
+    ]
+  },
+  {
     "profile": "fitq2",
     "workload": "chat",
     "runs": [
@@ -86,6 +135,53 @@
         "decode": 55.089825109468855,
         "end_to_end": 53.08836213314563,
         "median_ttft": 27.23502467700746,
+        "overlap": [
+          4,
+          4,
+          4
+        ],
+        "cache_unreported": 0
+      }
+    ]
+  },
+  {
+    "profile": "hy-osmos",
+    "workload": "chat",
+    "runs": [
+      "20261229T185941.949229Z",
+      "20261229T190707.971055Z",
+      "20261229T191423.463576Z"
+    ],
+    "levels": [
+      {
+        "concurrency": 2,
+        "decode": 34.145651480234015,
+        "end_to_end": 30.408263878201435,
+        "median_ttft": 6.296724699030165,
+        "overlap": [
+          2,
+          2,
+          2
+        ],
+        "cache_unreported": 0
+      },
+      {
+        "concurrency": 4,
+        "decode": 40.0521543881922,
+        "end_to_end": 37.52386920940838,
+        "median_ttft": 10.043240132567007,
+        "overlap": [
+          4,
+          4,
+          4
+        ],
+        "cache_unreported": 0
+      },
+      {
+        "concurrency": 8,
+        "decode": 40.30884876256261,
+        "end_to_end": 38.995890858315505,
+        "median_ttft": 35.86423422151711,
         "overlap": [
           4,
           4,

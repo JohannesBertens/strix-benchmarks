@@ -1,0 +1,79 @@
+{
+  "model": "hy4.1-flash",
+  "mode": "dfly2.1",
+  "version": "0.38.5",
+  "quant": "lossless INT4",
+  "build": "ae50f259f433c5466e4290ad36b15805247ec34c",
+  "sources": {
+    "mrsirg97-rgb/Hy4.1-flash-INT4-GGUF": "6a27b5d0360639f0283f84d18f6e5531cb1b6013",
+    "tencent/Hy4.1-flash": "e08355106a4203e212bc512c809912a28d2509ff"
+  },
+  "speed": "20261228T163440.759846Z",
+  "slots": 4,
+  "context": 32768,
+  "api": "chat",
+  "options": {
+    "reasoning_effort": "low"
+  },
+  "binaries": {
+    "libosmos/bin/osmos-api": "e499e9ae8499fe44dbde6c4d7c2af1c238adcf3b6562875134bb980bf02ccf6c",
+    "libosmos/bin/osmos-serve": "370277f0653980a9ec712eb900de688729ce18ab3f009d97ed15515732864267"
+  },
+  "engine": "hy-osmos",
+  "workload": "chat",
+  "phases": {
+    "waves": "complete"
+  },
+  "telemetry": {
+    "start": {
+      "profile": null,
+      "governor": "powersave",
+      "energy_preference": "balance_performance",
+      "power_limits_w": null,
+      "ryzen_smu_pm_table": null,
+      "core_temp_limit_c": null
+    },
+    "interval_s": 1,
+    "samples": 442,
+    "kernel": "7.3.9-200.fc44.x86_64",
+    "amdgpu_version": null,
+    "ranges": {
+      "k10temp.hwmon4.temp1_input.Tctl.C": [
+        37.875,
+        95.5
+      ],
+      "amdgpu.hwmon3.temp1_input.edge.C": [
+        34.0,
+        88.0
+      ],
+      "amdgpu.hwmon3.freq1_input.sclk.MHz": [
+        600.0,
+        2900.0
+      ],
+      "amdgpu.hwmon3.power1_input.PPT.W": [
+        11.53,
+        157.45
+      ],
+      "amdgpu.hwmon3.power1_average.PPT.W": [
+        11.53,
+        157.45
+      ]
+    },
+    "end": {
+      "profile": null,
+      "governor": "powersave",
+      "energy_preference": "balance_performance",
+      "power_limits_w": null,
+      "ryzen_smu_pm_table": null,
+      "core_temp_limit_c": null
+    }
+  },
+  "memory": {
+    "swap_start_bytes": 4257464320,
+    "swap_peak_bytes": 4261183488,
+    "available_min_bytes": 16634208256,
+    "gtt_peak_bytes": 14983487488,
+    "vram_peak_bytes": 196698112
+  },
+  "elapsed_seconds": 440.73361178301275
+}
