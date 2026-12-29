@@ -143,6 +143,55 @@
     ]
   },
   {
+    "profile": "halogen",
+    "workload": "independent",
+    "runs": [
+      "20261229T115422.819236Z"
+    ],
+    "levels": [
+      {
+        "concurrency": 2,
+        "decode": 86.2226447265081,
+        "end_to_end": 76.00419016771,
+        "median_ttft": 2.496986406040378,
+        "overlap": [
+          2
+        ],
+        "cache_unreported": 0
+      },
+      {
+        "concurrency": 4,
+        "decode": 95.37852874266926,
+        "end_to_end": 88.72762434235173,
+        "median_ttft": 4.49514672200894,
+        "overlap": [
+          4
+        ],
+        "cache_unreported": 0
+      },
+      {
+        "concurrency": 8,
+        "decode": 92.85454414867297,
+        "end_to_end": 89.70568317439792,
+        "median_ttft": 13.80078442802187,
+        "overlap": [
+          4
+        ],
+        "cache_unreported": 0
+      },
+      {
+        "concurrency": 16,
+        "decode": 88.53111683557502,
+        "end_to_end": 87.10763548326301,
+        "median_ttft": 39.558056791487616,
+        "overlap": [
+          4
+        ],
+        "cache_unreported": 0
+      }
+    ]
+  },
+  {
     "profile": "faf",
     "workload": "independent",
     "runs": [
