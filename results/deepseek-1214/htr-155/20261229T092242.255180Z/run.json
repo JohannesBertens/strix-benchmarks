@@ -1,0 +1,71 @@
+{
+  "model": "deepseek-v4.1-flash",
+  "mode": "dspark-5",
+  "version": "0.0.6",
+  "quant": "HTR-W1.1 1.55 bpw",
+  "build": "acf6cb5eb72571f70c78cd7d36a8c7148af6427e",
+  "speed": "20261227T213745.670016Z",
+  "slots": 4,
+  "context": 36864,
+  "api": "raw",
+  "options": {
+    "ignore_eos": true
+  },
+  "engine": "htr-155",
+  "workload": "control",
+  "phases": {
+    "waves": "complete"
+  },
+  "telemetry": {
+    "start": {
+      "profile": null,
+      "governor": "powersave",
+      "energy_preference": "balance_performance",
+      "power_limits_w": null,
+      "ryzen_smu_pm_table": null,
+      "core_temp_limit_c": null
+    },
+    "interval_s": 1,
+    "samples": 311,
+    "kernel": "7.3.9-200.fc44.x86_64",
+    "amdgpu_version": null,
+    "ranges": {
+      "k10temp.hwmon4.temp1_input.Tctl.C": [
+        37.75,
+        88.375
+      ],
+      "amdgpu.hwmon3.temp1_input.edge.C": [
+        35.0,
+        91.0
+      ],
+      "amdgpu.hwmon3.freq1_input.sclk.MHz": [
+        600.0,
+        2899.0
+      ],
+      "amdgpu.hwmon3.power1_input.PPT.W": [
+        8.259,
+        153.675
+      ],
+      "amdgpu.hwmon3.power1_average.PPT.W": [
+        8.259,
+        153.675
+      ]
+    },
+    "end": {
+      "profile": null,
+      "governor": "powersave",
+      "energy_preference": "balance_performance",
+      "power_limits_w": null,
+      "ryzen_smu_pm_table": null,
+      "core_temp_limit_c": null
+    }
+  },
+  "memory": {
+    "swap_start_bytes": 4327415808,
+    "swap_peak_bytes": 4327415808,
+    "available_min_bytes": 1559740416,
+    "gtt_peak_bytes": 115421966336,
+    "vram_peak_bytes": 229879808
+  },
+  "elapsed_seconds": 310.22406688996125
+}
