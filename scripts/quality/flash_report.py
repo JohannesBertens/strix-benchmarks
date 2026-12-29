@@ -145,7 +145,9 @@ def export(paths, destination):
     )
     selection = select(strata(load(), CACHE)) if light else None
     counts = [len(selection[k]) if selection else COUNTS[k] for k in COUNTS]
-    profiles = ["htr-155"] if len(paths) == 1 else PROFILES
+    profiles = PROFILES
+    if len(paths) == 1:
+        profiles = [json.loads((paths[0] / "run.json").read_text())["profile"]]
     runs = [
         validate(p, profile, reference, selection)
         for p, profile in zip(paths, profiles, strict=True)
@@ -196,6 +198,8 @@ def export(paths, destination):
         lines.append(
             "| " + title + " | " + " | ".join(str(r[key]) for r in runs) + " |"
         )
+    if any(sum(json.loads((p / "run.json").read_text()).get("reused", {}).values()) for p in paths):
+        lines.append("\nElapsed time covers this run and its retries. Reused answers retain their original timing in the capture records.")
     lines += ["", "## Evidence", ""]
     for r in runs:
         lines.append(f"- [{r['label']}]({os.path.relpath(r['source'], destination)})")

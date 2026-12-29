@@ -317,3 +317,9 @@ For a mixed screen, the report also rescores the three December 25 bounded
 captures on the same IDs. The `runs` array covers the matched sample.
 `full_runs` contains only new captures that completed all 2,103 prompts.
 The original summaries retain full-capture totals and timings.
+
+### Complete a light Flash capture
+
+Use `scripts/quality/complete-flash.sh CAPTURE --plan` to validate the original responses and count remaining IDs. Use `--run` with the same path to complete the suite. The input is the directory containing the original run.json. Keep the local response files. For a retry, pass the failed expansion directory. The script rechecks the light source and the answers saved in the failed expansion, rejecting conflicts.
+
+The bounded limits, temperature and reasoning settings remain fixed. WarpGrid uses two clients and high effort. Mistral MASTERCLASS and DeepSeek HTR each use one client and low effort. The GPQA socket timeout remains 1,200 seconds. The five tasks expand from 250 to 2,103 responses. Each completed capture produces its own validated report and response index in results/reference. The original light report and separate Tool Eval runs remain unchanged.

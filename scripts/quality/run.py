@@ -636,8 +636,9 @@ def main():
     }
     if flash:
         meta.update(config, concurrency=args.jobs, speed_source=str(source))
-    if args.light:
+    if flash and (args.light or args.reuse or args.retry):
         meta["http_timeout_seconds"] = {"gpqa_diamond": 1200}
+    if args.light:
         meta["selection"] = "strix-light-v1/0"
         meta["selection_sha256"] = digest(json.dumps(selected, sort_keys=True))
     if args.retry_length:
@@ -693,6 +694,10 @@ def main():
             previous.get("previous_seconds", 0) + previous["elapsed_seconds"]
         )
     old = reuse(args.reuse, tasks, meta)
+    if flash and not args.light and args.reuse:
+        source_meta = json.loads((args.reuse[0] / "run.json").read_text())
+        if source_meta.get("selection") == "strix-light-v1/0":
+            meta["light_source"] = str(args.reuse[0])
     if args.retry and args.light:
         recover_saved(args.retry, previous, tasks, old, meta)
     meta["reused"] = {k: len(rows) for k, rows in old.items()}
