@@ -1,5 +1,52 @@
 [
   {
+    "profile": "halogen",
+    "workload": "control",
+    "runs": [
+      "20261228T231927.144017Z",
+      "20261229T113458.901651Z",
+      "20261229T115038.831753Z"
+    ],
+    "levels": [
+      {
+        "concurrency": 2,
+        "decode": 94.7482052798869,
+        "end_to_end": 81.91064663652524,
+        "median_ttft": 2.60225941153476,
+        "overlap": [
+          2,
+          2,
+          2
+        ],
+        "cache_unreported": 0
+      },
+      {
+        "concurrency": 4,
+        "decode": 105.36464027288231,
+        "end_to_end": 97.46791675568713,
+        "median_ttft": 4.372812448011246,
+        "overlap": [
+          4,
+          4,
+          4
+        ],
+        "cache_unreported": 0
+      },
+      {
+        "concurrency": 8,
+        "decode": 99.63303495194737,
+        "end_to_end": 96.02859593010557,
+        "median_ttft": 8.190722750441637,
+        "overlap": [
+          8,
+          8,
+          8
+        ],
+        "cache_unreported": 0
+      }
+    ]
+  },
+  {
     "profile": "faf",
     "workload": "control",
     "runs": [
