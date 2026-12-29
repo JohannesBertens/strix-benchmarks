@@ -1,0 +1,49 @@
+[
+  {
+    "profile": "htr-155",
+    "workload": "chat",
+    "runs": [
+      "20261229T084708.062353Z",
+      "20261229T090006.121256Z",
+      "20261229T090551.225791Z"
+    ],
+    "levels": [
+      {
+        "concurrency": 2,
+        "decode": 44.62792737171863,
+        "end_to_end": 35.6412255045518,
+        "median_ttft": 7.752721959492192,
+        "overlap": [
+          1,
+          2,
+          1
+        ],
+        "cache_unreported": 0
+      },
+      {
+        "concurrency": 4,
+        "decode": 77.95803476341136,
+        "end_to_end": 48.32894481738835,
+        "median_ttft": 16.156540573516395,
+        "overlap": [
+          4,
+          4,
+          4
+        ],
+        "cache_unreported": 0
+      },
+      {
+        "concurrency": 8,
+        "decode": 53.878524777059425,
+        "end_to_end": 44.30881341222276,
+        "median_ttft": 30.373180956521537,
+        "overlap": [
+          4,
+          4,
+          4
+        ],
+        "cache_unreported": 0
+      }
+    ]
+  }
+]
