@@ -1,0 +1,98 @@
+[
+  {
+    "profile": "masterclass",
+    "workload": "independent",
+    "runs": [
+      "20261229T205424.017630Z"
+    ],
+    "levels": [
+      {
+        "concurrency": 2,
+        "decode": 31.640568467230796,
+        "end_to_end": 18.308742653341028,
+        "median_ttft": 11.552473010960966,
+        "overlap": [
+          2
+        ],
+        "cache_unreported": 0
+      },
+      {
+        "concurrency": 4,
+        "decode": 43.58257881593632,
+        "end_to_end": 30.053946006292648,
+        "median_ttft": 23.43814259697683,
+        "overlap": [
+          4
+        ],
+        "cache_unreported": 0
+      },
+      {
+        "concurrency": 8,
+        "decode": 49.625565683120186,
+        "end_to_end": 33.889337139384764,
+        "median_ttft": 44.23288765392499,
+        "overlap": [
+          8
+        ],
+        "cache_unreported": 0
+      },
+      {
+        "concurrency": 16,
+        "decode": 53.074735106476275,
+        "end_to_end": 36.11502831509845,
+        "median_ttft": 85.56442757399054,
+        "overlap": [
+          16
+        ],
+        "cache_unreported": 0
+      }
+    ]
+  },
+  {
+    "profile": "masterclass",
+    "workload": "chat",
+    "runs": [
+      "20261229T202915.758428Z",
+      "20261229T203748.076146Z",
+      "20261229T204607.272065Z"
+    ],
+    "levels": [
+      {
+        "concurrency": 2,
+        "decode": 31.619424741206895,
+        "end_to_end": 18.131840785676054,
+        "median_ttft": 11.531125100969803,
+        "overlap": [
+          2,
+          2,
+          2
+        ],
+        "cache_unreported": 0
+      },
+      {
+        "concurrency": 4,
+        "decode": 43.45371761700561,
+        "end_to_end": 30.01207719202109,
+        "median_ttft": 23.317978887993377,
+        "overlap": [
+          4,
+          4,
+          4
+        ],
+        "cache_unreported": 0
+      },
+      {
+        "concurrency": 8,
+        "decode": 49.44395062026045,
+        "end_to_end": 33.830182521615036,
+        "median_ttft": 44.19778663641773,
+        "overlap": [
+          8,
+          8,
+          8
+        ],
+        "cache_unreported": 0
+      }
+    ]
+  }
+]
