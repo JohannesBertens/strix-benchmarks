@@ -1,0 +1,98 @@
+[
+  {
+    "profile": "fitq2",
+    "workload": "independent",
+    "runs": [
+      "20261229T184530.537116Z"
+    ],
+    "levels": [
+      {
+        "concurrency": 2,
+        "decode": 46.63836773279484,
+        "end_to_end": 41.2027802069231,
+        "median_ttft": 4.700393218488898,
+        "overlap": [
+          2
+        ],
+        "cache_unreported": 0
+      },
+      {
+        "concurrency": 4,
+        "decode": 57.2997111799439,
+        "end_to_end": 53.07662599596359,
+        "median_ttft": 8.023596349463332,
+        "overlap": [
+          4
+        ],
+        "cache_unreported": 0
+      },
+      {
+        "concurrency": 8,
+        "decode": 55.677484067954474,
+        "end_to_end": 53.64668836772141,
+        "median_ttft": 27.014761446451303,
+        "overlap": [
+          4
+        ],
+        "cache_unreported": 0
+      },
+      {
+        "concurrency": 16,
+        "decode": 53.98734905255998,
+        "end_to_end": 53.03650836053263,
+        "median_ttft": 66.01556614553556,
+        "overlap": [
+          4
+        ],
+        "cache_unreported": 0
+      }
+    ]
+  },
+  {
+    "profile": "fitq2",
+    "workload": "chat",
+    "runs": [
+      "20261229T174140.665283Z",
+      "20261229T180945.737641Z",
+      "20261229T182014.200253Z"
+    ],
+    "levels": [
+      {
+        "concurrency": 2,
+        "decode": 46.49019151517733,
+        "end_to_end": 41.045954334601,
+        "median_ttft": 4.7388689500512555,
+        "overlap": [
+          2,
+          2,
+          2
+        ],
+        "cache_unreported": 0
+      },
+      {
+        "concurrency": 4,
+        "decode": 57.68605570685496,
+        "end_to_end": 53.35871941804558,
+        "median_ttft": 8.036731643020175,
+        "overlap": [
+          4,
+          4,
+          4
+        ],
+        "cache_unreported": 0
+      },
+      {
+        "concurrency": 8,
+        "decode": 55.089825109468855,
+        "end_to_end": 53.08836213314563,
+        "median_ttft": 27.23502467700746,
+        "overlap": [
+          4,
+          4,
+          4
+        ],
+        "cache_unreported": 0
+      }
+    ]
+  }
+]
