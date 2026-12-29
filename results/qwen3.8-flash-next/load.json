@@ -47,6 +47,55 @@
     ]
   },
   {
+    "profile": "crucible",
+    "workload": "independent",
+    "runs": [
+      "20261229T005304.162880Z"
+    ],
+    "levels": [
+      {
+        "concurrency": 2,
+        "decode": 53.84617734572586,
+        "end_to_end": 48.41361054527609,
+        "median_ttft": 3.4403323200531304,
+        "overlap": [
+          2
+        ],
+        "cache_unreported": 0
+      },
+      {
+        "concurrency": 4,
+        "decode": 91.1564639006803,
+        "end_to_end": 84.3482293763714,
+        "median_ttft": 4.959952908509877,
+        "overlap": [
+          4
+        ],
+        "cache_unreported": 0
+      },
+      {
+        "concurrency": 8,
+        "decode": 99.45624093296125,
+        "end_to_end": 95.26753934258397,
+        "median_ttft": 11.591625434462912,
+        "overlap": [
+          8
+        ],
+        "cache_unreported": 0
+      },
+      {
+        "concurrency": 16,
+        "decode": 96.02625460743316,
+        "end_to_end": 93.95146526127812,
+        "median_ttft": 21.751851709443145,
+        "overlap": [
+          16
+        ],
+        "cache_unreported": 0
+      }
+    ]
+  },
+  {
     "profile": "faf",
     "workload": "independent",
     "runs": [
