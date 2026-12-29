@@ -96,6 +96,45 @@
     ]
   },
   {
+    "profile": "ds-loom",
+    "workload": "independent",
+    "runs": [
+      "20261229T070724.549706Z"
+    ],
+    "levels": [
+      {
+        "concurrency": 2,
+        "decode": 40.80185995040119,
+        "end_to_end": 23.253754922423468,
+        "median_ttft": 6.289102316950448,
+        "overlap": [
+          2
+        ],
+        "cache_unreported": 0
+      },
+      {
+        "concurrency": 4,
+        "decode": 54.9600512910116,
+        "end_to_end": 43.091892512194484,
+        "median_ttft": 12.351625160023104,
+        "overlap": [
+          4
+        ],
+        "cache_unreported": 0
+      }
+    ],
+    "failures": [
+      {
+        "run": "20261229T070724.549706Z",
+        "source": "memguard",
+        "status": "OOM",
+        "concurrency": 8,
+        "usable_mib": 1419,
+        "hard_limit_mib": 1536.0
+      }
+    ]
+  },
+  {
     "profile": "htr-155",
     "workload": "chat",
     "runs": [
@@ -139,6 +178,51 @@
           4
         ],
         "cache_unreported": 0
+      }
+    ]
+  },
+  {
+    "profile": "ds-loom",
+    "workload": "chat",
+    "runs": [
+      "20261229T065013.866710Z",
+      "20261229T065612.582194Z",
+      "20261229T070214.059988Z"
+    ],
+    "levels": [
+      {
+        "concurrency": 2,
+        "decode": 40.49458487819628,
+        "end_to_end": 23.211368995105403,
+        "median_ttft": 6.287492474948522,
+        "overlap": [
+          2,
+          2,
+          2
+        ],
+        "cache_unreported": 0
+      },
+      {
+        "concurrency": 4,
+        "decode": 55.217247416103206,
+        "end_to_end": 43.556136783874436,
+        "median_ttft": 12.32840886345366,
+        "overlap": [
+          4,
+          4,
+          4
+        ],
+        "cache_unreported": 0
+      }
+    ],
+    "failures": [
+      {
+        "run": "20261229T070214.059988Z",
+        "source": "memguard",
+        "status": "OOM",
+        "concurrency": 8,
+        "usable_mib": 1307,
+        "hard_limit_mib": 1536.0
       }
     ]
   }

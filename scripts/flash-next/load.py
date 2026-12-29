@@ -186,6 +186,8 @@ def main():
         finally:
             meta["elapsed_seconds"] = time.monotonic() - start
             bench.write(dest / "run.json", meta)
+            if engine == "ds-loom" and meta["phases"]["waves"] == "failed":
+                bench.run(bench.PY, "scripts/flash-next/oom.py", dest)
 
 
 if __name__ == "__main__":

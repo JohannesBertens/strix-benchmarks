@@ -1,6 +1,7 @@
 """Resume the Flash Next or DeepSeek matrix without replacing existing captures."""
 
 import argparse
+from oom import confirmed
 import json
 from pathlib import Path
 import subprocess as sp
@@ -32,9 +33,9 @@ def main():
         complete = []
         for path in sorted(base.glob("*/run.json")):
             meta = json.loads(path.read_text())
-            if (
-                meta.get("workload") == workload
-                and meta["phases"].get("waves") == "complete"
+            if meta.get("workload") == workload and (
+                meta["phases"].get("waves") == "complete"
+                or (meta["engine"] == "ds-loom" and confirmed(path.parent))
             ):
                 complete.append(path.parent)
         for _ in range(len(complete), REPEATS[workload]):

@@ -1,0 +1,7 @@
+{
+  "source": "memguard",
+  "status": "OOM",
+  "concurrency": 8,
+  "usable_mib": 1307,
+  "hard_limit_mib": 1536.0
+}

@@ -1,6 +1,7 @@
 """Recompute complete, matched wave series from immutable client streams."""
 
 import argparse
+from oom import confirmed
 import json
 from pathlib import Path
 from statistics import median
@@ -9,7 +10,7 @@ from profiles import FAMILY, DEEPSEEK, DS_FAMILY, ds_settings, ds_tokenizer
 from series import REPEATS
 from benchmark import rows, extra
 from long_waves import hashes, SIZES
-from scores import score, WAVES
+from scores import score_records, WAVES
 
 BASE = Path("results") / FAMILY
 
@@ -40,14 +41,21 @@ def validate(folder, expected, workload, prompts):
             "digest" if engine != "faf" else "build",
         ]:
             required[key] = expected[key]
+    oom = confirmed(folder) if engine == "ds-loom" else None
+    if oom:
+        required["phases"] = {"waves": "failed"}
     if any(meta.get(k) != v for k, v in required.items()):
         raise ValueError(f"{folder}: profile mismatch")
     path = folder / "waves/waves.jsonl"
     waves = rows(path)
     if [r["wave"] for r in waves] != list(
-        "ABCDEFGH" if workload == "short" else "ABCDEFG"
+        "ABCDEFGH" if workload == "short" and not oom else "ABCDEFG"
     ):
         raise ValueError(f"{path}: wrong waves")
+    if oom:
+        last = waves.pop()
+        if last["concurrency"] != 8 or not any("error" in r for r in last["requests"]):
+            raise ValueError(f"{path}: missing C8 failure")
     for w in waves:
         key = w["wave"]
         req = w["requests"]
@@ -75,7 +83,7 @@ def validate(folder, expected, workload, prompts):
                     or (r["input"], r["output"]) != SIZES[workload]
                 ):
                     raise ValueError(f"{path}: unmatched continuation")
-    levels = list(score(path))
+    levels = list(score_records(waves, path))
     if levels != rows(folder / "waves/scores.jsonl") or any(
         s["cached_requests"] for s in levels
     ):
@@ -95,9 +103,9 @@ def report(deepseek=False):
             paths = []
             for path in sorted((base / p["profile"]).glob("*/run.json")):
                 meta = json.loads(path.read_text())
-                if (
-                    meta.get("workload") == workload
-                    and meta["phases"].get("waves") == "complete"
+                if meta.get("workload") == workload and (
+                    meta["phases"].get("waves") == "complete"
+                    or (meta["engine"] == "ds-loom" and confirmed(path.parent))
                 ):
                     paths.append(path.parent)
             if len(paths) < n:
@@ -114,6 +122,15 @@ def report(deepseek=False):
                 else None
             )
             captures = [validate(path, p, workload, prompts) for path in paths]
+            failures = [
+                dict(run=path.name, **info)
+                for path in paths
+                if (info := confirmed(path))
+            ]
+            if failures:
+                captures = [
+                    [s for s in run if s["concurrency"] < 8] for run in captures
+                ]
             levels = []
             for group in zip(*captures, strict=True):
                 metrics = {
@@ -136,6 +153,7 @@ def report(deepseek=False):
                     ),
                     runs=[path.name for path in paths],
                     levels=levels,
+                    **({"failures": failures} if failures else {}),
                 )
             )
     return result

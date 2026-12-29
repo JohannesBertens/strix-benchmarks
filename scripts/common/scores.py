@@ -13,6 +13,10 @@ def score(path):
     records = [
         json.loads(line) for line in path.read_text().splitlines() if line.strip()
     ]
+    yield from score_records(records, path)
+
+
+def score_records(records, path):
     if len({r["wave"] for r in records}) != len(records) or not set(
         r["wave"] for r in records
     ) <= set(WAVES):
