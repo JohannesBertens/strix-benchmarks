@@ -24,7 +24,7 @@ def validate(folder, expected, workload, prompts):
     else:
         mode = "mtp" if engine == "faf" else expected["mode"]
         options = extra(engine, mode)
-        if workload in SIZES:
+        if engine != "crucible" and workload in SIZES:
             options["ignore_eos"] = True
         required.update(
             model=FAMILY,
@@ -91,11 +91,6 @@ def report(deepseek=False):
     )
     result = []
     for workload, n in REPEATS.items():
-        prompts = (
-            hashes(workload, ds_tokenizer() if deepseek else "data/tokenizer.json")
-            if workload in SIZES
-            else None
-        )
         for p in profiles:
             paths = []
             for path in sorted((base / p["profile"]).glob("*/run.json")):
@@ -109,6 +104,15 @@ def report(deepseek=False):
                 continue
             if len(paths) > n:
                 raise ValueError(f"Ambiguous series: {paths}")
+            prompts = (
+                hashes(
+                    workload,
+                    ds_tokenizer() if deepseek else "data/tokenizer.json",
+                    added_tokens=int(p["profile"] == "htr-155"),
+                )
+                if workload in SIZES
+                else None
+            )
             captures = [validate(path, p, workload, prompts) for path in paths]
             levels = []
             for group in zip(*captures, strict=True):

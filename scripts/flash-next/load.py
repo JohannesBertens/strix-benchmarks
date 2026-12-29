@@ -90,7 +90,7 @@ def main():
         NEXT_CTX=str(ctx),
     )
     options = bench.extra(engine, mode)
-    if workload in ("control", "32k"):
+    if engine != "crucible" and workload in ("control", "32k"):
         options["ignore_eos"] = True
     meta.update(
         model=meta.get("model", FAMILY),
@@ -109,13 +109,26 @@ def main():
         raise FileNotFoundError(ROOT / engine)
     with Path("results/.lock").open("a") as lock:
         fcntl.flock(lock, fcntl.LOCK_EX | fcntl.LOCK_NB)
-        bench.unoccupied()
-        if (
-            sp.run(["fuser", "/dev/kfd", *Path("/dev/dri").glob("render*")]).returncode
-            != 1
-            or int(Path("/sys/class/drm/card0/device/gpu_busy_percent").read_text()) > 5
-        ):
-            raise RuntimeError("GPU busy")
+        # GPU teardown may outlive the listening socket. Never evict another user.
+        deadline = time.monotonic() + 900
+        while True:
+            bench.unoccupied()
+            users = sp.run(
+                ["fuser", "/dev/kfd", *Path("/dev/dri").glob("render*")],
+                capture_output=True,
+            )
+            busy = int(Path("/sys/class/drm/card0/device/gpu_busy_percent").read_text())
+            if users.returncode == 1 and not users.stderr and busy <= 5:
+                break
+            if time.monotonic() >= deadline:
+                raise RuntimeError(
+                    f"GPU still busy after 15 min (utilization {busy}%, fuser {users.returncode})"
+                )
+            print(
+                f"Waiting for GPU release ({busy}%, fuser {users.returncode})",
+                flush=True,
+            )
+            time.sleep(5)
         dest = (
             Path("results")
             / family

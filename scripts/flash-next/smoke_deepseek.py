@@ -98,7 +98,9 @@ def main():
                         p,
                         {"profile": name},
                         w,
-                        hashes(w, ds_tokenizer()) if w in SIZES else None,
+                        hashes(w, ds_tokenizer(), added_tokens=int(name == "htr-155"))
+                        if w in SIZES
+                        else None,
                     )
                 ),
                 "levels verified",

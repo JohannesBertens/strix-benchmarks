@@ -47,7 +47,11 @@ def main():
         from long_waves import SIZES, prompts
         from long_waves import prompt as continuation
 
-        extended = prompts(args.continuation, args.wave_tokenizer)
+        extended = prompts(
+            args.continuation,
+            args.wave_tokenizer,
+            added_tokens=int(args.engine == "htr-155"),
+        )
         input_tokens, limit = SIZES[args.continuation]
     if args.input_ids:
         from tokenizers import Tokenizer

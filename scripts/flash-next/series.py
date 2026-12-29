@@ -26,7 +26,9 @@ def main():
         / args.profile
     )
     failed = []
-    for workload in args.workload or REPEATS:
+    for workload in args.workload or (
+        ("chat", "short") if args.profile == "ds-loom" else REPEATS
+    ):
         complete = []
         for path in sorted(base.glob("*/run.json")):
             meta = json.loads(path.read_text())

@@ -13,7 +13,7 @@ def prompt(key, text):
     return f"Run {key}.\n" + text
 
 
-def prompts(profile="32k", tokenizer_path="data/tokenizer.json"):
+def prompts(profile="32k", tokenizer_path="data/tokenizer.json", *, added_tokens=0):
     from tokenizers import Tokenizer
 
     tokenizer = Tokenizer.from_file(str(tokenizer_path))
@@ -31,24 +31,24 @@ def prompts(profile="32k", tokenizer_path="data/tokenizer.json"):
             != encoded.ids[:INPUT]
         ):
             raise ValueError(f"Unstable token boundary for fixture {i}")
-        if profile == "control":
+        if profile == "control" or added_tokens:
             # Keep the continuation point identical. Trim only the start of the source.
             prefix = len(
                 tokenizer.encode(prompt("A0", ""), add_special_tokens=False).ids
             )
-            pos = INPUT - SIZES[profile][0] + prefix
+            pos = INPUT - SIZES[profile][0] + prefix + added_tokens
             result.append(excerpt[encoded.offsets[pos][0] :])
         else:
             result.append(excerpt.removeprefix(prompt("A0", "")))
     return result
 
 
-def hashes(profile="32k", tokenizer_path="data/tokenizer.json"):
+def hashes(profile="32k", tokenizer_path="data/tokenizer.json", *, added_tokens=0):
     from run import WAVES
     from tokenizers import Tokenizer
 
     tokenizer = Tokenizer.from_file(str(tokenizer_path))
-    fixtures = prompts(profile, tokenizer_path)
+    fixtures = prompts(profile, tokenizer_path, added_tokens=added_tokens)
     result = {}
     for wave in "ABCDEFG":
         for lane in WAVES[wave]:
@@ -56,7 +56,7 @@ def hashes(profile="32k", tokenizer_path="data/tokenizer.json"):
             text = prompt(key, fixtures[lane % 4])
             if (
                 len(tokenizer.encode(text, add_special_tokens=False).ids)
-                != SIZES[profile][0]
+                != SIZES[profile][0] - added_tokens
             ):
                 raise ValueError(f"{key} has the wrong length")
             result[key] = sha256(text.encode()).hexdigest()
