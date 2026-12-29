@@ -384,6 +384,53 @@
     ]
   },
   {
+    "profile": "gufo",
+    "workload": "chat",
+    "runs": [
+      "20261229T134711.753323Z",
+      "20261229T135035.424573Z",
+      "20261229T135358.345803Z"
+    ],
+    "levels": [
+      {
+        "concurrency": 2,
+        "decode": 76.11961698026518,
+        "end_to_end": 68.34952151039884,
+        "median_ttft": 2.541960042959545,
+        "overlap": [
+          2,
+          2,
+          2
+        ],
+        "cache_unreported": 0
+      },
+      {
+        "concurrency": 4,
+        "decode": 88.4513426796455,
+        "end_to_end": 83.10771032426115,
+        "median_ttft": 4.774922316486482,
+        "overlap": [
+          4,
+          4,
+          4
+        ],
+        "cache_unreported": 0
+      },
+      {
+        "concurrency": 8,
+        "decode": 99.72400073303196,
+        "end_to_end": 96.12988679550654,
+        "median_ttft": 9.346459451538976,
+        "overlap": [
+          8,
+          8,
+          8
+        ],
+        "cache_unreported": 0
+      }
+    ]
+  },
+  {
     "profile": "faf",
     "workload": "chat",
     "runs": [
