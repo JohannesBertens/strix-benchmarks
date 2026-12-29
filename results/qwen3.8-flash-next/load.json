@@ -337,6 +337,53 @@
     ]
   },
   {
+    "profile": "crucible",
+    "workload": "chat",
+    "runs": [
+      "20261229T154449.588253Z",
+      "20261229T154821.898719Z",
+      "20261229T155158.495128Z"
+    ],
+    "levels": [
+      {
+        "concurrency": 2,
+        "decode": 83.3362009608576,
+        "end_to_end": 72.18734114791332,
+        "median_ttft": 2.9988067370140925,
+        "overlap": [
+          2,
+          2,
+          2
+        ],
+        "cache_unreported": 0
+      },
+      {
+        "concurrency": 4,
+        "decode": 91.4684241098923,
+        "end_to_end": 84.5905639320114,
+        "median_ttft": 4.987893290992361,
+        "overlap": [
+          4,
+          4,
+          4
+        ],
+        "cache_unreported": 0
+      },
+      {
+        "concurrency": 8,
+        "decode": 102.49409310430927,
+        "end_to_end": 98.06811126443473,
+        "median_ttft": 11.369392598455306,
+        "overlap": [
+          8,
+          8,
+          8
+        ],
+        "cache_unreported": 0
+      }
+    ]
+  },
+  {
     "profile": "halogen",
     "workload": "chat",
     "runs": [
