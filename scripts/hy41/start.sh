@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 source "$(dirname "$0")/../common/env.sh"
-[[ $phase == speed ]]
+[[ $phase == speed || $phase == waves ]]
 bin=$PWD/.cache/warpgrid/src
 if [[ ${STRIX_TOOL_EVAL:-0} != 1 ]]; then export STRIX_COLD_PREFILL=1; else unset STRIX_COLD_PREFILL; fi
 launch "$bin/warpgrid" --model "$models/hy41/fitq2" --served-model-name Hy4.1-flash-FITQ2 \

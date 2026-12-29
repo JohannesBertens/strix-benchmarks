@@ -6,7 +6,15 @@ import json
 from pathlib import Path
 from statistics import median
 import sys
-from profiles import FAMILY, DEEPSEEK, DS_FAMILY, ds_settings, ds_tokenizer
+from profiles import (
+    CHAT_FAMILIES,
+    chat_settings,
+    FAMILY,
+    DEEPSEEK,
+    DS_FAMILY,
+    ds_settings,
+    ds_tokenizer,
+)
 from series import REPEATS
 from benchmark import rows, extra
 from long_waves import hashes, SIZES
@@ -19,7 +27,12 @@ def validate(folder, expected, workload, prompts):
     meta = json.loads((folder / "run.json").read_text())
     engine = expected["profile"]
     required = dict(engine=engine, workload=workload, phases={"waves": "complete"})
-    if engine in DEEPSEEK:
+    if engine in CHAT_FAMILIES:
+        if workload not in ("chat", "short"):
+            raise ValueError(f"{folder}: unsupported workload")
+        required.update(chat_settings(engine))
+        mode = required["mode"]
+    elif engine in DEEPSEEK:
         required.update(ds_settings(engine, workload))
         mode = required["mode"]
     else:
@@ -91,12 +104,20 @@ def validate(folder, expected, workload, prompts):
     return levels
 
 
-def report(deepseek=False):
+def report(deepseek=False, family=None):
     base = Path("results") / DS_FAMILY if deepseek else BASE
     alt = "ds-loom" if deepseek else "faf"
-    profiles = json.loads((base / "speed.json").read_text()) + json.loads(
-        (base / alt / "speed.json").read_text()
-    )
+    if family:
+        base = Path("results") / family
+        profiles = [
+            {"profile": name}
+            for name, group in CHAT_FAMILIES.items()
+            if group == family
+        ]
+    else:
+        profiles = json.loads((base / "speed.json").read_text()) + json.loads(
+            (base / alt / "speed.json").read_text()
+        )
     result = []
     for workload, n in REPEATS.items():
         for p in profiles:
@@ -162,8 +183,10 @@ def report(deepseek=False):
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("output", type=Path)
-    parser.add_argument("--deepseek", action="store_true")
+    group = parser.add_mutually_exclusive_group()
+    group.add_argument("--deepseek", action="store_true")
+    group.add_argument("--family", choices=sorted(set(CHAT_FAMILIES.values())))
     args = parser.parse_args()
-    table = report(args.deepseek)
+    table = report(args.deepseek, args.family)
     with args.output.open("x") as f:
         print(json.dumps(table, indent=2, allow_nan=False), file=f)

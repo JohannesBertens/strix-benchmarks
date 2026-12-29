@@ -81,3 +81,52 @@ def ds_settings(engine, workload):
         api="raw" if matched else "chat",
         options={"ignore_eos": True} if matched else {"reasoning_effort": "low"},
     )
+
+
+# These servers expose the native chat API for the shared wave prompts.
+CHAT_FAMILIES = {
+    "fitq2": "hy41",
+    "hy-osmos": "hy41",
+    "masterclass": "mistral-5-flash",
+    "crown": "mistral-5-flash",
+}
+
+
+def chat_settings(profile):
+    import json
+
+    base = Path("results") / CHAT_FAMILIES[profile]
+    summary = (base / profile if profile == "hy-osmos" else base) / "speed.json"
+    run = next(
+        r["run"] for r in json.loads(summary.read_text()) if r["profile"] == profile
+    )
+    src = json.loads((base / profile / run / "run.json").read_text())
+    if src["profile"] != profile or src["phases"]["speed"] != "complete":
+        raise ValueError("Invalid speed baseline")
+    meta = {
+        k: src[k]
+        for k in (
+            "model",
+            "mode",
+            "version",
+            "quant",
+            "revision",
+            "build",
+            "binary_sha256",
+            "wheel_sha256",
+            "sources",
+        )
+        if k in src
+    }
+    meta.update(
+        speed=run,
+        slots=4,
+        context=32768,
+        api="chat",
+        options={"reasoning_effort": "low"},
+    )
+    if profile == "fitq2":
+        meta["context"] = 262144
+    if profile in ("masterclass", "crown"):
+        meta.update(slots=1, context=196608)
+    return meta

@@ -80,3 +80,19 @@ The two GPU phases may run in either order. The teacher checks that each complet
 To audit an existing comparison, run `.venv/bin/python scripts/flash-next/verify_score.py "results/qwen3.8-flash-next/kld/$id"`. The command verifies both manifests, checksums and coverage, then reconstructs the score from the two raw captures. Publishing the scores does not require the binary dumps.
 
 Crucible 0.58.2 rejects ignore_eos=true. The driver omits that option on Crucible and retains full-length validation. GPU release and port release are checked separately between launches. A busy GPU is polled every five seconds for up to 15 minutes without stopping any service.
+
+### Hy4.1 and Mistral native chat loads
+
+Use the speed installations for WarpGrid FITQ 2.0, libosmos INT4, or either Mistral Loom pack. Run one installed pack at a time. The chat series uses three fresh launches through C8 and the independent series uses one through C16. These native chat runs request low effort and at most 512 output tokens. They share the prompt bodies with DeepSeek. The model's template determines the actual token counts. Raw matched continuations and native agent sessions remain separate.
+
+```bash
+.venv/bin/python scripts/flash-next/load.py fitq2 chat --plan
+.venv/bin/python scripts/flash-next/series.py fitq2
+.venv/bin/python scripts/flash-next/series.py hy-osmos
+.venv/bin/python scripts/flash-next/load_report.py --family hy41 /tmp/hy-load.json
+.venv/bin/python scripts/flash-next/series.py masterclass
+.venv/bin/python scripts/flash-next/series.py crown
+.venv/bin/python scripts/flash-next/load_report.py --family mistral-5-flash /tmp/mistral-load.json
+```
+
+WarpGrid keeps four 262,144-token slots. libosmos uses four 32,768-token slots for these waves. Both Mistral packs keep the single-row 196,608-token allocation used for speed. Client counts measure offered load. Read the minimum peak overlap in each launch before interpreting queueing as parallel decoding. Reports require the full series and reject any reported prompt reuse. Run `scripts/flash-next/smoke_deepseek.py` with the project Python to exercise the loopback protocol without reserving the GPU.

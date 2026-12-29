@@ -16,6 +16,8 @@ from profiles import (
     ROOT,
     DEEPSEEK,
     DS_FAMILY,
+    CHAT_FAMILIES,
+    chat_settings,
     ds_settings,
     ds_tokenizer,
 )
@@ -30,7 +32,9 @@ from run import bench, memory
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("profile", choices=[*PROFILES, "faf", *DEEPSEEK])
+    parser.add_argument(
+        "profile", choices=[*PROFILES, "faf", *DEEPSEEK, *CHAT_FAMILIES]
+    )
     parser.add_argument("workload", choices=["control", "short", "32k", "chat"])
     parser.add_argument("--plan", action="store_true")
     args = parser.parse_args()
@@ -40,7 +44,27 @@ def main():
     engine, workload = args.profile, args.workload
     adapter = "alternatives" if engine == "faf" else "flash-next"
     family = DS_FAMILY if engine in DEEPSEEK else FAMILY
-    if engine in DEEPSEEK:
+    if engine in CHAT_FAMILIES:
+        if workload not in ("short", "chat"):
+            parser.error("Native chat profiles cannot run raw continuations")
+        family = CHAT_FAMILIES[engine]
+        adapter = {"fitq2": "hy41", "hy-osmos": "alternatives"}.get(engine, "flash")
+        meta = chat_settings(engine)
+        mode = meta["mode"]
+        os.environ["FLASH_PROFILE"] = engine
+        if not args.plan and engine == "fitq2":
+            import hashlib
+
+            if (
+                hashlib.sha256(
+                    Path(".cache/warpgrid/src/warpgrid").read_bytes()
+                ).hexdigest()
+                != meta["binary_sha256"]
+            ):
+                raise ValueError("WarpGrid binary mismatch")
+        if not args.plan and engine == "hy-osmos":
+            verify_build(engine, meta)
+    elif engine in DEEPSEEK:
         adapter = "htr" if engine == "htr-155" else "alternatives"
         meta = ds_settings(engine, workload)
         mode = meta["mode"]
@@ -85,7 +109,7 @@ def main():
         ALT_PROFILE=engine,
         NEXT_ENGINE=engine,
         NEXT_DIGEST=meta.get("digest", ""),
-        MODE="ar" if engine in DEEPSEEK else mode,
+        MODE="ar" if engine in DEEPSEEK or family == "hy41" else mode,
         WAVE_MAX=str(slots),
         NEXT_CTX=str(ctx),
     )
@@ -105,7 +129,7 @@ def main():
     if args.plan:
         bench.run(bench.launcher(adapter), "waves", env=dict(os.environ, PLAN="1"))
         return
-    if engine not in DEEPSEEK and not (ROOT / engine).is_dir():
+    if family == FAMILY and not (ROOT / engine).is_dir():
         raise FileNotFoundError(ROOT / engine)
     with Path("results/.lock").open("a") as lock:
         fcntl.flock(lock, fcntl.LOCK_EX | fcntl.LOCK_NB)

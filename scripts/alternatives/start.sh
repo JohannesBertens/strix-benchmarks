@@ -1,13 +1,15 @@
 #!/usr/bin/env bash
 source "$(dirname "$0")/../common/env.sh"
-[[ $phase == speed || ( $phase == waves && ( $ALT_PROFILE == faf || $ALT_PROFILE == ds-loom ) ) ]]
+[[ $phase == speed || ( $phase == waves && ( $ALT_PROFILE == faf || $ALT_PROFILE == hy-osmos || $ALT_PROFILE == ds-loom ) ) ]]
 base=$PWD/.cache/next3
 case ${ALT_PROFILE:?} in
   hy-osmos)
     bin=$base/libosmos/bin
     cfg=$models/osmos/hy4.1-flash/osmos.json
     if [[ ${PLAN:-0} != 1 ]]; then
-      jq -e '.served_name="hy4.1-flash" | .parallel=1 | .max_context=262144 | .slots.keep=false | select(.drafter and .picks)' "$cfg" > "$OUT/config.json"
+      parallel=1; context=262144
+      if [[ $phase == waves ]]; then parallel=4; context=32768; fi
+      jq -e --argjson n "$parallel" --argjson ctx "$context" '.served_name="hy4.1-flash" | .parallel=$n | .max_context=$ctx | .slots.keep=false | select(.drafter and .picks)' "$cfg" > "$OUT/config.json"
     fi
     launch "$bin/osmos-api" --config "${OUT:-.}/config.json" --port 18088 --host 127.0.0.1 --engine "$bin/osmos-serve" ;;
   faf)

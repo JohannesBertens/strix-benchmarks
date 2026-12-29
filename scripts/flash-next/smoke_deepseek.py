@@ -4,7 +4,15 @@ import threading, tempfile, subprocess, sys, json, time
 from pathlib import Path
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 
-from load_report import validate, hashes, SIZES, ds_settings, ds_tokenizer
+from load_report import (
+    validate,
+    hashes,
+    SIZES,
+    ds_settings,
+    ds_tokenizer,
+    chat_settings,
+    CHAT_FAMILIES,
+)
 
 
 class Client(BaseHTTPRequestHandler):
@@ -41,10 +49,17 @@ def main():
         ("ds-loom", "chat"),
         ("ds-loom", "32k"),
         ("htr-155", "short"),
+        *(
+            (profile, workload)
+            for profile in CHAT_FAMILIES
+            for workload in ("chat", "short")
+        ),
     ]:
         with tempfile.TemporaryDirectory() as d:
             p = Path(d)
-            settings = ds_settings(name, w)
+            settings = (
+                chat_settings(name) if name in CHAT_FAMILIES else ds_settings(name, w)
+            )
             (p / "run.json").write_text(
                 json.dumps(
                     dict(

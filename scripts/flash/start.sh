@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 source "$(dirname "$0")/../common/env.sh"
-[[ $phase == speed && $mode == mtp ]]
+[[ ( $phase == speed || $phase == waves ) && $mode == mtp ]]
 case ${FLASH_PROFILE:?} in
   masterclass) budget=121000000000 ;;
   crown) budget=122800000000 ;;

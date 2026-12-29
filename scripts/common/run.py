@@ -38,9 +38,10 @@ def main():
     parser.add_argument("--input-ids", action="store_true")
     args = parser.parse_args()
     fixtures = json.loads((HERE / "prompts.json").read_text())
-    native_chat = (
-        args.api == "chat" and args.engine in ("htr-155", "ds-loom")
-    ) or bool(os.getenv("NEMO_PROFILE") or os.getenv("MUSE_ENGINE"))
+    flash_server = args.engine in ("htr-155", "ds-loom", "fitq2", "hy-osmos", "masterclass", "crown")
+    native_chat = (args.api == "chat" and flash_server) or bool(
+        os.getenv("NEMO_PROFILE") or os.getenv("MUSE_ENGINE")
+    )
     counts = {} if native_chat else json.loads((HERE / "token-counts.json").read_text())
     limit = 512
     if args.continuation:
@@ -128,7 +129,7 @@ def main():
                 with urllib.request.urlopen(
                     req,
                     timeout=900
-                    if os.getenv("MUSE_ENGINE") or args.engine in ("htr-155", "ds-loom")
+                    if os.getenv("MUSE_ENGINE") or flash_server
                     else (600 if args.continuation else 300),
                 ) as response:
                     for line in response:

@@ -7,7 +7,7 @@ from pathlib import Path
 import subprocess as sp
 import sys
 import time
-from profiles import FAMILY, PROFILES, DEEPSEEK, DS_FAMILY
+from profiles import FAMILY, PROFILES, DEEPSEEK, DS_FAMILY, CHAT_FAMILIES
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "common"))
 from benchmark import unoccupied, ROOT
@@ -17,18 +17,26 @@ REPEATS = {"control": 3, "short": 1, "chat": 3, "32k": 3}
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("profile", choices=["faf", *PROFILES, *DEEPSEEK])
+    parser.add_argument(
+        "profile", choices=["faf", *PROFILES, *DEEPSEEK, *CHAT_FAMILIES]
+    )
     parser.add_argument("--workload", choices=REPEATS, action="append")
     args = parser.parse_args()
     base = (
         ROOT
         / "results"
-        / (DS_FAMILY if args.profile in DEEPSEEK else FAMILY)
+        / (
+            DS_FAMILY
+            if args.profile in DEEPSEEK
+            else CHAT_FAMILIES.get(args.profile, FAMILY)
+        )
         / args.profile
     )
     failed = []
     for workload in args.workload or (
-        ("chat", "short") if args.profile == "ds-loom" else REPEATS
+        ("chat", "short")
+        if args.profile == "ds-loom" or args.profile in CHAT_FAMILIES
+        else REPEATS
     ):
         complete = []
         for path in sorted(base.glob("*/run.json")):
