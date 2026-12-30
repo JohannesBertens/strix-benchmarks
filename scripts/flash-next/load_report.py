@@ -122,13 +122,18 @@ def report(deepseek=False, family=None):
     for workload, n in REPEATS.items():
         for p in profiles:
             paths = []
+            memory_stops = []
             for path in sorted((base / p["profile"]).glob("*/run.json")):
                 meta = json.loads(path.read_text())
-                if meta.get("workload") == workload and (
-                    meta["phases"].get("waves") == "complete"
-                    or (meta["engine"] == "ds-loom" and confirmed(path.parent))
-                ):
+                if meta.get("workload") != workload:
+                    continue
+                if meta["phases"].get("waves") == "complete":
                     paths.append(path.parent)
+                elif meta["engine"] == "ds-loom" and confirmed(path.parent):
+                    memory_stops.append(path.parent)
+            # A complete retry replaces an OOM capture, never a successful run.
+            if len(paths) < n:
+                paths = sorted(paths + memory_stops[-(n - len(paths)):])
             if len(paths) < n:
                 continue
             if len(paths) > n:

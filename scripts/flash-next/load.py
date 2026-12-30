@@ -27,7 +27,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 from alternatives.measure import CONFIGS, verify_build
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "flash"))
-from run import bench, memory
+from run import bench, gpu_device, memory
 
 
 def main():
@@ -141,7 +141,7 @@ def main():
                 ["fuser", "/dev/kfd", *Path("/dev/dri").glob("render*")],
                 capture_output=True,
             )
-            busy = int(Path("/sys/class/drm/card0/device/gpu_busy_percent").read_text())
+            busy = int((gpu_device() / "gpu_busy_percent").read_text())
             if users.returncode == 1 and not users.stderr and busy <= 5:
                 break
             if time.monotonic() >= deadline:

@@ -53,3 +53,13 @@ On the installed Loom 0.3.0 build, the raw completions route returns HTTP 404. T
 For DeepSeek Loom, a C8 memory stop is recorded as `OOM` only when the memory guard reports killing the matching server below its hard limit and the final wave has a failed C8 request. The launch stays failed. Complete C2 and C4 waves remain eligible for scoring. If any required launch hit this limit, the C8 cell displays OOM across all metrics and no C8 median is calculated. An unattempted C16 stays `na`. The details identify how many launches stopped. Other stream failures do not establish OOM.
 
 The runner writes a sanitized `waves/oom.json` and the lower-load scores. To process existing runs with local logs, use `.venv/bin/python scripts/flash-next/oom.py RUN_DIRECTORY` before rebuilding the report. Raw server and memory guard logs remain local.
+
+After increasing available memory, retry only the missing launches. The series driver counts a confirmed Loom memory stop as an attempted launch, so use the individual driver once per failed launch. For example, if one chat launch and the independent sweep stopped at C8, run these after restoring the four-row package.
+
+```bash
+.venv/bin/python scripts/flash-next/load.py ds-loom chat
+.venv/bin/python scripts/flash-next/load.py ds-loom short
+.venv/bin/python scripts/flash-next/load_report.py --deepseek /tmp/deepseek-retry.json
+```
+
+The report selects complete captures first and fills any remaining places with the most recent confirmed memory stops. Earlier failed captures stay on disk. Check the selected run IDs and report any change in host configuration between repeats.

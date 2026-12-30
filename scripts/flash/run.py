@@ -18,11 +18,26 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "common"))
 import benchmark as bench
 
 
+def gpu_device():
+    """Find the Strix Halo GPU regardless of DRM card numbering."""
+    devices = [
+        path.parent
+        for path in Path("/sys/class/drm").glob("card[0-9]*/device/gpu_busy_percent")
+        if path.parent.parent.name[4:].isdigit()
+        and (path.parent / "vendor").read_text().strip() == "0x1002"
+        and (path.parent / "mem_info_gtt_used").exists()
+    ]
+    if len(devices) != 1:
+        raise RuntimeError(f"Expected one AMD GPU, found {devices}")
+    return devices[0]
+
+
 @contextlib.contextmanager
 def memory(meta):
     """Track unified memory and unwind the managed endpoint on severe pressure."""
     stop = threading.Event()
     stats = meta["memory"] = {}
+    gpu = gpu_device()
 
     def sample():
         info = {
@@ -32,7 +47,6 @@ def memory(meta):
                 for line in Path("/proc/meminfo").read_text().splitlines()
             )
         }
-        gpu = Path("/sys/class/drm/card0/device")
         available = info["MemAvailable"] * 1024
         used = (info["SwapTotal"] - info["SwapFree"]) * 1024
         stats.setdefault("swap_start_bytes", used)
@@ -123,7 +137,7 @@ def execute(args, meta, adapter, family):
                 ["fuser", "/dev/kfd", *Path("/dev/dri").glob("render*")], check=False
             ).returncode
             != 1
-            or int(Path("/sys/class/drm/card0/device/gpu_busy_percent").read_text()) > 5
+            or int((gpu_device() / "gpu_busy_percent").read_text()) > 5
         ):
             raise RuntimeError("GPU busy")
         dest = (
