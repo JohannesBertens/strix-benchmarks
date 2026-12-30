@@ -225,5 +225,52 @@
         "hard_limit_mib": 1536.0
       }
     ]
+  },
+  {
+    "profile": "htr-155",
+    "workload": "long",
+    "runs": [
+      "20261229T093947.494914Z",
+      "20261229T222640.669976Z",
+      "20261230T102954.171706Z"
+    ],
+    "levels": [
+      {
+        "concurrency": 2,
+        "decode": 61.57152256960594,
+        "end_to_end": 26.237917090469285,
+        "median_ttft": 90.41036372148665,
+        "overlap": [
+          1,
+          2,
+          2
+        ],
+        "cache_unreported": 0
+      },
+      {
+        "concurrency": 4,
+        "decode": 39.81664204616215,
+        "end_to_end": 24.008764987301433,
+        "median_ttft": 153.28960652599983,
+        "overlap": [
+          4,
+          3,
+          2
+        ],
+        "cache_unreported": 0
+      },
+      {
+        "concurrency": 8,
+        "decode": 29.596172419025084,
+        "end_to_end": 22.329872452581064,
+        "median_ttft": 284.48128320497926,
+        "overlap": [
+          4,
+          4,
+          4
+        ],
+        "cache_unreported": 0
+      }
+    ]
   }
 ]
