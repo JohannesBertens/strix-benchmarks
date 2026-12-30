@@ -99,14 +99,14 @@
     "profile": "ds-loom",
     "workload": "independent",
     "runs": [
-      "20261229T070724.549706Z"
+      "20261230T131653.069704Z"
     ],
     "levels": [
       {
         "concurrency": 2,
-        "decode": 40.80185995040119,
-        "end_to_end": 23.253754922423468,
-        "median_ttft": 6.289102316950448,
+        "decode": 40.72231572747351,
+        "end_to_end": 16.108034665288876,
+        "median_ttft": 6.352385176999633,
         "overlap": [
           2
         ],
@@ -114,23 +114,33 @@
       },
       {
         "concurrency": 4,
-        "decode": 54.9600512910116,
-        "end_to_end": 43.091892512194484,
-        "median_ttft": 12.351625160023104,
+        "decode": 55.47307910293017,
+        "end_to_end": 43.543601693492995,
+        "median_ttft": 12.180820620500526,
         "overlap": [
           4
         ],
         "cache_unreported": 0
-      }
-    ],
-    "failures": [
+      },
       {
-        "run": "20261229T070724.549706Z",
-        "source": "memguard",
-        "status": "OOM",
         "concurrency": 8,
-        "usable_mib": 1419,
-        "hard_limit_mib": 1536.0
+        "decode": 71.63890991224774,
+        "end_to_end": 53.49631333963099,
+        "median_ttft": 23.49817865499972,
+        "overlap": [
+          8
+        ],
+        "cache_unreported": 0
+      },
+      {
+        "concurrency": 16,
+        "decode": 92.73913696014218,
+        "end_to_end": 64.95808840177311,
+        "median_ttft": 46.71430092550054,
+        "overlap": [
+          16
+        ],
+        "cache_unreported": 0
       }
     ]
   },
@@ -187,14 +197,14 @@
     "runs": [
       "20261229T065013.866710Z",
       "20261229T065612.582194Z",
-      "20261229T070214.059988Z"
+      "20261230T125326.285913Z"
     ],
     "levels": [
       {
         "concurrency": 2,
-        "decode": 40.49458487819628,
-        "end_to_end": 23.211368995105403,
-        "median_ttft": 6.287492474948522,
+        "decode": 40.29630622048594,
+        "end_to_end": 23.186061950080305,
+        "median_ttft": 6.325365668453742,
         "overlap": [
           2,
           2,
@@ -204,25 +214,27 @@
       },
       {
         "concurrency": 4,
-        "decode": 55.217247416103206,
-        "end_to_end": 43.556136783874436,
-        "median_ttft": 12.32840886345366,
+        "decode": 54.14467255916508,
+        "end_to_end": 42.58518406277065,
+        "median_ttft": 11.920923922036309,
         "overlap": [
           4,
           4,
           4
         ],
         "cache_unreported": 0
-      }
-    ],
-    "failures": [
+      },
       {
-        "run": "20261229T070214.059988Z",
-        "source": "memguard",
-        "status": "OOM",
         "concurrency": 8,
-        "usable_mib": 1307,
-        "hard_limit_mib": 1536.0
+        "decode": 71.8614070045131,
+        "end_to_end": 53.589924895641445,
+        "median_ttft": 22.930954982934054,
+        "overlap": [
+          8,
+          8,
+          8
+        ],
+        "cache_unreported": 0
       }
     ]
   },

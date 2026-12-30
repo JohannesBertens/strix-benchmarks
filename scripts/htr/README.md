@@ -63,3 +63,9 @@ After increasing available memory, retry only the missing launches. The series d
 ```
 
 The report selects complete captures first and fills any remaining places with the most recent confirmed memory stops. Earlier failed captures stay on disk. Check the selected run IDs and report any change in host configuration between repeats.
+
+### December 30 memory retries
+
+The [recomputed table](../../results/deepseek-1214/load.json) includes a third successful HTR 32K launch and a third successful Loom chat launch. Each series combines two earlier launches with one on the 116 GiB GTT and 512 MiB UMA configuration. The benchmarks kept their existing four-row engine settings. Overlap counts client streams between first and last text, including interleaved processing.
+
+The first new [independent Loom attempt](../../results/deepseek-1214/ds-loom/20261230T130432.666636Z/waves/waves.jsonl) received partial text but no final token counts at C16. The memory guard recorded no stop. That launch is excluded from all medians. The [complete retry](../../results/deepseek-1214/ds-loom/20261230T131653.069704Z/waves/scores.jsonl) includes 16 overlapping streams and 8,192 output tokens at C16. Earlier memory stops remain archived. The raw prompt workloads on Loom are still unavailable.

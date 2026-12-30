@@ -1,0 +1,75 @@
+{
+  "model": "DeepSeek-V4.1-Flash-1214",
+  "mode": "ar",
+  "version": "0.3.0",
+  "quant": "Mia EXL3 1.55 bpw",
+  "build": "15c1246d47763fabeed4217196fb4fcf0bf16299",
+  "speed": "20261228T175420.395278Z",
+  "slots": 4,
+  "context": 147456,
+  "api": "chat",
+  "options": {
+    "reasoning_effort": "low"
+  },
+  "binaries": {
+    "DeepSeek-V4.1-Flash-1214-Strix-Halo-loom/.venv-loom/bin/loom-serve": "1db8c4d0cdf4787af6a685dd945802eb559e15e3948a931b446fb6a6570fa71d"
+  },
+  "package_sha256": "5b6e4aa1314c4e1446a6ce7ac59c5d6b58e827959012ee14954727eab9d42883",
+  "engine": "ds-loom",
+  "workload": "short",
+  "phases": {
+    "waves": "complete"
+  },
+  "telemetry": {
+    "start": {
+      "profile": null,
+      "governor": "powersave",
+      "energy_preference": "balance_performance",
+      "power_limits_w": null,
+      "ryzen_smu_pm_table": null,
+      "core_temp_limit_c": null
+    },
+    "interval_s": 1,
+    "samples": 561,
+    "kernel": "7.3.9-200.fc44.x86_64",
+    "amdgpu_version": null,
+    "ranges": {
+      "k10temp.hwmon4.temp1_input.Tctl.C": [
+        43.25,
+        94.5
+      ],
+      "amdgpu.hwmon3.temp1_input.edge.C": [
+        41.0,
+        94.0
+      ],
+      "amdgpu.hwmon3.freq1_input.sclk.MHz": [
+        600.0,
+        2899.0
+      ],
+      "amdgpu.hwmon3.power1_input.PPT.W": [
+        10.609,
+        157.242
+      ],
+      "amdgpu.hwmon3.power1_average.PPT.W": [
+        10.609,
+        157.242
+      ]
+    },
+    "end": {
+      "profile": null,
+      "governor": "powersave",
+      "energy_preference": "balance_performance",
+      "power_limits_w": null,
+      "ryzen_smu_pm_table": null,
+      "core_temp_limit_c": null
+    }
+  },
+  "memory": {
+    "swap_start_bytes": 1068666880,
+    "swap_peak_bytes": 1069940736,
+    "available_min_bytes": 10527358976,
+    "gtt_peak_bytes": 114903126016,
+    "vram_peak_bytes": 174329856
+  },
+  "elapsed_seconds": 559.8114911989996
+}
