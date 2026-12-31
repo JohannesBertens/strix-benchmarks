@@ -1,0 +1,1 @@
+v2 halogen KL 0.065801, top-1 89.17%, 10240 positions over 20 windows

@@ -1,0 +1,123 @@
+{
+  "fixture": "a23bc905a1ecd43ea0d5f71bb9bd074052a4261b35f1b0c1815212cf276200fe",
+  "teacher": "abef1b4041afcdddb618b371c602bee79d9242696fec30c36250977150e1353a",
+  "engine": "halogen",
+  "log_softmax": "float64",
+  "status": "complete",
+  "windows": [
+    {
+      "w": 0,
+      "sha256": "1746592fe97df1a3082dc655f906ef0267301a6e16c8bcfe2e7649a0fb1210a9",
+      "first_logit": 255
+    },
+    {
+      "w": 1,
+      "sha256": "bed3c8e92d3ba1341706ee018c52e65eaa0bb732fd361750ef1463e5446eec0a",
+      "first_logit": 255
+    },
+    {
+      "w": 2,
+      "sha256": "129a391461ba43f63207f0ed40df2c4a36ad54ba28ba13ff95ed95a92d619198",
+      "first_logit": 255
+    },
+    {
+      "w": 3,
+      "sha256": "6af4ed129f6e3da4bf9fc60cc3dc080a639b945ebc73c2df5237a8abbf84791c",
+      "first_logit": 255
+    },
+    {
+      "w": 4,
+      "sha256": "89f55585a9b705bb589db5dffb8270e451c5e9c7dd667a1c2b96951219928dc3",
+      "first_logit": 255
+    },
+    {
+      "w": 5,
+      "sha256": "0effdb060a8e2e5525dd86c012fe2f652ccfa4e6077b60064277e41aac8be8b1",
+      "first_logit": 255
+    },
+    {
+      "w": 6,
+      "sha256": "40906eb64aca6de07870af3d3342dd91a8449ab03d87eea66e5204f771282ac1",
+      "first_logit": 255
+    },
+    {
+      "w": 7,
+      "sha256": "8684508085ad0b215950cfe7a6f2f7bf562df1c085cc229590f7fb42c59c4332",
+      "first_logit": 255
+    },
+    {
+      "w": 8,
+      "sha256": "fc22974cef868cffe85edbb4fe92e10b559d7d4f419d4d1ddb805fb88ae3aa9c",
+      "first_logit": 255
+    },
+    {
+      "w": 9,
+      "sha256": "27a235729ea513594c5665010c84b569d5df5ab848c5116c5f1fe0c2891133fb",
+      "first_logit": 255
+    },
+    {
+      "w": 10,
+      "sha256": "dc62bec95fa8289b6474aa5a3eb70d022a2be767c261f94d53c6cd81416828f7",
+      "first_logit": 255
+    },
+    {
+      "w": 11,
+      "sha256": "16b12c8ba07cc162873a470fdc619152796a92ca633b0d58fc444dbe485d42e2",
+      "first_logit": 255
+    },
+    {
+      "w": 12,
+      "sha256": "507ab0a060f115d6af6d8dc0dbc2894ec7649e58f77cc641bb0a130ae3ef6cbf",
+      "first_logit": 255
+    },
+    {
+      "w": 13,
+      "sha256": "481cd0408bcebb269db87bc3c13f1f90c2187abca0ff5c82b6ac2c3f6a3ef00a",
+      "first_logit": 255
+    },
+    {
+      "w": 14,
+      "sha256": "b122f45e2744e4bb80b996fa0671d1825f58be58d94e9d05895ae0d6601f9906",
+      "first_logit": 255
+    },
+    {
+      "w": 15,
+      "sha256": "ec8dff5488b51591e983209b69792b39dfa162063e1512c35baaab9de39f0a3c",
+      "first_logit": 255
+    },
+    {
+      "w": 16,
+      "sha256": "d5e05d7876d45ddb8baf955f481766de31af5dd483e5bef27709e75bc6be7925",
+      "first_logit": 255
+    },
+    {
+      "w": 17,
+      "sha256": "d042c8b45933f6b831ccd6aa549aa9409ab090e2db55d98ef7deb7d3c27c6ea0",
+      "first_logit": 255
+    },
+    {
+      "w": 18,
+      "sha256": "669d6b5eaad151b31567195b348d99f6fa65233271bb29ace3e7d6dfa6c3e6cb",
+      "first_logit": 255
+    },
+    {
+      "w": 19,
+      "sha256": "ee3dbd5b09e7ea3c2c3f15c3bc5a39219bd09eaaa046007888499ef49f5bd6e8",
+      "first_logit": 255
+    }
+  ],
+  "image": {
+    "image": "ghcr.io/peonist-ai/halogen-flash-server@sha256:b67fcd841c17e2a478eb76b1baaeae462038b9cdfe24087d14164196f2713f87",
+    "digest": "sha256:b67fcd841c17e2a478eb76b1baaeae462038b9cdfe24087d14164196f2713f87",
+    "tools": "halogen-tools-qwen4a3",
+    "tune_plan": {
+      "in_the_image": "/opt/halogen/qwen4a3-tune.plan",
+      "sha256": "b15b83ca1cab3255c93278865f482ea21e3bcf2a5b54029e0cf68b6da57b3e34",
+      "bytes": 58676,
+      "pristine_copy": "$REPO/results/halogen/20261231T110627.272495Z/kld/projected/work/qwen4a3-tune.plan"
+    }
+  },
+  "chunk": 1024,
+  "positions": 10240,
+  "raw": "608b6e019191b656fd1813749b3729d66375e2492e8934b74662fea09dca2f47"
+}

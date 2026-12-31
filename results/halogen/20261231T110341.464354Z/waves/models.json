@@ -1,0 +1,33 @@
+{
+  "object": "list",
+  "has_more": false,
+  "first_id": "bench",
+  "last_id": "bench",
+  "data": [
+    {
+      "id": "bench",
+      "object": "model",
+      "type": "model",
+      "display_name": "bench",
+      "created_at": "1970-01-01T00:00:00Z",
+      "owned_by": "halogen",
+      "created": 0,
+      "max_model_len": 1048576,
+      "context_length": 1048576,
+      "meta": {
+        "n_ctx_train": 1048576,
+        "n_ctx": 1048576
+      },
+      "max_tokens_cap": 65536,
+      "max_tokens_default": 8192,
+      "architecture": {
+        "input_modalities": [
+          "text"
+        ],
+        "output_modalities": [
+          "text"
+        ]
+      }
+    }
+  ]
+}

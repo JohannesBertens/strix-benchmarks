@@ -1,0 +1,70 @@
+{
+  "model": "Qwen3.8-27B",
+  "attached": false,
+  "engine": "halogen",
+  "version": "0.27.1",
+  "mode": "mtp",
+  "repository": "peonist-ai/halogen-qwen3.8-27b-ht4",
+  "revision": "fe09c73384f8a30ade062ca6e01f41fbd91405c2",
+  "options": {
+    "QUANT": "ht4",
+    "HALOGEN_IMAGE": "ghcr.io/peonist-ai/halogen-flash-server@sha256:123162a2b7fb97091807e8e707214c8c52a514b05952e88b9aa6f7f38526bdc7",
+    "checkpoint": "qwen38-27b-ht4.hgn",
+    "prompt_cache": 0,
+    "slots": 1,
+    "context": 262144
+  },
+  "phases": {
+    "speed": "complete"
+  },
+  "speed_protocol": {
+    "timing": "client",
+    "repeats": 3,
+    "short": false,
+    "warmup_requests_per_suite": 1
+  },
+  "telemetry": {
+    "start": {
+      "profile": null,
+      "governor": "powersave",
+      "energy_preference": "balance_performance",
+      "power_limits_w": null,
+      "ryzen_smu_pm_table": null,
+      "core_temp_limit_c": null
+    },
+    "interval_s": 1,
+    "samples": 3119,
+    "kernel": "7.3.9-200.fc44.x86_64",
+    "amdgpu_version": null,
+    "ranges": {
+      "k10temp.hwmon4.temp1_input.Tctl.C": [
+        38.875,
+        92.75
+      ],
+      "amdgpu.hwmon3.temp1_input.edge.C": [
+        36.0,
+        94.0
+      ],
+      "amdgpu.hwmon3.freq1_input.sclk.MHz": [
+        600.0,
+        2900.0
+      ],
+      "amdgpu.hwmon3.power1_input.PPT.W": [
+        4.924,
+        158.98
+      ],
+      "amdgpu.hwmon3.power1_average.PPT.W": [
+        4.924,
+        158.98
+      ]
+    },
+    "end": {
+      "profile": null,
+      "governor": "powersave",
+      "energy_preference": "balance_performance",
+      "power_limits_w": null,
+      "ryzen_smu_pm_table": null,
+      "core_temp_limit_c": null
+    }
+  }
+}
