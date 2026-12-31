@@ -1,0 +1,17 @@
+{
+  "status": "ok",
+  "model": "deepseek-v4.1-flash",
+  "active": 0,
+  "queued": 0,
+  "max_seqs": 1,
+  "max_seq_len": 196608,
+  "dspark_k": 5,
+  "dspark_ready": true,
+  "graph_enabled": true,
+  "engram_ready": true,
+  "vision_ready": true,
+  "vision_resident": false,
+  "prefix_cache_mib": 1024,
+  "prefix_cache_used_bytes": 1498640,
+  "prefix_cache_pages": 13
+}

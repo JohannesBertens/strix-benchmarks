@@ -1,0 +1,2 @@
+{"engine": "loom", "mode": "mtp", "concurrency": 2, "output": 4096, "cached_tokens": 0, "cached_requests": 0, "cache_unreported": 0, "decode": 105.99822550812871, "end_to_end": 63.070940588394784, "median_ttft": 1.8727666470003896, "min_peak_overlap": 2, "largest_wave_tokens": 6605}
+{"engine": "loom", "mode": "mtp", "concurrency": 4, "output": 4096, "cached_tokens": 0, "cached_requests": 0, "cache_unreported": 0, "decode": 124.43808615826472, "end_to_end": 110.43652068494556, "median_ttft": 3.955564868501824, "min_peak_overlap": 4, "largest_wave_tokens": 13198}

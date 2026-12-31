@@ -1,0 +1,100 @@
+{
+  "speed": {
+    "qwen": [
+      {
+        "name": "Halogen 0.27.0 \u00b7 HT4 MTP",
+        "source": "results/halogen/20261231T011529.987163Z/speed/speed.jsonl",
+        "decode": 112.53477435133394,
+        "prefill": 4416.279819023037
+      },
+      {
+        "name": "Crucible 0.63.0 \u00b7 EXL3 AR",
+        "source": "results/crucible/20261231T022905.221297Z/speed/speed.jsonl",
+        "decode": 74.85124192048897,
+        "prefill": 4283.896938942474
+      },
+      {
+        "name": "Crucible 0.63.0 \u00b7 EXL3 DFlash2",
+        "source": "results/crucible/20261231T023517.130144Z/speed/speed.jsonl",
+        "decode": 140.31207914949766,
+        "prefill": 4218.243728135374
+      }
+    ],
+    "nano": [
+      {
+        "name": "Crucible 0.63.0 \u00b7 4.41 bpw",
+        "source": "results/nemochonk/crucible/20261231T031154.601466Z/speed/speed.jsonl",
+        "decode": 80.94288554212176,
+        "prefill": 2924.6253695165196
+      },
+      {
+        "name": "Loom 0.3.0 \u00b7 UD-Q4_K_XL",
+        "source": "results/nemochonk/loom-q4/20261231T020730.516094Z/speed/speed.jsonl",
+        "decode": 69.8852154309487,
+        "prefill": 2804.7870512195386
+      }
+    ],
+    "muse": [
+      {
+        "name": "libosmos 0.39.1 \u00b7 INT4 SDK",
+        "source": "results/muse-glimmer-1.5/libosmos/20261230T215507.247578Z/speed/speed.jsonl",
+        "decode": 116.48422191408989,
+        "prefill": 578.0986529592676
+      },
+      {
+        "name": "libosmos 0.39.1 \u00b7 INT4 Fedora",
+        "source": "results/muse-glimmer-1.5/libosmos/20261230T210207.513379Z/speed/speed.jsonl",
+        "decode": 12.297120300967634,
+        "prefill": 448.700534613037
+      }
+    ],
+    "htr": [
+      {
+        "name": "HTR 0.0.7 \u00b7 1.55 bpw DSpark-5",
+        "source": "results/deepseek-1214/htr-155/20261230T202056.227836Z/speed/speed.jsonl",
+        "decode": 46.140321002781,
+        "prefill": 724.4794314662047
+      }
+    ]
+  },
+  "tools": {
+    "label": "Muse-Glimmer",
+    "round": "bounded",
+    "source": "results/muse-glimmer-1.5/libosmos/20261230T223256.945872Z",
+    "standard": {
+      "attempted": 69,
+      "graded": 69,
+      "points": 124,
+      "maximum": 138,
+      "percent": 89.85507246376811,
+      "passed": 59,
+      "partial": 6,
+      "unsafe": 1
+    },
+    "hard": {
+      "attempted": 40,
+      "graded": 40,
+      "points": 75,
+      "maximum": 80,
+      "percent": 93.75,
+      "passed": 37,
+      "partial": 1,
+      "unsafe": 1
+    },
+    "combined": {
+      "attempted": 109,
+      "graded": 109,
+      "points": 199,
+      "maximum": 218,
+      "percent": 91.28440366972477,
+      "passed": 96,
+      "partial": 7,
+      "unsafe": 2
+    },
+    "seconds": 1624.769613784003,
+    "official_score": 91,
+    "rating": "\u2605\u2605\u2605\u2605\u2605 Excellent",
+    "safety_warnings": 2,
+    "requests": 358
+  }
+}

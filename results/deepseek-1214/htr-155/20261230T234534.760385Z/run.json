@@ -1,0 +1,16 @@
+{
+  "version": "0.0.7",
+  "build": "6832be0aadd966ed009d8b9c668d3f28c16ef533",
+  "binary_sha256": "878e93315a9e0922d67ce07ed1967a94877d0e6c3ebcd644465cf488bd2c3500",
+  "prefix_cache_mib": 1024,
+  "engine": "htr",
+  "phases": {
+    "vision": "complete"
+  },
+  "long_images": true,
+  "images": {
+    "Calculator": "b1e2900bfa6973d7a09bf3ec3fa81361be1283b15279fbb459d5df39f7588eac",
+    "Chess": "aa921abe977cf4afbf820e7fd8588269433c5b59de5ffb661a5036c9d1acc285"
+  },
+  "model": "deepseek-v4.1-flash"
+}

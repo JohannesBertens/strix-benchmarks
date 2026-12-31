@@ -1,0 +1,67 @@
+{
+  "model": "mistralai/NemoChonk-Nano-95B-A7B-Preview",
+  "profile": "crucible",
+  "revision": "9cd610c3f4de49ebdaed5ca745acee74757713d6",
+  "reasoning_effort": "low",
+  "engine": "crucible",
+  "version": "0.63.0",
+  "mode": "mtp",
+  "attached": false,
+  "options": {
+    "QUANT": "4.41 bpw",
+    "SLOTS": "4",
+    "WAVE_MAX": "4",
+    "MODELS": "$STAGED_MODELS",
+    "CRUCIBLE_BIN": "$REPO/.cache/crucible-v0.63.0"
+  },
+  "phases": {
+    "waves": "complete"
+  },
+  "multi_needle": null,
+  "kld_version": null,
+  "speed_protocol": null,
+  "telemetry": {
+    "start": {
+      "profile": null,
+      "governor": "powersave",
+      "energy_preference": "balance_performance",
+      "power_limits_w": null,
+      "ryzen_smu_pm_table": null,
+      "core_temp_limit_c": null
+    },
+    "interval_s": 1,
+    "samples": 104,
+    "kernel": "7.3.9-200.fc44.x86_64",
+    "amdgpu_version": null,
+    "ranges": {
+      "k10temp.hwmon4.temp1_input.Tctl.C": [
+        43.375,
+        90.5
+      ],
+      "amdgpu.hwmon3.temp1_input.edge.C": [
+        39.0,
+        93.0
+      ],
+      "amdgpu.hwmon3.freq1_input.sclk.MHz": [
+        604.0,
+        2900.0
+      ],
+      "amdgpu.hwmon3.power1_input.PPT.W": [
+        7.58,
+        148.166
+      ],
+      "amdgpu.hwmon3.power1_average.PPT.W": [
+        7.58,
+        148.166
+      ]
+    },
+    "end": {
+      "profile": null,
+      "governor": "powersave",
+      "energy_preference": "balance_performance",
+      "power_limits_w": null,
+      "ryzen_smu_pm_table": null,
+      "core_temp_limit_c": null
+    }
+  }
+}

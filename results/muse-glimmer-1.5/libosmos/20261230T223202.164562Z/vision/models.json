@@ -1,0 +1,55 @@
+{
+  "object": "list",
+  "data": [
+    {
+      "id": "meta-models/Muse-Glimmer-1.5-30B",
+      "object": "model",
+      "created": 1798669922,
+      "owned_by": "osmos",
+      "quantization": "Q4_K+F32",
+      "architecture": {
+        "input_modalities": [
+          "text",
+          "image"
+        ],
+        "output_modalities": [
+          "text"
+        ]
+      },
+      "osmos": {
+        "ready": false,
+        "pack": "muse-glimmer-1.5",
+        "bpw": 4.5,
+        "file_type": 14,
+        "vision": {
+          "max_images": 64,
+          "max_pixels": 67108864,
+          "tokens": 4096
+        },
+        "parallel": 1,
+        "temperature": 1,
+        "top_p": 0.95,
+        "top_k": 64,
+        "min_p": 0,
+        "capabilities": {
+          "structured_outputs": true,
+          "json_object": true,
+          "json_schema": true,
+          "tool_calling": true,
+          "tool_choice": [
+            "none",
+            "auto",
+            "required",
+            "function"
+          ],
+          "parallel_tool_calls": true,
+          "strict_tools": true,
+          "reasoning": true,
+          "reasoning_budget": true,
+          "vision": true,
+          "anthropic_messages": true
+        }
+      }
+    }
+  ]
+}

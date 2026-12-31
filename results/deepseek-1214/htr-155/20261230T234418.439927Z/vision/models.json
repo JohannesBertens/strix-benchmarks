@@ -1,0 +1,12 @@
+{
+  "object": "list",
+  "data": [
+    {
+      "id": "deepseek-v4.1-flash",
+      "object": "model",
+      "created": 1798674304,
+      "owned_by": "dsv41-loom-serve",
+      "max_model_len": 196608
+    }
+  ]
+}

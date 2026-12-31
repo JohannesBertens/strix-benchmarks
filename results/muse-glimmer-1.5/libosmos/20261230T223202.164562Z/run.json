@@ -1,0 +1,18 @@
+{
+  "version": "0.39.1",
+  "commit": "01a3adb5d573eb1b06999a91146303ac78a4b973",
+  "sdk_build": true,
+  "osmos-api_sha256": "58f40efac8220ed7c5376cf46b034d5ad279267664b642f41743a318e5fa8069",
+  "osmos-serve_sha256": "575783fbd9080666b43afa736933c9e0df2c247633e7350f27f839c211f684ac",
+  "projector_sha256": "7b7ccaf0d05732d42c6c41add16616086cffdf426c7c55b9460db82429da2827",
+  "engine": "libosmos",
+  "phases": {
+    "vision": "complete"
+  },
+  "long_images": false,
+  "images": {
+    "Calculator": "b1e2900bfa6973d7a09bf3ec3fa81361be1283b15279fbb459d5df39f7588eac",
+    "Chess": "aa921abe977cf4afbf820e7fd8588269433c5b59de5ffb661a5036c9d1acc285"
+  },
+  "model": "meta-models/Muse-Glimmer-1.5-30B"
+}

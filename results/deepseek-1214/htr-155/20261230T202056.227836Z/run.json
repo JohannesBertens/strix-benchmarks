@@ -1,0 +1,80 @@
+{
+  "model": "deepseek-v4.1-flash",
+  "engine": "htr",
+  "profile": "htr-155",
+  "revision": "ff555c9b8d3b523340a3944e177021de6d183d67",
+  "version": "0.0.7",
+  "build": "6832be0aadd966ed009d8b9c668d3f28c16ef533",
+  "binary_sha256": "878e93315a9e0922d67ce07ed1967a94877d0e6c3ebcd644465cf488bd2c3500",
+  "mode": "dspark-5",
+  "quant": "HTR-W1.1 1.55 bpw",
+  "context": 196608,
+  "slots": 1,
+  "prefill_capacity": 2048,
+  "engram_cache_mib": 1024,
+  "ced_tail": 0,
+  "prefix_cache_mib": 0,
+  "disk_kv_cache": false,
+  "speed_protocol": {
+    "timing": "client",
+    "short": false,
+    "repeats": 3,
+    "warmup_requests_per_suite": 1,
+    "clients": 1
+  },
+  "phases": {
+    "speed": "complete"
+  },
+  "telemetry": {
+    "start": {
+      "profile": null,
+      "governor": "powersave",
+      "energy_preference": "balance_performance",
+      "power_limits_w": null,
+      "ryzen_smu_pm_table": null,
+      "core_temp_limit_c": null
+    },
+    "interval_s": 1,
+    "samples": 1697,
+    "kernel": "7.3.9-200.fc44.x86_64",
+    "amdgpu_version": null,
+    "ranges": {
+      "k10temp.hwmon4.temp1_input.Tctl.C": [
+        41.625,
+        93.875
+      ],
+      "amdgpu.hwmon3.temp1_input.edge.C": [
+        36.0,
+        96.0
+      ],
+      "amdgpu.hwmon3.freq1_input.sclk.MHz": [
+        600.0,
+        2869.0
+      ],
+      "amdgpu.hwmon3.power1_input.PPT.W": [
+        13.061,
+        157.909
+      ],
+      "amdgpu.hwmon3.power1_average.PPT.W": [
+        13.061,
+        157.909
+      ]
+    },
+    "end": {
+      "profile": null,
+      "governor": "powersave",
+      "energy_preference": "balance_performance",
+      "power_limits_w": null,
+      "ryzen_smu_pm_table": null,
+      "core_temp_limit_c": null
+    }
+  },
+  "memory": {
+    "swap_start_bytes": 710864896,
+    "swap_peak_bytes": 716988416,
+    "available_min_bytes": 9256312832,
+    "gtt_peak_bytes": 115519950848,
+    "vram_peak_bytes": 171937792
+  },
+  "elapsed_seconds": 1697.611621310003
+}
