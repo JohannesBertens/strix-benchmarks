@@ -1,0 +1,1613 @@
+{
+  "profiles": [
+    {
+      "name": "Halogen HT4 MTP",
+      "engine": "halogen",
+      "speed": "20261231T011529.987163Z",
+      "version": "0.27.0",
+      "mode": "mtp",
+      "rates": {
+        "cases": [
+          {
+            "case": "prose_4k",
+            "timing": "client",
+            "runs": 3,
+            "cached": 0,
+            "text_match": true,
+            "prefill_tps": 4346.022899735884,
+            "prefill_tps_range": [
+              4283.576540374668,
+              4358.119350617754
+            ],
+            "decode_tps": 103.23415026750375,
+            "decode_tps_range": [
+              102.46434089813094,
+              103.34490034826625
+            ],
+            "input_tokens": 3669
+          },
+          {
+            "case": "code_4k",
+            "timing": "client",
+            "runs": 3,
+            "cached": 0,
+            "text_match": true,
+            "prefill_tps": 4785.708956053437,
+            "prefill_tps_range": [
+              4778.682431455548,
+              4799.795542869111
+            ],
+            "decode_tps": 188.94531065399843,
+            "decode_tps_range": [
+              188.79783309951074,
+              189.08737455160733
+            ],
+            "input_tokens": 5079
+          },
+          {
+            "case": "prose_32k",
+            "timing": "client",
+            "runs": 3,
+            "cached": 0,
+            "text_match": true,
+            "prefill_tps": 4614.9887356643485,
+            "prefill_tps_range": [
+              4558.257132178237,
+              4622.436634242363
+            ],
+            "decode_tps": 96.72868102107525,
+            "decode_tps_range": [
+              70.44318806497135,
+              96.7357135216754
+            ],
+            "input_tokens": 31269
+          },
+          {
+            "case": "code_32k",
+            "timing": "client",
+            "runs": 3,
+            "cached": 0,
+            "text_match": true,
+            "prefill_tps": 4486.536738310191,
+            "prefill_tps_range": [
+              4473.02730273909,
+              4516.598216268351
+            ],
+            "decode_tps": 185.1526025912438,
+            "decode_tps_range": [
+              152.3227828298108,
+              185.2959550420746
+            ],
+            "input_tokens": 43441
+          },
+          {
+            "case": "prose_128k",
+            "timing": "client",
+            "runs": 3,
+            "cached": 0,
+            "text_match": true,
+            "prefill_tps": 4163.838634511885,
+            "prefill_tps_range": [
+              4163.728654904859,
+              4171.119229349579
+            ],
+            "decode_tps": 96.15584403737151,
+            "decode_tps_range": [
+              71.95877746131632,
+              96.18869263449179
+            ],
+            "input_tokens": 126126
+          },
+          {
+            "case": "code_128k",
+            "timing": "client",
+            "runs": 3,
+            "cached": 0,
+            "text_match": true,
+            "prefill_tps": 4113.232324269507,
+            "prefill_tps_range": [
+              4003.06750150606,
+              4117.429016920289
+            ],
+            "decode_tps": 121.83539843516414,
+            "decode_tps_range": [
+              89.56135762388988,
+              121.94001646387693
+            ],
+            "input_tokens": 175533
+          }
+        ],
+        "decode": 112.53477435133394,
+        "prefill": 4416.279819023037,
+        "zero": 18
+      },
+      "kld": null,
+      "quality": null,
+      "quality_mode": null
+    },
+    {
+      "name": "Crucible EXL3 AR",
+      "engine": "crucible",
+      "speed": "20261231T022905.221297Z",
+      "version": "0.63.0",
+      "mode": "ar",
+      "rates": {
+        "cases": [
+          {
+            "case": "prose_4k",
+            "timing": "client",
+            "runs": 3,
+            "cached": 0,
+            "text_match": true,
+            "prefill_tps": 4217.152314991354,
+            "prefill_tps_range": [
+              3948.7408238927296,
+              4223.965339807811
+            ],
+            "decode_tps": 75.53347172276155,
+            "decode_tps_range": [
+              75.45615627523617,
+              75.62443772616619
+            ],
+            "input_tokens": 3669
+          },
+          {
+            "case": "code_4k",
+            "timing": "client",
+            "runs": 3,
+            "cached": 0,
+            "text_match": true,
+            "prefill_tps": 4350.641562893594,
+            "prefill_tps_range": [
+              4347.5883144452755,
+              4355.383464137488
+            ],
+            "decode_tps": 75.54065552016789,
+            "decode_tps_range": [
+              75.39692922634748,
+              75.65625400828323
+            ],
+            "input_tokens": 5079
+          },
+          {
+            "case": "prose_32k",
+            "timing": "client",
+            "runs": 3,
+            "cached": 0,
+            "text_match": true,
+            "prefill_tps": 4488.51623220468,
+            "prefill_tps_range": [
+              4474.506549164469,
+              4508.267681523844
+            ],
+            "decode_tps": 75.03533226211138,
+            "decode_tps_range": [
+              74.76619351455051,
+              75.11681889675376
+            ],
+            "input_tokens": 31269
+          },
+          {
+            "case": "code_32k",
+            "timing": "client",
+            "runs": 3,
+            "cached": 0,
+            "text_match": true,
+            "prefill_tps": 4351.55935035041,
+            "prefill_tps_range": [
+              4338.537756844038,
+              4361.02894919173
+            ],
+            "decode_tps": 74.66715157886658,
+            "decode_tps_range": [
+              74.5768536043506,
+              74.75284371639756
+            ],
+            "input_tokens": 43441
+          },
+          {
+            "case": "prose_128k",
+            "timing": "client",
+            "runs": 3,
+            "cached": 0,
+            "text_match": true,
+            "prefill_tps": 3966.6394541507443,
+            "prefill_tps_range": [
+              3909.101788334136,
+              3967.3376147097392
+            ],
+            "decode_tps": 67.49191565096658,
+            "decode_tps_range": [
+              67.49008936871368,
+              70.67380980120632
+            ],
+            "input_tokens": 126126
+          },
+          {
+            "case": "code_128k",
+            "timing": "client",
+            "runs": 3,
+            "cached": 0,
+            "text_match": true,
+            "prefill_tps": 3876.7864690598803,
+            "prefill_tps_range": [
+              3783.0930178716235,
+              3902.34816385342
+            ],
+            "decode_tps": 68.66538648612507,
+            "decode_tps_range": [
+              68.44804090830168,
+              68.78903092329281
+            ],
+            "input_tokens": 175533
+          }
+        ],
+        "decode": 74.85124192048897,
+        "prefill": 4283.896938942474,
+        "zero": 18
+      },
+      "kld": null,
+      "quality": null,
+      "quality_mode": null
+    },
+    {
+      "name": "Crucible EXL3 DFlash2",
+      "engine": "crucible",
+      "speed": "20261231T023517.130144Z",
+      "version": "0.63.0",
+      "mode": "dflash2",
+      "rates": {
+        "cases": [
+          {
+            "case": "prose_4k",
+            "timing": "client",
+            "runs": 3,
+            "cached": 0,
+            "text_match": true,
+            "prefill_tps": 4139.099916176959,
+            "prefill_tps_range": [
+              3903.4451094666024,
+              4146.212779755264
+            ],
+            "decode_tps": 98.36297863769965,
+            "decode_tps_range": [
+              97.65646904512641,
+              98.36701110777045
+            ],
+            "input_tokens": 3669
+          },
+          {
+            "case": "code_4k",
+            "timing": "client",
+            "runs": 3,
+            "cached": 0,
+            "text_match": true,
+            "prefill_tps": 4297.3875400937895,
+            "prefill_tps_range": [
+              4292.705346293063,
+              4300.960655935347
+            ],
+            "decode_tps": 181.04016449870753,
+            "decode_tps_range": [
+              180.9331317965602,
+              181.07530721398155
+            ],
+            "input_tokens": 5079
+          },
+          {
+            "case": "prose_32k",
+            "timing": "client",
+            "runs": 3,
+            "cached": 0,
+            "text_match": true,
+            "prefill_tps": 4471.336509748639,
+            "prefill_tps_range": [
+              4470.980872591834,
+              4472.747011545945
+            ],
+            "decode_tps": 87.6872958954108,
+            "decode_tps_range": [
+              87.67933286983046,
+              87.7912427384358
+            ],
+            "input_tokens": 31269
+          },
+          {
+            "case": "code_32k",
+            "timing": "client",
+            "runs": 3,
+            "cached": 0,
+            "text_match": true,
+            "prefill_tps": 4327.276316475429,
+            "prefill_tps_range": [
+              4304.973068826826,
+              4333.2380848520315
+            ],
+            "decode_tps": 190.0409455480283,
+            "decode_tps_range": [
+              189.9751004119521,
+              190.22220026155716
+            ],
+            "input_tokens": 43441
+          },
+          {
+            "case": "prose_128k",
+            "timing": "client",
+            "runs": 3,
+            "cached": 0,
+            "text_match": true,
+            "prefill_tps": 3890.7834859713116,
+            "prefill_tps_range": [
+              3889.342298077351,
+              3951.416306720236
+            ],
+            "decode_tps": 114.46624318246954,
+            "decode_tps_range": [
+              108.11391216185206,
+              114.7149342651067
+            ],
+            "input_tokens": 126126
+          },
+          {
+            "case": "code_128k",
+            "timing": "client",
+            "runs": 3,
+            "cached": 0,
+            "text_match": true,
+            "prefill_tps": 3786.8451254645956,
+            "prefill_tps_range": [
+              3786.06417766722,
+              3804.1443895013413
+            ],
+            "decode_tps": 166.1579151165258,
+            "decode_tps_range": [
+              164.35639403425733,
+              166.3551548501573
+            ],
+            "input_tokens": 175533
+          }
+        ],
+        "decode": 140.31207914949766,
+        "prefill": 4218.243728135374,
+        "zero": 18
+      },
+      "kld": null,
+      "quality": null,
+      "quality_mode": null
+    },
+    {
+      "name": "Halogen HT5 MTP",
+      "engine": "halogen",
+      "speed": "20261231T091312.688356Z",
+      "version": "0.27.1",
+      "mode": "mtp",
+      "rates": {
+        "cases": [
+          {
+            "case": "prose_4k",
+            "timing": "client",
+            "runs": 3,
+            "cached": 0,
+            "text_match": true,
+            "prefill_tps": 4276.510885647749,
+            "prefill_tps_range": [
+              4263.94981778195,
+              4282.218492832183
+            ],
+            "decode_tps": 81.7695103346526,
+            "decode_tps_range": [
+              81.37892927849954,
+              81.77269343069133
+            ],
+            "input_tokens": 3669
+          },
+          {
+            "case": "code_4k",
+            "timing": "client",
+            "runs": 3,
+            "cached": 0,
+            "text_match": true,
+            "prefill_tps": 4676.772558025788,
+            "prefill_tps_range": [
+              4665.720992975555,
+              4694.862678359419
+            ],
+            "decode_tps": 163.70194178833515,
+            "decode_tps_range": [
+              163.08135601467814,
+              164.21580822628613
+            ],
+            "input_tokens": 5079
+          },
+          {
+            "case": "prose_32k",
+            "timing": "client",
+            "runs": 3,
+            "cached": 0,
+            "text_match": true,
+            "prefill_tps": 4565.411973544666,
+            "prefill_tps_range": [
+              4551.548152702403,
+              4565.975178923026
+            ],
+            "decode_tps": 81.78255445148557,
+            "decode_tps_range": [
+              81.50886986417441,
+              81.81411600842077
+            ],
+            "input_tokens": 31269
+          },
+          {
+            "case": "code_32k",
+            "timing": "client",
+            "runs": 3,
+            "cached": 0,
+            "text_match": true,
+            "prefill_tps": 4448.44976982149,
+            "prefill_tps_range": [
+              4425.370523729435,
+              4453.221846999671
+            ],
+            "decode_tps": 149.9430745848674,
+            "decode_tps_range": [
+              143.96725557929898,
+              150.04706096106548
+            ],
+            "input_tokens": 43441
+          },
+          {
+            "case": "prose_128k",
+            "timing": "client",
+            "runs": 3,
+            "cached": 0,
+            "text_match": true,
+            "prefill_tps": 4120.828167420814,
+            "prefill_tps_range": [
+              4098.477680733695,
+              4123.810359610603
+            ],
+            "decode_tps": 81.89936867996252,
+            "decode_tps_range": [
+              80.45365645251655,
+              82.58106539852739
+            ],
+            "input_tokens": 126126
+          },
+          {
+            "case": "code_128k",
+            "timing": "client",
+            "runs": 3,
+            "cached": 0,
+            "text_match": true,
+            "prefill_tps": 4076.444756329178,
+            "prefill_tps_range": [
+              3969.8721978138924,
+              4076.9966962020562
+            ],
+            "decode_tps": 137.01706806498774,
+            "decode_tps_range": [
+              136.91553607854505,
+              137.06573873476438
+            ],
+            "input_tokens": 175533
+          }
+        ],
+        "decode": 109.45821837247513,
+        "prefill": 4362.48032773462,
+        "zero": 18
+      },
+      "kld": null,
+      "quality": null,
+      "quality_mode": null
+    }
+  ],
+  "greedy": [
+    {
+      "name": "Crucible EXL3 DFlash2",
+      "engine": "crucible",
+      "speed": "20261231T023517.130144Z",
+      "ar": "20261231T022905.221297Z",
+      "cases": [
+        {
+          "case": "prose_4k",
+          "input": 3669,
+          "ar_unique": 1,
+          "speculative_unique": 1,
+          "pairs": [
+            {
+              "equal_positions": 21,
+              "first_difference": 21
+            },
+            {
+              "equal_positions": 21,
+              "first_difference": 21
+            },
+            {
+              "equal_positions": 21,
+              "first_difference": 21
+            }
+          ]
+        },
+        {
+          "case": "code_4k",
+          "input": 5079,
+          "ar_unique": 1,
+          "speculative_unique": 1,
+          "pairs": [
+            {
+              "equal_positions": 38,
+              "first_difference": 39
+            },
+            {
+              "equal_positions": 38,
+              "first_difference": 39
+            },
+            {
+              "equal_positions": 38,
+              "first_difference": 39
+            }
+          ]
+        },
+        {
+          "case": "prose_32k",
+          "input": 31269,
+          "ar_unique": 1,
+          "speculative_unique": 1,
+          "pairs": [
+            {
+              "equal_positions": 128,
+              "first_difference": null
+            },
+            {
+              "equal_positions": 128,
+              "first_difference": null
+            },
+            {
+              "equal_positions": 128,
+              "first_difference": null
+            }
+          ]
+        },
+        {
+          "case": "code_32k",
+          "input": 43441,
+          "ar_unique": 1,
+          "speculative_unique": 1,
+          "pairs": [
+            {
+              "equal_positions": 30,
+              "first_difference": 24
+            },
+            {
+              "equal_positions": 30,
+              "first_difference": 24
+            },
+            {
+              "equal_positions": 30,
+              "first_difference": 24
+            }
+          ]
+        },
+        {
+          "case": "prose_128k",
+          "input": 126126,
+          "ar_unique": 1,
+          "speculative_unique": 1,
+          "pairs": [
+            {
+              "equal_positions": 128,
+              "first_difference": null
+            },
+            {
+              "equal_positions": 128,
+              "first_difference": null
+            },
+            {
+              "equal_positions": 128,
+              "first_difference": null
+            }
+          ]
+        },
+        {
+          "case": "code_128k",
+          "input": 175533,
+          "ar_unique": 1,
+          "speculative_unique": 1,
+          "pairs": [
+            {
+              "equal_positions": 26,
+              "first_difference": 22
+            },
+            {
+              "equal_positions": 26,
+              "first_difference": 22
+            },
+            {
+              "equal_positions": 26,
+              "first_difference": 22
+            }
+          ]
+        }
+      ],
+      "proposed": 2043,
+      "accepted": 1434,
+      "acceptance": 0.7019089574155654
+    }
+  ],
+  "independent": [
+    {
+      "name": "Halogen HT5 MTP",
+      "engine": "halogen",
+      "version": "0.27.1",
+      "runs": {
+        "waves": "halogen/20261231T091912.836912Z"
+      },
+      "waves": [
+        {
+          "engine": "halogen",
+          "mode": "mtp",
+          "concurrency": 2,
+          "output": 3455,
+          "cached_tokens": 0,
+          "cached_requests": 0,
+          "cache_unreported": 0,
+          "decode": 133.34972974068802,
+          "end_to_end": 120.10977688329527,
+          "median_ttft": 1.134096698006033,
+          "min_peak_overlap": 2,
+          "largest_wave_tokens": 7389,
+          "ttft": [
+            1.4794563290051883,
+            1.5550318280002102,
+            1.5550318280002102
+          ]
+        },
+        {
+          "engine": "halogen",
+          "mode": "mtp",
+          "concurrency": 4,
+          "output": 3793,
+          "cached_tokens": 0,
+          "cached_requests": 0,
+          "cache_unreported": 0,
+          "decode": 162.53055625719063,
+          "end_to_end": 153.4813731485464,
+          "median_ttft": 1.8749086585012265,
+          "min_peak_overlap": 4,
+          "largest_wave_tokens": 14777,
+          "ttft": [
+            2.2419127930043032,
+            3.052904331998434,
+            3.052904331998434
+          ]
+        },
+        {
+          "engine": "halogen",
+          "mode": "mtp",
+          "concurrency": 8,
+          "output": 3799,
+          "cached_tokens": 0,
+          "cached_requests": 0,
+          "cache_unreported": 0,
+          "decode": 207.70129333721667,
+          "end_to_end": 200.24553883435894,
+          "median_ttft": 3.5043232675016043,
+          "min_peak_overlap": 8,
+          "largest_wave_tokens": 29257,
+          "ttft": [
+            3.893675680999877,
+            6.26478030999715,
+            6.26478030999715
+          ]
+        }
+      ]
+    }
+  ],
+  "nano": [
+    {
+      "profile": "crucible",
+      "quant": "4.41 bpw",
+      "version": "0.63.0",
+      "runs": {
+        "speed": "20261231T031154.601466Z",
+        "waves": "20261231T032000.396107Z"
+      },
+      "speed": [
+        {
+          "case": "prose_4k",
+          "timing": "client",
+          "runs": 3,
+          "cached": 0,
+          "text_match": true,
+          "prefill_tps": 2815.189614767335,
+          "prefill_tps_range": [
+            2805.4518923103474,
+            2819.0224184456256
+          ],
+          "decode_tps": 75.73503514259816,
+          "decode_tps_range": [
+            75.68048968919778,
+            75.80019971462441
+          ],
+          "input_tokens": 3378,
+          "ttft": 1.1999191749928286
+        },
+        {
+          "case": "code_4k",
+          "timing": "client",
+          "runs": 3,
+          "cached": 0,
+          "text_match": true,
+          "prefill_tps": 2942.74266729312,
+          "prefill_tps_range": [
+            2929.793745597685,
+            2946.1238768769017
+          ],
+          "decode_tps": 99.47649936041326,
+          "decode_tps_range": [
+            94.66528366370487,
+            99.57356015607361
+          ],
+          "input_tokens": 4248,
+          "ttft": 1.443551299002138
+        },
+        {
+          "case": "prose_32k",
+          "timing": "client",
+          "runs": 3,
+          "cached": 0,
+          "text_match": true,
+          "prefill_tps": 3139.1273354473037,
+          "prefill_tps_range": [
+            3124.183844783816,
+            3149.7982207260943
+          ],
+          "decode_tps": 77.23894519162275,
+          "decode_tps_range": [
+            76.50980423390226,
+            77.38970025361013
+          ],
+          "input_tokens": 28712,
+          "ttft": 9.146491024999705
+        },
+        {
+          "case": "code_32k",
+          "timing": "client",
+          "runs": 3,
+          "cached": 0,
+          "text_match": true,
+          "prefill_tps": 3050.6747028274344,
+          "prefill_tps_range": [
+            3043.291481480812,
+            3058.3165828773044
+          ],
+          "decode_tps": 94.57035907317274,
+          "decode_tps_range": [
+            94.49357937002242,
+            94.68973939506688
+          ],
+          "input_tokens": 36165,
+          "ttft": 11.854754610998498
+        },
+        {
+          "case": "prose_128k",
+          "timing": "client",
+          "runs": 3,
+          "cached": 0,
+          "text_match": true,
+          "prefill_tps": 2906.5080717399187,
+          "prefill_tps_range": [
+            2893.7355004424317,
+            2911.2813147358397
+          ],
+          "decode_tps": 77.24050522393152,
+          "decode_tps_range": [
+            76.87693088178506,
+            77.39750039527149
+          ],
+          "input_tokens": 115845,
+          "ttft": 39.857105894996494
+        },
+        {
+          "case": "code_128k",
+          "timing": "client",
+          "runs": 3,
+          "cached": 0,
+          "text_match": true,
+          "prefill_tps": 2812.218907817583,
+          "prefill_tps_range": [
+            2750.9316296953334,
+            2863.0862320609112
+          ],
+          "decode_tps": 84.645265860312,
+          "decode_tps_range": [
+            80.89182366790739,
+            84.70070336198344
+          ],
+          "input_tokens": 146022,
+          "ttft": 51.92412283200247
+        }
+      ],
+      "overall": {
+        "decode": 80.94288554212176,
+        "prefill": 2924.6253695165196,
+        "zero": 18
+      },
+      "waves": [
+        {
+          "concurrency": 2,
+          "end_to_end": 99.72357955261114,
+          "decode": 110.400163754032,
+          "median_ttft": 1.7122017210022022,
+          "min_peak_overlap": 2
+        },
+        {
+          "concurrency": 4,
+          "end_to_end": 121.16602496189559,
+          "decode": 128.67300565637854,
+          "median_ttft": 3.103676220496709,
+          "min_peak_overlap": 4
+        }
+      ]
+    },
+    {
+      "profile": "loom-q4",
+      "quant": "UD-Q4_K_XL",
+      "version": "0.3.0",
+      "runs": {
+        "speed": "20261231T020730.516094Z",
+        "waves": "20261231T021544.645159Z",
+        "kld": "20261221T230709.792617Z",
+        "tasks": "20261221T160429.123995Z"
+      },
+      "speed": [
+        {
+          "case": "prose_4k",
+          "timing": "client",
+          "runs": 3,
+          "cached": 0,
+          "text_match": true,
+          "prefill_tps": 2506.0354689014234,
+          "prefill_tps_range": [
+            2498.09180136788,
+            2621.9790365572962
+          ],
+          "decode_tps": 68.76429688914858,
+          "decode_tps_range": [
+            68.46905804730615,
+            69.02303972694098
+          ],
+          "input_tokens": 3378,
+          "ttft": 1.3479458060028264
+        },
+        {
+          "case": "code_4k",
+          "timing": "client",
+          "runs": 3,
+          "cached": 0,
+          "text_match": true,
+          "prefill_tps": 2822.2594100315805,
+          "prefill_tps_range": [
+            2790.0176044132686,
+            2879.4999801940403
+          ],
+          "decode_tps": 75.75175971790509,
+          "decode_tps_range": [
+            75.51867128768299,
+            75.83909292028439
+          ],
+          "input_tokens": 4248,
+          "ttft": 1.5051770170030068
+        },
+        {
+          "case": "prose_32k",
+          "timing": "client",
+          "runs": 3,
+          "cached": 0,
+          "text_match": true,
+          "prefill_tps": 2929.996618054334,
+          "prefill_tps_range": [
+            2927.5962474170633,
+            2933.9829281624297
+          ],
+          "decode_tps": 64.94692251376175,
+          "decode_tps_range": [
+            61.476168329073026,
+            65.65779171785968
+          ],
+          "input_tokens": 28712,
+          "ttft": 9.79932871699566
+        },
+        {
+          "case": "code_32k",
+          "timing": "client",
+          "runs": 3,
+          "cached": 0,
+          "text_match": true,
+          "prefill_tps": 2926.3785197348197,
+          "prefill_tps_range": [
+            2911.7633539618682,
+            2935.164251345454
+          ],
+          "decode_tps": 77.62913402136653,
+          "decode_tps_range": [
+            77.58376134383165,
+            77.68161046554351
+          ],
+          "input_tokens": 36165,
+          "ttft": 12.358278245999827
+        },
+        {
+          "case": "prose_128k",
+          "timing": "client",
+          "runs": 3,
+          "cached": 0,
+          "text_match": true,
+          "prefill_tps": 2787.314692407497,
+          "prefill_tps_range": [
+            2781.4391489000627,
+            2795.16991969254
+          ],
+          "decode_tps": 60.8131906526494,
+          "decode_tps_range": [
+            60.79496045588483,
+            60.835932406312395
+          ],
+          "input_tokens": 115845,
+          "ttft": 41.561507323000114
+        },
+        {
+          "case": "code_128k",
+          "timing": "client",
+          "runs": 3,
+          "cached": 0,
+          "text_match": true,
+          "prefill_tps": 2673.7667132604693,
+          "prefill_tps_range": [
+            2645.0374508383284,
+            2758.5472811923178
+          ],
+          "decode_tps": 71.00613397274883,
+          "decode_tps_range": [
+            70.97605826010277,
+            71.14258527805873
+          ],
+          "input_tokens": 146022,
+          "ttft": 54.612842353002634
+        }
+      ],
+      "overall": {
+        "decode": 69.8852154309487,
+        "prefill": 2804.7870512195386,
+        "zero": 18
+      },
+      "waves": [
+        {
+          "concurrency": 2,
+          "end_to_end": 63.070940588394784,
+          "decode": 105.99822550812871,
+          "median_ttft": 1.8727666470003896,
+          "min_peak_overlap": 2
+        },
+        {
+          "concurrency": 4,
+          "end_to_end": 110.43652068494556,
+          "decode": 124.43808615826472,
+          "median_ttft": 3.955564868501824,
+          "min_peak_overlap": 4
+        }
+      ],
+      "kld": {
+        "positions": 10240,
+        "full_kl": 0.0015853946698062796,
+        "top200_tail_kl": 0.0015013920659630187,
+        "top1": 0.98017578125,
+        "confident": 4370,
+        "confident_flips": 0,
+        "reference_ppl": 5.954931839530178,
+        "ppl": 5.950470474810823,
+        "full_kl_ci95": [
+          0.0013824817778527172,
+          0.0018107536623589411
+        ],
+        "top200_tail_kl_ci95": [
+          0.0013107400439882843,
+          0.0017147545322099692
+        ]
+      },
+      "passed": 12,
+      "total": 12
+    }
+  ],
+  "muse": {
+    "engine": "libosmos",
+    "version": "0.39.1",
+    "quant": "INT4-Q4_K",
+    "mode": "dflash2",
+    "runs": {
+      "speed": "20261230T215507.247578Z",
+      "kld": "20261230T223038.695564Z"
+    },
+    "quality": {
+      "mean": 0.05513037501796605,
+      "ci95": [
+        0.04941217510550448,
+        0.06125759070711245
+      ],
+      "top1": 0.90927734375,
+      "decided_flips": 22,
+      "decided_total": 4856,
+      "positions": 10240
+    },
+    "cases": [
+      {
+        "name": "prose_4k",
+        "input": 3414,
+        "decode_tps": 141.871040184866,
+        "decode_tps_range": [
+          141.58600630799404,
+          142.56321263230245
+        ],
+        "prefill_tps": 627.2589493629225,
+        "prefill_tps_range": [
+          624.7848333174225,
+          627.7829222503134
+        ],
+        "ttft": 5.442728244001046,
+        "ttft_range": [
+          5.438185524006258,
+          5.4642811700032325
+        ]
+      },
+      {
+        "name": "code_4k",
+        "input": 4354,
+        "decode_tps": 156.95979990812108,
+        "decode_tps_range": [
+          151.84277267715228,
+          157.15093813045343
+        ],
+        "prefill_tps": 619.7309780844926,
+        "prefill_tps_range": [
+          617.8267570426972,
+          619.9550840894905
+        ],
+        "ttft": 7.025629110001319,
+        "ttft_range": [
+          7.023089432994311,
+          7.047282997002185
+        ]
+      },
+      {
+        "name": "prose_32k",
+        "input": 28030,
+        "decode_tps": 89.04852742274788,
+        "decode_tps_range": [
+          88.7036336705934,
+          89.07580368485277
+        ],
+        "prefill_tps": 594.086548772808,
+        "prefill_tps_range": [
+          592.1262418041787,
+          594.3109923276297
+        ],
+        "ttft": 47.181677581997064,
+        "ttft_range": [
+          47.16385926200019,
+          47.33787834599934
+        ]
+      },
+      {
+        "name": "code_32k",
+        "input": 36131,
+        "decode_tps": 122.82197209947928,
+        "decode_tps_range": [
+          122.65201714586999,
+          122.94414959081743
+        ],
+        "prefill_tps": 562.1107571457271,
+        "prefill_tps_range": [
+          562.0643143566817,
+          580.6379510005105
+        ],
+        "ttft": 64.277368011004,
+        "ttft_range": [
+          62.226383821005584,
+          64.28267918299389
+        ]
+      },
+      {
+        "name": "prose_128k",
+        "input": 112672,
+        "decode_tps": 93.21807746518662,
+        "decode_tps_range": [
+          92.98884425446825,
+          93.45839488307867
+        ],
+        "prefill_tps": 486.1338881775239,
+        "prefill_tps_range": [
+          485.4701486454675,
+          487.98233701880923
+        ],
+        "ttft": 231.77154018700094,
+        "ttft_range": [
+          230.89360301099805,
+          232.08842050200474
+        ]
+      },
+      {
+        "name": "code_128k",
+        "input": 145500,
+        "decode_tps": 110.1464717287005,
+        "decode_tps_range": [
+          110.01638065090876,
+          110.17195572078523
+        ],
+        "prefill_tps": 459.04846232872876,
+        "prefill_tps_range": [
+          457.9634786010187,
+          459.47438172117813
+        ],
+        "ttft": 316.9599986500034,
+        "ttft_range": [
+          316.66618594699685,
+          317.7109241210055
+        ]
+      }
+    ],
+    "decode": 116.48422191408989,
+    "prefill": 578.0986529592676,
+    "waves": []
+  },
+  "htr": [
+    {
+      "profile": "htr-155",
+      "revision": "ff555c9b8d3b523340a3944e177021de6d183d67",
+      "run": "20261230T202056.227836Z",
+      "version": "0.0.7",
+      "cases": [
+        {
+          "name": "prose_4k",
+          "input": 3343,
+          "decode_tps": 46.16164634812699,
+          "decode_tps_range": [
+            44.59967253165017,
+            47.43102706179244
+          ],
+          "prefill_tps": 710.1898855457598,
+          "prefill_tps_range": [
+            706.9543853833277,
+            713.9386306140319
+          ],
+          "ttft": 4.707191791996593,
+          "ttft_range": [
+            4.682475295005133,
+            4.728735076998419
+          ]
+        },
+        {
+          "name": "code_4k",
+          "input": 4337,
+          "decode_tps": 41.317656530438526,
+          "decode_tps_range": [
+            40.18879625624947,
+            41.488841015766454
+          ],
+          "prefill_tps": 738.7689773866495,
+          "prefill_tps_range": [
+            732.4323904569757,
+            746.6631693975072
+          ],
+          "ttft": 5.870576774002984,
+          "ttft_range": [
+            5.808509349000815,
+            5.921365653004614
+          ]
+        },
+        {
+          "name": "prose_32k",
+          "input": 28288,
+          "decode_tps": 46.11899565743501,
+          "decode_tps_range": [
+            45.61034805285283,
+            46.147242335309265
+          ],
+          "prefill_tps": 771.6616043206983,
+          "prefill_tps_range": [
+            768.1102003950526,
+            771.8820536764465
+          ],
+          "ttft": 36.6585558250008,
+          "ttft_range": [
+            36.64808614899812,
+            36.828048873001535
+          ]
+        },
+        {
+          "name": "code_32k",
+          "input": 36816,
+          "decode_tps": 48.07961829116608,
+          "decode_tps_range": [
+            47.84599336475871,
+            48.43718270964819
+          ],
+          "prefill_tps": 764.8161106965174,
+          "prefill_tps_range": [
+            762.2862255907942,
+            765.4999719457705
+          ],
+          "ttft": 48.13706129499769,
+          "ttft_range": [
+            48.094057934999,
+            48.2968191789987
+          ]
+        },
+        {
+          "name": "prose_128k",
+          "input": 114051,
+          "decode_tps": 44.1249672508602,
+          "decode_tps_range": [
+            43.37955333193532,
+            44.56988623710382
+          ],
+          "prefill_tps": 662.0851703385097,
+          "prefill_tps_range": [
+            661.3986255874289,
+            669.9204693072714
+          ],
+          "ttft": 172.26031500099634,
+          "ttft_range": [
+            170.24558171499666,
+            172.43912458799605
+          ]
+        },
+        {
+          "name": "code_128k",
+          "input": 148601,
+          "decode_tps": 52.54009051545765,
+          "decode_tps_range": [
+            52.53952823499644,
+            52.89597484125656
+          ],
+          "prefill_tps": 645.6961509029848,
+          "prefill_tps_range": [
+            643.8943500811587,
+            646.1417336986748
+          ],
+          "ttft": 230.14075551199494,
+          "ttft_range": [
+            229.98204921599972,
+            230.78475526500551
+          ]
+        }
+      ],
+      "decode": 46.140321002781,
+      "prefill": 724.4794314662047,
+      "ttft": 42.39780855999925
+    }
+  ],
+  "load": [
+    {
+      "profile": "htr-155",
+      "workload": "independent",
+      "runs": [
+        "20261230T205041.357895Z"
+      ],
+      "levels": [
+        {
+          "engine": "htr-155",
+          "mode": "dspark-5",
+          "concurrency": 2,
+          "output": 4096,
+          "cached_tokens": 0,
+          "cached_requests": 0,
+          "cache_unreported": 0,
+          "decode": 57.918622622326666,
+          "end_to_end": 41.943933262270306,
+          "median_ttft": 7.733182815500186,
+          "min_peak_overlap": 1,
+          "largest_wave_tokens": 6638,
+          "ttft": [
+            7.733375395000621,
+            18.682434839000052,
+            18.682434839000052
+          ],
+          "overlap": [
+            1
+          ]
+        },
+        {
+          "engine": "htr-155",
+          "mode": "dspark-5",
+          "concurrency": 4,
+          "output": 4096,
+          "cached_tokens": 0,
+          "cached_requests": 0,
+          "cache_unreported": 0,
+          "decode": 80.45963959607239,
+          "end_to_end": 49.71094566411596,
+          "median_ttft": 15.79345178299991,
+          "min_peak_overlap": 4,
+          "largest_wave_tokens": 13269,
+          "ttft": [
+            15.831067746999906,
+            15.832345244001772,
+            15.832345244001772
+          ],
+          "overlap": [
+            4
+          ]
+        },
+        {
+          "engine": "htr-155",
+          "mode": "dspark-5",
+          "concurrency": 8,
+          "output": 4096,
+          "cached_tokens": 0,
+          "cached_requests": 0,
+          "cache_unreported": 0,
+          "decode": 59.572824285795264,
+          "end_to_end": 48.22102114024627,
+          "median_ttft": 28.41266167499998,
+          "min_peak_overlap": 4,
+          "largest_wave_tokens": 26538,
+          "ttft": [
+            40.50486461100081,
+            64.22854909500165,
+            64.22854909500165
+          ],
+          "overlap": [
+            4
+          ]
+        },
+        {
+          "engine": "htr-155",
+          "mode": "dspark-5",
+          "concurrency": 16,
+          "output": 8192,
+          "cached_tokens": 0,
+          "cached_requests": 0,
+          "cache_unreported": 0,
+          "decode": 50.916016165111785,
+          "end_to_end": 46.24524519713537,
+          "median_ttft": 75.46860647149879,
+          "min_peak_overlap": 4,
+          "largest_wave_tokens": 53076,
+          "ttft": [
+            86.78599925000162,
+            147.74896080100007,
+            155.39172408099694
+          ],
+          "overlap": [
+            4
+          ]
+        }
+      ]
+    },
+    {
+      "profile": "htr-155",
+      "workload": "control",
+      "runs": [
+        "20261230T230009.842918Z"
+      ],
+      "levels": [
+        {
+          "engine": "htr-155",
+          "mode": "dspark-5",
+          "concurrency": 2,
+          "output": 4096,
+          "cached_tokens": 0,
+          "cached_requests": 0,
+          "cache_unreported": 0,
+          "decode": 55.74172848808339,
+          "end_to_end": 43.24150238929556,
+          "median_ttft": 8.70741596699736,
+          "min_peak_overlap": 1,
+          "largest_wave_tokens": 7388,
+          "ttft": [
+            8.70782205100113,
+            17.231074015006016,
+            17.231074015006016
+          ],
+          "overlap": [
+            1
+          ]
+        },
+        {
+          "engine": "htr-155",
+          "mode": "dspark-5",
+          "concurrency": 4,
+          "output": 4096,
+          "cached_tokens": 0,
+          "cached_requests": 0,
+          "cache_unreported": 0,
+          "decode": 98.86827331881697,
+          "end_to_end": 53.20992651334607,
+          "median_ttft": 17.814292015998944,
+          "min_peak_overlap": 4,
+          "largest_wave_tokens": 14776,
+          "ttft": [
+            18.162872952001635,
+            18.16374482799438,
+            18.16374482799438
+          ],
+          "overlap": [
+            4
+          ]
+        },
+        {
+          "engine": "htr-155",
+          "mode": "dspark-5",
+          "concurrency": 8,
+          "output": 4096,
+          "cached_tokens": 0,
+          "cached_requests": 0,
+          "cache_unreported": 0,
+          "decode": 64.34476669624729,
+          "end_to_end": 50.22796819361558,
+          "median_ttft": 29.94642103199658,
+          "min_peak_overlap": 4,
+          "largest_wave_tokens": 29552,
+          "ttft": [
+            41.878234169998905,
+            61.130561483005295,
+            61.130561483005295
+          ],
+          "overlap": [
+            4
+          ]
+        }
+      ]
+    },
+    {
+      "profile": "htr-155",
+      "workload": "chat",
+      "runs": [
+        "20261230T230528.618581Z"
+      ],
+      "levels": [
+        {
+          "engine": "htr-155",
+          "mode": "dspark-5",
+          "concurrency": 2,
+          "output": 4096,
+          "cached_tokens": 0,
+          "cached_requests": 0,
+          "cache_unreported": 0,
+          "decode": 50.916439567221694,
+          "end_to_end": 39.437425261512615,
+          "median_ttft": 7.728175585998542,
+          "min_peak_overlap": 1,
+          "largest_wave_tokens": 6638,
+          "ttft": [
+            7.737590331998945,
+            18.374946787000226,
+            18.374946787000226
+          ],
+          "overlap": [
+            1
+          ]
+        },
+        {
+          "engine": "htr-155",
+          "mode": "dspark-5",
+          "concurrency": 4,
+          "output": 4096,
+          "cached_tokens": 0,
+          "cached_requests": 0,
+          "cache_unreported": 0,
+          "decode": 82.83051070794927,
+          "end_to_end": 50.146213988097806,
+          "median_ttft": 16.16343034500096,
+          "min_peak_overlap": 4,
+          "largest_wave_tokens": 13269,
+          "ttft": [
+            16.453532334002375,
+            16.454265254003985,
+            16.454265254003985
+          ],
+          "overlap": [
+            4
+          ]
+        },
+        {
+          "engine": "htr-155",
+          "mode": "dspark-5",
+          "concurrency": 8,
+          "output": 4096,
+          "cached_tokens": 0,
+          "cached_requests": 0,
+          "cache_unreported": 0,
+          "decode": 58.157622685507455,
+          "end_to_end": 47.220257972981564,
+          "median_ttft": 28.887015604002954,
+          "min_peak_overlap": 4,
+          "largest_wave_tokens": 26538,
+          "ttft": [
+            41.324805418000324,
+            65.32606089000183,
+            65.32606089000183
+          ],
+          "overlap": [
+            4
+          ]
+        }
+      ]
+    },
+    {
+      "profile": "htr-155",
+      "workload": "long",
+      "runs": [
+        "20261230T231101.136520Z"
+      ],
+      "levels": [
+        {
+          "engine": "htr-155",
+          "mode": "dspark-5",
+          "concurrency": 2,
+          "output": 16384,
+          "cached_tokens": 0,
+          "cached_requests": 0,
+          "cache_unreported": 0,
+          "decode": 59.264588471653006,
+          "end_to_end": 28.088433556353426,
+          "median_ttft": 88.10294141050326,
+          "min_peak_overlap": 1,
+          "largest_wave_tokens": 69632,
+          "ttft": [
+            88.10311055600323,
+            113.17851242100005,
+            113.17851242100005
+          ],
+          "overlap": [
+            1
+          ]
+        },
+        {
+          "engine": "htr-155",
+          "mode": "dspark-5",
+          "concurrency": 4,
+          "output": 16384,
+          "cached_tokens": 0,
+          "cached_requests": 0,
+          "cache_unreported": 0,
+          "decode": 43.95888875209455,
+          "end_to_end": 25.740853014266385,
+          "median_ttft": 176.13357335399996,
+          "min_peak_overlap": 2,
+          "largest_wave_tokens": 139264,
+          "ttft": [
+            176.13383543199598,
+            253.180864836002,
+            253.180864836002
+          ],
+          "overlap": [
+            2
+          ]
+        },
+        {
+          "engine": "htr-155",
+          "mode": "dspark-5",
+          "concurrency": 8,
+          "output": 16384,
+          "cached_tokens": 0,
+          "cached_requests": 0,
+          "cache_unreported": 0,
+          "decode": 31.252529668846655,
+          "end_to_end": 23.403422678800528,
+          "median_ttft": 273.87021694649593,
+          "min_peak_overlap": 4,
+          "largest_wave_tokens": 278528,
+          "ttft": [
+            371.66136367399304,
+            573.908559589996,
+            573.908559589996
+          ],
+          "overlap": [
+            4
+          ]
+        }
+      ]
+    }
+  ]
+}
