@@ -5,18 +5,17 @@ import datetime
 import fcntl
 import json
 import os
-from pathlib import Path
-import subprocess as sp
 import sys
 import time
+from pathlib import Path
 
 from profiles import (
+    CHAT_FAMILIES,
+    DEEPSEEK,
+    DS_FAMILY,
     FAMILY,
     PROFILES,
     ROOT,
-    DEEPSEEK,
-    DS_FAMILY,
-    CHAT_FAMILIES,
     chat_settings,
     ds_settings,
     ds_tokenizer,
@@ -137,19 +136,16 @@ def main():
         deadline = time.monotonic() + 900
         while True:
             bench.unoccupied()
-            users = sp.run(
-                ["fuser", "/dev/kfd", *Path("/dev/dri").glob("render*")],
-                capture_output=True,
-            )
+            idle = bench.gpu_clients_idle()
             busy = int((gpu_device() / "gpu_busy_percent").read_text())
-            if users.returncode == 1 and not users.stderr and busy <= 5:
+            if idle and busy <= 5:
                 break
             if time.monotonic() >= deadline:
                 raise RuntimeError(
-                    f"GPU still busy after 15 min (utilization {busy}%, fuser {users.returncode})"
+                    f"GPU still busy after 15 min (utilization {busy}%, clients idle {idle})"
                 )
             print(
-                f"Waiting for GPU release ({busy}%, fuser {users.returncode})",
+                f"Waiting for GPU release ({busy}%, clients idle {idle})",
                 flush=True,
             )
             time.sleep(5)
@@ -201,6 +197,11 @@ def main():
                     "--extra-json",
                     json.dumps(meta["options"]),
                 )
+                if engine == "htr-155":
+                    for line in path.read_text().splitlines():
+                        for request in json.loads(line)["requests"]:
+                            if bench.cached_tokens(request) != 0:
+                                raise RuntimeError("Expected explicit zero prefix reuse on HTR waves")
                 with (out / "scores.jsonl").open("w") as f:
                     bench.run(bench.PY, "scripts/common/scores.py", path, stdout=f)
             meta["phases"]["waves"] = "complete"

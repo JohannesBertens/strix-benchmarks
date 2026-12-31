@@ -1,6 +1,7 @@
 """One text-only Qwen3.8 Flash-Next pack per engine."""
 
 import os
+import re
 from pathlib import Path
 
 FAMILY = "qwen3.8-flash-next"
@@ -65,22 +66,32 @@ def ds_settings(engine, workload):
     summary = json.loads(
         ((base if engine == "ds-loom" else base.parent) / "speed.json").read_text()
     )[0]
+    if engine == "htr-155" and os.getenv("HTR_SPEED_RUN"):
+        run = os.environ["HTR_SPEED_RUN"]
+        if not re.fullmatch(r"[0-9]{8}T[0-9]{6}\.[0-9]{6}Z", run):
+            raise ValueError("HTR_SPEED_RUN must be a UTC run directory name")
+        summary = {"run": run}
     source = json.loads((base / summary["run"] / "run.json").read_text())
+    if engine == "htr-155" and (
+        source["version"] != os.getenv("HTR_VERSION", "0.0.6")
+        or source["speed_protocol"]["short"]
+    ):
+        raise ValueError("Select a matching full capture with HTR_SPEED_RUN")
     if source["phases"]["speed"] != "complete" or source["profile"] != engine:
         raise ValueError("Invalid DeepSeek baseline")
     matched = workload in ("control", "32k")
-    return dict(
-        model=source["model"],
-        mode=source["mode"],
-        version=source["version"],
-        quant=source["quant"],
-        build=source["build"],
-        speed=summary["run"],
-        slots=4,
-        context=36864 if engine == "htr-155" else 147456,
-        api="raw" if matched else "chat",
-        options={"ignore_eos": True} if matched else {"reasoning_effort": "low"},
-    )
+    return {
+        "model": source["model"],
+        "mode": source["mode"],
+        "version": source["version"],
+        "quant": source["quant"],
+        "build": source["build"],
+        "speed": summary["run"],
+        "slots": 4,
+        "context": 36864 if engine == "htr-155" else 147456,
+        "api": "raw" if matched else "chat",
+        "options": {"ignore_eos": True} if matched else {"reasoning_effort": "low"},
+    }
 
 
 # These servers expose the native chat API for the shared wave prompts.

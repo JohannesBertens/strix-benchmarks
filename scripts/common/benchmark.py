@@ -132,6 +132,20 @@ def run(*cmd, **kwargs):
     sp.run(cmd, check=True, **kwargs)
 
 
+def gpu_clients_idle():
+    """Allow the read-only nvtop monitor while rejecting other GPU clients."""
+    for device in ["/dev/kfd", *Path("/dev/dri").glob("render*")]:
+        result = sp.run(["fuser", device], capture_output=True, text=True, check=False)
+        if result.returncode == 1 and not result.stderr and not result.stdout:
+            continue
+        if result.returncode or not result.stdout.strip() or device == "/dev/kfd":
+            return False
+        for pid in result.stdout.split():
+            if not pid.isdigit() or Path(f"/proc/{pid}/exe").resolve() != Path("/usr/bin/nvtop"):
+                return False
+    return True
+
+
 def unoccupied():
     with socket.socket() as sock:
         sock.setsockopt(socket.SOL_SOCKET, socket.SO_REUSEADDR, 1)
@@ -213,8 +227,13 @@ def endpoint(engine, phase, out, attached):
                 if advertised != [expected]:
                     raise RuntimeError(f"expected only {expected}, got {advertised}")
             elif os.getenv("NEMO_PROFILE"):
-                if advertised != [NEMO]:
-                    raise RuntimeError(f"expected only {NEMO}, got {advertised}")
+                prime_alias = (
+                    engine == "crucible"
+                    and models.get("crucible_version") == "0.63.0"
+                    and advertised == [NEMO, NEMO + "-prime"]
+                )
+                if advertised != [NEMO] and not prime_alias:
+                    raise RuntimeError(f"unexpected NemoChonk models {advertised}")
             elif "muse-glimmer" in str(advertised[0]).lower():
                 raise RuntimeError("Muse requires its own driver")
             elif "nemochonk" in str(advertised[0]).lower():
@@ -287,17 +306,18 @@ def extra(engine, mode):
         from muse import options
 
         return options(engine)
+    cold = {"cache_control": "bypass"} if engine == "crucible" and os.getenv("VERSION") == "0.63.0" else {}
     if engine == "flash" or os.getenv("NEMO_PROFILE"):
         options = {"reasoning_effort": "low", "top_p": 1, "top_k": 1}
         if engine == "fastasfuck":
             # FAF reserves answer space even on the 16-token warm-up. Leave
             # the full generation budget available, as on Loom.
             options["chat_template_kwargs"] = {"thinking_budget": 1024}
-        return options
+        return {**options, **cold}
     if engine == "libstrix":
         return {}
     if engine == "crucible":
-        return {"spec": 0 if mode == "ar" else 7, "presence_penalty": 0}
+        return {"spec": 0 if mode == "ar" else 7, "presence_penalty": 0, **cold}
     if engine == "halogen" and mode == "ar":
         return {"cache_prompt": False, "drafter": "serial"}
     if engine == "loom":
@@ -394,7 +414,7 @@ def speed(engine, mode, out, attached, repeats, short):
             raise RuntimeError(f"missing or mismatched speed requests: {path}")
         for r in results:
             if (
-                engine in {"flash", "flash-next", "hy41", "htr", "alternatives"}
+                engine in {"flash", "flash-next", "hy41", "htr", "alternatives", "crucible", "halogen"}
                 or os.getenv("NEMO_PROFILE")
                 or os.getenv("MUSE_ENGINE")
             ) and (r["output_tokens"] != 128 or cached_tokens(r) != 0):
@@ -913,6 +933,8 @@ def main():
             QUANT=quant,
             VERSION="0.3.0+ciru.5"
             if ciru and args.phase == "speed"
+            else os.environ.get("NEMO_CRUCIBLE_VERSION", NEMO_VERSIONS[engine])
+            if engine == "crucible"
             else NEMO_VERSIONS[engine],
             SLOTS="1" if args.phase == "kld" else ("8" if ciru else "4"),
             WAVE_MAX="4",

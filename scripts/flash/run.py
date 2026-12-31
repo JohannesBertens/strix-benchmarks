@@ -6,7 +6,6 @@ import datetime
 import fcntl
 import os
 import signal
-import subprocess as sp
 import sys
 import threading
 import time
@@ -133,10 +132,7 @@ def execute(args, meta, adapter, family):
         fcntl.flock(lock, fcntl.LOCK_EX | fcntl.LOCK_NB)
         bench.unoccupied()
         if (
-            sp.run(
-                ["fuser", "/dev/kfd", *Path("/dev/dri").glob("render*")], check=False
-            ).returncode
-            != 1
+            not bench.gpu_clients_idle()
             or int((gpu_device() / "gpu_busy_percent").read_text()) > 5
         ):
             raise RuntimeError("GPU busy")

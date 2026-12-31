@@ -14,8 +14,20 @@ REPO = "hstolte/DeepSeek-V4.1-Flash-1214-HTR-1.55BPW"
 REVISION = "ff555c9b8d3b523340a3944e177021de6d183d67"
 FAMILY = "deepseek-1214"
 PROFILE = "htr-155"
+VERSION = os.getenv("HTR_VERSION", "0.0.6")
+BUILDS = {
+    "0.0.6": (
+        "acf6cb5eb72571f70c78cd7d36a8c7148af6427e",
+        "9af18bbe24790064a1231e323cf3a57732efd81dbd14ebc08f43dce09d90f5ca",
+    ),
+    "0.0.7": (
+        "6832be0aadd966ed009d8b9c668d3f28c16ef533",
+        "878e93315a9e0922d67ce07ed1967a94877d0e6c3ebcd644465cf488bd2c3500",
+    ),
+}
+BUILD, SHA = BUILDS[VERSION]
 BINARY = Path(
-    ".cache/htr/HTR-Loom-Serve-DeepSeek-v0.0.6-linux-x86_64-gfx1151/build/dsv41-loom-serve"
+    f".cache/htr/HTR-Loom-Serve-DeepSeek-v{VERSION}-linux-x86_64-gfx1151/build/dsv41-loom-serve"
 )
 ROOT = Path(os.environ.get("MODELS", Path.home() / "models")) / FAMILY / PROFILE
 
@@ -26,9 +38,9 @@ def configuration(short):
         "engine": "htr",
         "profile": PROFILE,
         "revision": REVISION,
-        "version": "0.0.6",
-        "build": "acf6cb5eb72571f70c78cd7d36a8c7148af6427e",
-        "binary_sha256": "9af18bbe24790064a1231e323cf3a57732efd81dbd14ebc08f43dce09d90f5ca",
+        "version": VERSION,
+        "build": BUILD,
+        "binary_sha256": SHA,
         "mode": "dspark-5",
         "quant": "HTR-W1.1 1.55 bpw",
         "context": 32768 if short else 196608,

@@ -68,6 +68,9 @@ def capture(engine, out):
     base = Path(os.environ["MODELS"]) / "muse-glimmer-1.5/loom"
     params = base / "parameter"
     binary = Path(".cache/muse15", engine).resolve()
+    if engine == "libosmos" and os.getenv("MUSE_OSMOS_VERSION") == "0.39.1":
+        suffix = "-sdk" if os.getenv("MUSE_SDK", "1") == "1" else ""
+        binary = binary.with_name("libosmos-0391" + suffix)
     work = out / "work"
     work.mkdir()
     loom = engine == "loom"

@@ -4,10 +4,14 @@ root=$models/nemochonk
 model=mistralai/NemoChonk-Nano-95B-A7B-Preview
 case "${NEMO_PROFILE:?}" in
   crucible)
-    bin=$PWD/.cache/crucible-v0.51.2
+    bin=${CRUCIBLE_BIN:-$PWD/.cache/crucible-v0.51.2}
+    opts=()
+    if [[ ${VERSION:-} == 0.63.0 ]]; then
+      opts+=(--session-replay 0 --prefill-checkpoint-interval 0 --log-prefix-cache)
+    fi
     export CRUCIBLE_EXACT=0
     launch "$bin/crucible" serve "$root/source" --no-update-check --engine "$bin/lib/libcrucible_nemochonk.so" \
-      --host 127.0.0.1 --port 18088 --model-id "$model" --ctx 262144 --conversation-cache-mib 0 --streams 4 --fit off ;;
+      --host 127.0.0.1 --port 18088 --model-id "$model" --ctx 262144 --conversation-cache-mib 0 --streams 4 --fit off "${opts[@]}" ;;
   libosmos)
     bin=$PWD/.cache/libosmos-0355/bin
     cfg=${OUT:-$PWD/.cache/nano-extra}/work/osmos.json
@@ -41,7 +45,7 @@ PYOS
       if [[ $NEMO_PROFILE == ciru-crown ]]; then memory=105000000000; fi
     fi
     package=$root/$NEMO_PROFILE
-    if [[ $phase == speed ]]; then
+    if [[ $phase == speed || $phase == waves ]]; then
       cold=${OUT:-$PWD/results/nemochonk/$NEMO_PROFILE/manual-$$}/package
       if [[ ${PLAN:-0} == 1 ]]; then
         echo "Temporary $preset card for $NEMO_PROFILE: prefix_cache_capacity=0 session_cache_capacity=0"

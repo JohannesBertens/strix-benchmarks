@@ -11,7 +11,7 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "common"))
 import benchmark as b
-from muse import MODEL, REPO, REV, SOURCES
+from muse import MODEL, REPO, REV, SOURCES, osmos_build
 
 ROOT = (
     Path(os.environ.get("MODELS", Path.home() / "models")).resolve()
@@ -51,12 +51,7 @@ def sha(path):
 
 def idle():
     b.unoccupied()
-    if (
-        sp.run(
-            ["fuser", "/dev/kfd", *Path("/dev/dri").glob("render*")], check=False
-        ).returncode
-        != 1
-    ):
+    if not b.gpu_clients_idle():
         raise RuntimeError("GPU busy")
 
 
@@ -71,6 +66,7 @@ def main():
     if os.getenv("NEMO_PROFILE"):
         parser.error("unset NEMO_PROFILE when running Muse")
     engine, phase = args.engine, args.phase
+    os.environ.pop("MUSE_VISION_PROBE", None)
     if args.short and phase != "speed":
         parser.error("--short requires speed")
     target, digest, repo, rev, quant = weights(engine)
@@ -128,7 +124,7 @@ def main():
                 ).strip()
                 meta["library"] = sha(src / "build-hip/bin/libllama.so")
             elif engine == "libosmos":
-                meta["commit"] = "ca882b33276eda59a88920c48b9050d5fe2d4267"
+                meta.update(osmos_build())
             else:
                 meta["card"] = "f9c2605dc4ebf74df66d73342575b9e2718769b8"
             idle()

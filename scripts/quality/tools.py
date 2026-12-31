@@ -206,6 +206,10 @@ def main():
     parser.add_argument("profile", choices=list(CONTEXT))
     args = parser.parse_args()
     expected, meta = configure(args.source, args.group, args.profile)
+    if args.profile == "muse" and os.environ.get("MUSE_OSMOS_VERSION"):
+        from muse import osmos_build
+
+        meta.update(osmos_build())
     run_suite(args.source, args.group, expected, meta, meta["engine"])
 
 
@@ -214,7 +218,7 @@ def run_suite(source, group, expected, meta, launcher):
         fcntl.flock(lock, fcntl.LOCK_EX | fcntl.LOCK_NB)
         bench.unoccupied()
         if (
-            int(Path("/sys/class/drm/card0/device/gpu_busy_percent").read_text())
+            any(int(p.read_text()) for p in Path("/sys/class/drm").glob("card*/device/gpu_busy_percent"))
             or sp.run(["fuser", "/dev/kfd"], check=False).returncode != 1
         ):
             raise RuntimeError("GPU busy or availability unknown")

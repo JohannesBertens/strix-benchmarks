@@ -46,3 +46,20 @@ The shared driver starts and shuts down one server at a time under the results l
 ## BF16 controls
 
 The independent repeat matched the reference on every selected distribution. Chunking at 128 tokens produced mean KL 0.001267 and changed one of 4,856 confident predictions. Batching two windows produced mean KL 0.000930 with zero confident flips. The reported KL values include this numerical sensitivity. The [manifest](../../data/muse-glimmer-1.5/bf16-v2/manifest.json) records the software versions, hashes, intervals and control scores.
+
+### GPU-only libosmos 0.39.1 comparison
+
+Keep the original 0.34.3 build for historical runs. Use the ROCm SDK under `$HOME/rocm/rocm` with the existing model, draft and BF16 reference. For the Fedora compiler control set `MUSE_SDK=0` for both build and run. The two builds use separate directories. Version 0.39.1 explicitly disables prompt caching and slot retention. Install the optional vision projector in the usual libosmos download cache. The separate vision check uses the Fedora GNOME Calculator and Chess 128 px PNG icons, hashes both files and saves responses. Its two inputs are smoke checks only. The bounded Tool Eval run borrows the prior capture's sampling and tool settings and records the new engine commit separately.
+
+```bash
+export MUSE_OSMOS_VERSION=0.39.1 MUSE_SDK=1
+scripts/muse/build-0391.sh
+hf download meta-models/Muse-Glimmer-1.5-30B-GGUF mmproj-Muse-Glimmer-1.5-30B-INT4.gguf \
+  --revision 916bf4e6737f6e99751310a7d4c569f21da516aa \
+  --local-dir "${MODELS:-$HOME/models}/muse-glimmer-1.5/osmos/.hf/meta-models--Muse-Glimmer-1.5-30B-GGUF"
+scripts/muse/benchmark.sh libosmos speed --short
+scripts/muse/benchmark.sh libosmos speed
+scripts/muse/benchmark.sh libosmos kld
+.venv/bin/python scripts/common/vision_probe.py muse
+.cache/quality/teb/bin/python scripts/quality/tools.py results/muse-glimmer-1.5/libosmos/20261226T052710.758431Z bounded muse
+```

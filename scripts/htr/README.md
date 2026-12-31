@@ -69,3 +69,24 @@ The report selects complete captures first and fills any remaining places with t
 The [recomputed table](../../results/deepseek-1214/load.json) includes a third successful HTR 32K launch and a third successful Loom chat launch. Each series combines two earlier launches with one on the 116 GiB GTT and 512 MiB UMA configuration. The benchmarks kept their existing four-row engine settings. Overlap counts client streams between first and last text, including interleaved processing.
 
 The first new [independent Loom attempt](../../results/deepseek-1214/ds-loom/20261230T130432.666636Z/waves/waves.jsonl) received partial text but no final token counts at C16. The memory guard recorded no stop. That launch is excluded from all medians. The [complete retry](../../results/deepseek-1214/ds-loom/20261230T131653.069704Z/waves/scores.jsonl) includes 16 overlapping streams and 8,192 output tokens at C16. Earlier memory stops remain archived. The raw prompt workloads on Loom are still unavailable.
+
+### HTR 0.0.7 comparison
+
+The default remains 0.0.6 for historical runs. Select the new runtime for all steps in one shell, keeping the 1.55 bpw pack local. The vision smoke test uses Fedora Calculator and Chess icons and records their hashes, first visible text times and usage. Its chat server uses a 1 GiB RAM prefix cache, on-demand vision and no disk KV. All cold timings keep cache reuse disabled.
+
+```bash
+export HTR_VERSION=0.0.7
+scripts/htr/setup.sh
+.venv/bin/python scripts/htr/measure.py --short
+.venv/bin/python scripts/htr/measure.py
+# Set HTR_SPEED_RUN to the UTC directory name printed by the full run.
+export HTR_SPEED_RUN=20261230T202056.227836Z  # example from this comparison
+.venv/bin/python scripts/common/vision_probe.py htr
+for workload in short control chat 32k; do
+  .venv/bin/python scripts/flash-next/load.py htr-155 "$workload"
+done
+```
+
+Each load command measures one launch and checks that the binary matches the selected speed capture. Use the actual observed overlap and keep these individual runs separate from the published three-launch comparisons.
+
+For the longer multimodal cache control, run `.venv/bin/python scripts/common/vision_probe.py htr --long-images` once for each HTR_VERSION. An identical text block follows each image so that a changed image must invalidate the preceding cached content. Compare both response text and cached token counts.
