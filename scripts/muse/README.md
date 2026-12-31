@@ -2,6 +2,8 @@
 
 Each text request sends `meta-models/Muse-Glimmer-1.5-30B`. The client checks the advertised model ID. Each run records the engine, version, mode and target checksum in `results/muse-glimmer-1.5/<engine>/<UTC timestamp>/`. All six Qwen4 speed prompts fit unchanged in the [1.5 context window](https://huggingface.co/meta-models/Muse-Glimmer-1.5-30B/blob/4bc2b4050e6e7ea0d989131dbe55d7eb5b1a72aa/config.json).
 
+The [December 31 dashboard snapshot](../../results/reference/20261231T124700Z/refresh.json) uses the [0.39.1 ROCm SDK build](#gpu-only-libosmos-0391-comparison) for libosmos speed, independent waves and target KLD. Keep the Fedora compiler control separate and check the recorded binary hashes. The original recipes below use 0.34.3.
+
 ## Selection
 
 We looked for existing HIP launchers with a Muse graph, local chat serving, DFlash2 and native access to next-token logits. These five builds represent three runtime families. Loom and the three llama.cpp builds use the same [Unsloth UD-Q4_K_XL](https://huggingface.co/unsloth/Muse-Glimmer-1.5-30B-GGUF/tree/3fd47b689ebdc2e160b537717cae869a85e1811a) target and Q4_K_M draft. Libosmos uses [Meta's INT4-Q4_K pack](https://huggingface.co/meta-models/Muse-Glimmer-1.5-30B-GGUF/tree/916bf4e6737f6e99751310a7d4c569f21da516aa). Its results include the effect of different weights.
@@ -59,6 +61,7 @@ hf download meta-models/Muse-Glimmer-1.5-30B-GGUF mmproj-Muse-Glimmer-1.5-30B-IN
   --local-dir "${MODELS:-$HOME/models}/muse-glimmer-1.5/osmos/.hf/meta-models--Muse-Glimmer-1.5-30B-GGUF"
 scripts/muse/benchmark.sh libosmos speed --short
 scripts/muse/benchmark.sh libosmos speed
+scripts/muse/benchmark.sh libosmos waves
 scripts/muse/benchmark.sh libosmos kld
 .venv/bin/python scripts/common/vision_probe.py muse
 .cache/quality/teb/bin/python scripts/quality/tools.py results/muse-glimmer-1.5/libosmos/20261226T052710.758431Z bounded muse

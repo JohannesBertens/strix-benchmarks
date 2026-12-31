@@ -53,6 +53,22 @@ scripts/nemochonk/suite.sh gufo:kld crucible:kld libosmos:kld
 
 Gufo reads all rows from its native prefill and selects the row before each target. Crucible advances the packed network through each successive gold prefix with Target and Commit. Libosmos loads the same Q8 overlay as the server and requests the selected logits from the Mistral 5 forward pass with MTP disabled. Each probe writes exactly 512 rows of 262,144 FP32 logits per window to the shared scorer. The Gufo target uses the Loom Q4 lock. The other targets use [pinned weight hashes](packs.json).
 
+## Crucible 0.63.0
+
+Use the native teacher and fixture checks above. The version-specific probe is built separately from the older `build-extra.sh` probe. It compiles the release's DFlash2 kernels in a separate translation unit with distinct names for two shared header kernels. The target runs in AR mode. The script checks the exact source revision and uses `ROCM_PATH` or `$HOME/rocm/rocm`.
+
+```bash
+# Clone only if the checkout is missing.
+src=.cache/crucible-v0.63.0/src
+if [ ! -d "$src" ]; then
+  git clone --depth 1 --branch v0.63.0 https://github.com/jaedync/crucible-strix-halo.git "$src"
+fi
+scripts/nemochonk/kld/build-crucible-0630.sh
+NEMO_CRUCIBLE_VERSION=0.63.0 scripts/crucible/benchmark.sh kld --nemo crucible --plan
+```
+
+For a real run, confirm that `.cache/nano-kld/crucible-0630` is executable, the 20 teacher files are available under `.cache/nano-kld/ref/teacher` and `$MODELS/nemochonk/source` contains the verified shards. The default `MODELS` is `$HOME/models`. Omit `--plan` only on an authorized idle GPU. Allow 10 GiB of student rows plus overhead. `NANO_KLD_SCRATCH` can move these rows to another filesystem. Keep them out of Git. Require `nano-native-v2`, all 20 windows of 512 positions, and matching weight hashes in `kld/provenance.json`. Use the reported full and top-200 plus tail KL as separate metrics.
+
 ## Metric
 
 Reconstruct the same 20 WikiText windows as Qwen4 from prompt plus continuation. Encode with original Tekken without special tokens, verifying round trips through both Loom tokenizers. The FAF Tekken file matches the original hash. Direct ID input avoids differences in how engines split text. For each of 512 evenly spaced positions p per window, logits after IDs [0, p) predict ID p. The first position is 256. Windows have independent state.

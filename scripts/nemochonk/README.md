@@ -2,6 +2,20 @@
 
 The published speed table uses the full six-prompt suite. All eight profiles use MTP, greedy chat and low reasoning effort. These are separate from the Qwen4 rankings. The original Loom Q4 and Q8 packages use the same chat-1m preset with four rows. FAF uses its Mistral 5 template and four slots with disk prompt caching disabled. FAF uses an explicit 1,024-token thinking budget so its automatic answer reservation cannot consume the 16-token warm-up. The outer generation limits remain 16 for warm-up, 128 for speed, 512 for waves and 1,024 for tasks. Serving is local on port 18088. Check GPU users, free unified memory and the port before each launch.
 
+## Crucible 0.63.0
+
+The [December 31 manifest](../../results/reference/20261231T124700Z/runs.json) includes the refreshed Crucible and Loom Q4 speed and concurrency runs. The installation instructions below also cover historical 0.51.2. For 0.63.0, use the [pinned release binaries](../../results/reference/20261230T201942Z/report.md) and set both the binary location and Nano version. The model root must contain `nemochonk/source` with the original shards. Check the actual files even if the directory exists.
+
+```bash
+(
+  export CRUCIBLE_BIN="$PWD/.cache/crucible-v0.63.0" NEMO_CRUCIBLE_VERSION=0.63.0
+  scripts/crucible/benchmark.sh speed --nemo crucible --short --plan
+  scripts/crucible/benchmark.sh waves --nemo crucible --plan
+)
+```
+
+Remove `--plan` for an authorized run and omit `--short` for full speed. Use the [matching native probe](kld/README.md#crucible-0630) for KLD. The common driver sets Nano speed and waves to MTP and KLD to AR.
+
 ## Prepare
 
 Keep the original shards, both Loom packages and FAF files outside Git. Allow about 300 GiB plus download cache. Use hrx-loom[hf] 0.3.0, Hugging Face CLI, Podman and a Python 3.11+ interpreter with CPU torch and numpy for conversion. Review the [original license](https://huggingface.co/mistralai/NemoChonk-Nano-95B-A7B-Preview/blob/main/LICENSE.md). Start with an empty model directory. The [Q8 package](https://huggingface.co/loom-fun/NemoChonk-Nano-95B-A7B-Preview-safetensors-loom/tree/da6e279a82c9b6f36ae87474efaf67431e34408b) verifies all four original shards before converting the dense projections and repacking MXFP4 experts. Keep the [Q4](https://huggingface.co/loom-fun/NemoChonk-Nano-95B-A7B-Preview-loom/tree/10f5c6f8388c971c16585e8dea07d9e18f30bb04) fetch lock. The [FAF config](https://github.com/Cheblan/faf/blob/2.1.1/deploy/faf-server.mistral5-nano.conf) selects the [near-native pack](https://huggingface.co/Cheblan/NemoChonk-Nano-95B-A7B-Preview-faf/tree/8e3d5511c14459b3220b456970f7813567ef5123) here.

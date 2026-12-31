@@ -1,6 +1,6 @@
-# Qwen4 quality evaluation
+# Local model quality evaluation
 
-[Research and timing assumptions](../../research/README.md). Run from the project root on Linux with uv, curl, fuser, rootless Podman, the [Crucible 0.45.1 DFlash2 profile](../../results/reference/20261217T200401Z/report.md) in .cache/crucible-v0.45.1 and the weights expected by scripts/crucible/start.sh. This is the single-request speed leader in the full matrix. Setup downloads pinned data and Google's IFEval grader into .cache/quality, validates SHA256 and builds a Python sandbox.
+[Research and timing assumptions](../../research/README.md). Run from the project root on Linux with uv, curl, fuser, rootless Podman, the [Crucible 0.45.1 DFlash2 profile](../../results/reference/20261217T200401Z/report.md) in .cache/crucible-v0.45.1 and the weights expected by scripts/crucible/start.sh. That version reproduces the original task runs. Newer speed rankings do not change the recorded task settings. Setup downloads pinned data and Google's IFEval grader into .cache/quality, validates SHA256 and builds a Python sandbox.
 
 ```bash
 scripts/quality/setup.sh
@@ -10,6 +10,12 @@ scripts/quality/setup.sh
 ```
 
 The check uses CPU and Podman only. The run takes results/.lock and checks port 18088, card0 activity and /dev/kfd. It reuses the shared managed speed launch for its single slot and stops only that server. Allow several hours. Use a persistent terminal. For a failed run, inspect run.json, quality/server.log and the last local response, then supply `--retry results/crucible/<failed-UTC>`. A new capture reuses the scored prefix for unchanged inputs. Retry only with unchanged grading. For a new protocol start fresh.
+
+## Choosing comparable scores
+
+Use the [bounded three-model protocol](#recommended-three-model-run-with-bounded-low-reasoning) for full task runs and the [matched 250-question screen](#matched-250-question-screen) for light comparisons. Keep a record of model, quantization, build, reasoning, caps, prompt ID and grading version for each answer. Reuse an answer only under matching settings. Report truncations, failures and coverage. The [stopped and maximum-effort experiments](#maximum-reasoning-and-targeted-retries) remain excluded from published task rankings.
+
+[Tool Eval Bench with Hard Mode](#tool-eval-bench-with-hard-mode) has its own limits and scoring. The [December release data](../../results/reference/20261230T201942Z/release.json) updates Muse tool use on libosmos 0.39.1. It does not replace the five-task capture. Keep tool scores in the existing Quality visualization and show engine and quant in the mean accuracy table. A speed or target-KLD refresh alone cannot update task accuracy.
 
 ## Recommended three-model run with bounded low reasoning
 
