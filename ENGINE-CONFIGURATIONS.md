@@ -1,6 +1,6 @@
 # Qwen4 single-request configuration review
 
-This review describes the December 17 matrix. To reproduce the December 31 dashboard entries, use the [release overrides](scripts/halogen/CHECKPOINTS.md) and [run manifest](results/reference/20261231T124700Z/runs.json).
+This review describes the December 17 matrix. To reproduce the December 31 dashboard entries, use the [release overrides](scripts/halogen/CHECKPOINTS.md) and [run manifest](results/reference/20261231T131314Z/runs.json).
 
 Checked 17 December 2026 on one gfx1151 host. The version check used GitHub
 releases and tags, GHCR image tags, PyPI for hrx-loom, and source revisions for

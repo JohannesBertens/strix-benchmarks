@@ -4,7 +4,7 @@ The published speed table uses the full six-prompt suite. All eight profiles use
 
 ## Crucible 0.63.0
 
-The [December 31 manifest](../../results/reference/20261231T124700Z/runs.json) includes the refreshed Crucible and Loom Q4 speed and concurrency runs. The installation instructions below also cover historical 0.51.2. For 0.63.0, use the [pinned release binaries](../../results/reference/20261230T201942Z/report.md) and set both the binary location and Nano version. The model root must contain `nemochonk/source` with the original shards. Check the actual files even if the directory exists.
+The [December 31 manifest](../../results/reference/20261231T131314Z/runs.json) includes the refreshed Crucible and Loom Q4 speed and concurrency runs. The installation instructions below also cover historical 0.51.2. For 0.63.0, use the [pinned release binaries](../../results/reference/20261230T201942Z/report.md) and set both the binary location and Nano version. The model root must contain `nemochonk/source` with the original shards. Check the actual files even if the directory exists.
 
 ```bash
 (

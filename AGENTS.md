@@ -17,7 +17,10 @@ Compare local inference on AMD Strix Halo (gfx1151) with fixed inputs. Qwen4-35B
 
 ## Publication
 - A PR may change one engine’s startup parameters OR one benchmark behavior. Never include results in a PR. Stage explicit paths. `python3 .github/pr_scope.py origin/main` checks committed PR paths.
-- Maintainers publish evidence separately. Follow the [dashboard workflow](README.md#dashboard-updates). Supersede older builds in the existing rankings and graphs. Preserve distinct packs and modes and the historical raw evidence. Use `na` for missing matches and `OOM` only for confirmed memory failures. Keep incomplete quality captures off the Quality view.
+- Maintainers publish evidence separately. Follow the [dashboard workflow](README.md#dashboard-updates). Check the site's pinned manifest against completed captures before publishing. Exclude short screens, failed attempts and incomplete series.
+- **Always fold new results into the existing model or Quality view.** Update the corresponding rows, charts, filters, run details and source links together. Never add a separate release table, heading or tab for a refresh. Supersede older builds of the same configuration while keeping distinct packs and modes and preserving historical evidence.
+- Fill missing metrics only from matching captures. Use `na` for unavailable measurements and `OOM` only for confirmed memory failures. Keep incomplete quality captures off the Quality view.
+- Publish the benchmark evidence first, then pin the dashboard to that commit. Check the deployed view for duplicate rows, chart placement and working evidence links.
 
 ## Checks from the repository root
 - `.venv/bin/python scripts/common/verify.py` checks inputs, launch plans and the BF16 repeat on CPU.

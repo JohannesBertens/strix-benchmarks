@@ -1,6 +1,6 @@
 # DeepSeek V4.1 Flash 1214 on HTR-Loom-Serve-DeepSeek
 
-For the [December 31 dashboard snapshot](../../results/reference/20261231T124700Z/runs.json), use the [0.0.7 override](#htr-007-comparison). HTR used one launch per concurrency workload with four slots. Report actual overlap alongside the offered client count. Intentional prefix-cache and vision tests are separate from cold speed. No matching HTR KLD capture is available.
+For the [December 31 dashboard snapshot](../../results/reference/20261231T131314Z/runs.json), use the [0.0.7 override](#htr-007-comparison). HTR used one launch per concurrency workload with four slots. Report actual overlap alongside the offered client count. Intentional prefix-cache and vision tests are separate from cold speed. No matching HTR KLD capture is available.
 
 The [1.55 bpw HTR weights](https://huggingface.co/hstolte/DeepSeek-V4.1-Flash-1214-HTR-1.55BPW/tree/ff555c9b8d3b523340a3944e177021de6d183d67) require the [gfx1151 runtime](https://github.com/HawgAuto/HTR-Loom-Serve-DeepSeek/releases/tag/v0.0.6). See the [machine and storage checks](../../research/deepseek-v4.1-flash-1214-strix.md). Use a local NVMe drive with at least 220 GiB free for weights and Engram. Keep any desired disk reserve in addition. Use the repository root and its Python environment. The setup checks the archive SHA-256 and the included file checksums. Download verifies every file against the pinned model revision.
 

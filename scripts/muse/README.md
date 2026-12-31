@@ -2,7 +2,7 @@
 
 Each text request sends `meta-models/Muse-Glimmer-1.5-30B`. The client checks the advertised model ID. Each run records the engine, version, mode and target checksum in `results/muse-glimmer-1.5/<engine>/<UTC timestamp>/`. All six Qwen4 speed prompts fit unchanged in the [1.5 context window](https://huggingface.co/meta-models/Muse-Glimmer-1.5-30B/blob/4bc2b4050e6e7ea0d989131dbe55d7eb5b1a72aa/config.json).
 
-The [December 31 dashboard snapshot](../../results/reference/20261231T124700Z/refresh.json) uses the [0.39.1 ROCm SDK build](#gpu-only-libosmos-0391-comparison) for libosmos speed, independent waves and target KLD. Keep the Fedora compiler control separate and check the recorded binary hashes. The original recipes below use 0.34.3.
+The [December 31 dashboard snapshot](../../results/reference/20261231T131314Z/refresh.json) uses the [0.39.1 ROCm SDK build](#gpu-only-libosmos-0391-comparison) for libosmos speed, independent waves and target KLD. Keep the Fedora compiler control separate and check the recorded binary hashes. The original recipes below use 0.34.3.
 
 ## Selection
 

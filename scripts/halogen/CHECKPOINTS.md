@@ -33,7 +33,7 @@ The dense checkpoint needs a separate teacher.
 
 Use the builds and staging instructions in
 [the release report](../../results/reference/20261230T201942Z/report.md).
-The [integrated manifest](../../results/reference/20261231T124700Z/runs.json)
+The [integrated manifest](../../results/reference/20261231T131314Z/runs.json)
 identifies the later captures. Use `HALOGEN_MODELS` only for a single pack
 override. Otherwise leave it unset when switching between HT4, HT5 and 27B.
 For an alternate Qwen4 EXL3 location, set `CRUCIBLE_MODEL` to the complete
@@ -65,7 +65,7 @@ source checkout and native reference. To verify the existing dashboard
 snapshot without rewriting published evidence, run from the project root.
 
 ```bash
-original=results/reference/20261231T124700Z
+original=results/reference/20261231T131314Z
 folder=$(mktemp -d)
 cp "$original/runs.json" "$folder/"
 .venv/bin/python scripts/common/refresh.py "$folder" && cmp "$original/refresh.json" "$folder/refresh.json"

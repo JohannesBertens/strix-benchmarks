@@ -4,7 +4,7 @@ This project measures local LLM speed, concurrent serving, next-token divergence
 
 ## Current comparisons
 
-The [December 31 run manifest](results/reference/20261231T124700Z/runs.json) selects the recent measurements in the [dashboard update](results/reference/20261231T124700Z/refresh.json). It supplements the earlier datasets. The [December 30–31 report](results/reference/20261230T201942Z/report.md) documents build selection and cold-cache controls. Later captures add concurrency and KLD where available.
+The [December 31 run manifest](results/reference/20261231T131314Z/runs.json) selects the recent measurements in the [dashboard update](results/reference/20261231T131314Z/refresh.json). It supplements the earlier datasets. The [December 30–31 report](results/reference/20261230T201942Z/report.md) documents build selection and cold-cache controls. Later captures add concurrency and KLD where available.
 
 | Model | Builds and guide | Evidence under `results/` |
 |---|---|---|
@@ -22,7 +22,7 @@ On Qwen4 HT5, MTP and DFlash2 each matched their same-build AR control on 18/18 
 ## Dashboard updates
 
 1. Inspect completed phases, per-request cache counters, prompt lengths and build IDs. Retain the original evidence for each version. The default Qwen4 speed ranking uses the median of six prompt medians across three launches.
-2. For the December refresh workflow, copy the [run manifest](results/reference/20261231T124700Z/runs.json) into a **new** UTC directory under `results/reference/`. Update the selected run IDs and run `.venv/bin/python scripts/common/refresh.py "$folder"` with that directory as `folder`. This exporter covers the listed release families. Use the individual model guides for other datasets.
+2. For the December refresh workflow, copy the [run manifest](results/reference/20261231T131314Z/runs.json) into a **new** UTC directory under `results/reference/`. Update the selected run IDs and run `.venv/bin/python scripts/common/refresh.py "$folder"` with that directory as `folder`. This exporter covers the listed release families. Use the individual model guides for other datasets.
 3. Link KLD only to the same build, target weights, KV setting and reference protocol. Match concurrency by mode, slots and workload. Report observed overlap. Keep one-launch independent waves separate from three-launch matched controls. Show `na` for missing measurements and omit those chart points. Reserve `OOM` for documented memory failures.
 4. For authorized publication, review and sanitize the evidence, publish it separately from PRs, then pin the dashboard to the evidence commit. Update the existing model rankings, graphs and source links in place. Replace older versions of equivalent configurations, retain distinct modes and quants, and keep historical evidence accessible. Keep incomplete quality experiments out of the public scores.
 
