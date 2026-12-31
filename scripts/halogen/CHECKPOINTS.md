@@ -48,12 +48,12 @@ NEMO_CRUCIBLE_VERSION=0.63.0 scripts/crucible/benchmark.sh kld --nemo crucible
 ```
 
 Build the Crucible Qwen4 CLI with `make qwen4-engine` at the pinned release.
-Copy build/engine/crucible-qwen4 into CRUCIBLE_BIN. Compile the Nano probe
-against that checkout using the flags in scripts/nemochonk/kld and name its
-binary .cache/nano-kld/crucible-0630. Retain the original binary for older runs.
+Copy build/engine/crucible-qwen4 into CRUCIBLE_BIN. Build the Nano probe
+against that checkout with `scripts/nemochonk/kld/build-crucible-0630.sh`. It writes
+`.cache/nano-kld/crucible-0630`. Retain the original binary for older runs.
 
 To reproduce the integrated dashboard snapshot, run
-`.venv/bin/python scripts/common/refresh.py results/reference/20261231T091800Z`.
+`.venv/bin/python scripts/common/refresh.py results/reference/20261231T124700Z`.
 For future updates copy runs.json to a new timestamped folder and select
 completed run IDs. Add a Qwen4 entry's `waves`, target `kld` and matching
 `ar` speed run when available. Missing phases stay empty. Replace prior

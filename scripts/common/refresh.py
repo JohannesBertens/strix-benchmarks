@@ -6,6 +6,7 @@ import subprocess
 import sys
 import tempfile
 from pathlib import Path
+from statistics import median
 
 from benchmark import rows
 from greedy_check import compare
@@ -169,7 +170,61 @@ def build(ids):
                 "levels": [dict(**g, overlap=[g["min_peak_overlap"]]) for g in levels],
             }
         )
+    if "dense" in ids:
+        result["dense"] = dense(ids["dense"])
     return result
+
+
+def dense(ids):
+    root = Path("results/qwen3.8-27b/halogen")
+    meta = load(root / ids["speed"] / "run.json")
+    for phase, stamp in ids.items():
+        run = load(root / stamp / "run.json")
+        require(
+            run["phases"] == {phase: "complete"}
+            and run["model"] == "Qwen3.8-27B"
+            and run["mode"] == "mtp"
+            and run["revision"] == meta["revision"]
+            and run["options"]["HALOGEN_IMAGE"] == meta["options"]["HALOGEN_IMAGE"]
+            and run["options"]["QUANT"] == "ht4"
+            and run["options"]["prompt_cache"] == 0,
+            stamp,
+        )
+    folder = root / ids["speed"] / "speed"
+    rates = speed(folder, "halogen")
+    require(rates["zero"] == 18, folder)
+    samples = rows(folder / "speed.jsonl")
+    cases = []
+    for i, case in enumerate(rates["cases"]):
+        times = [r["ttft"] for r in samples[i::6]]
+        cases.append(
+            {
+                "name": case["case"],
+                "input": case["input_tokens"],
+                "ttft": median(times),
+                "ttft_range": [min(times), max(times)],
+                **{k: v for k, v in case.items() if "_tps" in k},
+            }
+        )
+    levels = waves(root, ids["waves"], meta["version"])
+    return {
+        "profile": "halogen",
+        "run": ids["speed"],
+        "version": meta["version"],
+        "revision": meta["revision"],
+        "repository": meta["repository"],
+        "cases": cases,
+        "decode": rates["decode"],
+        "prefill": rates["prefill"],
+        "load": [
+            {
+                "profile": "halogen",
+                "workload": "independent",
+                "runs": [ids["waves"]],
+                "levels": [dict(**g, overlap=[g["min_peak_overlap"]]) for g in levels],
+            }
+        ],
+    }
 
 
 if __name__ == "__main__":
