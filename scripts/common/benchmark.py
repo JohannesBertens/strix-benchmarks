@@ -1060,7 +1060,9 @@ def main():
             "WAVE_PROFILE must be short, or 32k/control with WAVE_MAX=8 and Loom, Crucible, Gufo or Halogen"
         )
     current = os.getenv("VERSION", profiles[engine]) == profiles[engine]
-    supports_v2 = current and engine in V2_ENGINES
+    supports_v2 = engine in V2_ENGINES and (
+        current or (engine, os.getenv("VERSION")) in {("crucible", "0.63.0"), ("halogen", "0.27.0")}
+    )
     protocol = os.getenv("KLD_VERSION", "v2" if supports_v2 else "v1")
     nano_kl = bool(args.nemo and args.phase == "kld")
     if nano_kl:

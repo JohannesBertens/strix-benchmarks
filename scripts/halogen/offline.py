@@ -45,7 +45,11 @@ IMAGE = os.environ.get(
 TOOLS = "halogen-tools-qwen4a3"
 CONTAINER = f"strix-hal-ppl-{os.getpid()}"
 MODELS = Path(os.environ.get("HALOGEN_MODELS", Path.home() / "halogen-models-qwen4"))
-CKPT = "/models/qwen4-35b-a3b-ht4.hgn"
+CKPT = (
+    "/models/qwen4-35b-a3b-ht5.hgn"
+    if os.getenv("HALOGEN_BENCH_PACK") == "ht5"
+    else "/models/qwen4-35b-a3b-ht4.hgn"
+)
 NGRAM = "/models/qwen4-35b-a3b-ht4-ngram.hgn"  # entrypoint.sh check_ngram_table, for a ppl run
 TUNE_PLAN = "/opt/halogen/qwen4a3-tune.plan"  # entrypoint.sh tuning_plan_copy copies it to /tmp/halogen-tune.plan
 HTTP_LOG = REPO / "data/halogen-http.jsonl"

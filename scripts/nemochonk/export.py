@@ -16,7 +16,7 @@ from nano import message
 INPUT_COUNTS = [n + 15 for n in (3363, 4233, 28697, 36150, 115830, 146007)]
 
 
-def export(paths):
+def export(paths, *, crucible_version=None):
     table = {}
     packs = json.loads((Path(__file__).parent / "kld/packs.json").read_text())
     weights = {}
@@ -28,6 +28,8 @@ def export(paths):
         engine, quant, revision = NEMO_PROFILES[profile]
         ciru = profile.startswith("ciru-")
         version = "0.3.0+ciru.5" if ciru else NEMO_VERSIONS[engine]
+        if engine == "crucible" and crucible_version is not None:
+            version = crucible_version
         if (
             path.resolve().parent != ROOT / "results/nemochonk" / profile
             or meta["model"] != NEMO
@@ -37,7 +39,8 @@ def export(paths):
             or meta["mode"] != ("ar" if phase == "kld" else "mtp")
             or (phase != "kld" and meta["reasoning_effort"] != "low")
             or meta["attached"]
-            or meta["version"] != (NEMO_VERSIONS[engine] if phase == "kld" else version)
+            or meta["version"]
+            != (NEMO_VERSIONS[engine] if ciru and phase == "kld" else version)
         ):
             raise ValueError(f"unexpected model or configuration in {path}")
         entry = table.setdefault(

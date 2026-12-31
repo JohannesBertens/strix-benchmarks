@@ -116,7 +116,10 @@ def capture(profile, out):
         raw = Path(scratch).resolve() / profile / out.parent.name / "rows"
     raw.mkdir(parents=True)
     if profile in ("gufo", "crucible", "libosmos"):
-        cmd = [CACHE / profile, pack(profile), raw]
+        binary = profile
+        if profile == "crucible" and os.getenv("VERSION") == "0.63.0":
+            binary = "crucible-0630"
+        cmd = [CACHE / binary, pack(profile), raw]
     elif profile == "faf":
         cmd = [CACHE / "faf", src / "weights_near_native.faf", raw, "2048", "1"]
     else:
@@ -131,8 +134,10 @@ def capture(profile, out):
             "chat-1m",
             "262144",
         ]
-    devices = ["/dev/kfd", *Path("/dev/dri").glob("render*")]
-    if sp.run(["fuser", *devices], check=False).returncode != 1:
+    sys.path.insert(0, str(Path(__file__).resolve().parents[2] / "common"))
+    from benchmark import gpu_clients_idle
+
+    if not gpu_clients_idle():
         raise RuntimeError("GPU in use")
     with (out / "capture.log").open("x") as log:
         sp.run(cmd, check=True, text=True, input=inputs(), stdout=log, stderr=sp.STDOUT)
