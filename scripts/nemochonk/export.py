@@ -16,7 +16,7 @@ from nano import message
 INPUT_COUNTS = [n + 15 for n in (3363, 4233, 28697, 36150, 115830, 146007)]
 
 
-def export(paths, *, crucible_version=None):
+def export(paths, *, crucible_version=None, versions=None):
     table = {}
     packs = json.loads((Path(__file__).parent / "kld/packs.json").read_text())
     weights = {}
@@ -28,6 +28,8 @@ def export(paths, *, crucible_version=None):
         engine, quant, revision = NEMO_PROFILES[profile]
         ciru = profile.startswith("ciru-")
         version = "0.3.0+ciru.5" if ciru else NEMO_VERSIONS[engine]
+        if versions and engine in versions:
+            version = versions[engine]
         if engine == "crucible" and crucible_version is not None:
             version = crucible_version
         if (

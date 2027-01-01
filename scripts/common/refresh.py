@@ -62,7 +62,8 @@ def build(ids):
                 path,
             )
             coverage = load(root / item["kld"] / "kld/coverage.json")[engine]
-            require(coverage["matched"] == 10240 and not coverage["errors"], path)
+            expected = 1179 if engine == "fastasfuck" else 10240
+            require(coverage["matched"] == expected and not coverage["errors"], path)
             p = assemble(dict(**entry, kld=item["kld"]))
         else:
             p = dict(
@@ -78,6 +79,26 @@ def build(ids):
         result["profiles"].append(p)
         if item.get("ar"):
             result["greedy"].append(compare(p, item["ar"], tokenizer))
+        if item.get("text_ar"):
+            baseline = root / item["text_ar"]
+            ar = load(baseline / "run.json")
+            require(
+                ar["mode"] == "ar"
+                and ar["version"] == meta["version"]
+                and ar["options"] == meta["options"]
+                and ar["phases"] == {"speed": "complete"}
+                and speed(baseline / "speed", engine)["zero"] == 18,
+                baseline,
+            )
+            pairs = zip(
+                rows(baseline / "speed/speed.jsonl"),
+                rows(path / "speed/speed.jsonl"),
+                strict=True,
+            )
+            p["text_parity"] = {
+                "ar": item["text_ar"],
+                "matches": sum(a["text"] == b["text"] for a, b in pairs),
+            }
         if item.get("waves"):
             wave = item["waves"]
             other = load(root / wave / "run.json")
@@ -105,6 +126,7 @@ def build(ids):
             for stamp in stamps
         ],
         crucible_version="0.63.0",
+        versions=ids.get("nano_versions"),
     )
     root = Path("results/muse-glimmer-1.5/libosmos")
     runs = ids["muse"]

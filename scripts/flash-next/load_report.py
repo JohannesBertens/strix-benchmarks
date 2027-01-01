@@ -38,7 +38,11 @@ def validate(folder, expected, workload, prompts):
     else:
         mode = "mtp" if engine == "faf" else expected["mode"]
         options = extra(engine, mode)
-        if engine != "crucible" and workload in SIZES:
+        if engine == "crucible" and expected.get("version") == "0.63.0":
+            options["cache_control"] = "bypass"
+        if workload in SIZES and (
+            engine != "crucible" or expected.get("version") == "0.63.0"
+        ):
             options["ignore_eos"] = True
         required.update(
             model=FAMILY,

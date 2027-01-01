@@ -29,6 +29,12 @@ def speed(path, engine, *, input_counts=None):
         path,
     )
     overhead = {"fastasfuck": 29, "libosmos": 40}.get(engine, 0)
+    if (
+        engine == "fastasfuck"
+        and input_counts is None
+        and load(path.parent / "run.json")["version"] == "2.3.2"
+    ):
+        overhead = 40
     if input_counts is None:
         input_counts = [n + overhead for n in TOKENS]
     for i, (name, n) in enumerate(zip(CASES, input_counts, strict=True)):

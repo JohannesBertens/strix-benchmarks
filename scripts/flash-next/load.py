@@ -113,7 +113,9 @@ def main():
         NEXT_CTX=str(ctx),
     )
     options = bench.extra(engine, mode)
-    if engine != "crucible" and workload in ("control", "32k"):
+    if workload in ("control", "32k") and (
+        engine != "crucible" or meta.get("version") == "0.63.0"
+    ):
         options["ignore_eos"] = True
     meta.update(
         model=meta.get("model", FAMILY),

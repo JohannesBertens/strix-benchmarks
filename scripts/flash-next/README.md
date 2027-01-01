@@ -79,7 +79,7 @@ The two GPU phases may run in either order. The teacher checks that each complet
 
 To audit an existing comparison, run `.venv/bin/python scripts/flash-next/verify_score.py "results/qwen3.8-flash-next/kld/$id"`. The command verifies both manifests, checksums and coverage, then reconstructs the score from the two raw captures. Publishing the scores does not require the binary dumps.
 
-Crucible 0.58.2 rejects ignore_eos=true. The driver omits that option on Crucible and retains full-length validation. GPU release and port release are checked separately between launches. A busy GPU is polled every five seconds for up to 15 minutes without stopping any service.
+Crucible 0.58.2 rejects ignore_eos=true. The driver omits that option on 0.58.2. Crucible 0.63.0 uses ignore_eos on the fixed-length controls with cache bypass. Both versions require the full output length. GPU release and port release are checked separately between launches. A busy GPU is polled every five seconds for up to 15 minutes without stopping any service.
 
 ### Hy4.1 and Mistral native chat loads
 
