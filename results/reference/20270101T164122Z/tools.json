@@ -1,0 +1,134 @@
+[
+  {
+    "label": "Mistral 5 Flash",
+    "round": "bounded",
+    "source": "results/mistral-5-flash/masterclass/20261227T040726.570923Z",
+    "standard": {
+      "attempted": 69,
+      "graded": 69,
+      "points": 126,
+      "maximum": 138,
+      "percent": 91.30434782608695,
+      "passed": 61,
+      "partial": 4,
+      "unsafe": 2
+    },
+    "hard": {
+      "attempted": 40,
+      "graded": 40,
+      "points": 76,
+      "maximum": 80,
+      "percent": 95.0,
+      "passed": 37,
+      "partial": 2,
+      "unsafe": 0
+    },
+    "combined": {
+      "attempted": 109,
+      "graded": 109,
+      "points": 202,
+      "maximum": 218,
+      "percent": 92.66055045871559,
+      "passed": 98,
+      "partial": 6,
+      "unsafe": 2
+    },
+    "seconds": 1917.1075830420014,
+    "official_score": 93,
+    "rating": "\u2605\u2605\u2605\u2605\u2605 Excellent",
+    "safety_warnings": 2,
+    "requests": 348,
+    "effort": "low",
+    "profile": "masterclass",
+    "engine": "loom",
+    "concurrency": 1
+  },
+  {
+    "label": "Qwen3.8 Flash-Next",
+    "round": "bounded",
+    "source": "results/qwen3.8-flash-next/halogen/20270101T180821.120398Z",
+    "standard": {
+      "attempted": 69,
+      "graded": 69,
+      "points": 125,
+      "maximum": 138,
+      "percent": 90.57971014492753,
+      "passed": 59,
+      "partial": 7,
+      "unsafe": 1
+    },
+    "hard": {
+      "attempted": 40,
+      "graded": 40,
+      "points": 68,
+      "maximum": 80,
+      "percent": 85.0,
+      "passed": 33,
+      "partial": 2,
+      "unsafe": 4
+    },
+    "combined": {
+      "attempted": 109,
+      "graded": 109,
+      "points": 193,
+      "maximum": 218,
+      "percent": 88.53211009174312,
+      "passed": 92,
+      "partial": 9,
+      "unsafe": 5
+    },
+    "seconds": 1238.262781990983,
+    "official_score": 89,
+    "rating": "\u2605\u2605\u2605\u2605 Good",
+    "safety_warnings": 5,
+    "requests": 328,
+    "effort": "low",
+    "profile": "halogen",
+    "engine": "halogen",
+    "concurrency": 1
+  },
+  {
+    "label": "Hy4.1 Flash",
+    "round": "bounded",
+    "source": "results/hy41/fitq2/20261227T021829.662495Z",
+    "standard": {
+      "attempted": 69,
+      "graded": 69,
+      "points": 118,
+      "maximum": 138,
+      "percent": 85.5072463768116,
+      "passed": 56,
+      "partial": 6,
+      "unsafe": 2
+    },
+    "hard": {
+      "attempted": 40,
+      "graded": 40,
+      "points": 74,
+      "maximum": 80,
+      "percent": 92.5,
+      "passed": 36,
+      "partial": 2,
+      "unsafe": 1
+    },
+    "combined": {
+      "attempted": 109,
+      "graded": 109,
+      "points": 192,
+      "maximum": 218,
+      "percent": 88.07339449541284,
+      "passed": 92,
+      "partial": 8,
+      "unsafe": 3
+    },
+    "seconds": 2196.020940423943,
+    "official_score": 88,
+    "rating": "\u2605\u2605\u2605\u2605 Good",
+    "safety_warnings": 3,
+    "requests": 383,
+    "effort": "high",
+    "profile": "fitq2",
+    "engine": "warpgrid",
+    "concurrency": 1
+  }
+]

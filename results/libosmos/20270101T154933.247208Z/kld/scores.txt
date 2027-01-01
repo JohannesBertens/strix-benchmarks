@@ -1,0 +1,1 @@
+v2 libosmos KL 0.028872, top-1 92.82%, 10240 positions over 20 windows

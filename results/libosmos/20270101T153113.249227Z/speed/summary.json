@@ -1,0 +1,104 @@
+[
+  {
+    "case": "prose_4k",
+    "timing": "client",
+    "runs": 3,
+    "cached": 0,
+    "text_match": true,
+    "prefill_tps": 2566.2048168416864,
+    "prefill_tps_range": [
+      2314.058171486218,
+      2567.0253484962095
+    ],
+    "decode_tps": 47.319171956262615,
+    "decode_tps_range": [
+      34.5569945417074,
+      47.347074377752
+    ]
+  },
+  {
+    "case": "code_4k",
+    "timing": "client",
+    "runs": 3,
+    "cached": 0,
+    "text_match": true,
+    "prefill_tps": 2355.4064815576503,
+    "prefill_tps_range": [
+      2350.1532735016954,
+      2411.4540295857046
+    ],
+    "decode_tps": 82.76617502286516,
+    "decode_tps_range": [
+      82.67570220787842,
+      82.77774621024516
+    ]
+  },
+  {
+    "case": "prose_32k",
+    "timing": "client",
+    "runs": 3,
+    "cached": 0,
+    "text_match": true,
+    "prefill_tps": 2442.1668238901134,
+    "prefill_tps_range": [
+      2241.97362340132,
+      2453.7249237197357
+    ],
+    "decode_tps": 50.192364271162454,
+    "decode_tps_range": [
+      41.942137506940725,
+      50.20264493295631
+    ]
+  },
+  {
+    "case": "code_32k",
+    "timing": "client",
+    "runs": 3,
+    "cached": 0,
+    "text_match": true,
+    "prefill_tps": 2430.326277931064,
+    "prefill_tps_range": [
+      2296.0424918511258,
+      2432.8947996302227
+    ],
+    "decode_tps": 90.90132967864449,
+    "decode_tps_range": [
+      78.97578289610263,
+      90.99689437941745
+    ]
+  },
+  {
+    "case": "prose_128k",
+    "timing": "client",
+    "runs": 3,
+    "cached": 0,
+    "text_match": true,
+    "prefill_tps": 2315.5878816347467,
+    "prefill_tps_range": [
+      2312.143480720905,
+      2315.8613014875104
+    ],
+    "decode_tps": 52.34353061129647,
+    "decode_tps_range": [
+      44.10303674816678,
+      52.36182097939957
+    ]
+  },
+  {
+    "case": "code_128k",
+    "timing": "client",
+    "runs": 3,
+    "cached": 0,
+    "text_match": true,
+    "prefill_tps": 2220.4914672774426,
+    "prefill_tps_range": [
+      2217.184293493283,
+      2224.828599034192
+    ],
+    "decode_tps": 99.1936743051472,
+    "decode_tps_range": [
+      92.607112652586,
+      99.19673150197647
+    ]
+  }
+]

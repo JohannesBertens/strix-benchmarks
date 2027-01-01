@@ -1,0 +1,60 @@
+{
+  "model": "Qwen4-35B-A3B",
+  "engine": "fastasfuck",
+  "version": "2.3.2",
+  "mode": "ar",
+  "attached": false,
+  "options": {
+    "MODELS": "~/mnt/models-usb/models"
+  },
+  "phases": {
+    "kld": "complete"
+  },
+  "multi_needle": null,
+  "kld_version": "v1",
+  "speed_protocol": null,
+  "telemetry": {
+    "start": {
+      "profile": null,
+      "governor": "powersave",
+      "energy_preference": "balance_performance",
+      "power_limits_w": null,
+      "ryzen_smu_pm_table": null,
+      "core_temp_limit_c": null
+    },
+    "interval_s": 1,
+    "samples": 465,
+    "kernel": "7.3.9-200.fc44.x86_64",
+    "amdgpu_version": null,
+    "ranges": {
+      "k10temp.hwmon4.temp1_input.Tctl.C": [
+        45.375,
+        88.5
+      ],
+      "amdgpu.hwmon3.temp1_input.edge.C": [
+        42.0,
+        93.0
+      ],
+      "amdgpu.hwmon3.freq1_input.sclk.MHz": [
+        608.0,
+        2756.0
+      ],
+      "amdgpu.hwmon3.power1_input.PPT.W": [
+        7.169,
+        130.089
+      ],
+      "amdgpu.hwmon3.power1_average.PPT.W": [
+        7.169,
+        130.089
+      ]
+    },
+    "end": {
+      "profile": null,
+      "governor": "powersave",
+      "energy_preference": "balance_performance",
+      "power_limits_w": null,
+      "ryzen_smu_pm_table": null,
+      "core_temp_limit_c": null
+    }
+  }
+}

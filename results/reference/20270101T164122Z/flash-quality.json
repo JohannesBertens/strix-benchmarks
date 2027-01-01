@@ -1,0 +1,34 @@
+{
+  "full": {
+    "label": "Qwen3.8 Flash-Next",
+    "source": "results/qwen3.8-flash-next/halogen/20261231T230145.523372Z/quality/summary.json",
+    "capture_count": 2103,
+    "elapsed": "7:05:48",
+    "correct": [
+      475,
+      155,
+      172,
+      487,
+      583
+    ],
+    "truncated": 4,
+    "effort": "low",
+    "clients": 1
+  },
+  "sample": {
+    "label": "Qwen3.8 Flash-Next",
+    "source": "results/qwen3.8-flash-next/halogen/20261231T230145.523372Z/quality/summary.json",
+    "capture_count": 2103,
+    "elapsed": "7:05:48",
+    "correct": [
+      45,
+      36,
+      24,
+      60,
+      58
+    ],
+    "truncated": 0,
+    "effort": "low",
+    "clients": 1
+  }
+}

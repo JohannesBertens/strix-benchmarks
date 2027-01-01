@@ -1,0 +1,16 @@
+{
+  "model": "qwen3.8-flash-next",
+  "profile": "halogen",
+  "version": "0.27.1",
+  "quant": "HT43 + R2 HT4",
+  "digest": "sha256:123162a2b7fb97091807e8e707214c8c52a514b05952e88b9aa6f7f38526bdc7",
+  "sources": {
+    "peonist-ai/halogen-qwen3.8-flash-next": "4bc204779b61bee95684b5a833dc15f01bd38575"
+  },
+  "mode": "ar",
+  "phases": {
+    "kld": "complete"
+  },
+  "teacher": "results/qwen3.8-flash-next/kld/20261228T215344Z/teacher/raw.jsonl",
+  "teacher_sha256": "8b5cb1b9337baae6599f45efc1472d1706297364a82af8cfbc889e30e3040630"
+}

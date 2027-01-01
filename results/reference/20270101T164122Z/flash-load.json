@@ -1,0 +1,715 @@
+[
+  {
+    "profile": "crucible",
+    "workload": "control",
+    "runs": [
+      "20270101T182918.047041Z",
+      "20270101T183354.467981Z",
+      "20270101T183828.414174Z"
+    ],
+    "levels": [
+      {
+        "concurrency": 2,
+        "decode": 100.893663507005,
+        "end_to_end": 87.11569201774678,
+        "median_ttft": 2.5641990574804367,
+        "overlap": [
+          2,
+          2,
+          2
+        ],
+        "cache_unreported": 0
+      },
+      {
+        "concurrency": 4,
+        "decode": 108.50808854428067,
+        "end_to_end": 100.46744840961063,
+        "median_ttft": 4.436724655999569,
+        "overlap": [
+          4,
+          4,
+          4
+        ],
+        "cache_unreported": 0
+      },
+      {
+        "concurrency": 8,
+        "decode": 118.9749288799334,
+        "end_to_end": 114.0587338537004,
+        "median_ttft": 8.518203830011771,
+        "overlap": [
+          8,
+          8,
+          8
+        ],
+        "cache_unreported": 0
+      }
+    ]
+  },
+  {
+    "profile": "crucible",
+    "workload": "independent",
+    "runs": [
+      "20270101T174459.123557Z"
+    ],
+    "levels": [
+      {
+        "concurrency": 2,
+        "decode": 78.91328931805484,
+        "end_to_end": 70.33382384631568,
+        "median_ttft": 2.5091026765003335,
+        "overlap": [
+          2
+        ],
+        "cache_unreported": 0
+      },
+      {
+        "concurrency": 4,
+        "decode": 92.63908087936599,
+        "end_to_end": 86.77436733014802,
+        "median_ttft": 4.161948894005036,
+        "overlap": [
+          4
+        ],
+        "cache_unreported": 0
+      },
+      {
+        "concurrency": 8,
+        "decode": 105.2286467976617,
+        "end_to_end": 101.42160460428732,
+        "median_ttft": 7.913597520018811,
+        "overlap": [
+          8
+        ],
+        "cache_unreported": 0
+      },
+      {
+        "concurrency": 16,
+        "decode": 101.18279776134794,
+        "end_to_end": 99.40722929544307,
+        "median_ttft": 16.543222120497376,
+        "overlap": [
+          16
+        ],
+        "cache_unreported": 0
+      }
+    ]
+  },
+  {
+    "profile": "crucible",
+    "workload": "chat",
+    "runs": [
+      "20270101T175320.563812Z",
+      "20270101T175739.128843Z",
+      "20270101T180130.192299Z"
+    ],
+    "levels": [
+      {
+        "concurrency": 2,
+        "decode": 79.28886919385636,
+        "end_to_end": 70.62591140015253,
+        "median_ttft": 2.482732713004225,
+        "overlap": [
+          2,
+          2,
+          2
+        ],
+        "cache_unreported": 0
+      },
+      {
+        "concurrency": 4,
+        "decode": 92.15727498267549,
+        "end_to_end": 86.34344649092134,
+        "median_ttft": 4.196038634501747,
+        "overlap": [
+          4,
+          4,
+          4
+        ],
+        "cache_unreported": 0
+      },
+      {
+        "concurrency": 8,
+        "decode": 105.25271034636206,
+        "end_to_end": 101.44082162707392,
+        "median_ttft": 8.016549069507164,
+        "overlap": [
+          8,
+          8,
+          8
+        ],
+        "cache_unreported": 0
+      }
+    ]
+  },
+  {
+    "profile": "crucible",
+    "workload": "long",
+    "runs": [
+      "20270101T184246.648012Z",
+      "20270101T185824.847924Z",
+      "20270101T191410.264928Z"
+    ],
+    "levels": [
+      {
+        "concurrency": 2,
+        "decode": 71.24577104579268,
+        "end_to_end": 56.977338210647375,
+        "median_ttft": 23.61521049500152,
+        "overlap": [
+          2,
+          2,
+          2
+        ],
+        "cache_unreported": 0
+      },
+      {
+        "concurrency": 4,
+        "decode": 68.94446684285506,
+        "end_to_end": 61.23721997081546,
+        "median_ttft": 51.45617551849864,
+        "overlap": [
+          4,
+          4,
+          4
+        ],
+        "cache_unreported": 0
+      },
+      {
+        "concurrency": 8,
+        "decode": 70.21140867337962,
+        "end_to_end": 65.73196836083741,
+        "median_ttft": 84.7883012159873,
+        "overlap": [
+          8,
+          8,
+          8
+        ],
+        "cache_unreported": 0
+      }
+    ]
+  },
+  {
+    "profile": "halogen",
+    "workload": "control",
+    "runs": [
+      "20261231T203957.383142Z",
+      "20261231T204235.055441Z",
+      "20261231T204510.606757Z"
+    ],
+    "levels": [
+      {
+        "concurrency": 2,
+        "decode": 98.04428403983309,
+        "end_to_end": 85.01868900977276,
+        "median_ttft": 2.526652341999579,
+        "overlap": [
+          2,
+          2,
+          2
+        ],
+        "cache_unreported": 0
+      },
+      {
+        "concurrency": 4,
+        "decode": 106.69380260745238,
+        "end_to_end": 98.56750332567199,
+        "median_ttft": 4.396417349998956,
+        "overlap": [
+          4,
+          4,
+          4
+        ],
+        "cache_unreported": 0
+      },
+      {
+        "concurrency": 8,
+        "decode": 100.82695458908252,
+        "end_to_end": 97.1081103227994,
+        "median_ttft": 8.293163081507373,
+        "overlap": [
+          8,
+          8,
+          8
+        ],
+        "cache_unreported": 0
+      }
+    ]
+  },
+  {
+    "profile": "halogen",
+    "workload": "independent",
+    "runs": [
+      "20261231T203433.495329Z"
+    ],
+    "levels": [
+      {
+        "concurrency": 2,
+        "decode": 83.55129672435363,
+        "end_to_end": 73.84413891521774,
+        "median_ttft": 2.5345134354938637,
+        "overlap": [
+          2
+        ],
+        "cache_unreported": 0
+      },
+      {
+        "concurrency": 4,
+        "decode": 95.18091151147938,
+        "end_to_end": 88.69529995372942,
+        "median_ttft": 4.305703499499941,
+        "overlap": [
+          4
+        ],
+        "cache_unreported": 0
+      },
+      {
+        "concurrency": 8,
+        "decode": 90.83113873828178,
+        "end_to_end": 87.83916045585696,
+        "median_ttft": 13.744796597493405,
+        "overlap": [
+          4
+        ],
+        "cache_unreported": 0
+      },
+      {
+        "concurrency": 16,
+        "decode": 91.48190168831981,
+        "end_to_end": 90.02195522367143,
+        "median_ttft": 39.47269947800669,
+        "overlap": [
+          4
+        ],
+        "cache_unreported": 0
+      }
+    ]
+  },
+  {
+    "profile": "halogen",
+    "workload": "chat",
+    "runs": [
+      "20261231T204747.925039Z",
+      "20261231T205033.070542Z",
+      "20261231T205316.584036Z"
+    ],
+    "levels": [
+      {
+        "concurrency": 2,
+        "decode": 88.3579563996188,
+        "end_to_end": 77.71104792703835,
+        "median_ttft": 2.4770880229989416,
+        "overlap": [
+          2,
+          2,
+          2
+        ],
+        "cache_unreported": 0
+      },
+      {
+        "concurrency": 4,
+        "decode": 98.81037066190049,
+        "end_to_end": 91.81718545255119,
+        "median_ttft": 4.317212855501566,
+        "overlap": [
+          4,
+          4,
+          4
+        ],
+        "cache_unreported": 0
+      },
+      {
+        "concurrency": 8,
+        "decode": 97.47060773000798,
+        "end_to_end": 94.01012010015401,
+        "median_ttft": 13.847110335496836,
+        "overlap": [
+          4,
+          4,
+          4
+        ],
+        "cache_unreported": 0
+      }
+    ]
+  },
+  {
+    "profile": "halogen",
+    "workload": "long",
+    "runs": [
+      "20261231T205600.023349Z",
+      "20261231T211039.177509Z",
+      "20261231T212454.622128Z"
+    ],
+    "levels": [
+      {
+        "concurrency": 2,
+        "decode": 77.46937520462997,
+        "end_to_end": 60.051914653996604,
+        "median_ttft": 23.763070835499093,
+        "overlap": [
+          2,
+          2,
+          2
+        ],
+        "cache_unreported": 0
+      },
+      {
+        "concurrency": 4,
+        "decode": 65.37131975300733,
+        "end_to_end": 58.0972593491051,
+        "median_ttft": 57.89390913800162,
+        "overlap": [
+          2,
+          2,
+          2
+        ],
+        "cache_unreported": 0
+      },
+      {
+        "concurrency": 8,
+        "decode": 60.455853383834395,
+        "end_to_end": 57.14538281610852,
+        "median_ttft": 134.89288625550398,
+        "overlap": [
+          2,
+          2,
+          2
+        ],
+        "cache_unreported": 0
+      }
+    ]
+  },
+  {
+    "profile": "gufo",
+    "workload": "control",
+    "runs": [
+      "20261231T214524.618929Z",
+      "20261231T214930.945476Z",
+      "20261231T215336.677892Z"
+    ],
+    "levels": [
+      {
+        "concurrency": 2,
+        "decode": 95.98687312375058,
+        "end_to_end": 84.16968624269074,
+        "median_ttft": 2.5352298705038265,
+        "overlap": [
+          2,
+          2,
+          2
+        ],
+        "cache_unreported": 0
+      },
+      {
+        "concurrency": 4,
+        "decode": 103.4281874501507,
+        "end_to_end": 96.24383566973742,
+        "median_ttft": 4.735151845503424,
+        "overlap": [
+          4,
+          4,
+          4
+        ],
+        "cache_unreported": 0
+      },
+      {
+        "concurrency": 8,
+        "decode": 111.48954111018003,
+        "end_to_end": 107.0099984905116,
+        "median_ttft": 10.042738070005726,
+        "overlap": [
+          8,
+          8,
+          8
+        ],
+        "cache_unreported": 0
+      }
+    ]
+  },
+  {
+    "profile": "gufo",
+    "workload": "independent",
+    "runs": [
+      "20261231T213919.598664Z"
+    ],
+    "levels": [
+      {
+        "concurrency": 2,
+        "decode": 75.19868092094082,
+        "end_to_end": 67.47686184210048,
+        "median_ttft": 2.540818016503181,
+        "overlap": [
+          2
+        ],
+        "cache_unreported": 0
+      },
+      {
+        "concurrency": 4,
+        "decode": 86.34981741023874,
+        "end_to_end": 81.24416104475861,
+        "median_ttft": 4.7270448170020245,
+        "overlap": [
+          4
+        ],
+        "cache_unreported": 0
+      },
+      {
+        "concurrency": 8,
+        "decode": 97.76852860157668,
+        "end_to_end": 94.53184290740688,
+        "median_ttft": 9.061101735504053,
+        "overlap": [
+          8
+        ],
+        "cache_unreported": 0
+      },
+      {
+        "concurrency": 16,
+        "decode": 102.85836467591531,
+        "end_to_end": 101.1267379278006,
+        "median_ttft": 21.018072783997923,
+        "overlap": [
+          13
+        ],
+        "cache_unreported": 0
+      }
+    ]
+  },
+  {
+    "profile": "gufo",
+    "workload": "chat",
+    "runs": [
+      "20261231T215742.656598Z",
+      "20261231T220203.386437Z",
+      "20261231T220624.317003Z"
+    ],
+    "levels": [
+      {
+        "concurrency": 2,
+        "decode": 82.16663025911322,
+        "end_to_end": 73.34689089395877,
+        "median_ttft": 2.4674841035084683,
+        "overlap": [
+          2,
+          2,
+          2
+        ],
+        "cache_unreported": 0
+      },
+      {
+        "concurrency": 4,
+        "decode": 91.08320181492151,
+        "end_to_end": 85.49442585256975,
+        "median_ttft": 4.693214851002267,
+        "overlap": [
+          4,
+          4,
+          4
+        ],
+        "cache_unreported": 0
+      },
+      {
+        "concurrency": 8,
+        "decode": 101.53221487840571,
+        "end_to_end": 98.04566482085306,
+        "median_ttft": 9.146026676498877,
+        "overlap": [
+          8,
+          8,
+          8
+        ],
+        "cache_unreported": 0
+      }
+    ]
+  },
+  {
+    "profile": "gufo",
+    "workload": "long",
+    "runs": [
+      "20261231T221045.003128Z",
+      "20261231T222654.818288Z",
+      "20261231T224256.276442Z"
+    ],
+    "levels": [
+      {
+        "concurrency": 2,
+        "decode": 66.47375833971056,
+        "end_to_end": 52.81056128546577,
+        "median_ttft": 26.31671182149148,
+        "overlap": [
+          2,
+          2,
+          2
+        ],
+        "cache_unreported": 0
+      },
+      {
+        "concurrency": 4,
+        "decode": 67.953969133307,
+        "end_to_end": 59.91227513536139,
+        "median_ttft": 49.5871854434954,
+        "overlap": [
+          4,
+          4,
+          4
+        ],
+        "cache_unreported": 0
+      },
+      {
+        "concurrency": 8,
+        "decode": 66.36534669276698,
+        "end_to_end": 62.36316717316979,
+        "median_ttft": 100.23995259648655,
+        "overlap": [
+          5,
+          5,
+          5
+        ],
+        "cache_unreported": 0
+      }
+    ]
+  },
+  {
+    "profile": "faf",
+    "workload": "control",
+    "runs": [
+      "20261228T191313.190963Z",
+      "20261228T191720.320843Z",
+      "20261228T194602.916635Z"
+    ],
+    "levels": [
+      {
+        "concurrency": 2,
+        "decode": 94.95110793433007,
+        "end_to_end": 81.85425274222108,
+        "median_ttft": 2.665048584982287,
+        "overlap": [
+          2,
+          2,
+          2
+        ],
+        "cache_unreported": 0
+      },
+      {
+        "concurrency": 4,
+        "decode": 90.68865121467992,
+        "end_to_end": 84.55308700629317,
+        "median_ttft": 12.956590894493274,
+        "overlap": [
+          4,
+          4,
+          3
+        ],
+        "cache_unreported": 0
+      },
+      {
+        "concurrency": 8,
+        "decode": 98.61003885641408,
+        "end_to_end": 94.98435140064178,
+        "median_ttft": 24.980495170981158,
+        "overlap": [
+          6,
+          7,
+          7
+        ],
+        "cache_unreported": 0
+      }
+    ]
+  },
+  {
+    "profile": "faf",
+    "workload": "independent",
+    "runs": [
+      "20261228T192352.758998Z"
+    ],
+    "levels": [
+      {
+        "concurrency": 2,
+        "decode": 79.59572518086901,
+        "end_to_end": 69.35379661587842,
+        "median_ttft": 3.015213952981867,
+        "overlap": [
+          2
+        ],
+        "cache_unreported": 0
+      },
+      {
+        "concurrency": 4,
+        "decode": 78.63083443563875,
+        "end_to_end": 73.5883083932691,
+        "median_ttft": 13.626070229511242,
+        "overlap": [
+          3
+        ],
+        "cache_unreported": 0
+      },
+      {
+        "concurrency": 8,
+        "decode": 97.27102789335814,
+        "end_to_end": 87.13423870801353,
+        "median_ttft": 25.06445828091819,
+        "overlap": [
+          7
+        ],
+        "cache_unreported": 0
+      },
+      {
+        "concurrency": 16,
+        "decode": 104.02756111935096,
+        "end_to_end": 95.54837953190439,
+        "median_ttft": 50.93021329649491,
+        "overlap": [
+          12
+        ],
+        "cache_unreported": 0
+      }
+    ]
+  },
+  {
+    "profile": "faf",
+    "workload": "chat",
+    "runs": [
+      "20261228T192951.923213Z",
+      "20261228T193408.999839Z",
+      "20261228T193830.890671Z"
+    ],
+    "levels": [
+      {
+        "concurrency": 2,
+        "decode": 91.77222088113822,
+        "end_to_end": 74.49669215001198,
+        "median_ttft": 3.4286766874720342,
+        "overlap": [
+          2,
+          2,
+          2
+        ],
+        "cache_unreported": 0
+      },
+      {
+        "concurrency": 4,
+        "decode": 87.00009707369455,
+        "end_to_end": 79.19404613053706,
+        "median_ttft": 11.921531337546185,
+        "overlap": [
+          3,
+          3,
+          4
+        ],
+        "cache_unreported": 0
+      },
+      {
+        "concurrency": 8,
+        "decode": 100.51212915461517,
+        "end_to_end": 89.68686873732773,
+        "median_ttft": 24.349481980956625,
+        "overlap": [
+          8,
+          6,
+          7
+        ],
+        "cache_unreported": 0
+      }
+    ]
+  }
+]
