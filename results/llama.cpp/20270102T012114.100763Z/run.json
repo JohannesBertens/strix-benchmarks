@@ -1,0 +1,16 @@
+{
+  "engine": "llama.cpp",
+  "mode": "ar",
+  "version": "1.3.0",
+  "model": "Qwen4-35B-A3B",
+  "phases": {
+    "diagnostic": "complete"
+  },
+  "protocol": "G lanes 0-7 serial, cold, 512 token cap",
+  "options": {
+    "MODE": "ar",
+    "QUANT": "q4",
+    "WAVE_MAX": "8",
+    "WAVE_PROFILE": "short"
+  }
+}

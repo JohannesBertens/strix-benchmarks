@@ -1,0 +1,2 @@
+{"engine": "gufo", "mode": "mtp", "concurrency": 2, "output": 4096, "cached_tokens": 0, "cached_requests": 0, "cache_unreported": 0, "decode": 114.8785493205468, "end_to_end": 103.92239266587188, "median_ttft": 1.5263710930012167, "min_peak_overlap": 2, "largest_wave_tokens": 6605}
+{"engine": "gufo", "mode": "mtp", "concurrency": 4, "output": 4096, "cached_tokens": 0, "cached_requests": 0, "cache_unreported": 0, "decode": 139.97279498816482, "end_to_end": 131.619726030027, "median_ttft": 2.5666372979903826, "min_peak_overlap": 4, "largest_wave_tokens": 13198}

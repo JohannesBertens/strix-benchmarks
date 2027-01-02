@@ -1,0 +1,68 @@
+{
+  "model": "mistralai/NemoChonk-Nano-95B-A7B-Preview",
+  "profile": "libosmos",
+  "revision": "6871c8b93e49c12b3d68784932810b76f7abe18a",
+  "reasoning_effort": "low",
+  "engine": "libosmos",
+  "version": "0.40.0",
+  "mode": "mtp",
+  "attached": false,
+  "options": {
+    "QUANT": "Q8 dense + MXFP4",
+    "SLOTS": "16",
+    "SCALE_CTX": "8192",
+    "WAVE_MAX": "16",
+    "WAVE_PROFILE": "short",
+    "MODELS": ".cache/refresh31/models"
+  },
+  "phases": {
+    "waves": "complete"
+  },
+  "multi_needle": null,
+  "kld_version": null,
+  "speed_protocol": null,
+  "telemetry": {
+    "start": {
+      "profile": null,
+      "governor": "powersave",
+      "energy_preference": "balance_performance",
+      "power_limits_w": null,
+      "ryzen_smu_pm_table": null,
+      "core_temp_limit_c": null
+    },
+    "interval_s": 1,
+    "samples": 308,
+    "kernel": "7.3.9-200.fc44.x86_64",
+    "amdgpu_version": null,
+    "ranges": {
+      "k10temp.hwmon4.temp1_input.Tctl.C": [
+        41.5,
+        93.875
+      ],
+      "amdgpu.hwmon3.temp1_input.edge.C": [
+        39.0,
+        93.0
+      ],
+      "amdgpu.hwmon3.freq1_input.sclk.MHz": [
+        600.0,
+        2898.0
+      ],
+      "amdgpu.hwmon3.power1_input.PPT.W": [
+        7.407,
+        150.901
+      ],
+      "amdgpu.hwmon3.power1_average.PPT.W": [
+        7.407,
+        150.901
+      ]
+    },
+    "end": {
+      "profile": null,
+      "governor": "powersave",
+      "energy_preference": "balance_performance",
+      "power_limits_w": null,
+      "ryzen_smu_pm_table": null,
+      "core_temp_limit_c": null
+    }
+  }
+}

@@ -1,0 +1,16 @@
+{
+  "engine": "gufo",
+  "mode": "mtp",
+  "version": "0.46.0",
+  "model": "Qwen4-35B-A3B",
+  "phases": {
+    "diagnostic": "complete"
+  },
+  "protocol": "G lanes 0-7 serial, cold, 512 token cap",
+  "options": {
+    "MODE": "mtp",
+    "QUANT": "q4",
+    "WAVE_MAX": "8",
+    "WAVE_PROFILE": "short"
+  }
+}

@@ -1,0 +1,6 @@
+engine,serial_ar_mtp_of_8,C8_ar_mtp_of_24,C8_ar_repeat_pairs_of_24,C8_mtp_repeat_pairs_of_24,serial_vs_C8_ar_of_24,serial_vs_C8_mtp_of_24
+gufo,8,24,24,24,24,24
+libosmos,8,24,24,24,24,24
+libstrix,0,0,0,0,0,0
+llama.cpp,0,0,0,0,0,0
+fastasfuck,8,0,16,0,4,1

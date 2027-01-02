@@ -1,0 +1,15 @@
+{
+  "engine": "fastasfuck",
+  "mode": "ar",
+  "version": "2.3.2",
+  "model": "Qwen4-35B-A3B",
+  "phases": {
+    "diagnostic": "complete"
+  },
+  "protocol": "G lanes 0-7 serial, cold, 512 token cap",
+  "options": {
+    "MODE": "ar",
+    "WAVE_MAX": "8",
+    "WAVE_PROFILE": "short"
+  }
+}

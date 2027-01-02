@@ -1,0 +1,2 @@
+{"engine": "libosmos", "mode": "mtp", "concurrency": 2, "output": 4096, "cached_tokens": 0, "cached_requests": 0, "cache_unreported": 0, "decode": 84.95906736599295, "end_to_end": 76.50786588709512, "median_ttft": 2.189557011501165, "min_peak_overlap": 2, "largest_wave_tokens": 6605}
+{"engine": "libosmos", "mode": "mtp", "concurrency": 4, "output": 4096, "cached_tokens": 0, "cached_requests": 0, "cache_unreported": 0, "decode": 103.2792606935778, "end_to_end": 97.04488731396404, "median_ttft": 3.666160916996887, "min_peak_overlap": 4, "largest_wave_tokens": 13198}

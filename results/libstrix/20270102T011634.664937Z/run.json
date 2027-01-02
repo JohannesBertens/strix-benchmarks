@@ -1,0 +1,17 @@
+{
+  "engine": "libstrix",
+  "mode": "mtp",
+  "version": "0.3.7",
+  "model": "Qwen4-35B-A3B",
+  "phases": {
+    "diagnostic": "complete"
+  },
+  "protocol": "G lanes 0-7 serial, cold, 512 token cap",
+  "options": {
+    "MODE": "mtp",
+    "QUANT": "fp8",
+    "KV": "auto",
+    "WAVE_MAX": "8",
+    "WAVE_PROFILE": "short"
+  }
+}
